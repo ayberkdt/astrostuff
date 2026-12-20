@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "note": "Register of every plan. State 'active' lives under plan/active/, 'archived' under plan/archive/ and is read-only (sha256 frozen). plan/PLANS.md is generated from this file.",
+  "plans": [
+    {
+      "id": "PLAN-LIBRARY",
+      "title": "kozmos library plan: field survey, mathematics, physics, architecture, roadmap (phases 0-10)",
+      "state": "active",
+      "path": "plan/active/library",
+      "entry": "07_roadmap.md",
+      "opened": "2026-11-25",
+      "tracker": {
+        "kind": "roadmap",
+        "path": "07_roadmap.md"
+      }
+    },
+    {
+      "id": "PLAN-EXPANSION",
+      "title": "Scientific expansion program v1.1: WP00 baseline and WP01-WP08 research areas",
+      "state": "active",
+      "path": "plan/active/expansion",
+      "entry": "README.md",
+      "opened": "2026-12-20",
+      "tracker": {
+        "kind": "backlog",
+        "path": "agent/backlog.json",
+        "validator": "agent/validate_backlog.py"
+      }
+    },
+    {
+      "id": "ARCH-LIBRARY-AUDIT-2026-11-26",
+      "title": "Audit of the mechanics, relativity, Kerr and dark energy modules (twelve rounds)",
+      "state": "archived",
+      "path": "plan/archive/2026-11-26_library-audit",
+      "entry": "AUDIT_2026-11-26.md",
+      "opened": "2026-11-26",
+      "closed": "2026-11-26",
+      "reason": "completed",
+      "sha256": "e9f738858a98b56bcf541c30267a6ab50b57d561fad0e6f67e756838cc305ac1"
+    },
+    {
+      "id": "ARCH-EXPANSION-V1.0",
+      "title": "Scientific expansion program v1.0 (record and review)",
+      "state": "archived",
+      "path": "plan/archive/2026-12-20_expansion-v1.0",
+      "entry": "RECORD.md",
+      "opened": "2026-12-20",
+      "closed": "2026-12-20",
+      "reason": "superseded",
+      "superseded_by": "PLAN-EXPANSION",
+      "sha256": "9c0e9e62c06341126fdf828d02e904116ceea578617647a695c2ac814e329366"
+    }
+  ]
+}

@@ -8,7 +8,7 @@ How far any part of the plan can be trusted depends on how the information was o
 - **Package versions.** The versions and upload dates of the 100 packages in `packages.txt` were read from the PyPI JSON API.
 - **Pantheon+SH0ES data release.** The file list, row counts, column names, covariance dimension and license status were read from GitHub.
 - **Package name.** It was queried that the name `kozmos` is free on PyPI.
-- **Equations of the implemented functions.** The texts of the following sources were opened and the coded equations were taken from them: Hogg 1999, Brout et al. 2022, Hogg, Bovy and Lang 2010, Foreman-Mackey et al. 2013, VanderPlas 2018, Prša et al. 2016 and Mamajek et al. 2015 (arXiv TeX sources); CODATA 2022 (NIST `allascii.txt`); the ERFA source files (`cal2jd.c`, `jd2cal.c`, `era00.c`, `gmst06.c`, `obl06.c`, `sepp.c`, `s2c.c`, `c2s.c`, `anp.c`, `anpm.c`, `icrs2g.c`, `hd2ae.c`, `ae2hd.c`, `erfam.h`); the `README` file of the Pantheon+SH0ES data repository. The status per function is in [../STATUS.md](../STATUS.md).
+- **Equations of the implemented functions.** The texts of the following sources were opened and the coded equations were taken from them: Hogg 1999, Brout et al. 2022, Hogg, Bovy and Lang 2010, Foreman-Mackey et al. 2013, VanderPlas 2018, Prša et al. 2016 and Mamajek et al. 2015 (arXiv TeX sources); CODATA 2022 (NIST `allascii.txt`); the ERFA source files (`cal2jd.c`, `jd2cal.c`, `era00.c`, `gmst06.c`, `obl06.c`, `sepp.c`, `s2c.c`, `c2s.c`, `anp.c`, `anpm.c`, `icrs2g.c`, `hd2ae.c`, `ae2hd.c`, `erfam.h`); the `README` file of the Pantheon+SH0ES data repository. The status per function is in [../STATUS.md](../../../STATUS.md).
 
 ## 2. Reported by the web survey by opening the page
 

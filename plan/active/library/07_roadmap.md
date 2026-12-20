@@ -2,6 +2,8 @@
 
 The phases are in dependency order: each phase rests only on the ones before it and closes with an acceptance project. No durations are given; progress is measured by the acceptance criteria. The projects are defined under [08_example_projects](08_example_projects/).
 
+Related plan: the scientific expansion program ([../expansion/README.md](../expansion/README.md), register id `PLAN-EXPANSION`) carries parts of this roadmap further: its WP07 is the indexed all-sky solver left open in Phase 5, WP08 the spectroscopy of Phase 7, WP04 and WP05 the combined probes and Gaussian processes of Phase 10. Its tasks depend on the open Phase 1 and Phase 2 items named there (numerical methods, TDB). Progress of both plans: [../../PLANS.md](../../PLANS.md).
+
 ## Phase 0: Skeleton (done)
 
 - Git repository, `pyproject.toml`, `src/kozmos` layout, `ruff`, `mypy`, `pytest`, `hypothesis`.
@@ -118,7 +120,7 @@ A field survey of its own is made before each topic is started.
 
 The first four steps (the language of identifiers, the skeleton, reading the sources, transferring the constants) are done. The next ones:
 
-1. Done: every source record is now in the `read` state (the list is in [STATUS.md](STATUS.md)). The last pending records (the CCD signal-to-noise equation, Kerr ISCO energy, Salpeter slope, nuclear timescale) were closed by reading the original papers and open lecture notes.
+1. Done: every source record is now in the `read` state (the list is in [STATUS.md](../../STATUS.md)). The last pending records (the CCD signal-to-noise equation, Kerr ISCO energy, Salpeter slope, nuclear timescale) were closed by reading the original papers and open lecture notes.
 2. Transferring the Hubble 1929 table from the paper (Step 0).
 3. The remainder of Phase 1: numerical methods, robust statistics, uncertainty propagation.
 4. The remainder of Phase 2: UTC and TDB, precession and nutation, the observing planner (P1).

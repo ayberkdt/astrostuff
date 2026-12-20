@@ -1,6 +1,6 @@
 # Software ecosystem
 
-Version and date information was read on 25 November 2026 from the PyPI JSON API with `bibliography/verify.py`; the full list is in [../../bibliography/VERIFICATION_SUMMARY.md](../../bibliography/VERIFICATION_SUMMARY.md). Maintenance status and citation information come from a six-branch web survey; what the survey read by opening the page is marked separately from what it saw only in a search summary. Information that this document attributes to "the survey" is the survey's own report and has not been verified separately.
+Version and date information was read on 25 November 2026 from the PyPI JSON API with `bibliography/verify.py`; the full list is in [../../bibliography/VERIFICATION_SUMMARY.md](../../../../bibliography/VERIFICATION_SUMMARY.md). Maintenance status and citation information come from a six-branch web survey; what the survey read by opening the page is marked separately from what it saw only in a search summary. Information that this document attributes to "the survey" is the survey's own report and has not been verified separately.
 
 Each package is given its role in the project:
 

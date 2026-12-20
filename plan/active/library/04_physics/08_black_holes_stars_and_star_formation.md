@@ -1,6 +1,6 @@
 # Black holes, stellar physics and star formation: implemented modules
 
-Modules: `black_holes/`, `stars/`, `star_formation/`. All three were written on 25 November 2026. The source and verification status per function is in [../STATUS.md](../STATUS.md); this document records the scope, the sources read, and the discrepancies found while reading.
+Modules: `black_holes/`, `stars/`, `star_formation/`. All three were written on 25 November 2026. The source and verification status per function is in [../STATUS.md](../../../STATUS.md); this document records the scope, the sources read, and the discrepancies found while reading.
 
 ## Black holes (`black_holes`)
 

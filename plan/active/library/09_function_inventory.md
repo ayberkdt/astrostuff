@@ -1,6 +1,6 @@
 # Function inventory
 
-The list of the functions to be written, module by module. The current status of the implemented ones is not maintained by hand; the file [STATUS.md](STATUS.md) is generated from the source registry. The "implemented" marks in this document belong to the first release of 25 November 2026.
+The list of the functions to be written, module by module. The current status of the implemented ones is not maintained by hand; the file [STATUS.md](../../STATUS.md) is generated from the source registry. The "implemented" marks in this document belong to the first release of 25 November 2026.
 
 Each function line gives the name, the input and output units, and the primary source. Names may change; units and sources are part of the contract.
 
@@ -199,8 +199,8 @@ The modules written in the second working session of 25 November 2026 that appea
 - `radiation.infrared` (implemented) [Cohen2003; Wright2010].
 - `observing.planning` (implemented: visibility, meridian transit, time above the horizon) [ERFA2023].
 
-The function list of these modules is in [STATUS.md](STATUS.md); the scope, limits and to-do items are in [04_physics/08_black_holes_stars_and_star_formation.md](04_physics/08_black_holes_stars_and_star_formation.md) and [05_data_science/06_optical_and_infrared_observing.md](05_data_science/06_optical_and_infrared_observing.md).
+The function list of these modules is in [STATUS.md](../../STATUS.md); the scope, limits and to-do items are in [04_physics/08_black_holes_stars_and_star_formation.md](04_physics/08_black_holes_stars_and_star_formation.md) and [05_data_science/06_optical_and_infrared_observing.md](05_data_science/06_optical_and_infrared_observing.md).
 
 ## Order
 
-The phases in the roadmap give the reading order of this inventory ([07_roadmap.md](07_roadmap.md)). Before a function is written, its source is opened; if the source cannot be reached, the function is written with `status="pending"` and falls into the pending list of [STATUS.md](STATUS.md).
+The phases in the roadmap give the reading order of this inventory ([07_roadmap.md](07_roadmap.md)). Before a function is written, its source is opened; if the source cannot be reached, the function is written with `status="pending"` and falls into the pending list of [STATUS.md](../../STATUS.md).

@@ -753,7 +753,7 @@ def test_action_uses_exactly_the_requested_number_of_gauss_legendre_nodes():
 
 
 # --------------------------------------------------------------------------------------
-# found by the adversarial probe (plan/AUDIT_2026-11-26.md, eighth round)
+# found by the adversarial probe (plan/archive/2026-11-26_library-audit/AUDIT_2026-11-26.md, eighth round)
 # --------------------------------------------------------------------------------------
 
 

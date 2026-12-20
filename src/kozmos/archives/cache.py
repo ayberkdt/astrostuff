@@ -3,7 +3,7 @@
 Each download is recorded in a ``SOURCE_RECORD.json`` file next to the data file,
 with its URL, SHA-256 digest, size, time and attribution text. The same request
 never goes to the network a second time. The principles are in
-``plan/05_data_science/05_data_management_and_reproducibility.md`` [Wilson2017].
+``plan/active/library/05_data_science/05_data_management_and_reproducibility.md`` [Wilson2017].
 """
 
 from __future__ import annotations

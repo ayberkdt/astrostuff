@@ -67,7 +67,7 @@ The decorator in `kozmos/_sources.py` does not change the function; it only adds
 4. In every `@source` record `where` is filled and `status` is one of the two valid values.
 5. The test file named in the `Verification` section of every public function exists.
 
-Helpers that have no source (array formatting, argument checking) are named with an underscore and stay outside the rule. Functions that must be public but implement no equation are marked with `@infrastructure("reason")`; the test checks that these exemptions have a reason and are at most five. If a function rests not on a source but on a derivation in this project, the derivation is written under `plan/03_mathematics` or `docs/derivations` and cited with `@source("kozmos:derivation/<name>")`.
+Helpers that have no source (array formatting, argument checking) are named with an underscore and stay outside the rule. Functions that must be public but implement no equation are marked with `@infrastructure("reason")`; the test checks that these exemptions have a reason and are at most five. If a function rests not on a source but on a derivation in this project, the derivation is written under `plan/active/library/03_mathematics` or `docs/derivations` and cited with `@source("kozmos:derivation/<name>")`.
 
 ### Constants
 
