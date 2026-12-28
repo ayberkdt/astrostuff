@@ -1,6 +1,6 @@
 """Galaxies: the origin of their spin, haloes of dark matter and the discs that form in them."""
 
-from kozmos.galaxies import angular_momentum, halo, potentials
+from kozmos.galaxies import angular_momentum, halo, halo_finder, potentials
 from kozmos.galaxies.angular_momentum import (
     halo_spin_parameter,
     second_moments,
@@ -18,6 +18,12 @@ from kozmos.galaxies.halo import (
     virial_mass_msun,
     virial_radius_kpc,
 )
+from kozmos.galaxies.halo_finder import (
+    HaloMembers,
+    friends_of_friends,
+    halo_angular_momentum,
+    halo_multiplicity,
+)
 from kozmos.galaxies.potentials import (
     hernquist_potential,
     kuzmin_kutuzov_potential,
@@ -31,9 +37,14 @@ __all__ = [
     "angular_momentum",
     "disc_in_nfw_halo",
     "exponential_disc_velocity",
+    "friends_of_friends",
     "halo",
+    "halo_angular_momentum",
+    "halo_finder",
+    "halo_multiplicity",
     "halo_spin_parameter",
     "HaloDisc",
+    "HaloMembers",
     "hernquist_potential",
     "isothermal_disc_scale_length_kpc",
     "kuzmin_kutuzov_potential",

@@ -279,6 +279,7 @@ NO_UNIT_SUFFIX: dict[str, str] = {
         "wavenumber",
         "box_size",
         "lagrangian_radius",
+        "linking_length",
         "rate",
     ),
     **_group(
