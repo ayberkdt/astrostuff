@@ -505,3 +505,18 @@ def test_legendre_inversion_converges_every_component_against_its_own_momentum()
         _check(f"v0 (M = {big:g})", abs(velocity[0] - 1.0), 1e-13)
         _check(f"v1 (M = {big:g})", abs(velocity[1] - 0.8), 1e-13)
         assert h(q, p) == pytest.approx(0.5 * big + 1.0 / 0.6, rel=1e-14, abs=0)
+
+
+def test_a_hamiltonian_that_stops_being_analytic_on_the_way_is_refused_at_an_output_time():
+    """The derivatives are compared with finite differences at the output times, not at every step."""
+
+    def oscillator(q, p, t):
+        potential = 0.5 * q[0] ** 2 if np.real(q[0]) > 0.0 else 0.5 * np.abs(q[0]) ** 2
+        return 0.5 * p[0] ** 2 + potential
+
+    q, _ = hm.integrate_hamiltonian(oscillator, [1.0], [0.0], np.linspace(0.0, 1.4, 5))  # stays positive
+    assert q[-1, 0] == pytest.approx(np.cos(1.4), abs=1e-9)
+    with pytest.raises(ValueError, match="not analytic"):
+        hm.integrate_hamiltonian(oscillator, [1.0], [0.0], np.linspace(0.0, 3.0, 5))
+    q, _ = hm.integrate_hamiltonian(oscillator, [1.0], [0.0], np.linspace(0.0, 3.0, 5), method="finite")
+    assert q[-1, 0] == pytest.approx(np.cos(3.0), abs=1e-7)

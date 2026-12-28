@@ -22,8 +22,8 @@ from numpy.typing import ArrayLike, NDArray
 from scipy.integrate import solve_ivp
 
 from kozmos._sources import source
-from kozmos.core._differentiation import Method, gradient, jacobian
-from kozmos.mechanics.lagrangian import Lagrangian, _dl_dq, _dl_dt, _dl_dv, _vector
+from kozmos.core._differentiation import Method, jacobian
+from kozmos.mechanics.lagrangian import Lagrangian, _check_indices, _dl_dq, _dl_dt, _dl_dv, _vector
 
 Array = NDArray[np.float64]
 _EPS = float(np.finfo(float).eps)
@@ -179,14 +179,18 @@ class LegendreHamiltonian:
         )
 
 
-def _phase_gradients(hamiltonian: Hamiltonian, q: Array, p: Array, t: float, method: Method) -> tuple[Array, Array]:
+def _phase_gradients(
+    hamiltonian: Hamiltonian, q: Array, p: Array, t: float, method: Method, check: bool = True
+) -> tuple[Array, Array]:
     """Return (dH/dq, dH/dp), using exact envelope derivatives when the object provides them."""
     derivatives = getattr(hamiltonian, "derivatives", None)
     if derivatives is not None:
         dh_dq, dh_dp, _ = derivatives(q, p, t)
         return dh_dq, dh_dp
     n = q.size
-    g = gradient(lambda z: hamiltonian(z[:n], z[n:], t), np.concatenate([q, p]), method)
+    g = jacobian(lambda z: hamiltonian(z[:n], z[n:], t), np.concatenate([q, p]), method, check)
+    if g.ndim != 1:
+        raise ValueError("the Hamiltonian must return a number")
     return g[:n], g[n:]
 
 
@@ -456,7 +460,10 @@ def integrate_hamiltonian(
 
     Validity
     --------
-    Not symplectic: the energy drifts at the level of the local error (measured in the tests).
+    Not symplectic: the energy drifts at the level of the local error (measured in the tests). With the complex step the
+    Hamiltonian is tested for analyticity at the first state and at up to 16 further output times (all of them if there
+    are no more, otherwise 16 spread evenly, the last included), as in ``integrate_lagrangian``, not at the steps between
+    them: use ``method="finite"`` for one that is non-analytic (abs, norm, a comparison) on a part of the path.
 
     Verification
     ------------
@@ -470,9 +477,11 @@ def integrate_hamiltonian(
     if t_arr.ndim != 1 or t_arr.size < 2 or np.any(np.diff(t_arr) <= 0.0):
         raise ValueError("times must be a strictly increasing 1-D array with at least two values")
 
+    _phase_gradients(hamiltonian, q0_arr, p0_arr, float(t_arr[0]), method)
+
     def rhs(t: float, y: Array) -> Array:
-        dq, dp = hamilton_equations(hamiltonian, y[:n], y[n:], t, method)
-        return np.concatenate([dq, dp])
+        dh_dq, dh_dp = _phase_gradients(hamiltonian, y[:n], y[n:], t, method, check=False)
+        return np.concatenate([dh_dp, -dh_dq])
 
     solution = solve_ivp(
         rhs,
@@ -485,6 +494,8 @@ def integrate_hamiltonian(
     )
     if not solution.success:
         raise RuntimeError(f"integration failed: {solution.message}")
+    for k in _check_indices(t_arr.size):
+        _phase_gradients(hamiltonian, solution.y[:n, k], solution.y[n:, k], float(t_arr[k]), method)
     return solution.y[:n].T, solution.y[n:].T
 
 

@@ -91,6 +91,37 @@ def test_an_expanding_universe_keeps_six_symmetries():
     assert killing_vectors(metric, [1.3, 0.8, 1.1, 0.4]).dimension == 6
 
 
+@pytest.mark.parametrize(("n", "highest"), [(2, 4), (3, 3), (4, 2)])
+def test_a_metric_without_any_symmetry_has_only_its_own_powers(n, highest):
+    """Random quadratic and cubic terms leave no Killing vector; of even valence there is one tensor, a power of g."""
+    rng = np.random.default_rng(n)
+    linear, quadratic = rng.normal(size=(2, n, n, n)) * 0.3
+    cubic = rng.normal(size=(n, n, n)) * 0.3
+    signs = np.diag([-1.0] + [1.0] * (n - 1))
+
+    def metric(x):
+        waves = linear @ np.sin(x) + quadratic @ x**2 + cubic @ (x**2 * np.cos(x))
+        return signs + 0.1 * (waves + waves.T)
+
+    for d in range(1, highest + 1):
+        found = killing_tensors(metric, rng.normal(size=n) * 0.2, d)
+        assert (found.dimension, found.irreducible) == ((0, 0) if d % 2 else (1, 0))
+
+
+def test_a_product_of_spheres_has_the_symmetries_of_both():
+    def metric(x):
+        out = np.zeros((4, 4), dtype=np.result_type(x, float))
+        out[0, 0], out[1, 1] = 1.0, np.sin(x[0]) ** 2
+        out[2, 2], out[3, 3] = 2.0, 2.0 * np.sin(x[2]) ** 2
+        return out
+
+    point = [0.9, 0.2, 1.2, 0.4]
+    assert killing_vectors(metric, point).dimension == 6
+    # quadratic: 6 + 6 of the two spheres (their metrics among them) and 3 x 3 mixed products, all reducible
+    found = killing_tensors(metric, point)
+    assert (found.dimension, found.irreducible) == (21, 0)
+
+
 def _plane_wave(profile):
     """[KruglikovSteneker2022] Eq. (3.1), coordinates (x1, x2, x3, x4)."""
 
