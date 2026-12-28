@@ -14,8 +14,11 @@ Without YKN the tests are ordinary tests: `python -m pytest tests/claims`.
 <!-- claims: begin -->
 | Function | Claim | Statement | Cases |
 |---|---|---|---|
+| `black_holes.thermodynamic_topology.thermodynamic_number` | classes | -1 for Schwarzschild, 0 with charge or rotation, 1 with charge in anti-de Sitter space, at every temperature (Wei, Liu and Mann 2022, table I; Wu 2023, table I) | 15 |
+| `black_holes.thermodynamic_topology.thermodynamic_states` | reissner_nordstrom | for the inverse temperature 34.48 and the charge 1 two states, stable at the radius 1.46 and unstable at 2.15, with heat capacities of 18.01 and -64.81 (Wei, Liu and Mann 2022, page 3) | 2 |
 | `cosmology.early_universe.sound_horizon_mpc` | scaling | the scaling with the densities used by DESI (2025), 147.05 Mpc at their reference values, within 0.5 per cent | 9 |
 | `galaxies.halo_finder.friends_of_friends` | chains | a chain of points is one group up to the linking length and breaks into its points beyond, also across the border of the box | 2 |
+| `galaxies.spherical_halo.halo_spin` | error | over 300 realizations of a rotating sphere of this many particles the spin scatters by the stated error, within 15 per cent | 3 |
 | `geometry.cartan.euler_form` | closed_spaces | 2 for spheres of two and four dimensions, 0 for a torus, 3 for the complex projective plane, 2 for a Euclidean black hole (Gibbons and Kallosh 1995), within 1e-6 | 5 |
 | `mechanics.integrability.polynomial_integral_bound` | henon_heiles | each of the seven integrable potentials of Conte et al. (2005) allows one further integral, of the degree they give | 7 |
 | `mechanics.integrability.polynomial_integral_bound` | nothing_else | the original Henon-Heiles potential has no further integral that is a polynomial of this degree | 5 |
@@ -24,14 +27,20 @@ Without YKN the tests are ordinary tests: `python -m pytest tests/claims`.
 | `relativity.charges.komar_mass` | kerr | M within 1e-8 for a rotating black hole on spheres of any size and on a dented surface | 3 |
 | `relativity.charges.komar_mass` | charged | M - Q^2 / r for a charged black hole on a sphere of radius r, within 1e-8 | 3 |
 | `relativity.killing.killing_tensors` | table_1 | the numbers of Houri et al. (2017), table 1: 50 in flat space, 11 for Schwarzschild and Reissner-Nordstrom, 5 for Kerr | 4 |
+| `relativity.killing_exact.conformal_killing_tensor_bound` | accelerated | light around an accelerated rotating black hole keeps Carter's constant (Kubiznak and Krtous 2007) and nothing else of this degree | 5 |
+| `relativity.killing_exact.conformal_killing_tensor_bound` | deformed | light around these deformed black holes conserves nothing of this degree besides products of its energy and angular momentum | 9 |
 | `relativity.killing_exact.killing_tensor_bound` | zipoy_voorhees | a deformed black hole (Zipoy-Voorhees, delta = 2) has no Killing tensor of this valence besides the products of the metric and its two Killing vectors, as proved up to valence 11 by Vollmer (2016) | 11 |
 | `relativity.killing_exact.killing_tensor_bound` | tomimatsu_sato | a deformed rotating black hole (Tomimatsu-Sato, delta = 2, p = 3/5) has none either; proved up to valence 7 by Vollmer (2016), here one valence further | 8 |
 | `relativity.killing_exact.killing_tensor_bound` | kerr | a rotating black hole has 2, 5, 8 and 14 Killing tensors of valence 1 to 4 that commute with the energy and the angular momentum, the numbers of Vollmer (2016) | 4 |
 | `relativity.killing_yano.killing_yano_forms` | kerr | a rotating black hole has exactly one Killing-Yano form of degree 2, whatever its spin | 2 |
 | `relativity.light_rings.light_ring_charge` | black_holes | -1 for each sense of rotation outside a black hole (Cunha and Herdeiro 2020), whatever its spin | 6 |
+| `statistics.scatter.intrinsic_scatter` | recovered | a scatter of 0.5 is found within 0.01, on average over 200 samples, when the values have errors of up to this size | 3 |
 | `topology.berry.chern_numbers` | hofstadter | the numbers below gap j of a lattice with flux p / q solve p k = j (mod q), |k| < q / 2 (Osadchy and Avron 2001) | 7 |
 | `topology.berry.monopole_charges` | shallow_water | the three bands of waves in rotating shallow water carry -2, 0 and 2 (Delplace, Marston and Venaille 2017), whatever the speed of the waves | 3 |
 | `topology.cubical.betti_numbers` | solids | (1,0,0) for a ball, (1,1,0) for a ring, (1,0,1) for a shell, (1,3,3) for a periodic box | 4 |
+| `topology.persistence.gaussian_critical_points` | random_matrices | the formulas of Gay, Pichon and Pogosyan (2012) agree with the average over random matrices of second derivatives within 2 per cent | 2 |
+| `topology.persistence.persistence_diagram` | solids | a ball, a ring and a shell of density 3 in a space of density 1 give one feature of dimension 0, 1 and 2, born at 3 and gone at 1 | 3 |
+| `topology.persistence.persistence_diagram` | double_winding | outside a tube that winds twice around a periodic box, homology modulo two has the Betti numbers 1, 4, 3, 0 (by duality; the rational ones are 1, 3, 2, 0) | 1 |
 | `waves.shallow_water.waves_at_frequency` | equator | two waves more run eastwards than westwards along the line where the Coriolis parameter changes its sign, whatever its profile | 4 |
 | `waves.stellar.oscillation_frequencies` | f_mode | for the polytrope n = 3 and l = 2 the squares of the frequencies of the modes g_1, f and p_1 are 5.3258, 9.4837 and 17.3729 G M / R^3 within 4e-4, the values from an integration of the differential equations | 3 |
 | `waves.stellar.topological_mode` | polytropes | exactly one mode of a polytrope with gamma = 5/3 crosses the gap (Leclerc et al. 2022 show it for n = 3) | 5 |

@@ -10,6 +10,7 @@ import numpy as np
 import pytest
 from ykn_case import observe_scenario
 
+from kozmos.black_holes import thermodynamic_number, thermodynamic_states
 from kozmos.core.finite_field import ExactNumber, RationalAngle
 from kozmos.mechanics import (
     discrete_noether_charge,
@@ -18,6 +19,8 @@ from kozmos.mechanics import (
     variational_path,
 )
 from kozmos.relativity import (
+    conformal_killing_tensor_bound,
+    johannsen_psaltis_metric,
     kerr_metric,
     killing_tensor_bound,
     killing_tensors,
@@ -59,6 +62,50 @@ def test_rotating_black_hole(valence, expected):
     metric = partial(kerr_metric, mass_geometric_m=1, spin_a_m=ExactNumber("9/10"))
     place = [0, 3, RationalAngle(F(1, 2)), 0]
     assert killing_tensor_bound(metric, place, valence, ignorable=(0, 3)).bound == expected
+
+
+def _accelerating(x):
+    """[KubiznakKrtous2007] Eq. (8)-(10) with unit mass, no charges and p = a cos(theta); (tau, r, theta, sigma)."""
+    spin, acceleration = ExactNumber("1/2"), ExactNumber("1/10")
+    r, p = x[1], spin * np.cos(x[2])
+    q = -((spin * acceleration) ** 2) * r**4 + r**2 - 2 * r + spin**2
+    big_p = -((spin * acceleration) ** 2) * p**4 + 2 * acceleration * p**3 - p**2 + spin**2
+    s, o, zero = r**2 + p**2, 1 / (1 - acceleration * p * r) ** 2, 0 * r
+    return np.array(
+        [
+            [o * (big_p - q) / s, zero, zero, o * (q * p**2 + big_p * r**2) / s],
+            [zero, o * s / q, zero, zero],
+            [zero, zero, o * s / big_p * (spin * np.sin(x[2])) ** 2, zero],
+            [o * (q * p**2 + big_p * r**2) / s, zero, zero, o * (big_p * r**4 - q * p**4) / s],
+        ],
+        dtype=object,
+    )
+
+
+@pytest.mark.ykn_claim("relativity.killing_exact.conformal_killing_tensor_bound#accelerated")
+@pytest.mark.parametrize("valence", [2, 3, 4, 5, 6])
+def test_light_around_an_accelerated_black_hole(valence):
+    observe_scenario(valence=valence)
+    found = conformal_killing_tensor_bound(_accelerating, [0, 4, RationalAngle(F(1, 2)), 0], valence, ignorable=(0, 3))
+    # products of energy, angular momentum and one quantity of degree 2
+    assert found.bound == sum(valence - 2 * power + 1 for power in range(valence // 2 + 1))
+
+
+@pytest.mark.ykn_claim("relativity.killing_exact.conformal_killing_tensor_bound#deformed")
+@pytest.mark.parametrize("valence", [2, 4, 6])
+@pytest.mark.parametrize("spacetime", ["johannsen_psaltis", "zipoy_voorhees", "tomimatsu_sato"])
+def test_light_around_deformed_black_holes(spacetime, valence):
+    observe_scenario(spacetime=spacetime, valence=valence)
+    half, three, four = ExactNumber("1/2"), ExactNumber("3/5"), ExactNumber("4/5")
+    metric, place = {
+        "johannsen_psaltis": (
+            partial(johannsen_psaltis_metric, mass_geometric_m=1, spin_a_m=half, epsilon_3=ExactNumber("1/4")),
+            [0, 4, RationalAngle(F(1, 2)), 0],
+        ),
+        "zipoy_voorhees": (zipoy_voorhees_metric, PROLATE),
+        "tomimatsu_sato": (partial(tomimatsu_sato_metric, p=three, q=four), PROLATE),
+    }[spacetime]
+    assert conformal_killing_tensor_bound(metric, place, valence, ignorable=(0, 3)).bound == valence + 1
 
 
 @pytest.mark.ykn_claim("relativity.killing.killing_tensors#table_1")
@@ -192,3 +239,33 @@ def test_charge_of_the_light_rings(spin, sense):
     metric = partial(kerr_metric, mass_geometric_m=1.0, spin_a_m=float(spin))
     found = light_ring_charge(metric, (horizon + 0.02, 40.0), sense=sense)
     assert getattr(found, "number", found) == -1
+
+
+HOLES = {
+    "schwarzschild": ({}, -1),
+    "reissner_nordstrom": ({"charge": 1.0}, 0),
+    "kerr": ({"angular_momentum": 1.0}, 0),
+    "kerr_newman": ({"angular_momentum": 1.0, "charge": 1.0}, 0),
+    "rn_ads": ({"charge": 1.0, "curvature": 8.0 * np.pi * 0.0022 / 3.0}, 1),
+}
+
+
+@pytest.mark.ykn_claim("black_holes.thermodynamic_topology.thermodynamic_number#classes")
+@pytest.mark.parametrize("inverse_temperature", [5, 27, 200])
+@pytest.mark.parametrize("black_hole", list(HOLES))
+def test_topological_classes_of_black_holes(black_hole, inverse_temperature):
+    observe_scenario(black_hole=black_hole, inverse_temperature=inverse_temperature)
+    parameters, expected = HOLES[black_hole]
+    assert thermodynamic_number(float(inverse_temperature), **parameters).number == expected
+
+
+@pytest.mark.ykn_claim("black_holes.thermodynamic_topology.thermodynamic_states#reissner_nordstrom")
+@pytest.mark.parametrize(("state", "radius", "winding", "capacity"), [(1, 1.46, 1, 18.01), (2, 2.15, -1, -64.81)])
+def test_two_charged_black_holes(state, radius, winding, capacity):
+    observe_scenario(state=state)
+    found = thermodynamic_states(34.48, charge=1.0)
+    assert len(found) == 2
+    chosen = found[state - 1]
+    assert np.sqrt(chosen.entropy / np.pi) == pytest.approx(radius, abs=0.005)
+    assert chosen.winding == winding
+    assert chosen.heat_capacity == pytest.approx(capacity, rel=0.01)

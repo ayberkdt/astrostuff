@@ -14,7 +14,9 @@
   thresholds, from ``projects/galaxies/web_and_spin.py``;
 - ``galaxy_spin``: spin of proto-galaxies from the tides around them, from the same project;
 - ``halo_spin``: how the matter of simulated haloes gains its angular momentum, and their spin today, from
-  ``projects/galaxies/halo_spin.py``.
+  ``projects/galaxies/halo_spin.py``;
+- ``topological_waves``: waves along the equator of a planet and oscillations of a star, with the modes that an integer
+  protects.
 
 Usage:
     python examples/symmetry_topology_gallery.py [name ...]      # no name: all figures
@@ -38,6 +40,8 @@ from kozmos.cosmology.noether_dark_energy import SLOPE, flat_minisuperspace_lagr
 from kozmos.mechanics.symmetry import point_symmetries
 from kozmos.relativity.light_rings import find_light_rings, light_ring_field
 from kozmos.relativity.metrics import kerr_metric
+from kozmos.waves.shallow_water import equatorial_wave_frequencies
+from kozmos.waves.stellar import oscillation_frequencies, polytropic_wave_profile
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "figures"
@@ -462,6 +466,52 @@ def halo_spin() -> None:
     _plotting.save(fig, str(OUT_DIR / "halo_spin"), formats=("png",))
 
 
+# --------------------------------------------------------------------------------------
+
+
+def topological_waves() -> None:
+    fig, axes = _plotting.figure("web", target="web-640", ratio=0.6, mosaic=[["planet", "star"]])
+
+    ax = axes["planet"]
+    k = np.linspace(-3.4, 3.4, 681)
+    for n in range(-1, 6):
+        for branch in equatorial_wave_frequencies(k, n):
+            wave = np.where(branch > 0.0, branch, np.nan)
+            special = n < 1
+            ax.plot(
+                k, wave, color=ACCENT if special else "#b6bbc3", lw=2.2 if special else 1.2, zorder=3 if special else 2
+            )
+    ax.set_xlim(-3.4, 3.4)
+    ax.set_ylim(0.0, 4.3)
+    ax.set_xticks([-3, 0, 3], ["westward", "0", "eastward"])
+    ax.set_yticks([0, 1, 2, 3, 4])
+    ax.set_xlabel("Wavenumber along the equator")
+    ax.set_title("Waves of an ocean at the equator")
+    ax.text(3.3, 0.12, "two waves\ncross the gap", color=ACCENT, ha="right", va="bottom")
+    _quiet(ax)
+
+    ax = axes["star"]
+    profile = polytropic_wave_profile(3.0, points=300)
+    degrees = np.concatenate([np.linspace(0.02, 1.0, 15), np.linspace(1.1, 14.0, 130)])
+    values = np.array([oscillation_frequencies(profile, d) for d in degrees])
+    middle = values.shape[1] // 2  # as many gravity as pressure modes below and above
+    for i in range(middle - 9, middle + 10):
+        special = i == middle
+        ax.plot(degrees, np.where(values[:, i] < 12.0, values[:, i], np.nan), color=ACCENT if special else "#b6bbc3", lw=2.4 if special else 1.2,
+                zorder=3 if special else 2)  # fmt: skip
+    ax.set_xlim(0.0, 14.0)
+    ax.set_ylim(0.0, 13.3)
+    ax.set_xticks([0, 5, 10])
+    ax.set_yticks([0, 4, 8, 12])
+    ax.set_xlabel("Angular degree")
+    ax.set_title("Oscillations of a star")
+    ax.text(13.8, 0.25, "gravity modes", color=MUTED, ha="right", va="bottom")
+    ax.text(13.8, 12.15, "pressure modes", color=MUTED, ha="right", va="bottom")
+    ax.text(0.2, 12.15, "one changes sides", color=ACCENT, va="bottom")
+    _quiet(ax)
+    _plotting.save(fig, str(OUT_DIR / "topological_waves"), formats=("png",))
+
+
 FIGURES = {
     "symmetry_search": symmetry_search,
     "third_integral": third_integral,
@@ -471,6 +521,7 @@ FIGURES = {
     "cosmic_web": cosmic_web,
     "galaxy_spin": galaxy_spin,
     "halo_spin": halo_spin,
+    "topological_waves": topological_waves,
 }
 
 if __name__ == "__main__":

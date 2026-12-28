@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.3",
+  "method_id": "topology.persistence.persistence_diagram",
+  "summary": "Levels at which components, tunnels and cavities of a field appear and disappear",
+  "implementations": [
+    {
+      "symbol": "kozmos.topology.persistence.persistence_diagram"
+    }
+  ],
+  "citations": [],
+  "required_claims": [
+    {
+      "claim_id": "topology.persistence.persistence_diagram#solids",
+      "proposition": "a ball, a ring and a shell of density 3 in a space of density 1 give one feature of dimension 0, 1 and 2, born at 3 and gone at 1",
+      "scope": {
+        "solid": {
+          "set": [
+            "ball",
+            "ring",
+            "shell"
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    },
+    {
+      "claim_id": "topology.persistence.persistence_diagram#double_winding",
+      "proposition": "outside a tube that winds twice around a periodic box, homology modulo two has the Betti numbers 1, 4, 3, 0 (by duality; the rational ones are 1, 3, 2, 0)",
+      "scope": {
+        "level": {
+          "points": [
+            0.5
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    }
+  ]
+}

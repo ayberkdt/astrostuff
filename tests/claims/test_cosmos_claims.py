@@ -5,7 +5,8 @@ import pytest
 from ykn_case import observe_scenario
 
 from kozmos.cosmology import drag_redshift, sound_horizon_mpc
-from kozmos.galaxies import friends_of_friends
+from kozmos.galaxies import SphericalHalo, friends_of_friends, halo_spin
+from kozmos.statistics import intrinsic_scatter
 
 
 @pytest.mark.ykn_claim("cosmology.early_universe.sound_horizon_mpc#scaling")
@@ -29,3 +30,32 @@ def test_chains(spacing_over_link, groups):
     x[1:] = 5.0
     found = friends_of_friends(x, link, box, minimum=1)
     assert len(found) == groups
+
+
+@pytest.mark.ykn_claim("statistics.scatter.intrinsic_scatter#recovered")
+@pytest.mark.parametrize("largest_error", [0.2, 0.5, 1])
+def test_intrinsic_scatter(largest_error):
+    observe_scenario(largest_error=largest_error)
+    rng, found = np.random.default_rng(3), []
+    for _ in range(200):
+        errors = rng.uniform(0.1, float(largest_error), 300)
+        found.append(intrinsic_scatter(0.5 * rng.normal(size=300) + errors * rng.normal(size=300), errors).scatter)
+    assert np.mean(found) == pytest.approx(0.5, abs=0.01)
+
+
+@pytest.mark.ykn_claim("galaxies.spherical_halo.halo_spin#error")
+@pytest.mark.parametrize("particles", [300, 1000, 3000])
+def test_error_of_a_spin(particles):
+    observe_scenario(particles=particles)
+    rng, found = np.random.default_rng(4), []
+    for _ in range(300):
+        x = rng.normal(size=(3, particles))
+        x *= rng.random(particles) ** (1.0 / 3.0) / np.linalg.norm(x, axis=0)
+        x = x[:, np.argsort(np.linalg.norm(x, axis=0))]
+        p = 0.9 * rng.normal(size=(3, particles)) + 0.6 * np.array([-x[1], x[0], np.zeros(particles)])
+        halo = SphericalHalo(np.full(3, 5.0), 1.0, np.arange(particles))
+        found.append(
+            halo_spin(x + 5.0, p, halo, 10.0, a=1.0, hubble_ratio=0.0, mass_strength=5.0 / particles,
+                      softening_length=0.01, bound=False)
+        )  # fmt: skip
+    assert np.std([f.spin for f in found]) == pytest.approx(np.mean([f.error for f in found]), rel=0.15)

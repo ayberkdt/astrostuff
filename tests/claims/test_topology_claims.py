@@ -7,7 +7,13 @@ import pytest
 from ykn_case import observe_scenario
 
 from kozmos.geometry import euler_form, integrate_form
-from kozmos.topology import betti_numbers, chern_numbers, monopole_charges
+from kozmos.topology import (
+    betti_numbers,
+    chern_numbers,
+    gaussian_critical_points,
+    monopole_charges,
+    persistence_diagram,
+)
 from kozmos.waves import (
     oscillation_frequencies,
     polytropic_wave_profile,
@@ -172,3 +178,47 @@ def test_betti_numbers(solid, expected):
     }
     found = betti_numbers(sets[solid], periodic=solid == "torus_box")
     assert tuple(int(b) for b in found)[:3] == expected
+
+
+@pytest.mark.ykn_claim("topology.persistence.persistence_diagram#solids")
+@pytest.mark.parametrize(("solid", "dimension"), [("ball", 0), ("ring", 1), ("shell", 2)])
+def test_life_of_a_feature(solid, dimension):
+    observe_scenario(solid=solid)
+    x, y, z = _grid()
+    r = np.sqrt(x**2 + y**2 + z**2)
+    body = {"ball": r < 8, "ring": (np.sqrt(x**2 + y**2) - 7) ** 2 + z**2 < 9, "shell": (r > 5) & (r < 9)}[solid]
+    found = persistence_diagram(np.where(body, 3.0, 1.0))
+    expected = [[3.0, -np.inf]] if dimension == 0 else [[3.0, 1.0]]  # the ball grows into the whole box
+    assert found.of_dimension(dimension).tolist() == expected
+    assert len(found) == (1 if dimension == 0 else 2)
+
+
+@pytest.mark.ykn_claim("topology.persistence.persistence_diagram#double_winding")
+def test_a_tube_that_winds_twice():
+    observe_scenario(level=0.5)
+    path = [(x, 2, 2) for x in range(7)] + [(6, 3, 2), (6, 4, 2), (7, 4, 2)] + [(x, 4, 2) for x in range(5)]
+    path += [(4, 4, 3), (4, 4, 4), (4, 4, 5), (5, 4, 5), (6, 4, 5), (6, 3, 5), (6, 2, 5), (7, 2, 5)]
+    path += [(0, 2, 5), (0, 2, 4), (0, 2, 3)]
+    outside = np.ones((8, 8, 8))
+    outside[tuple(np.array(path).T)] = 0.0
+    assert persistence_diagram(outside, periodic=True).betti_numbers([0.5]).tolist() == [[1, 4, 3, 0]]
+
+
+@pytest.mark.ykn_claim("topology.persistence.gaussian_critical_points#random_matrices")
+@pytest.mark.parametrize("dimension", [2, 3])
+def test_critical_points_from_random_matrices(dimension):
+    """Kac and Rice: the mean of abs(det H) over Gaussian Hessians with their covariance for an isotropic field."""
+    observe_scenario(dimension=dimension)
+    rng, n, d = np.random.default_rng(11), 400_000, dimension
+    unit = 1.0 / (d * (d + 2))
+    h = np.zeros((n, d, d))
+    common = np.sqrt(unit) * rng.normal(size=n)
+    for i in range(d):
+        h[:, i, i] = common + np.sqrt(2.0 * unit) * rng.normal(size=n)
+        for j in range(i):
+            h[:, i, j] = h[:, j, i] = np.sqrt(unit) * rng.normal(size=n)
+    values = np.linalg.eigvalsh(h)
+    weight = np.abs(np.prod(values, axis=1)) * (d / (2.0 * PI)) ** (0.5 * d)
+    rising = np.sum(values > 0, axis=1)
+    found = [np.mean(weight * (rising == k)) for k in range(d + 1)]
+    assert found == pytest.approx(gaussian_critical_points(1.0, d), rel=0.02)
