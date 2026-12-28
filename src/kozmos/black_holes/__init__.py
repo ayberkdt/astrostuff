@@ -1,6 +1,6 @@
 """Black hole physics: Schwarzschild and Kerr radii, Kerr orbits and thermodynamics, the shadow, Hawking radiation, gravitational waves, accretion."""
 
-from kozmos.black_holes import accretion, basics, kerr
+from kozmos.black_holes import accretion, basics, kerr, thermodynamic_topology
 from kozmos.black_holes.accretion import (
     accretion_luminosity_w,
     bondi_accretion_rate_kg_s,
@@ -62,6 +62,13 @@ from kozmos.black_holes.kerr import (
     kerr_vertical_epicyclic_frequency_hz,
     merger_radiated_fraction_bound,
 )
+from kozmos.black_holes.thermodynamic_topology import (
+    ThermodynamicState,
+    kerr_newman_ads_mass,
+    kerr_newman_ads_temperature,
+    thermodynamic_number,
+    thermodynamic_states,
+)
 
 __all__ = [
     "accretion",
@@ -103,6 +110,8 @@ __all__ = [
     "kerr_isco_radius_rg",
     "kerr_isco_specific_energy",
     "kerr_marginally_bound_radius_rg",
+    "kerr_newman_ads_mass",
+    "kerr_newman_ads_temperature",
     "kerr_newman_horizon_radius_rg",
     "kerr_nodal_precession_frequency_hz",
     "kerr_penrose_extractable_fraction",
@@ -117,6 +126,10 @@ __all__ = [
     "schwarzschild_isco_radius_m",
     "schwarzschild_radius_m",
     "shadow_angular_diameter_uas",
+    "thermodynamic_number",
+    "thermodynamic_states",
+    "thermodynamic_topology",
+    "ThermodynamicState",
     "thin_disk_effective_temperature_k",
     "thin_disk_peak_temperature_k",
     "thin_disk_peak_temperature_radius_m",

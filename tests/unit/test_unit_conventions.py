@@ -175,6 +175,12 @@ QUANTITY_WORDS = {
 
 NO_UNIT_SUFFIX: dict[str, str] = {
     **_group(
+        "geometric units, G = c = hbar = k = 1, as the module docstring says",
+        "inverse_temperature",
+        "kerr_newman_ads_mass",
+        "kerr_newman_ads_temperature",
+    ),
+    **_group(
         "dimensionless by definition: a ratio, fraction, redshift or coefficient (the quantity word names the "
         "numerator, not the unit)",
         "chabrier_mass_fraction_above",
