@@ -2,10 +2,14 @@
 
 - ``symmetry_search``: singular values of the generalized Killing equations of scalar-field cosmology against the slope of an
   exponential potential; they vanish together at one slope;
+- ``third_integral``: where stars cross the plane of two model galaxies, one with a third integral of motion and one
+  without, from ``projects/galaxies/third_integral.py``;
 - ``light_ring_charge``: the vector field whose zeros are light rings, around a rotating black hole and around a star
   without a horizon;
 - ``symmetric_dark_energy``: fits of the potential with the most symmetries, from
   ``projects/dark_energy/symmetric_analysis.py``;
+- ``dark_energy_growth``: the same models against the full spectra of the microwave background and against the measured growth
+  of structure, from ``projects/dark_energy/spectra_analysis.py``;
 - ``cosmic_web``: density before and after the collapse of structure, with Betti numbers and the percolation
   thresholds, from ``projects/galaxies/web_and_spin.py``;
 - ``galaxy_spin``: spin of proto-galaxies from the tides around them, from the same project.
@@ -27,7 +31,8 @@ import numpy as np
 from matplotlib import font_manager
 from matplotlib.colors import LinearSegmentedColormap
 
-from kozmos.cosmology.noether_dark_energy import SLOPE, flat_minisuperspace_lagrangian
+from kozmos.cosmology.history import linear_growth
+from kozmos.cosmology.noether_dark_energy import SLOPE, flat_minisuperspace_lagrangian, thawing_e_function
 from kozmos.mechanics.symmetry import point_symmetries
 from kozmos.relativity.light_rings import find_light_rings, light_ring_field
 from kozmos.relativity.metrics import kerr_metric
@@ -118,6 +123,38 @@ def symmetry_search() -> None:
     _quiet(ax)
     _plotting.save(fig, str(OUT_DIR / "symmetry_search"), formats=("png",))
     print(f"symmetry_search: at the special slope {values[np.argmin(np.abs(slopes - SLOPE))]}")
+
+
+# --------------------------------------------------------------------------------------
+
+
+def third_integral() -> None:
+    folder = ROOT / "projects" / "galaxies"
+    record = json.loads((folder / "third_integral.json").read_text(encoding="utf-8"))["sections"]
+    data = np.load(folder / "third_integral.npz")
+    fig, axes = _plotting.figure("web", target="web-640", ratio=0.56, mosaic=[["kuzmin_kutuzov", "logarithmic"]])
+    count = {n: sum(x > 0.02 for x in record[n]["lyapunov_exponents"]) for n in record}
+    words = {0: "every star stays on a curve", 2: "two stars are chaotic"}
+    titles = {"kuzmin_kutuzov": "Kuzmin-Kutuzov disc", "logarithmic": "Logarithmic halo"}
+    for name, title in titles.items():
+        ax, points = axes[name], data[name]
+        for orbit, exponent in enumerate(record[name]["lyapunov_exponents"]):
+            here = points[points[:, 0] == orbit]
+            chaotic = exponent > 0.02
+            ax.plot(here[:, 1], here[:, 2], ".", ms=2.2 if chaotic else 1.8, mew=0, color=ACCENT if chaotic else GRAY,
+                    zorder=3 if chaotic else 2)  # fmt: skip
+        top = 1.03 * points[:, 2].max()
+        ax.set_ylim(-top, 1.38 * top)
+        ax.set_xlim(0.0, 1.04 * points[:, 1].max())
+        ax.set_xlabel("Distance from the centre")
+        ax.set_yticks([0], ["0"])
+        ax.set_title(title)
+        exact = "a third integral exists:" if name == "kuzmin_kutuzov" else "no third integral:"
+        ax.text(0.99, 0.98, f"{exact}\n{words[count[name]]}", transform=ax.transAxes, ha="right", va="top",
+                color=INK if count[name] == 0 else ACCENT)  # fmt: skip
+        _quiet(ax, grid=False)
+    axes["kuzmin_kutuzov"].set_ylabel("Velocity away from the centre")
+    _plotting.save(fig, str(OUT_DIR / "third_integral"), formats=("png",))
 
 
 # --------------------------------------------------------------------------------------
@@ -216,6 +253,61 @@ def symmetric_dark_energy() -> None:
     _plotting.save(fig, str(OUT_DIR / "symmetric_dark_energy"), formats=("png",))
 
 
+def dark_energy_growth() -> None:
+    record = json.loads((ROOT / "projects" / "dark_energy" / "spectra_result.json").read_text(encoding="utf-8"))
+    results = record["results"]
+    fig, axes = _plotting.figure(
+        "web", target="web-640", ratio=0.62, mosaic=[["fit", "growth"]], width_ratios=[1.0, 1.0]
+    )
+    ax = axes["fit"]
+    rows = {
+        "cmb+bao": "no supernovae", "cmb+bao+pantheon_plus": "Pantheon+", "cmb+bao+union3": "Union3",
+        "cmb+bao+des_dovekie": "DES-Dovekie", "cmb+bao+des_dovekie+growth": "DES-Dovekie\n+ growth",
+    }  # fmt: skip
+    shown = {"symmetric": ("pure exponential", ACCENT), "family": ("mixture", BLUE), "w0wa": ("w0-wa", GRAY)}
+    for k, (model, (label, color)) in enumerate(shown.items()):
+        values = [results[r][model]["delta_chi2"] for r in rows]
+        ax.barh(np.arange(len(rows)) + 0.26 * (k - 1), values, height=0.22, color=color, label=label, zorder=3)
+    ax.axvline(0.0, color=MUTED, lw=1.2)
+    ax.set_yticks(range(len(rows)), rows.values())
+    ax.set_ylim(len(rows) - 0.45, -0.55)
+    ax.set_xlim(-16, 27)
+    ax.set_xticks([-10, 0, 10, 20], ["−10", "0", "10", "20"])
+    ax.set_xlabel("Δχ² against the\ncosmological constant")
+    ax.set_title("Full Planck spectra + DESI")
+    first = results["cmb+bao"]["symmetric"]["delta_chi2"]
+    for k, x in enumerate((first + 0.8, 0.8, 0.8)):
+        label, color = list(shown.values())[k]
+        ax.text(x, 0.26 * (k - 1), label, color=color, va="center", fontsize=10.5)
+    _quiet(ax, grid=False)
+
+    ax = axes["growth"]
+    z = np.linspace(0.0, 1.6, 81)
+    for model, color, label in (("lcdm", INK, "cosmological\nconstant"), ("symmetric", ACCENT, "pure\nexponential")):
+        fit = results["cmb+bao+des_dovekie"][model]
+        m = fit["omega_m"]
+        e = (
+            (lambda x, m=m: np.sqrt(m * (1 + x) ** 3 + 1 - m))
+            if model == "lcdm"
+            else partial(thawing_e_function, omega_m=m)
+        )
+        growth = linear_growth(z, e, m)
+        ax.plot(z, fit["sigma8"] * growth.factor * growth.rate, color=color, lw=2, label=label)
+    measured = {0.15: (0.53, 0.16), 0.38: (0.4974, 0.045), 0.51: (0.459, 0.038), 0.698: (0.473, 0.044),
+                0.85: (0.315, 0.095), 1.48: (0.462, 0.045)}  # fmt: skip
+    ax.errorbar(list(measured), [v for v, _ in measured.values()], yerr=[s for _, s in measured.values()], fmt="o",
+                ms=6, color=GRAY, ecolor=GRAY, elinewidth=1.4, mec="white", zorder=4)  # fmt: skip
+    ax.text(1.12, 0.448, "cosmological\nconstant", color=INK, ha="center", va="bottom")
+    ax.text(1.24, 0.35, "pure\nexponential", color=ACCENT, ha="center", va="top")
+    ax.set_xlim(0.0, 1.62)
+    ax.set_ylim(0.2, 0.7)
+    ax.set_yticks([0.2, 0.3, 0.4, 0.5, 0.6, 0.7])
+    ax.set_xlabel("Redshift\n")
+    ax.set_title("Growth of structure, f σ₈")
+    _quiet(ax)
+    _plotting.save(fig, str(OUT_DIR / "dark_energy_growth"), formats=("png",))
+
+
 # --------------------------------------------------------------------------------------
 
 
@@ -310,8 +402,10 @@ def galaxy_spin() -> None:
 
 FIGURES = {
     "symmetry_search": symmetry_search,
+    "third_integral": third_integral,
     "light_ring_charge": light_ring_charge,
     "symmetric_dark_energy": symmetric_dark_energy,
+    "dark_energy_growth": dark_energy_growth,
     "cosmic_web": cosmic_web,
     "galaxy_spin": galaxy_spin,
 }
