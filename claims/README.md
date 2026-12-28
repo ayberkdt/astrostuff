@@ -1,0 +1,47 @@
+# Claims
+
+A claim says what a function gets right, for which cases, and against which published number. The files are read by [YKN](https://github.com/ayberkdt/YKN); the tests that show the claims are in `tests/claims/`. They take their expected values from the publications, or from an independent calculation that the test describes, never from the function itself.
+
+```
+python -m pip install git+https://github.com/ayberkdt/YKN
+ykn test tests/claims      # runs the tests and says which claims are shown, for which cases
+ykn check --offline        # claims, evidence and the maps of assumptions in theories/
+ykn graph                  # what rests on what
+```
+
+Without YKN the tests are ordinary tests: `python -m pytest tests/claims`.
+
+<!-- claims: begin -->
+| Function | Claim | Statement | Cases |
+|---|---|---|---|
+| `cosmology.early_universe.sound_horizon_mpc` | scaling | the scaling with the densities used by DESI (2025), 147.05 Mpc at their reference values, within 0.5 per cent | 9 |
+| `galaxies.halo_finder.friends_of_friends` | chains | a chain of points is one group up to the linking length and breaks into its points beyond, also across the border of the box | 2 |
+| `geometry.cartan.euler_form` | closed_spaces | 2 for spheres of two and four dimensions, 0 for a torus, 3 for the complex projective plane, 2 for a Euclidean black hole (Gibbons and Kallosh 1995), within 1e-6 | 5 |
+| `mechanics.integrability.polynomial_integral_bound` | henon_heiles | each of the seven integrable potentials of Conte et al. (2005) allows one further integral, of the degree they give | 7 |
+| `mechanics.integrability.polynomial_integral_bound` | nothing_else | the original Henon-Heiles potential has no further integral that is a polynomial of this degree | 5 |
+| `mechanics.variational.variational_path` | order | the error of a Kepler orbit falls with the power 2 s of the step, within 0.12 | 6 |
+| `mechanics.variational.variational_path` | noether | the angular momentum stays constant within 1e-12 on an orbit with e = 0.6, for steps from accurate to coarse | 3 |
+| `relativity.charges.komar_mass` | kerr | M within 1e-8 for a rotating black hole on spheres of any size and on a dented surface | 3 |
+| `relativity.charges.komar_mass` | charged | M - Q^2 / r for a charged black hole on a sphere of radius r, within 1e-8 | 3 |
+| `relativity.killing.killing_tensors` | table_1 | the numbers of Houri et al. (2017), table 1: 50 in flat space, 11 for Schwarzschild and Reissner-Nordstrom, 5 for Kerr | 4 |
+| `relativity.killing_exact.killing_tensor_bound` | zipoy_voorhees | a deformed black hole (Zipoy-Voorhees, delta = 2) has no Killing tensor of this valence besides the products of the metric and its two Killing vectors, as proved up to valence 11 by Vollmer (2016) | 11 |
+| `relativity.killing_exact.killing_tensor_bound` | tomimatsu_sato | a deformed rotating black hole (Tomimatsu-Sato, delta = 2, p = 3/5) has none either; proved up to valence 7 by Vollmer (2016), here one valence further | 8 |
+| `relativity.killing_exact.killing_tensor_bound` | kerr | a rotating black hole has 2, 5, 8 and 14 Killing tensors of valence 1 to 4 that commute with the energy and the angular momentum, the numbers of Vollmer (2016) | 4 |
+| `relativity.killing_yano.killing_yano_forms` | kerr | a rotating black hole has exactly one Killing-Yano form of degree 2, whatever its spin | 2 |
+| `relativity.light_rings.light_ring_charge` | black_holes | -1 for each sense of rotation outside a black hole (Cunha and Herdeiro 2020), whatever its spin | 6 |
+| `topology.berry.chern_numbers` | hofstadter | the numbers below gap j of a lattice with flux p / q solve p k = j (mod q), |k| < q / 2 (Osadchy and Avron 2001) | 7 |
+| `topology.berry.monopole_charges` | shallow_water | the three bands of waves in rotating shallow water carry -2, 0 and 2 (Delplace, Marston and Venaille 2017), whatever the speed of the waves | 3 |
+| `topology.cubical.betti_numbers` | solids | (1,0,0) for a ball, (1,1,0) for a ring, (1,0,1) for a shell, (1,3,3) for a periodic box | 4 |
+| `waves.shallow_water.waves_at_frequency` | equator | two waves more run eastwards than westwards along the line where the Coriolis parameter changes its sign, whatever its profile | 4 |
+| `waves.stellar.oscillation_frequencies` | f_mode | for the polytrope n = 3 and l = 2 the squares of the frequencies of the modes g_1, f and p_1 are 5.3258, 9.4837 and 17.3729 G M / R^3 within 4e-4, the values from an integration of the differential equations | 3 |
+| `waves.stellar.topological_mode` | polytropes | exactly one mode of a polytrope with gamma = 5/3 crosses the gap (Leclerc et al. 2022 show it for n = 3) | 5 |
+<!-- claims: end -->
+
+## A new claim
+
+1. Look for the number in the literature first and read the place where it stands.
+2. `ykn start NAME --says "..." --for x=1..4 --within 1e-9 --name short_name` writes a first claim and its test, or copy one of the files here.
+3. The test calls `observe_scenario(...)` with the case, compares with the number from the source, and carries the mark `ykn_claim("function#name")`.
+4. `python claims/make_table.py --write` brings the table above up to date; `tests/test_claims.py` checks it, and that every claim has a test.
+
+A claim holds for the cases that it lists and for nothing between them.
