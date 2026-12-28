@@ -51,6 +51,11 @@ from kozmos.mechanics.hidden_symmetry import (
     lifted_metric,
     polynomial_integrals,
 )
+from kozmos.mechanics.integrability import (
+    IntegralBound,
+    axisymmetric_integral_bound,
+    polynomial_integral_bound,
+)
 from kozmos.mechanics.integrators import (
     SCHEMES,
     Acceleration,
@@ -109,6 +114,7 @@ __all__ = [
     "accelerations_m_s2",
     "action",
     "axisymmetric",
+    "axisymmetric_integral_bound",
     "axisymmetric_integrals",
     "barycenter_m",
     "barycenter_velocity_m_s",
@@ -135,6 +141,8 @@ __all__ = [
     "hamiltonian_from_lagrangian",
     "hidden_symmetry",
     "inertia_matrix",
+    "integrability",
+    "IntegralBound",
     "integrate",
     "integrate_hamiltonian",
     "integrate_lagrangian",
@@ -156,6 +164,7 @@ __all__ = [
     "point_symmetries",
     "PointSymmetry",
     "poisson_bracket",
+    "polynomial_integral_bound",
     "polynomial_integrals",
     "PolynomialIntegrals",
     "potential_energy_j",

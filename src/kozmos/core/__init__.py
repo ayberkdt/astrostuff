@@ -1,6 +1,6 @@
 """Core building blocks: physical and astronomical constants, angle arithmetic, quantities with unit checking."""
 
-from kozmos.core import angles, constants, taylor, units
+from kozmos.core import angles, constants, finite_field, taylor, units
 from kozmos.core.angles import (
     ARCSEC_RAD,
     DEG_RAD,
@@ -55,6 +55,19 @@ from kozmos.core.constants import (
     Constant,
     all_constants,
 )
+from kozmos.core.finite_field import (
+    FIELD_PRIMES,
+    ExactNumber,
+    IrrationalValueError,
+    ModularSeries,
+    RationalAngle,
+    modular_echelon,
+    modular_null_space,
+    modular_product,
+    modular_variables,
+    rational_from_residue,
+    residue,
+)
 from kozmos.core.taylor import (
     TaylorSeries,
     partial_derivatives,
@@ -101,12 +114,16 @@ __all__ = [
     "EARTH_POLAR_RADIUS",
     "ELECTRON_MASS",
     "ELEMENTARY_CHARGE",
+    "ExactNumber",
+    "FIELD_PRIMES",
+    "finite_field",
     "GM_EARTH",
     "GM_JUPITER",
     "GM_SUN",
     "GRAVITATIONAL_CONSTANT",
     "HOUR_RAD",
     "IMPLICIT_INVERSE_STEMS",
+    "IrrationalValueError",
     "J2000_JD",
     "JULIAN_CENTURY_DAYS",
     "JULIAN_YEAR_DAYS",
@@ -115,6 +132,11 @@ __all__ = [
     "JUPITER_POLAR_RADIUS",
     "MEGAPARSEC",
     "MJD_ZERO_JD",
+    "modular_echelon",
+    "modular_null_space",
+    "modular_product",
+    "modular_variables",
+    "ModularSeries",
     "ONE",
     "PARSEC",
     "partial_derivatives",
@@ -122,6 +144,9 @@ __all__ = [
     "PROTON_MASS",
     "Quantity",
     "rad_to_deg",
+    "rational_from_residue",
+    "RationalAngle",
+    "residue",
     "SECOND_RADIATION_CONSTANT",
     "SI_PREFIXES",
     "SOLAR_CONSTANT",

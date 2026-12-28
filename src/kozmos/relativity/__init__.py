@@ -43,6 +43,12 @@ from kozmos.relativity.killing import (
     killing_tensors,
     killing_vectors,
 )
+from kozmos.relativity.killing_exact import (
+    KillingBound,
+    independent_products,
+    killing_tensor_bound,
+    maximal_killing_tensors,
+)
 from kozmos.relativity.killing_yano import (
     KillingYanoSearch,
     killing_yano_forms,
@@ -65,6 +71,10 @@ from kozmos.relativity.metrics import (
     reissner_nordstrom_metric,
     schwarzschild_eddington_finkelstein_metric,
     schwarzschild_metric,
+)
+from kozmos.relativity.prolate_metrics import (
+    tomimatsu_sato_metric,
+    zipoy_voorhees_metric,
 )
 from kozmos.relativity.special import (
     aberrated_angle_rad,
@@ -123,6 +133,7 @@ __all__ = [
     "geodesics",
     "geodetic_precession_circular_rad_s",
     "geodetic_precession_vector_rad_s",
+    "independent_products",
     "integrate_geodesic",
     "invariant_mass_kg",
     "johannsen_metric",
@@ -134,10 +145,13 @@ __all__ = [
     "killing",
     "killing_conserved_quantity",
     "killing_equation_defect",
+    "killing_exact",
+    "killing_tensor_bound",
     "killing_tensors",
     "killing_vectors",
     "killing_yano",
     "killing_yano_forms",
+    "KillingBound",
     "KillingResolutionError",
     "KillingSearch",
     "KillingYanoSearch",
@@ -152,6 +166,7 @@ __all__ = [
     "LightRing",
     "LightRingCensus",
     "lorentz_factor",
+    "maximal_killing_tensors",
     "Metric",
     "metric_inverse",
     "metrics",
@@ -160,6 +175,7 @@ __all__ = [
     "normalize_tangent",
     "perihelion_advance_per_orbit_rad",
     "perihelion_advance_rate_rad_s",
+    "prolate_metrics",
     "proper_time_s",
     "rapidity",
     "reissner_nordstrom_metric",
@@ -177,7 +193,9 @@ __all__ = [
     "static_clock_ratio",
     "stationary_axisymmetric_constants",
     "tangent_norm_squared",
+    "tomimatsu_sato_metric",
     "total_energy_j",
     "velocity_from_rapidity_m_s",
     "weak_field",
+    "zipoy_voorhees_metric",
 ]
