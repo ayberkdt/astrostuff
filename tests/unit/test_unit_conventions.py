@@ -194,6 +194,20 @@ NO_UNIT_SUFFIX: dict[str, str] = {
         "neutrino_density_h2",
         "neutrino_mass_factor",
         "photon_density_h2",
+        "disc_mass_fraction",
+        "nfw_energy_factor",
+        "nfw_mass_fraction",
+        "radius_ratio",
+        "zeldovich_density",
+    ),
+    **_group(
+        "in units of a scale of the same object, named in the docstring (R / R_d, V / sqrt(G M_d / R_d))",
+        "exponential_disc_velocity",
+        "radius_over_scale_length",
+    ),
+    **_group(
+        "energy per unit mass [km^2/s^2], documented in the docstring; the suffixes have no such unit",
+        "specific_energy",
     ),
     **_group(
         "distance in units of the Hubble distance c / H0 (the name says so)",
@@ -263,6 +277,9 @@ NO_UNIT_SUFFIX: dict[str, str] = {
         "autocorrelation_time",
         "gaussian_wavenumber",
         "wavenumber",
+        "box_size",
+        "lagrangian_radius",
+        "rate",
     ),
     **_group(
         "image / detector quantity in counts or pixels, not a physical unit of the SI",
