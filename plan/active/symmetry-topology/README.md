@@ -69,11 +69,11 @@ The first proof of degree 6 for the Zipoy-Voorhees spacetime, [KruglikovMatveev2
 | Kerr-Sen, in the string frame and in the Einstein frame | one, quadratic | 7 | 12 (Einstein frame) | one, quadratic | 0 |
 | Rotating Simpson-Visser metric | one, quadratic | 7 (l = 0.8 M) | 12 (l = 3 M) | one, quadratic | 0 |
 | Johannsen-Psaltis | none | 6 (ε₃ = 0.9), 4 (0.01) | 12 (ε₃ = 1/4) | none | 0 |
-| Kerr with an acceleration | none | 7 (0.02 / M) | 12 (1 / 10 M) | one, quadratic | 0 |
+| Kerr with an acceleration | none | 7 (0.02 / M) | 12 (0.1 / M) | one, quadratic | 0 |
 
 Light conserves more than matter, because its Hamiltonian is zero: what is counted for it are quantities up to multiples of the metric (`conformal_killing_tensor_bound`), and all entries of that column are proofs up to degree 12. The accelerating black hole is the only one of these metrics whose constant exists for light alone, the one of [KubiznakKrtous2007] Eq. (17); Zipoy-Voorhees (δ = 2 and 3) and Tomimatsu-Sato have none for light either.
 
-The printed constant of [Johannsen2013] Eq. (32) and the printed tensor of [Houri2010] Eq. (3.10) lie in the spaces found. That the form vanishes outside the first line agrees with the theorem quoted in [HouriYasui2015] page 13, that a metric with a non-degenerate form of rank 2 belongs to Carter's family; the constant alone does not need it. In the Kerr-Sen spacetime a form with torsion takes its place ([Houri2010]).
+The printed constant of [Johannsen2013] Eq. (32) and the printed tensor of [Houri2010] Eq. (3.10) lie in the spaces found. That the form vanishes outside the first two lines agrees with the theorem quoted in [HouriYasui2015] page 13, that a metric with a non-degenerate form of rank 2 belongs to Carter's family; the constant alone does not need it. In the Kerr-Sen spacetime a form with torsion takes its place ([Houri2010]).
 
 Notes:
 
@@ -130,6 +130,14 @@ A best fit is not a probability. `posterior.py` integrates over the other three 
 - The odds in the fifth column do. A mixture is preferred to the cosmological constant by less than 3 to 1, except with the older calibration of the Dark Energy Survey.
 
 **Light rings.** Closed forms and theorems of the literature are reproduced; nothing new is claimed.
+
+**Further blocks.** The same holds for them: each returns published numbers or closed forms, and `claims/` lists the cases.
+
+- Charges: the mass and the angular momentum of a rotating black hole within 1e-8 on spheres of any size and on a dented surface; M − Q²/r inside a sphere around a charged one. Euler numbers of four closed spaces and of a black hole in imaginary time within 1e-6.
+- Waves: the bands of rotating shallow water carry −2, 0 and 2, and two waves more run eastwards than westwards along the equator for four profiles of the Coriolis parameter, counted without the integer. For five polytropes exactly one mode crosses the gap between buoyancy and sound.
+- Integrators from a discrete action: the error of a Kepler orbit falls with the power 2s of the step for s stages, and the angular momentum stays constant within 1e-12, for accurate and for coarse steps.
+- Persistence: the diagrams of 180 random fields equal those of GUDHI. The density of maxima, saddles and minima of Gaussian fields follows [GayPichonPogosyan2012] and agrees with averages over random matrices within 2 %.
+- Black holes of one temperature: their winding numbers add up to −1 (Schwarzschild), 0 (charge or rotation) and 1 (charge in anti-de Sitter space), as in [WeiLiuMann2022] and [Wu2023].
 
 **Cosmic web.** In a Gaussian field the densest 9 % of the volume connect through the whole box, and so do the emptiest 10 %. After the matter has moved, 2 % of the volume are enough for the dense regions, and the empty ones need 33 %. The thresholds of scale-free Gaussian fields are below. The matter was moved with the Zel'dovich approximation, not with an N-body code.
 
