@@ -287,6 +287,12 @@ NO_UNIT_SUFFIX: dict[str, str] = {
     ),
     **_group("G m / H0^2 of one particle: the cube of the caller's unit of length", "mass_strength"),
     **_group(
+        "geometric units: the metric given by the caller fixes the one unit of length for mass, charge and time",
+        "killing_flux_form",
+        "komar_mass",
+        "time_vector",
+    ),
+    **_group(
         "unit chosen by the caller: one unit of length for all arguments; a potential follows from it and from gm",
         "half_width",
         "focal_radius",
