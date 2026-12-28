@@ -107,7 +107,8 @@ class SymmetrySearch:
         Smallest singular value that counts as non-zero divided by the largest that counts as zero (at least the
         machine epsilon).
     largest_defect : float
-        Largest relative defect of the condition, over all symmetries, at states that were not used to find them.
+        Largest violation of the condition, over all symmetries, at states that were not used to find them, relative to
+        the size of the coefficients of the equation and of the solution.
     samples : int
         Number of states used.
     """
@@ -297,12 +298,17 @@ def _reduced(vectors: Array, columns: Array, preference: Sequence[int]) -> Array
     return rows / rows[np.arange(len(pivots)), pivots][:, None]
 
 
-def _relative_defect(matrix: Array, vectors: Array) -> float:
+def _relative_defect(matrix: Array, vectors: Array, columns: Array) -> float:
+    """Largest cosine between an equation (a row) and a solution, in the scaled coordinates of ``_null_space``.
+
+    The size of the terms of one equation is no measure: for the translation of time every term vanishes, and the
+    ratio of the rounding errors of two such zeros can be anything.
+    """
     if not vectors.size:
         return 0.0
-    defect = np.abs(matrix @ vectors.T)
-    size = np.abs(matrix) @ np.abs(vectors.T)
-    return float(np.max(defect / np.where(size > 0.0, size, 1.0)))
+    rows, solutions = matrix / columns, vectors * columns
+    length = np.linalg.norm(rows, axis=1, keepdims=True) * np.linalg.norm(solutions, axis=1)
+    return float(np.max(np.abs(rows @ solutions.T) / np.where(length > 0.0, length, 1.0)))
 
 
 @source(
@@ -425,7 +431,7 @@ def point_symmetries(
     rank_of_block = np.where(block == 0, 1, np.where(block == n + 1, 2, 0))
     preference = np.lexsort((block, rank_of_block, np.sum(exponents[kept % m], axis=1)))
     vectors = _reduced(vectors, columns, [int(k) for k in preference])
-    defect = _relative_defect(equations(max(20, unknowns // 4), _CHECKED), vectors)
+    defect = _relative_defect(equations(max(20, unknowns // 4), _CHECKED), vectors, columns)
     if defect > _DEFECT[method]:
         raise SymmetryResolutionError(f"a symmetry fails at states that were not used to find it (defect {defect:.1e})")
     symmetries = []
@@ -675,7 +681,7 @@ def generalized_symmetries(
     vectors, columns, singular_values, separation = _null_space(equations(count), _NULL[method])
     vectors = _reduced(vectors, columns, list(range(unknowns)))
     vectors = vectors[np.any(vectors[:, :m] != 0.0, axis=1)]
-    defect = _relative_defect(equations(max(20, unknowns // 4)), vectors)
+    defect = _relative_defect(equations(max(20, unknowns // 4)), vectors, columns)
     if defect > _DEFECT[method]:
         raise SymmetryResolutionError(f"a symmetry fails at states that were not used to find it (defect {defect:.1e})")
 

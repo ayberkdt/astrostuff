@@ -8,11 +8,11 @@ from scipy.ndimage import gaussian_filter
 
 from kozmos.topology.cubical import betti_curves, betti_numbers, component_persistence, euler_characteristic
 
-pytestmark = pytest.mark.oracle
+pytestmark = pytest.mark.oracle_heavy
 
 
 def _complex(field, periodic):
-    gudhi = pytest.importorskip("gudhi")
+    gudhi = pytest.importorskip("gudhi", reason="GUDHI is not installed (extra: oracles)")
     if periodic:
         return gudhi.PeriodicCubicalComplex(top_dimensional_cells=-field, periodic_dimensions=[True] * field.ndim)
     return gudhi.CubicalComplex(top_dimensional_cells=-field)
@@ -50,7 +50,7 @@ def test_persistence(periodic):
 
 
 def test_euler_characteristic():
-    measure = pytest.importorskip("skimage.measure")
+    measure = pytest.importorskip("skimage.measure", reason="scikit-image is not installed (extra: oracles)")
     rng = np.random.default_rng(6)
     for _ in range(30):
         region = np.pad(rng.random((7, 8, 6)) < rng.uniform(0.1, 0.9), 1)

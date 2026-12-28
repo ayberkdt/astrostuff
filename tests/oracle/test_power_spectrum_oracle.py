@@ -7,8 +7,8 @@ import pytest
 
 from kozmos.cosmology.power_spectrum import linear_power
 
-camb = pytest.importorskip("camb")
-pytestmark = pytest.mark.oracle
+camb = pytest.importorskip("camb", reason="CAMB is not installed (extra: oracles)")
+pytestmark = pytest.mark.oracle_heavy
 
 
 @pytest.mark.parametrize(("omega_m", "h"), [(0.31, 0.68), (0.25, 0.72)])

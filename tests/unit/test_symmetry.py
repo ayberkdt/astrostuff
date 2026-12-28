@@ -315,6 +315,13 @@ def test_a_slightly_broken_symmetry_is_not_reported():
         point_symmetries(ripple(1e-9), 1)  # at the limit of the precision: refused, not guessed
 
 
+def test_an_almost_symmetric_neighbour_does_not_spoil_the_exact_symmetries():
+    """Next to the special slope four symmetries are broken by 1e-9 to 1e-7; the two exact ones are still found."""
+    for offset in (1e-5, -1e-5, 1e-4):
+        search = point_symmetries(cosmology(lambda u, d=2.0 + offset: np.exp(-d * u)), 2, order=3, q_range=REGION)
+        assert len(search.symmetries) == 2 and search.largest_defect < 1e-8
+
+
 def test_undecided_singular_values_are_refused():
     rng = np.random.default_rng(22)
     left, right = np.linalg.qr(rng.normal(size=(12, 4)))[0], np.linalg.qr(rng.normal(size=(4, 4)))[0]

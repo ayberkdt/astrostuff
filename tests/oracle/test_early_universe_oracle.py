@@ -8,8 +8,8 @@ import pytest
 from kozmos.cosmology import early_universe as eu
 from kozmos.cosmology.history import comoving_distance_hubble_units
 
-camb = pytest.importorskip("camb")
-pytestmark = pytest.mark.oracle
+camb = pytest.importorskip("camb", reason="CAMB is not installed (extra: oracles)")
+pytestmark = pytest.mark.oracle_heavy
 
 
 @pytest.fixture(scope="module")
