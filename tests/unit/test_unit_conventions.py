@@ -270,8 +270,10 @@ NO_UNIT_SUFFIX: dict[str, str] = {
     ),
     **_group(
         "unit chosen by the caller: any consistent unit of the sampled quantity (frequency 1 / time unit of times)",
+        "acoustic_buoyant_frequency",
         "frequency",
         "frequency_grid",
+        "waves_at_frequency",
         "max_frequency",
         "times",
         "autocorrelation_time",
@@ -286,6 +288,7 @@ NO_UNIT_SUFFIX: dict[str, str] = {
     **_group("G m / H0^2 of one particle: the cube of the caller's unit of length", "mass_strength"),
     **_group(
         "unit chosen by the caller: one unit of length for all arguments; a potential follows from it and from gm",
+        "half_width",
         "focal_radius",
         "half_distance",
         "reference_radius",

@@ -108,6 +108,12 @@ from kozmos.mechanics.symmetry import (
     symmetry_charge,
     symmetry_generator,
 )
+from kozmos.mechanics.variational import (
+    DiscretePath,
+    discrete_noether_charge,
+    variational_path,
+    variational_step_matrix,
+)
 
 __all__ = [
     "Acceleration",
@@ -124,6 +130,8 @@ __all__ = [
     "canonical_symmetry_variation",
     "conformal_particle_charges",
     "DerivativePrecisionError",
+    "discrete_noether_charge",
+    "DiscretePath",
     "eccentricity_from_vis_viva_constant",
     "energy",
     "escape_speed_m_s",
@@ -193,6 +201,9 @@ __all__ = [
     "translation_generator",
     "two_centre_potential",
     "uniform_sphere_binding_energy_j",
+    "variational",
+    "variational_path",
+    "variational_step_matrix",
     "vinti_potential",
     "virial_ratio",
     "vis_viva_constant_m2_s2",
