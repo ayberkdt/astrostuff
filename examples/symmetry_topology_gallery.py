@@ -12,7 +12,9 @@
   of structure, from ``projects/dark_energy/spectra_analysis.py``;
 - ``cosmic_web``: density before and after the collapse of structure, with Betti numbers and the percolation
   thresholds, from ``projects/galaxies/web_and_spin.py``;
-- ``galaxy_spin``: spin of proto-galaxies from the tides around them, from the same project.
+- ``galaxy_spin``: spin of proto-galaxies from the tides around them, from the same project;
+- ``halo_spin``: how the matter of simulated haloes gains its angular momentum, and their spin today, from
+  ``projects/galaxies/halo_spin.py``.
 
 Usage:
     python examples/symmetry_topology_gallery.py [name ...]      # no name: all figures
@@ -400,6 +402,66 @@ def galaxy_spin() -> None:
     _plotting.save(fig, str(OUT_DIR / "galaxy_spin"), formats=("png",))
 
 
+def halo_spin() -> None:
+    folder = ROOT / "projects" / "galaxies"
+    results = json.loads((folder / "halo_spin.json").read_text(encoding="utf-8"))["results"]
+    data, linear = np.load(folder / "halo_spin.npz"), np.load(folder / "web_and_spin.npz")
+    fig, axes = _plotting.figure("web", target="web-640", ratio=0.62, mosaic=[["growth", "spin"]])
+
+    ax = axes["growth"]
+    names = ["100 L(50) / L(0)", "L(3) / L(0)", "L(1.2) / L(0)", "L(0.6) / L(0)", "L(0.2) / L(0)"]
+    time = (1.0 + np.array([50.0, 3.0, 1.2, 0.6, 0.2, 0.0])) ** -1.5  # in units of the age today, Omega_m = 1
+    ratios = {k: results[k]["comparison_with_porciani_2002"]["ratios"] for k in ("tcdm", "tcdm, sigma_8 = 0.60")}
+
+    def medians(name: str, kind: str) -> np.ndarray:
+        rows = [ratios[name][n] for n in names]
+        middle = [
+            r["published_16_50_84"][1] if kind == "published" else r["ours"]["percentiles_16_50_84"][1] for r in rows
+        ]
+        return np.array([middle[0] / 100.0, *middle[1:], 1.0])
+
+    high = medians("tcdm, sigma_8 = 0.60", "ours")
+    dots = {"lw": 2, "marker": "o", "ms": 6, "mec": "white", "mew": 1.2}
+    ax.plot([0.0, 0.42], [0.0, 0.42 * high[0] / time[0]], color=GRAY, lw=1.6, ls=(0, (5, 3)), label="tides alone")
+    ax.plot(
+        time, medians("tcdm", "published"), "D", ms=6.5, color=INK, mec="white", mew=1.2, zorder=5, label="published"
+    )
+    ax.plot(time, high, color=ACCENT, label="here, σ₈ = 0.60", **dots)
+    ax.plot(time, medians("tcdm", "ours"), color=BLUE, label="here, σ₈ = 0.51", **dots)
+    ax.legend(loc="lower right", frameon=False, labelcolor=INK, borderaxespad=0.2, handlelength=1.8)
+    ax.set_xlim(0.0, 1.03)
+    ax.set_ylim(0.0, 1.32)
+    ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0], ["0", "25%", "50%", "75%", "today"])
+    ax.set_yticks([0, 0.5, 1.0])
+    ax.set_xlabel("Age of the universe")
+    ax.set_title("Spin gained, relative to today")
+    _quiet(ax)
+
+    ax = axes["spin"]
+    published = results["lcdm"]["spin_parameter"]["published"]
+    edges = np.linspace(np.log10(0.002), np.log10(0.5), 25)
+    middle, width = 0.5 * (edges[1:] + edges[:-1]), edges[1] - edges[0]
+    values = data["lcdm_lambda"]
+    counts, _ = np.histogram(np.log10(values[np.isfinite(values)]), bins=edges)
+    ax.bar(middle, counts / counts.sum() / width, width=width * 0.9, color=ACCENT)
+    counts, _ = np.histogram(np.log10(linear["spin"]), bins=edges)
+    ax.stairs(counts / counts.sum() / width, edges, color=GRAY, lw=1.6)
+    x = np.linspace(edges[0], edges[-1], 400)
+    mean, sigma = np.log10(published["median"][0]), published["sigma_ln"][0] / np.log(10.0)
+    ax.plot(x, np.exp(-0.5 * ((x - mean) / sigma) ** 2) / np.sqrt(2 * np.pi) / sigma, color=INK, lw=2)
+    ax.set_xticks(np.log10([0.01, 0.03, 0.1, 0.3]), ["0.01", "0.03", "0.1", "0.3"])
+    ax.set_xlim(edges[0], edges[-1])
+    ax.set_ylim(0.0, 2.05)
+    ax.set_yticks([])
+    ax.set_xlabel("Spin parameter")
+    ax.set_title("Spin of the haloes today")
+    ax.text(np.log10(0.0023), 1.12, f"here,\n{np.isfinite(values).sum()} haloes", color=ACCENT, va="center")
+    ax.text(np.log10(0.056), 1.72, "published haloes\n(Bullock et al.)", color=INK, va="center")
+    ax.text(np.log10(0.14), 0.95, "tides alone", color=MUTED, va="center")
+    _quiet(ax, grid=False)
+    _plotting.save(fig, str(OUT_DIR / "halo_spin"), formats=("png",))
+
+
 FIGURES = {
     "symmetry_search": symmetry_search,
     "third_integral": third_integral,
@@ -408,6 +470,7 @@ FIGURES = {
     "dark_energy_growth": dark_energy_growth,
     "cosmic_web": cosmic_web,
     "galaxy_spin": galaxy_spin,
+    "halo_spin": halo_spin,
 }
 
 if __name__ == "__main__":
