@@ -1,6 +1,6 @@
 """Statistics: linear fits, MCMC sampling and convergence diagnostics, robust estimators."""
 
-from kozmos.statistics import fitting, mcmc, robust
+from kozmos.statistics import fitting, mcmc, robust, scatter
 from kozmos.statistics.fitting import (
     LinearFit,
     chi_square,
@@ -23,6 +23,10 @@ from kozmos.statistics.robust import (
     mad_scale,
     sigma_clip,
 )
+from kozmos.statistics.scatter import (
+    IntrinsicScatter,
+    intrinsic_scatter,
+)
 
 __all__ = [
     "autocorrelation_time",
@@ -33,6 +37,8 @@ __all__ = [
     "ensemble_sample",
     "fit_line",
     "fitting",
+    "intrinsic_scatter",
+    "IntrinsicScatter",
     "linear_least_squares",
     "LinearFit",
     "mad_scale",
@@ -41,6 +47,7 @@ __all__ = [
     "rank_normalized_rhat",
     "robust",
     "sample_until_converged",
+    "scatter",
     "sigma_clip",
     "split_rhat",
     "stretch_factor",

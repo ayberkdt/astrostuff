@@ -32,6 +32,7 @@ from kozmos._sources import source
 
 Array = NDArray[np.float64]
 Integers = NDArray[np.int64]
+Ranks = NDArray[np.int32]
 Booleans = NDArray[np.bool_]
 
 _CRITICAL, _ABSENT = -1, -2
@@ -190,35 +191,33 @@ def _follow(target: NDArray[np.int64]) -> NDArray[np.int64]:
 class _Gradient:
     """Discrete gradient of a field on a periodic grid of points, and the persistence of its sublevel sets.
 
-    ``rank`` orders the points; those of rank -1 (``outside_first``) or the largest rank form a frame around the field that
-    is left out: chains are taken modulo the frame in the first case, and nothing touches it in the second.
+    ``rank`` orders the points. Points that are not ``inside`` form a frame around the field. If their rank is -1, chains are
+    taken modulo the frame; if it is larger than all others, no cell of the complex touches it.
     """
 
-    def __init__(self, rank: NDArray[np.int64], inside: Booleans) -> None:
+    def __init__(self, rank: Ranks, inside: Booleans) -> None:
         self.shape, self.d = rank.shape, rank.ndim
         self.rank = rank.ravel()
         self.inside = inside.ravel()
         self.directions, self.number, self.faces = _directions(self.d)
-        self.steps = [self._neighbours(v) for v in self.directions]
-        lower = [np.ones(rank.size, dtype=bool)]
-        code = np.zeros(rank.size, dtype=np.int64)
+        axes = tuple(range(self.d))
+        code = np.zeros(self.shape, dtype=np.int32)  # bit i - 1: the cell in direction i enters with the point
         for i in range(1, len(self.directions)):
-            here = self.rank[self.steps[i]] < self.rank
+            here = np.roll(rank, (-self.directions[i]).tolist(), axes) < rank
             for f in self.faces[i]:
-                here &= lower[f]
-            lower.append(here)
-            code |= here.astype(np.int64) << (i - 1)
-        del lower
-        patterns, self.pattern = np.unique(code, return_inverse=True)
+                if f:
+                    here &= (code >> (f - 1) & 1).astype(bool)
+            code |= here.astype(np.int32) << (i - 1)
+        patterns, pattern = np.unique(code, return_inverse=True)
+        self.pattern = pattern.ravel().astype(np.int32)
         self.partner = np.array([_matching(self.d, int(c)) for c in patterns], dtype=np.int8)
 
-    def _neighbours(self, v: NDArray[np.int64]) -> NDArray[np.int64]:
-        """Index of the point at this distance, for every point of the periodic grid."""
-        index = np.zeros((1,) * self.d, dtype=np.int64)
-        for a, n in enumerate(self.shape):
-            along = np.mod(np.arange(n) + v[a], n)
-            index = index * n + along.reshape([-1 if b == a else 1 for b in range(self.d)])
-        return index.ravel()
+    def step(self, points: NDArray[np.int64], v: ArrayLike) -> NDArray[np.int64]:
+        """Index of the point at the distance v on the periodic grid."""
+        index = np.zeros(points.shape, dtype=np.int64)
+        for x, n, by in zip(np.unravel_index(points, self.shape), self.shape, np.asarray(v).tolist(), strict=True):
+            index = index * n + np.mod(x + by, n)
+        return index
 
     def critical(self, size: int) -> tuple[NDArray[np.int64], NDArray[np.int64]]:
         """Points and directions of the critical cells of one dimension, in the order in which they enter."""
@@ -236,18 +235,18 @@ class _Gradient:
         target = np.arange(self.rank.size)
         for i in range(1, 2 * self.d + 1):
             at = np.flatnonzero((self.partner[self.pattern, 0] == i) & self.inside)
-            target[at] = self.steps[i][at]
+            target[at] = self.step(at, self.directions[i])
         end = _follow(target)
         end = np.where(self.inside[end], end, -1)
         other = np.empty_like(points)
         for i in range(1, 2 * self.d + 1):
             chosen = directions == i
-            other[chosen] = self.steps[i][points[chosen]]
+            other[chosen] = self.step(points[chosen], self.directions[i])
         return np.column_stack([end[points], end[other]])
 
     def _corner(self, points: NDArray[np.int64], v: NDArray[np.int64]) -> NDArray[np.int64]:
         """Number of a cell of full dimension: the index of its lowest corner."""
-        return self.steps[self.number[tuple(np.minimum(v, 0).tolist())]][points]
+        return self.step(points, np.minimum(v, 0))
 
     def top_ends(
         self, points: NDArray[np.int64], directions: NDArray[np.int64]
@@ -288,33 +287,34 @@ class _Gradient:
         return out, critical
 
 
-def _descend(gradient: _Gradient, squares: list[tuple[int, int]], edge_number: dict[int, int]) -> list[set[int]]:
+def _descend(gradient: _Gradient, squares: list[tuple[int, int]], edge_number: dict[int, int]) -> list[frozenset[int]]:
     """Critical edges below each critical square in three dimensions, an odd number of paths away.
 
     A cell is the point times 27 plus the direction. ``edge_number`` has the critical edges that count.
     """
     directions, number, faces = gradient.directions, gradient.number, gradient.faces
-    pattern, partner = gradient.pattern.tolist(), gradient.partner.tolist()
-    rank = gradient.rank
-    inside = gradient.inside
-    steps = gradient.steps
-    # for each square: its two other edges, away from the point: from the end of one edge along the other
-    opposite = {}
-    for i, v in enumerate(directions.tolist()):
-        if sum(map(abs, v)) == 2:
-            a, b = faces[i]
-            opposite[i] = ((a, b), (b, a))
+    pattern, rank, inside = (memoryview(x) for x in (gradient.pattern, gradient.rank, gradient.inside))
+    partner = gradient.partner.tolist()
+    n0, n1, n2 = gradient.shape
+    steps = [tuple(v) for v in directions.tolist()]
     reverse = [number[tuple((-v).tolist())] for v in directions]
     empty: frozenset[int] = frozenset()
     known: dict[int, frozenset[int]] = {}
 
+    def step(point: int, direction: int) -> int:
+        x, z = divmod(point, n2)
+        x, y = divmod(x, n1)
+        a, b, c = steps[direction]
+        return ((x + a) % n0 * n1 + (y + b) % n1) * n2 + (z + c) % n2
+
     def boundary(point: int, square: int) -> list[int]:
-        cells = []
-        for first, second in opposite[square]:
-            cells.append(point * 27 + first)
-            start = int(steps[first][point])
-            stop = int(steps[second][start])
-            cells.append(start * 27 + second if rank[start] > rank[stop] else stop * 27 + reverse[second])
+        """The edges at the point, and the two away from it: from the end of one along the direction of the other."""
+        a, b = faces[square]
+        cells = [point * 27 + a, point * 27 + b]
+        far = step(step(point, a), b)
+        for first, second in ((a, b), (b, a)):
+            start = step(point, first)
+            cells.append(start * 27 + second if rank[start] > rank[far] else far * 27 + reverse[second])
         return cells
 
     def below(cell: int) -> frozenset[int]:
@@ -347,7 +347,7 @@ def _descend(gradient: _Gradient, squares: list[tuple[int, int]], edge_number: d
 
     out = []
     for point, square in squares:
-        total: set[int] = set()
+        total = empty
         for cell in boundary(point, square):
             total ^= below(cell)
         out.append(total)
@@ -357,7 +357,7 @@ def _descend(gradient: _Gradient, squares: list[tuple[int, int]], edge_number: d
 Pairs = list[tuple[int, int, int]]
 
 
-def _sublevel_pairs(rank: NDArray[np.int64], inside: Booleans) -> tuple[Pairs, list[tuple[int, int]]]:
+def _sublevel_pairs(rank: Ranks, inside: Booleans) -> tuple[Pairs, list[tuple[int, int]]]:
     """Pairs (dimension, point of birth, point of death) and unpaired cells (dimension, point) of a discrete gradient."""
     g = _Gradient(rank, inside)
     d = g.d
@@ -424,7 +424,7 @@ def _sublevel_pairs(rank: NDArray[np.int64], inside: Booleans) -> tuple[Pairs, l
     return pairs, lonely
 
 
-def _ranks(field: ArrayLike, periodic: bool) -> tuple[Array, NDArray[np.int64]]:
+def _ranks(field: ArrayLike, periodic: bool) -> tuple[Array, Ranks]:
     """Checked values, and the place of each one in ascending order; equal values are ordered by their position."""
     values = np.asarray(field, dtype=float)
     if values.ndim not in (2, 3):
@@ -433,8 +433,8 @@ def _ranks(field: ArrayLike, periodic: bool) -> tuple[Array, NDArray[np.int64]]:
         raise ValueError("the grid is too small")
     if not np.all(np.isfinite(values)):
         raise ValueError("the field must be finite")
-    rank = np.empty(values.size, dtype=np.int64)
-    rank[np.argsort(values, axis=None, kind="stable")] = np.arange(values.size)
+    rank = np.empty(values.size, dtype=np.int32)
+    rank[np.argsort(values, axis=None, kind="stable")] = np.arange(values.size, dtype=np.int32)
     return values, rank.reshape(values.shape)
 
 

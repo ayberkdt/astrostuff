@@ -10,6 +10,7 @@ from kozmos.topology.cubical import (
     betti_curves,
     betti_numbers,
     cell_counts,
+    component_lengths,
     component_persistence,
     euler_characteristic,
     wrapping_rank,
@@ -159,3 +160,40 @@ def test_bad_input_is_rejected():
         component_persistence(np.array([1.0, np.inf]))
     with pytest.raises(ValueError, match="one to three"):
         component_persistence(np.ones((2, 2, 2, 2)))
+
+
+def test_lengths_of_components():
+    m = np.zeros((12, 9, 7), dtype=bool)
+    m[2:5, 3, 3] = m[8, 1:8, 5] = True
+    assert component_lengths(m).tolist() == [[3, 1, 1], [1, 7, 1]]
+    # through the side of the box: 4 + 3 cells along the first axis
+    m[:] = False
+    m[[8, 9, 10, 11, 0, 1, 2], 4, 4] = True
+    assert component_lengths(m, periodic=True).tolist() == [[7, 1, 1]]
+    assert sorted(component_lengths(m).tolist()) == [[3, 1, 1], [4, 1, 1]]
+    # a staircase that is longer than the box and closes nowhere: 12 cells, then 5 more beside them
+    m[:] = False
+    m[:, 2, 2] = True
+    m[11, 2, 2] = False
+    m[10, 2:5, 2] = m[10:, 4, 2] = m[:5, 4, 2] = True
+    assert component_lengths(m, periodic=True, corners=False).tolist() == [[17, 3, 1]]
+    assert wrapping_rank(m, corners=False) == 0
+    # closed: no end along the first axis, and as wide as it is along the second
+    m[:, 2, 2] = True
+    assert component_lengths(m, periodic=True, corners=False).tolist() == [[np.inf, 3, 1]]
+    assert component_lengths(np.zeros((4, 5), dtype=bool)).shape == (0, 2)
+
+
+@pytest.mark.parametrize("corners", [False, True])
+def test_a_long_component_before_one_that_winds(corners):
+    """While a region grows, a component is as long as the box no later than one winds around it."""
+    rng = np.random.default_rng(4)
+    for _ in range(10):
+        field = rng.normal(size=(12, 12, 12))
+        levels = np.sort(field, axis=None)[::-1]
+        winds = next(t for t in levels[200:] if wrapping_rank(field >= t, corners=corners))
+        long = next(
+            t for t in levels[100:] if component_lengths(field >= t, periodic=True, corners=corners).max() >= 12
+        )
+        assert long >= winds
+        assert np.isinf(component_lengths(field >= winds, periodic=True, corners=corners)).any()

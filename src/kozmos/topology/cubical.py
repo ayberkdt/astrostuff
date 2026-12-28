@@ -159,7 +159,7 @@ class _Windings:
         self.parent = list(range(n + 1))
         self.shift = [(0,) * d for _ in range(n + 1)]
         self.count = n
-        self.loops: set[tuple[int, ...]] = set()
+        self.loops: set[tuple[int, tuple[int, ...]]] = set()  # a label, and how often a closed path from it winds
 
     def find(self, i: int) -> tuple[int, tuple[int, ...]]:
         path = []
@@ -180,17 +180,17 @@ class _Windings:
             self.parent[root_b], self.shift[root_b] = root_a, gap
             self.count -= 1
         elif any(gap):
-            self.loops.add(gap)
+            self.loops.add((a, gap))
 
 
-def _components(m: NDArray[np.bool_], periodic: bool, corners: bool) -> tuple[int, int]:
-    """Number of components and number of independent directions in which they wind around the box."""
+def _joined(m: NDArray[np.bool_], periodic: bool, corners: bool) -> tuple[NDArray[np.int32], _Windings]:
+    """Labels of the components inside the box, and how they are joined through its sides."""
     d = m.ndim
     structure = ndimage.generate_binary_structure(d, d if corners else 1)
     labels, n = ndimage.label(m, structure)
-    if not periodic or n == 0:
-        return int(n), 0
     windings = _Windings(int(n), d)
+    if not periodic or n == 0:
+        return labels, windings
     offsets = [o for o in product((-1, 0, 1), repeat=d) if o > (0,) * d and (corners or sum(map(abs, o)) == 1)]
     for offset in offsets:
         for crossing in product(*[(0, 1) if x else (0,) for x in offset]):
@@ -211,8 +211,14 @@ def _components(m: NDArray[np.bool_], periodic: bool, corners: bool) -> tuple[in
             step = tuple(x * c for x, c in zip(offset, crossing, strict=True))
             for i, j in np.unique(np.stack([a[both], b[both]], axis=1), axis=0).tolist():
                 windings.join(i, j, step)
-    rank = int(np.linalg.matrix_rank(np.array(sorted(windings.loops)))) if windings.loops else 0
-    return windings.count, rank
+    return labels, windings
+
+
+def _components(m: NDArray[np.bool_], periodic: bool, corners: bool) -> tuple[int, int]:
+    """Number of components and number of independent directions in which they wind around the box."""
+    _, windings = _joined(m, periodic, corners)
+    loops = sorted({gap for _, gap in windings.loops})
+    return windings.count, int(np.linalg.matrix_rank(np.array(loops))) if loops else 0
 
 
 @source(
@@ -255,6 +261,62 @@ def wrapping_rank(mask: ArrayLike, *, corners: bool = True) -> int:
     Eq. (15) of the source.
     """
     return _components(_mask(mask, True), True, corners)[1]
+
+
+@source(
+    "NewmanZiff2001",
+    where="Section II.D, 'Cluster wrapping': displacement vectors to the root of the cluster "
+    "(arXiv:cond-mat/0101295 pages 8-9)",
+    status="read",
+    note="the displacements unroll a component that crosses the sides of the box; its length is this project's addition",
+)
+def component_lengths(mask: ArrayLike, *, periodic: bool = False, corners: bool = True) -> Array:
+    """Measure how long each connected component is along every axis.
+
+    A component that crosses a side of a periodic box is followed to the other side as if boxes stood in a row, so its
+    length can exceed that of the box. If it winds around the box along an axis it has no end there.
+
+    Parameters
+    ----------
+    mask : ndarray of bool, two or three dimensions
+    periodic : bool
+        If true, opposite sides of the grid are identified.
+    corners : bool
+        If true (default) cubes that touch in a corner are connected; if false they must share a face.
+
+    Returns
+    -------
+    ndarray, shape (components, dimensions)
+        Lengths in cells; infinite along the axes around which the component winds.
+
+    References
+    ----------
+    [NewmanZiff2001] Section II.D.
+
+    Validity
+    --------
+    Two definitions of percolation meet here: a component as long as the box, and one that winds around it. The first is
+    always reached no later than the second when the region grows; in an infinite box they coincide.
+
+    Verification
+    ------------
+    tests/unit/test_cubical.py: bodies of known length; ``wrapping_rank``.
+    """
+    m = _mask(mask, periodic)
+    labels, windings = _joined(m, periodic, corners)
+    size = np.array(m.shape)
+    low: dict[int, NDArray[np.int64]] = {}
+    high: dict[int, NDArray[np.int64]] = {}
+    for label, box in enumerate(ndimage.find_objects(labels), 1):
+        root, shift = windings.find(label)
+        moved = np.array(shift) * size
+        first, last = (np.array([getattr(s, end) for s in box]) + moved for end in ("start", "stop"))
+        low[root] = np.minimum(low.get(root, first), first)
+        high[root] = np.maximum(high.get(root, last), last)
+    lengths = {root: (high[root] - low[root]).astype(float) for root in low}
+    for label, gap in windings.loops:
+        lengths[windings.find(label)[0]][np.array(gap) != 0] = np.inf
+    return np.array(list(lengths.values())).reshape(-1, m.ndim)
 
 
 @source(
