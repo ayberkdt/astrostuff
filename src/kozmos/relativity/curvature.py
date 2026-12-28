@@ -47,7 +47,7 @@ from numpy.typing import ArrayLike, NDArray
 from kozmos._sources import source
 from kozmos.core._differentiation import jacobian_with_error
 from kozmos.core.taylor import partial_derivatives
-from kozmos.relativity.geodesics import Metric, _christoffel
+from kozmos.relativity.geodesics import Metric, _christoffel, _metric_at
 from kozmos.relativity.metrics import metric_inverse
 
 Array = NDArray[np.float64]
@@ -74,6 +74,7 @@ def _point(x: ArrayLike) -> Array:
 
 def _exact_connection(metric: Metric, point: Array) -> tuple[Array, Array, Array, Array]:
     """Gamma^a_bc, d_l Gamma^a_bc and the rounding errors of both, from exact derivatives of the metric."""
+    _metric_at(metric, point)  # checks the shape
     g, dg, ddg = partial_derivatives(metric, point, 2)  # dg[m, n, l] = d_l g_mn, ddg[m, n, l, k] = d_l d_k g_mn
     # the same derivatives with another unit of every coordinate: the difference shows the rounding error of the metric
     again = partial_derivatives(lambda y: metric(point + 1.37 * y), np.zeros(point.size), 2)

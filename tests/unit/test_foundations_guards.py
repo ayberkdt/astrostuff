@@ -574,8 +574,9 @@ def test_argument_checks_name_what_is_wrong():
         lg.euler_lagrange_residual(free, [0.1, 0.2], [0.3, 0.4], [0.0])
     with pytest.raises(ValueError, match=r"shape \(len\(times\), n\)"):
         lg.action(free, [0.0, 1.0, 2.0, 3.0], np.zeros((3, 1)))
-    with pytest.raises(ValueError, match=r"shape \(4,\)"):
-        curvature.riemann_tensor(lambda x: np.diag([-1.0, 1.0, 1.0, 1.0]), [0.0, 1.0, 2.0])
+    for method in ("finite", "taylor"):
+        with pytest.raises(ValueError, match=r"shape \(4, 4\), but the point has 3 coordinates"):
+            curvature.riemann_tensor(lambda x: np.diag([-1.0, 1.0, 1.0, 1.0]), [0.0, 1.0, 2.0], method=method)
 
 
 def test_an_undetermined_element_needs_1e_minus_7_of_the_largest_determined_one():

@@ -177,7 +177,7 @@ root.dimension  # 1
 root.killing_tensor(0, 0, [0.0, 5.0, 1.1, 0.4])  # its square: a Killing tensor that contains Carter's constant
 ```
 
-A paper of 2015 counts these forms for sixteen black holes, universes and other spaces of four and five dimensions. The search returns 51 of its 52 numbers. The last one is two in the paper and four here; a paper of 2022 shows that this space is another one of the list in different coordinates, and that one has four.
+[Houri and Yasui (2015)](https://arxiv.org/abs/1410.1023) count these forms for sixteen black holes, universes and other spaces of four and five dimensions. The search returns 51 of their 52 numbers. The last one is two in the paper and four here; [Crawley and others (2022)](https://arxiv.org/abs/2112.03954) show that this space is another one of the list in different coordinates, and that one has four.
 
 This matters for the test whether the dark objects in galaxies are the black holes of general relativity. Observations are compared with metrics that differ from Kerr's, and Carter's constant decides whether orbits around them stay regular. Counted here:
 
@@ -208,7 +208,7 @@ A trajectory in a gravitational field is a geodesic of a space with one more dim
 
 Each point is a star crossing the plane of its galaxy. With a third integral every star stays on a curve. In a flattened halo without one, two of fifteen stars wander through an area: neighbouring orbits separate exponentially.
 
-"None" means none found by numerical linear algebra, with a margin of at least 1000 between the weakest condition and the rounding errors. It is not a proof, and it says nothing about higher degrees. The search returns the published counts for black holes, spaces of constant curvature and plane waves, the published degrees for all seven integrable Hénon-Heiles systems and for the Toda chain, and six integrals printed in the literature lie in the spaces it finds. For a black hole that turns too slowly to be told from one at rest it refuses to answer. Record: [third_integral.json](projects/galaxies/third_integral.json).
+"None" means none found by numerical linear algebra, with a margin of at least 1000 between the weakest condition and the rounding errors. It is not a proof, and it says nothing about higher degrees. The search returns the published counts for black holes, spaces of constant curvature and plane waves, the published degrees for all seven integrable Hénon-Heiles systems and for the Toda chain, and eight conserved quantities printed in the literature lie in the spaces it finds. For a black hole that turns too slowly to be told from one at rest it refuses to answer. Record: [third_integral.json](projects/galaxies/third_integral.json).
 
 #### Testing the symmetric dark energy
 
@@ -248,7 +248,7 @@ So the collapse itself was computed: nine boxes of the universe, each with two m
 
 Now the amount is right: 379 haloes have the median spin 0.0350 ± 0.0014, the published value is 0.035 ± 0.005. Left: the matter that forms a halo today gains its spin in proportion to time, as the tidal formula says, until about a third of the present age of the universe. Then it collapses, the tide has less to hold on to, and the growth ends.
 
-Two things do not agree. The spins scatter more than the published ones, with more slow haloes (0.64 ± 0.02 in ln λ against 0.50 ± 0.03). And the growth depends on the assumed strength of the density fluctuations, σ₈. The paper with the diamonds prints 0.51; papers on a simulation with the same box and particles give 0.60. With 0.60 the medians here lie 3 to 13% below the diamonds, with 0.51 up to 27%, and the directions of the spins also fit 0.60 better. The strength of gravity at small distances is not the reason: an independent code with three times finer forces changes them by a few per cent.
+Two things do not agree. The spins scatter more than the published ones, with more slow haloes (0.64 ± 0.02 in ln λ against 0.50 ± 0.03). And the growth depends on the assumed strength of the density fluctuations, σ₈. The paper with the diamonds, [Porciani and others (2002)](https://arxiv.org/abs/astro-ph/0105123), prints 0.51; [papers on a simulation](https://arxiv.org/abs/astro-ph/9805283) with the same box and particles give 0.60. With 0.60 the medians here lie 3 to 13% below the diamonds, with 0.51 up to 27%, and the directions of the spins also fit 0.60 better. The strength of gravity at small distances is not the reason: an independent code with three times finer forces changes them by a few per cent.
 
 The size of a disc follows from the spin: with 5% of the mass of a halo of 163 km/s in the disc, a spin of 0.035 gives a scale length of 3.3 kpc. Record: [halo_spin.json](projects/galaxies/halo_spin.json).
 
@@ -416,7 +416,7 @@ def comoving_distance_mpc(z, cosmology):
 
 For every public function, a test checks that the record exists, that the key is defined in the [bibliography](bibliography/), that the docstring cites the same source, and that the test file it points to exists. The entries in the bibliography are also tested: [bibliography/verify.py](bibliography/verify.py) queries every DOI at Crossref and every arXiv identifier at arXiv.
 
-Opening the text of a source changed results. Six of the things found while reading:
+Opening the text of a source changed results. Eight of the things found while reading:
 
 - The Kerr photon orbit formula in a review article, as printed, gives the retrograde orbit, not the prograde one.
 - The two common definitions of the Jeans mass differ by a factor of 4π/3; the function offers both by name.
@@ -424,6 +424,8 @@ Opening the text of a source changed results. Six of the things found while read
 - A set of lecture notes prints the curvature invariant of the Schwarzschild metric as 12 G²M²/r⁶; the value is 48 G²M²/r⁶, which the curvature module computes from the metric and a second source confirms.
 - A review of galaxy spin prints the formula for the tidal torque with the wrong sign; direct sums over the displaced matter show it.
 - A review of symmetries in cosmology lists three symmetries for the special exponential potential; there are six.
+- A paper that tests spacetimes for symmetries prints two of its metrics with a wrong sign, power or factor; only the corrected ones solve the field equations it names. One of the 52 numbers in its tables is two where it should be four.
+- A paper on the halo of the Milky Way states a circular velocity of 229 km/s at the Sun; its formula and parameters give 224.
 
 The details are in [plan/active/library/04_physics/08_black_holes_stars_and_star_formation.md](plan/active/library/04_physics/08_black_holes_stars_and_star_formation.md) and [plan/active/symmetry-topology/README.md](plan/active/symmetry-topology/README.md).
 
@@ -449,8 +451,12 @@ python examples/physics_gallery.py
 python examples/relativity_gallery.py      # banner, orbits, energy conservation, quintessence, dark energy; about 3 minutes
 python projects/dark_energy/wcdm_analysis.py   # about 3 minutes
 python projects/dark_energy/symmetric_analysis.py    # about 6 minutes
+python projects/dark_energy/spectra_analysis.py      # about 20 minutes; needs CAMB: pip install -e ".[oracles]"
 python projects/galaxies/web_and_spin.py             # about 5 minutes
-python examples/symmetry_topology_gallery.py         # reads the records of the two scripts above
+python projects/galaxies/third_integral.py           # about 6 minutes
+python projects/galaxies/halo_spin.py                # about an hour: nine N-body simulations, 3 GB of memory
+python projects/black_holes/carter_constant_survey.py    # about 1 minute
+python examples/symmetry_topology_gallery.py         # reads the records of the six scripts above
 python examples/sky_map.py
 python examples/real_image_validation.py
 python examples/cosmic_rays_real_data.py
@@ -458,11 +464,12 @@ python examples/infrared_reduction.py      # the SOFI frames must be downloaded 
 python projects/hubble/h0_uncertainty_check.py
 ```
 
-The figures in the repository were produced with a local figure-audit tool (`datawiz`); the tool is not in this repository. If the tool is not installed, the scripts draw the same data with plain matplotlib ([examples/_plotting.py](examples/_plotting.py)); the appearance then differs from the figures in the repository. The five figures of the section on symmetry and topology were drawn this way.
+The figures in the repository were produced with a local figure-audit tool (`datawiz`); the tool is not in this repository. If the tool is not installed, the scripts draw the same data with plain matplotlib ([examples/_plotting.py](examples/_plotting.py)); the appearance then differs from the figures in the repository. The eight figures of the section on symmetry and topology were drawn this way.
 
 ## Limits
 
 - The newly written physics modules were tested with their own tests, closed-form solutions and the numbers in the sources. A comparison with an independent library exists in the time, coordinates, cosmology, statistics, FITS, periodogram and topology modules, for the sound horizon and the power spectrum (CAMB) and for the distance likelihoods (Cobaya).
+- The N-body module is a particle mesh for matter without pressure: gravity is too weak inside two cells, all particles take the same steps, and there is no gas. Haloes are resolved inside from about a thousand particles on.
 - Observation planning includes frame bias, precession and optional refraction; it has no nutation, aberration or UT1 − UTC difference. On 30 random targets the largest direction difference from astropy is 0.45 arcmin (26 arcmin in the calculation without precession). The refraction model is invalid below an altitude of about 5°.
 - The FITS reader reads the primary unit, image extensions and binary tables. ASCII tables are not read and tile-compressed images are not decompressed. The binary-table reader was tested against astropy on written files and against hand-made files; no archive file with a binary table was at hand, so it has not been run on one.
 - Source deblending separates pairs with a clear saddle between them: at a separation of 2 FWHM, 92-98% of the pairs with a flux ratio up to 2 are separated, and 14% at a ratio of 3 with the default setting. Aperture photometry underestimates by a few percent in narrow apertures.

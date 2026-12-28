@@ -42,6 +42,14 @@ def _point(x: ArrayLike, name: str = "x") -> Array:
     return arr
 
 
+def _metric_at(metric: Metric, point: Array) -> Array:
+    """The covariant components at a point, checked to belong to a point with that many coordinates."""
+    g = np.asarray(metric(point), dtype=float)
+    if g.shape != (point.size, point.size):
+        raise ValueError(f"the metric has the shape {g.shape}, but the point has {point.size} coordinates")
+    return g
+
+
 def _christoffel_from(ginv: Array, dg: Array) -> Array:
     """Gamma^a_bc = 1/2 g^{ad} (d_b g_dc + d_c g_bd - d_d g_bc), with dg[m, n, l] = d_l g_mn."""
     term = np.einsum("dcb->dbc", dg) + np.einsum("bdc->dbc", dg) - np.einsum("bcd->dbc", dg)
@@ -65,7 +73,7 @@ def _christoffel(metric: Metric, point: Array, method: Method, check: bool, neig
     ``neighbours`` extends the check to one first step away along every coordinate (for the callers that
     difference the symbols: a metric written with np.abs(x)**2 has the right first derivatives at x = 0 only).
     """
-    g = np.asarray(metric(point), dtype=float)
+    g = _metric_at(metric, point)
     dg = jacobian(metric, point, method=method, check=check)
     if neighbours and check and method == "complex":
         _check_neighbours(metric, point)
@@ -206,7 +214,7 @@ def tangent_norm_squared(metric: Metric, x: ArrayLike, u: ArrayLike) -> float:
     tests/unit/test_geodesics.py: stays at -1 to the measured drift along integrated geodesics; a null vector
     from normalize_tangent has norm 0 to rounding; the photons of the deflection test keep norm 0 to 1e-11.
     """
-    g = np.asarray(metric(_point(x)), dtype=float)
+    g = _metric_at(metric, _point(x))
     uu = _point(u, "u")
     return float(uu @ g @ uu)
 
@@ -262,7 +270,7 @@ def normalize_tangent(
     spatial = np.asarray(spatial_u, dtype=float)
     if spatial.shape != (point.size - 1,):
         raise ValueError(f"spatial_u must have shape ({point.size - 1},), without the time component")
-    g = np.asarray(metric(point), dtype=float)
+    g = _metric_at(metric, point)
     kappa = -1.0 if kind == "timelike" else 0.0
     a = g[0, 0]
     b = float(g[0, 1:] @ spatial)
@@ -324,7 +332,7 @@ def killing_conserved_quantity(metric: Metric, x: ArrayLike, u: ArrayLike, killi
     tests/unit/test_geodesics.py: equals -E and L of Eq. 7.43 and 7.44 in Schwarzschild (the drift of the same
     quantities along integrated geodesics in Schwarzschild and Kerr is measured there).
     """
-    g = np.asarray(metric(_point(x)), dtype=float)
+    g = _metric_at(metric, _point(x))
     return float(_point(killing_vector, "killing_vector") @ g @ _point(u, "u"))
 
 
@@ -367,7 +375,7 @@ def stationary_axisymmetric_constants(metric: Metric, x: ArrayLike, u: ArrayLike
     tests/unit/test_geodesics.py: reproduces Eq. 7.43 and 7.44 in Schwarzschild; constant along integrated
     geodesics in Schwarzschild and Kerr (generic inclined orbit).
     """
-    g = np.asarray(metric(_point(x)), dtype=float)
+    g = _metric_at(metric, _point(x))
     uu = _point(u, "u")
     return float(-(g[0] @ uu)), float(g[3] @ uu)
 
@@ -416,7 +424,7 @@ def killing_equation_defect(
     for d/dr; rotation generators of flat space are Killing, a dilation is not.
     """
     point = _point(x)
-    g = np.asarray(metric(point), dtype=float)
+    g = _metric_at(metric, point)
     v = np.asarray(killing_field(point), dtype=float)
     dg = jacobian(metric, point, method=method)  # dg[m, n, l] = d_l g_mn
     dv = jacobian(killing_field, point, method=method)  # dv[l, m] = d_m V^l
