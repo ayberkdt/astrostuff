@@ -22,6 +22,11 @@ point and on every branch, not only near the point used. And if the metric depen
 found at one value is the rank at almost all values: the statement then holds for all parameters except isolated ones
 (Kerr has a = 0 among its exceptions, where more symmetries appear).
 
+Light. A null geodesic conserves more: {I, H} need only be a multiple of H, because H = 0 along it, and I itself matters only
+up to multiples of H. If the metric has a cyclic coordinate s, both can be removed. Multiply the metric with the function
+that makes g^{ss} constant, which light does not notice; then H = 0 replaces every p_s^2, so that I and its bracket are
+polynomials of the first degree in p_s, and the leading operator E keeps this form. The rest is as before.
+
 The other direction is not covered. A bound larger than N_0 may mean a further symmetry, a point that is not regular, an
 order that is too low or an unlucky prime; ``killing_tensors`` constructs what there is.
 
@@ -84,6 +89,9 @@ class KillingBound:
     rational : bool
         False if a square root was not rational at the point, so that a branch of the metric function was chosen.
     ignorable : tuple of int
+    light : bool
+        True if quantities are counted that only null geodesics conserve, up to multiples of the metric; ``known`` is then
+        the number of products of the cyclic momenta.
     """
 
     valence: int
@@ -94,6 +102,7 @@ class KillingBound:
     prime: int
     rational: bool
     ignorable: tuple[int, ...]
+    light: bool = False
 
     @property
     def undecided(self) -> int:
@@ -142,11 +151,14 @@ def _congruence(a: NDArray[np.int64], p: int) -> tuple[NDArray[np.int64], NDArra
 class _Hamiltonian:
     """Taylor coefficients of g^{ab} modulo p in coordinates in which the leading operator is E = sum_c p_c d/dy^c.
 
-    The first ``active`` coordinates are the ones the metric depends on.
+    The first ``active`` coordinates are the ones the metric depends on. For ``light`` the metric is multiplied with a
+    function that makes the last diagonal element of g^{ab} constant; the last coordinate is a cyclic one.
     """
 
-    def __init__(self, metric: Metric, x0: Sequence[Any], ignorable: tuple[int, ...], order: int, prime: int) -> None:
-        self.metric, self.x0, self.prime = metric, list(x0), prime
+    def __init__(
+        self, metric: Metric, x0: Sequence[Any], ignorable: tuple[int, ...], order: int, prime: int, light: bool = False
+    ) -> None:
+        self.metric, self.x0, self.prime, self.light = metric, list(x0), prime, light
         self.n = n = len(self.x0)
         cyclic = [c % n for c in ignorable]
         if len(set(cyclic)) != len(ignorable) or len(cyclic) >= n:
@@ -234,6 +246,15 @@ class _Hamiltonian:
             inverse[..., low:high] = -np.einsum("ij,jkl->ikl", start, partial) % p
         local = np.einsum("ij,jkl->ikl", self.change, inverse) % p
         local = np.einsum("ikl,jk->ijl", local, self.change) % p
+        if self.light:
+            ratio = local[-1, -1] * pow(int(local[-1, -1, 0]), -1, p) % p
+            ratio[0] = 0
+            factor = np.zeros_like(ratio)
+            factor[0] = 1
+            for m in range(1, order + 1):
+                low, high = algebra.offsets[m], algebra.offsets[m + 1]
+                factor[low:high] = -algebra.multiply(ratio, factor)[low:high] % p
+            local = np.array([[algebra.multiply(entry, factor) % p for entry in row] for row in local])
         units = np.ones(len(algebra.exponents), dtype=np.int64)
         for c in range(k):
             powers = [1]
@@ -297,14 +318,20 @@ class _Elimination:
 
     def __init__(self, h: _Hamiltonian, valence: int, label: tuple[int, ...]) -> None:
         self.h, self.d, self.label = h, valence, label
-        self.sigma, self.place = self._momenta(valence)
-        self.upper, self.upper_place = self._momenta(valence + 1)
+        most = 1 if h.light else None  # highest power of the last momentum
+        self.sigma, self.place = self._momenta(valence, most)
+        self.upper, self.upper_place = self._momenta(valence + 1, most)
+        self.bracket, self.bracket_place = self._momenta(valence + 1, 2) if h.light else (self.upper, self.upper_place)
+        self.multiplier, _ = self._momenta(valence - 1, 0)
+        self.multiples: list[Array] = []  # Q in {I, H} = Q H, order by order, for light
         self.series: list[Array] = [np.eye(len(self.sigma))]
         self.sequence = [len(self.sigma)]
 
-    def _momenta(self, degree: int) -> tuple[NDArray[np.int64], NDArray[np.int64]]:
+    def _momenta(self, degree: int, most: int | None) -> tuple[NDArray[np.int64], NDArray[np.int64]]:
         table = _index(self.h.n, degree).table
         keep = np.all(table @ self.h.characters.T % 2 == np.array(self.label, dtype=np.int64), axis=1)
+        if most is not None:
+            keep &= table[:, -1] <= most
         place = np.full(len(table), -1)
         place[keep] = np.arange(int(keep.sum()))
         return table[keep], place
@@ -312,11 +339,13 @@ class _Elimination:
     def step(self) -> int:
         """Add the next order and return the number of free constants."""
         p, j, k = self.h.prime, len(self.series), self.h.active
-        right = np.zeros((len(_index(k, j - 1).table) * len(self.upper), self.sequence[-1]), dtype=np.int64)
+        right = np.zeros((len(_index(k, j - 1).table) * len(self.bracket), self.sequence[-1]), dtype=np.int64)
         for m in range(1, j + 1):
             matrix = self._coupling(m, j - m)
             if matrix is not None:
                 right = (right - (matrix @ self.series[j - m].astype(np.int64)) % p) % p
+        if self.h.light:
+            right = self._without_square(right, j - 1)
         left, solve, kernel = self._leading(j)
         conditions = ((left @ right) % p).astype(float)
         solution = ((solve @ right) % p).astype(float)
@@ -324,14 +353,47 @@ class _Elimination:
         if len(conditions):
             free = _null_space(conditions, p)
             self.series = [_product(block, free, p) for block in self.series]
+            self.multiples = [_product(block, free, p) for block in self.multiples]
             solution = _product(solution, free, p)
         if kernel.shape[1]:
             empty = kernel.shape[1]
             self.series = [np.hstack([block, np.zeros((len(block), empty))]) for block in self.series]
+            self.multiples = [np.hstack([block, np.zeros((len(block), empty))]) for block in self.multiples]
             solution = np.hstack([solution, kernel.toarray().astype(float)])
         self.series.append(solution)
         self.sequence.append(solution.shape[1])
         return solution.shape[1]
+
+    def _without_square(self, right: NDArray[np.int64], order: int) -> NDArray[np.int64]:
+        """Add Q H to minus the bracket, with the Q that removes the square of the last momentum."""
+        p, k = self.h.prime, self.h.active
+        monomials, free = len(_index(k, order).table), right.shape[1]
+        rows = right.reshape(monomials, len(self.bracket), free)
+        square = self.multiplier.copy()
+        square[:, -1] = 2
+        position = self.bracket_place[_index(self.h.n, self.d + 1)(square)]
+        q = rows[:, position] * (-2 * pow(int(self.h.diagonal[-1]), -1, p) % p) % p
+        self.multiples.append(q.reshape(monomials * len(self.multiplier), free).astype(float))
+        out = rows[:, self.bracket[:, -1] <= 1].reshape(monomials * len(self.upper), free)
+        up, unit, half = _index(self.h.n, self.d + 1), np.eye(self.h.n, dtype=np.int64), (p + 1) // 2
+        for m in range(order + 1):
+            exponents, coefficients = self.h.degree(m)
+            table, target = _index(k, order - m).table, _index(k, order)
+            parts: list[list[NDArray]] = [[], [], []]
+            for gamma, g in zip(exponents, coefficients, strict=True):
+                outer = target(table + gamma)
+                for x in range(self.h.n):
+                    for y in range(x, self.h.n):
+                        if not g[x, y] or x == y == self.h.n - 1:
+                            continue
+                        place = self.upper_place[up(self.multiplier + unit[x] + unit[y])]
+                        value = int(g[x, y]) * (half if x == y else 1) % p
+                        parts[0].append((outer[:, None] * len(self.upper) + place[None, :]).ravel())
+                        parts[1].append(np.arange(len(table) * len(self.multiplier)))
+                        parts[2].append(np.full(len(table) * len(self.multiplier), value))
+            shape = (len(out), len(table) * len(self.multiplier))
+            out = (out + _sparse(parts, shape) @ self.multiples[order - m].astype(np.int64)) % p
+        return out
 
     def _leading(self, j: int) -> tuple[sparse.csr_matrix, sparse.csr_matrix, sparse.csr_matrix]:
         """Left null space, solution operator and kernel of E on all monomials of order j."""
@@ -382,7 +444,7 @@ class _Elimination:
         rows, columns, values = [], [], []
 
         def add(a: NDArray, q: NDArray, outer: NDArray, momenta: NDArray, v: NDArray) -> None:
-            rows.append((outer[:, None] * len(self.upper) + self.upper_place[up(momenta)][None, :]).ravel())
+            rows.append((outer[:, None] * len(self.bracket) + self.bracket_place[up(momenta)][None, :]).ravel())
             columns.append((a[:, None] * len(self.sigma) + q[None, :]).ravel())
             values.append(np.broadcast_to(v % p, (len(a), len(q))).ravel())
 
@@ -407,7 +469,7 @@ class _Elimination:
                                 add(np.arange(len(table)), q, outer, momenta, self.sigma[q, c][None, :] * factor)
         if not rows:
             return None
-        shape = (len(target.table) * len(self.upper), len(table) * len(self.sigma))
+        shape = (len(target.table) * len(self.bracket), len(table) * len(self.sigma))
         return _sparse([rows, columns, values], shape)
 
 
@@ -467,10 +529,10 @@ def independent_products(degrees: Sequence[int], valence: int) -> int:
 
 
 def _known(h: _Hamiltonian, valence: int, label: tuple[int, ...]) -> int:
-    """Products of H and the cyclic momenta in one parity class."""
+    """Products of H and the cyclic momenta in one parity class; for light H is zero."""
     m = h.n - h.active
     total = 0
-    for power in range(valence // 2 + 1):
+    for power in range(1 if h.light else valence // 2 + 1):
         rest = valence - 2 * power
         table = _exponents(m, rest) if m else np.zeros((int(rest == 0), 0), dtype=np.int64)
         parity = table @ h.characters[:, h.active :].T % 2
@@ -540,6 +602,83 @@ def killing_tensor_bound(
     and the table for Kerr of [Vollmer2016]; constant curvature, where the maximum is reached; agreement with
     ``killing_tensors``.
     """
+    return _search(metric, x0, valence, ignorable, max_order, prime, False)
+
+
+@source(
+    "KubiznakKrtous2007",
+    where="Eq. (6) and footnote 1: conformal Killing tensors, defined up to multiples of the metric, are the quantities that "
+    "null geodesics conserve (arXiv:0707.0409 page 2)",
+    status="read",
+    note="the elimination of the square of a cyclic momentum by H = 0 is this project's",
+)
+@source(
+    "KruglikovMatveev2012",
+    where="Section 2: prolongation at one rational point (arXiv:1111.4690 pages 2-6)",
+    status="read",
+)
+def conformal_killing_tensor_bound(
+    metric: Metric,
+    x0: Sequence[Any],
+    valence: int = 2,
+    *,
+    ignorable: tuple[int, ...],
+    max_order: int | None = None,
+    prime: int | None = None,
+) -> KillingBound:
+    """Bound the number of quantities that light conserves, polynomials in the momenta, without rounding.
+
+    dim { K modulo g : nabla^(a K^{b...c)} = g^{(ab} Q^{...c)} } <= bound,  known = number of products of the cyclic momenta
+
+    Parameters
+    ----------
+    metric, x0, valence
+        As in ``killing_tensor_bound``.
+    ignorable : tuple of int
+        Coordinates on which the metric does not depend (checked) and K shall not depend either; at least one.
+    max_order, prime
+        As in ``killing_tensor_bound``.
+
+    Returns
+    -------
+    KillingBound
+        ``excluded`` is True if it is proved that light conserves nothing of this degree but the products of the momenta that
+        belong to ``ignorable``.
+
+    Raises
+    ------
+    ValueError
+        If no coordinate is named as ignorable.
+    IrrationalValueError
+        As in ``killing_tensor_bound``.
+
+    References
+    ----------
+    [KubiznakKrtous2007] Eq. (6); [KruglikovMatveev2012] section 2.
+
+    Validity
+    --------
+    As ``killing_tensor_bound``. The result is the same for every metric that differs by a factor Omega(x)^2.
+
+    Verification
+    ------------
+    tests/unit/test_killing_exact.py: flat space; a factor changes nothing; every Killing tensor counts; Kerr black holes that
+    are accelerated keep Carter's constant for light alone ([KubiznakKrtous2007] Eq. (17)).
+    """
+    if not ignorable:
+        raise ValueError("the search for light needs a cyclic coordinate")
+    return _search(metric, x0, valence, ignorable, max_order, prime, True)
+
+
+def _search(
+    metric: Metric,
+    x0: Sequence[Any],
+    valence: int,
+    ignorable: tuple[int, ...],
+    max_order: int | None,
+    prime: int | None,
+    light: bool,
+) -> KillingBound:
     if valence < 1:
         raise ValueError("the valence must be at least 1")
     top = 2 * valence + 6 if max_order is None else max_order
@@ -552,7 +691,7 @@ def killing_tensor_bound(
     problem: Exception | None = None
     for p in FIELD_PRIMES if prime is None else (prime,):
         try:
-            h = _Hamiltonian(metric, points, tuple(ignorable), min(top, valence + 2), p)
+            h = _Hamiltonian(metric, points, tuple(ignorable), min(top, valence + 2), p, light)
             return _bound(h, valence, tuple(ignorable), top)
         except IrrationalValueError as error:
             problem = error
@@ -584,6 +723,7 @@ def _bound(h: _Hamiltonian, valence: int, ignorable: tuple[int, ...], top: int) 
         prime=h.prime,
         rational=h.rational,
         ignorable=ignorable,
+        light=h.light,
     )
 
 

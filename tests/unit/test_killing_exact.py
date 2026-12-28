@@ -17,6 +17,7 @@ from kozmos.relativity import (
 )
 from kozmos.relativity.killing_exact import (
     _congruence,
+    conformal_killing_tensor_bound,
     independent_products,
     killing_tensor_bound,
     maximal_killing_tensors,
@@ -151,3 +152,77 @@ def test_the_order_can_be_limited():
     short = killing_tensor_bound(KERR, OUTSIDE, 2, max_order=3)
     assert short.sequence == (10, 30, 50, 50)  # still an upper bound, only a weak one
     assert short.bound == 50
+
+
+# ---------------------------------------------------------------------- light
+
+
+def test_what_light_conserves_in_flat_space():
+    """Quantities that commute with the energy: products of E, P and L, less the relations E^2 = P^2 and P . L = 0.
+
+    7 of the first degree; 28 - 2 of the second; 84 - 2 * 7 of the third.
+    """
+
+    def flat(x):
+        return np.diag([-1, 1, 1, 1]).astype(object) + 0 * x[1]
+
+    for valence, expected in ((1, 7), (2, 26), (3, 70)):
+        found = conformal_killing_tensor_bound(flat, [0, 1, 2, 3], valence, ignorable=(0,))
+        assert found.light and found.bound == expected
+
+
+def _accelerating(x, spin, acceleration):
+    """[KubiznakKrtous2007] Eq. (8)-(10) with M = 1, no charges and p = a cos(theta); (tau, r, theta, sigma)."""
+    r, p = x[1], spin * np.cos(x[2])
+    q = -((spin * acceleration) ** 2) * r**4 + r**2 - 2 * r + spin**2
+    big_p = -((spin * acceleration) ** 2) * p**4 + 2 * acceleration * p**3 - p**2 + spin**2
+    s, o, zero = r**2 + p**2, 1 / (1 - acceleration * p * r) ** 2, 0 * r
+    return np.array(
+        [
+            [o * (big_p - q) / s, zero, zero, o * (q * p**2 + big_p * r**2) / s],
+            [zero, o * s / q, zero, zero],
+            [zero, zero, o * s / big_p * (spin * np.sin(x[2])) ** 2, zero],
+            [o * (q * p**2 + big_p * r**2) / s, zero, zero, o * (big_p * r**4 - q * p**4) / s],
+        ],
+        dtype=object,
+    )
+
+
+def test_an_accelerated_black_hole_keeps_carters_constant_for_light_alone():
+    """[KubiznakKrtous2007] Eq. (17): a conformal Killing tensor. For matter it is gone: a proof up to valence 6."""
+    metric = partial(_accelerating, spin=ExactNumber("1/2"), acceleration=ExactNumber("1/10"))
+    place = [0, 4, RationalAngle(F(1, 2)), 0]
+    for valence in (2, 3, 4, 6):
+        light = conformal_killing_tensor_bound(metric, place, valence, ignorable=(0, 3))
+        assert light.known == valence + 1
+        assert light.bound == independent_products((1, 1, 2), valence)
+        assert killing_tensor_bound(metric, place, valence, ignorable=(0, 3)).excluded
+
+
+def test_a_factor_of_the_metric_does_not_matter_for_light():
+    kerr = partial(kerr_metric, mass_geometric_m=1, spin_a_m=ExactNumber("9/10"))
+    place = [0, 3, RationalAngle(F(1, 2)), 0]
+
+    def other(x):
+        return (1 + x[1] / 7 + np.cos(x[2]) / 3) ** 2 * kerr(x)
+
+    for valence in (1, 2, 3):
+        first = conformal_killing_tensor_bound(kerr, place, valence, ignorable=(0, 3))
+        second = conformal_killing_tensor_bound(other, place, valence, ignorable=(0, 3))
+        assert first.sequence == second.sequence
+        assert first.bound == independent_products((1, 1, 2), valence)
+    assert killing_tensor_bound(kerr, place, 2, ignorable=(0, 3)).undecided == 1
+    assert killing_tensor_bound(other, place, 2, ignorable=(0, 3)).excluded
+
+
+@pytest.mark.parametrize("valence", [2, 3, 4, 5, 6])
+def test_light_around_deformed_black_holes_conserves_nothing_else(valence):
+    place = [0, 4, RationalAngle(F(1, 2)), 0]
+    deformed = partial(johannsen_psaltis_metric, mass_geometric_m=1, spin_a_m=ExactNumber("1/2"), epsilon_3=0.25)
+    assert conformal_killing_tensor_bound(deformed, place, valence, ignorable=(0, 3)).excluded
+    assert conformal_killing_tensor_bound(zipoy_voorhees_metric, [0, F(1, 2), 2, 0], valence, ignorable=(0, 3)).excluded
+
+
+def test_the_search_for_light_needs_a_cyclic_coordinate():
+    with pytest.raises(ValueError, match="cyclic"):
+        conformal_killing_tensor_bound(zipoy_voorhees_metric, [0, F(1, 2), 2, 0], 2, ignorable=())

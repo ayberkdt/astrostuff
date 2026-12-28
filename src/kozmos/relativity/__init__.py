@@ -51,6 +51,7 @@ from kozmos.relativity.killing import (
 )
 from kozmos.relativity.killing_exact import (
     KillingBound,
+    conformal_killing_tensor_bound,
     independent_products,
     killing_tensor_bound,
     maximal_killing_tensors,
@@ -124,6 +125,7 @@ __all__ = [
     "boost_matrix",
     "charges",
     "christoffel_symbols",
+    "conformal_killing_tensor_bound",
     "contracted_length_m",
     "curvature",
     "CurvaturePrecisionError",
