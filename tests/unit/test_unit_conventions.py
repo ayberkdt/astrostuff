@@ -213,6 +213,18 @@ NO_UNIT_SUFFIX: dict[str, str] = {
         "radius_over_scale_length",
     ),
     **_group(
+        "distance between two sets of data in standard deviations, and the range or length of any property in its own "
+        "unit, as the docstring says",
+        "distance",
+        "smallest_expected_length",
+        "width",
+    ),
+    **_group(
+        "any unit of length, and its inverse square for the density, as the docstring says (H in units of c)",
+        "hubble_distance",
+        "known_density",
+    ),
+    **_group(
         "energy per unit mass [km^2/s^2], documented in the docstring; the suffixes have no such unit",
         "specific_energy",
     ),

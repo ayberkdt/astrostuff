@@ -1,9 +1,11 @@
-"""Distance measurements for cosmology: DESI DR2 acoustic oscillations and four supernova samples.
+"""Distance measurements for cosmology: DESI DR2 acoustic oscillations and five supernova samples.
 
 The numbers are not redistributed. They are downloaded from the repositories in which the likelihood code Cobaya
-keeps them, at fixed commits, and stored in a local cache with their SHA-256 digests. The DESI collaboration names
-the supernova repository as the source of its own analysis ([DESI2025DR2] Section IV.C). The file formats were read
-from the files and from the likelihood code on 28 December 2026.
+keeps them, or from that of the authors (Union3.1), at fixed commits, and stored in a local cache with their SHA-256
+digests. The DESI collaboration names the supernova repository as the source of its own analysis ([DESI2025DR2] Section
+IV.C). The file formats were read from the files and from the likelihood code on 28 and 29 December 2026.
+
+Two samples exist in two versions: Union3.1 replaces Union3, and DES-Dovekie replaces the original DES 5-year sample.
 """
 
 from __future__ import annotations
@@ -18,6 +20,7 @@ from kozmos._sources import source
 from kozmos.archives import pantheon
 from kozmos.archives.cache import download
 from kozmos.cosmology.distance_likelihood import BaoData, SupernovaData, supernova_data
+from kozmos.io.fits import read_fits
 
 Array = NDArray[np.float64]
 
@@ -25,13 +28,16 @@ BAO_URL = (
     "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/"
 )
 SUPERNOVA_URL = "https://raw.githubusercontent.com/CobayaSampler/sn_data/61d96434cafc2770928322c38e5a750e686368ae/"
+UNION_URL = "https://raw.githubusercontent.com/rubind/union3_release/f5c387349b68f3535fdabf0fbc4f45cd407f9084/"
 SUPERNOVA_FILES = {
     "union3": ("Union3/lcparam_full.txt", "Union3/mag_covmat.txt"),
+    "union3_1": ("mu_mat_union3.1_UNITY1.7_template_cosmo=2_0_mu.fits",),
     "des_y5": ("DESY5/DES-SN5YR_HD.csv", "DESY5/covsys_000.txt"),
     "des_dovekie": ("DES-Dovekie/DES-Dovekie_HD.csv", "DES-Dovekie/covtot_inv_000.npz"),
 }
 SUPERNOVA_ATTRIBUTION = {
     "union3": "Rubin et al. 2023 [Rubin2023]",
+    "union3_1": "Hoyt et al. 2026 [Hoyt2026]",
     "des_y5": "DES Collaboration 2024 [DES2024SN5YR]",
     "des_dovekie": "Popovic et al. 2025 [Popovic2025]",
 }
@@ -162,6 +168,47 @@ def read_union3(table: Path, covariance: Path) -> SupernovaData:
     return supernova_data(column[0], column[2], z_heliocentric=column[1], covariance=_square(Path(covariance)))
 
 
+@source(
+    "Hoyt2026",
+    where="file mu_mat_union3.1_UNITY1.7_template_cosmo=2_0_mu.fits; its layout is described in the README of the "
+    "repository rubind/union3_release",
+    status="read",
+)
+def read_union3_1(table: Path) -> SupernovaData:
+    """Read the Union3.1 compressed Hubble diagram: 22 redshift nodes and their inverse covariance in one image.
+
+    Parameters
+    ----------
+    table : Path
+        FITS image: the first row holds the redshifts, the first column the distance moduli, the rest C^-1.
+
+    Returns
+    -------
+    SupernovaData
+
+    Raises
+    ------
+    ValueError
+        If the image is not square.
+
+    References
+    ----------
+    [Hoyt2026] data file.
+
+    Validity
+    --------
+    Replaces ``read_union3``. The nodes are the result of the hierarchical model of the source, not single supernovae.
+
+    Verification
+    ------------
+    tests/unit/test_distance_data.py
+    """
+    image, _ = read_fits(table)
+    if image.ndim != 2 or image.shape[0] != image.shape[1]:
+        raise ValueError(f"expected a square image, read {image.shape}")
+    return supernova_data(image[0, 1:], image[1:, 0], inverse_covariance=image[1:, 1:])
+
+
 @source("DES2024SN5YR", where="files DESY5/DES-SN5YR_HD.csv and covsys_000.txt of the sample", status="read")
 def read_des_y5(table: Path, covariance: Path) -> SupernovaData:
     """Read the DES 5-year sample: C = C_sys + diag(MUERR_FINAL^2).
@@ -232,7 +279,7 @@ def read_des_dovekie(table: Path, inverse_covariance: Path) -> SupernovaData:
     "DESI2025DR2",
     where="Section IV.C: the samples Pantheon+, Union3 and DESY5 (arXiv:2503.14738 page 18)",
     status="read",
-    note="des_dovekie [Popovic2025] appeared after the source. Pantheon+ is cut at z > 0.01 and keeps the Cepheid hosts "
+    note="des_dovekie [Popovic2025] and union3_1 [Hoyt2026] appeared after the source. Pantheon+ is cut at z > 0.01 and keeps the Cepheid hosts "
     "above that redshift, as the likelihood code Cobaya does",
 )
 def load_supernovae(sample: str, cache: Path) -> SupernovaData:
@@ -241,7 +288,7 @@ def load_supernovae(sample: str, cache: Path) -> SupernovaData:
     Parameters
     ----------
     sample : str
-        "pantheon_plus", "union3", "des_y5" or "des_dovekie".
+        "pantheon_plus", "union3", "union3_1", "des_y5" or "des_dovekie".
     cache : Path
         Directory for the files; Pantheon+ goes to its subdirectory ``pantheon``.
 
@@ -274,9 +321,12 @@ def load_supernovae(sample: str, cache: Path) -> SupernovaData:
         )
     if sample not in SUPERNOVA_FILES:
         raise ValueError(f"unknown sample {sample!r}; expected one of {SUPERNOVA_SAMPLES}")
-    table, covariance = (
-        download(SUPERNOVA_URL + name, cache / name, attribution=SUPERNOVA_ATTRIBUTION[sample])
+    url = UNION_URL if sample == "union3_1" else SUPERNOVA_URL
+    files = [
+        download(url + name, cache / name, attribution=SUPERNOVA_ATTRIBUTION[sample])
         for name in SUPERNOVA_FILES[sample]
-    )
+    ]
+    if sample == "union3_1":
+        return read_union3_1(*files)
     reader = {"union3": read_union3, "des_y5": read_des_y5, "des_dovekie": read_des_dovekie}[sample]
-    return reader(table, covariance)
+    return reader(*files)
