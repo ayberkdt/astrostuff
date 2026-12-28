@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.3",
+  "method_id": "topology.persistence.gaussian_critical_points",
+  "summary": "Density of maxima, saddles and minima of Gaussian random fields",
+  "implementations": [
+    {
+      "symbol": "kozmos.topology.persistence.gaussian_critical_points"
+    }
+  ],
+  "citations": [],
+  "required_claims": [
+    {
+      "claim_id": "topology.persistence.gaussian_critical_points#random_matrices",
+      "proposition": "the formulas of Gay, Pichon and Pogosyan (2012) agree with the average over random matrices of second derivatives within 2 per cent",
+      "scope": {
+        "dimension": {
+          "points": [
+            2,
+            3
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    }
+  ]
+}

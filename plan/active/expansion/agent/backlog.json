@@ -1,0 +1,1797 @@
+{
+  "schema_version": "1.1",
+  "baseline_commit": "c101ecea610afc30b1cb1e14294ca19a9cb82100",
+  "note": "Proposed graph. Tasks not executed. All numerical thresholds are proposals from WP specifications; preserve provenance and validate scope. Oracle alternatives explicitly labeled. v1.1: see REVIEW_v1.1.md; validate with `python agent/validate_backlog.py`.",
+  "tasks": [
+    {
+      "id": "BASE01",
+      "work_package": "WP00",
+      "spec": "work_packages/WP00_BASELINE.md",
+      "title": "Inspect repository and establish reproducible baseline",
+      "depends_on": [],
+      "acceptance": "Baseline commands/status/CI, source registry and actual HEAD recorded",
+      "status": "NOT_STARTED",
+      "priority": "G0",
+      "optional": false,
+      "gate_ids": [],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "BASE02",
+      "work_package": "WP00",
+      "spec": "work_packages/WP00_BASELINE.md",
+      "title": "Source traceability gate and exact test mapping",
+      "depends_on": [
+        "BASE01"
+      ],
+      "acceptance": "Uncited test function fails; traceability verified",
+      "status": "NOT_STARTED",
+      "priority": "G0",
+      "optional": false,
+      "gate_ids": [],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "BASE03",
+      "work_package": "WP00",
+      "spec": "work_packages/WP00_BASELINE.md",
+      "title": "Implement shared manifest/schema/units interfaces",
+      "depends_on": [
+        "BASE02"
+      ],
+      "acceptance": "Manifest/hash validation and explicit error handling",
+      "status": "NOT_STARTED",
+      "priority": "G0",
+      "optional": false,
+      "gate_ids": [],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "BASE04",
+      "work_package": "WP00",
+      "spec": "work_packages/WP00_BASELINE.md",
+      "title": "Offline fixtures, test hierarchy and oracle separation",
+      "depends_on": [
+        "BASE03"
+      ],
+      "acceptance": "Fast CI and reference selection documented",
+      "status": "NOT_STARTED",
+      "priority": "G0",
+      "optional": false,
+      "gate_ids": [],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "BASE05",
+      "work_package": "WP00",
+      "spec": "work_packages/WP00_BASELINE.md",
+      "title": "Resource and license review",
+      "depends_on": [
+        "BASE04"
+      ],
+      "acceptance": "Resource limits and data rights recorded",
+      "status": "NOT_STARTED",
+      "priority": "G0",
+      "optional": false,
+      "gate_ids": [],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "BASE06",
+      "work_package": "WP00",
+      "spec": "work_packages/WP00_BASELINE.md",
+      "title": "Audit actual Stats-Lab and YKN interfaces",
+      "depends_on": [
+        "BASE04"
+      ],
+      "acceptance": "Optional adapter boundary verified or blocker logged",
+      "status": "NOT_STARTED",
+      "priority": "G0",
+      "optional": false,
+      "gate_ids": [],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "BASE07",
+      "work_package": "WP00",
+      "spec": "work_packages/WP00_BASELINE.md",
+      "title": "Extend source rule to public classes and methods; one definition per BibTeX key",
+      "depends_on": [
+        "BASE02"
+      ],
+      "acceptance": "Measured scope on 2026-12-20: 39 public classes and 14 public methods without @source (WP00 section 4). ADR on the class/method rule first; then every listed item is sourced, exempt by an ADR category, or an infrastructure exemption (total <= 5); a key defined in two .bib files fails; full suite green",
+      "status": "NOT_STARTED",
+      "priority": "G0",
+      "optional": false,
+      "gate_ids": [],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "NR01",
+      "work_package": "WP01",
+      "spec": "work_packages/WP01_NUMERICAL_RELATIVITY.md",
+      "title": "Define ADM/BSSN conventions",
+      "depends_on": [
+        "BASE04",
+        "BASE07"
+      ],
+      "acceptance": "NR-V03 plus independent analytic tensor",
+      "status": "NOT_STARTED",
+      "priority": "G2",
+      "optional": false,
+      "gate_ids": [
+        "NR-V03"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "NR02",
+      "work_package": "WP01",
+      "spec": "work_packages/WP01_NUMERICAL_RELATIVITY.md",
+      "title": "Finite-difference and ghost-grid operators",
+      "depends_on": [
+        "NR01"
+      ],
+      "acceptance": "NR-V02, NR-V08 (invalid ghost width / grid shape)",
+      "status": "NOT_STARTED",
+      "priority": "G2",
+      "optional": false,
+      "gate_ids": [
+        "NR-V02",
+        "NR-V08"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "NR03",
+      "work_package": "WP01",
+      "spec": "work_packages/WP01_NUMERICAL_RELATIVITY.md",
+      "title": "ADM/BSSN conversion and Ricci tensors",
+      "depends_on": [
+        "NR02"
+      ],
+      "acceptance": "NR-V03",
+      "status": "NOT_STARTED",
+      "priority": "G2",
+      "optional": false,
+      "gate_ids": [
+        "NR-V03"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "NR04",
+      "work_package": "WP01",
+      "spec": "work_packages/WP01_NUMERICAL_RELATIVITY.md",
+      "title": "Vacuum BSSN RHS",
+      "depends_on": [
+        "NR03"
+      ],
+      "acceptance": "NR-V01",
+      "status": "NOT_STARTED",
+      "priority": "G2",
+      "optional": false,
+      "gate_ids": [
+        "NR-V01"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "NR05",
+      "work_package": "WP01",
+      "spec": "work_packages/WP01_NUMERICAL_RELATIVITY.md",
+      "title": "RK4/gauge and standard testbeds",
+      "depends_on": [
+        "NR04"
+      ],
+      "acceptance": "NR-V04, NR-V05, NR-V08 (CFL and non-SPD rejection)",
+      "status": "NOT_STARTED",
+      "priority": "G2",
+      "optional": false,
+      "gate_ids": [
+        "NR-V04",
+        "NR-V05",
+        "NR-V08"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "NR06",
+      "work_package": "WP01",
+      "spec": "work_packages/WP01_NUMERICAL_RELATIVITY.md",
+      "title": "Radiative boundary and single black hole",
+      "depends_on": [
+        "NR05"
+      ],
+      "acceptance": "NR-V06",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": false,
+      "gate_ids": [
+        "NR-V06"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "NR07",
+      "work_package": "WP01",
+      "spec": "work_packages/WP01_NUMERICAL_RELATIVITY.md",
+      "title": "Wave extraction and external comparison",
+      "depends_on": [
+        "NR06"
+      ],
+      "acceptance": "NR-V07",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": false,
+      "gate_ids": [
+        "NR-V07"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "NR08",
+      "work_package": "WP01",
+      "spec": "work_packages/WP01_NUMERICAL_RELATIVITY.md",
+      "title": "Advanced initial data, AMR, binary benchmarks (optional)",
+      "depends_on": [
+        "NR07"
+      ],
+      "acceptance": "Separate resource approval and new acceptance tests",
+      "status": "NOT_STARTED",
+      "priority": "G4",
+      "optional": true,
+      "gate_ids": [],
+      "requires_authorization": true,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "NR09",
+      "work_package": "WP01",
+      "spec": "work_packages/WP01_NUMERICAL_RELATIVITY.md",
+      "title": "Export dynamic metric to ray tracing",
+      "depends_on": [
+        "NR06",
+        "RT02"
+      ],
+      "acceptance": "Static limit and interpolation convergence",
+      "status": "NOT_STARTED",
+      "priority": "G4",
+      "optional": true,
+      "gate_ids": [],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "RT01",
+      "work_package": "WP02",
+      "spec": "work_packages/WP02_RELATIVISTIC_RAY_TRACING.md",
+      "title": "Camera tetrad and initial null rays",
+      "depends_on": [
+        "BASE04",
+        "BASE07"
+      ],
+      "acceptance": "RT-V01",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "RT-V01"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "RT02",
+      "work_package": "WP02",
+      "spec": "work_packages/WP02_RELATIVISTIC_RAY_TRACING.md",
+      "title": "Hamiltonian ray integration and events",
+      "depends_on": [
+        "RT01"
+      ],
+      "acceptance": "RT-V01, RT-V03",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "RT-V01",
+        "RT-V03"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "RT03",
+      "work_package": "WP02",
+      "spec": "work_packages/WP02_RELATIVISTIC_RAY_TRACING.md",
+      "title": "Schwarzschild critical shadow",
+      "depends_on": [
+        "RT02"
+      ],
+      "acceptance": "RT-V02",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "RT-V02"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "RT04",
+      "work_package": "WP02",
+      "spec": "work_packages/WP02_RELATIVISTIC_RAY_TRACING.md",
+      "title": "Kerr shadow grid and invariant checks",
+      "depends_on": [
+        "RT03"
+      ],
+      "acceptance": "RT-V04, RT-V05",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "RT-V04",
+        "RT-V05"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "RT05",
+      "work_package": "WP02",
+      "spec": "work_packages/WP02_RELATIVISTIC_RAY_TRACING.md",
+      "title": "Thin disk intersections, redshift",
+      "depends_on": [
+        "RT04"
+      ],
+      "acceptance": "RT-V07",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "RT-V07"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "RT06",
+      "work_package": "WP02",
+      "spec": "work_packages/WP02_RELATIVISTIC_RAY_TRACING.md",
+      "title": "Invariant scalar transport",
+      "depends_on": [
+        "RT05"
+      ],
+      "acceptance": "RT-V06",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "RT-V06"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "RT07",
+      "work_package": "WP02",
+      "spec": "work_packages/WP02_RELATIVISTIC_RAY_TRACING.md",
+      "title": "Thermal synchrotron and volume model",
+      "depends_on": [
+        "RT06"
+      ],
+      "acceptance": "RT-V09",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": false,
+      "gate_ids": [
+        "RT-V09"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "RT08",
+      "work_package": "WP02",
+      "spec": "work_packages/WP02_RELATIVISTIC_RAY_TRACING.md",
+      "title": "Image observables and adaptive refinement",
+      "depends_on": [
+        "RT07"
+      ],
+      "acceptance": "RT-V08",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": false,
+      "gate_ids": [
+        "RT-V08"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "RT09",
+      "work_package": "WP02",
+      "spec": "work_packages/WP02_RELATIVISTIC_RAY_TRACING.md",
+      "title": "Polarization and parallel transport",
+      "depends_on": [
+        "RT08"
+      ],
+      "acceptance": "RT-V10",
+      "status": "NOT_STARTED",
+      "priority": "G4",
+      "optional": true,
+      "gate_ids": [
+        "RT-V10"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "RT10",
+      "work_package": "WP02",
+      "spec": "work_packages/WP02_RELATIVISTIC_RAY_TRACING.md",
+      "title": "GRMHD snapshot and optional accelerator",
+      "depends_on": [
+        "RT09"
+      ],
+      "acceptance": "RT-V09, accuracy parity and interpolation audit",
+      "status": "NOT_STARTED",
+      "priority": "G4",
+      "optional": true,
+      "gate_ids": [
+        "RT-V09"
+      ],
+      "requires_authorization": true,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "BL01",
+      "work_package": "WP03",
+      "spec": "work_packages/WP03_BOLTZMANN.md",
+      "title": "Parameter adapter and background",
+      "depends_on": [
+        "BASE04",
+        "BASE07"
+      ],
+      "acceptance": "BL-V01, BL-V02",
+      "status": "NOT_STARTED",
+      "priority": "G2",
+      "optional": false,
+      "gate_ids": [
+        "BL-V01",
+        "BL-V02"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "BL02",
+      "work_package": "WP03",
+      "spec": "work_packages/WP03_BOLTZMANN.md",
+      "title": "Thermodynamics table and drag horizon",
+      "depends_on": [
+        "BL01"
+      ],
+      "acceptance": "BL-V02, BL-V08",
+      "status": "NOT_STARTED",
+      "priority": "G2",
+      "optional": false,
+      "gate_ids": [
+        "BL-V02",
+        "BL-V08"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "BL03",
+      "work_package": "WP03",
+      "spec": "work_packages/WP03_BOLTZMANN.md",
+      "title": "Initial conditions and matter/metric perturbations",
+      "depends_on": [
+        "BL02"
+      ],
+      "acceptance": "BL-V03",
+      "status": "NOT_STARTED",
+      "priority": "G2",
+      "optional": false,
+      "gate_ids": [
+        "BL-V03"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "BL04",
+      "work_package": "WP03",
+      "spec": "work_packages/WP03_BOLTZMANN.md",
+      "title": "Photon-baryon and neutrino hierarchies",
+      "depends_on": [
+        "BL03"
+      ],
+      "acceptance": "BL-V04",
+      "status": "NOT_STARTED",
+      "priority": "G2",
+      "optional": false,
+      "gate_ids": [
+        "BL-V04"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "BL05",
+      "work_package": "WP03",
+      "spec": "work_packages/WP03_BOLTZMANN.md",
+      "title": "Scalar mode evolution and switching",
+      "depends_on": [
+        "BL04"
+      ],
+      "acceptance": "BL-V04, BL-V06",
+      "status": "NOT_STARTED",
+      "priority": "G2",
+      "optional": false,
+      "gate_ids": [
+        "BL-V04",
+        "BL-V06"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "BL06",
+      "work_package": "WP03",
+      "spec": "work_packages/WP03_BOLTZMANN.md",
+      "title": "Matter power and transfer functions",
+      "depends_on": [
+        "BL05"
+      ],
+      "acceptance": "BL-V05",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": false,
+      "gate_ids": [
+        "BL-V05"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "BL07",
+      "work_package": "WP03",
+      "spec": "work_packages/WP03_BOLTZMANN.md",
+      "title": "LOS TT sources and kernels",
+      "depends_on": [
+        "BL06"
+      ],
+      "acceptance": "BL-V06, BL-V07",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": false,
+      "gate_ids": [
+        "BL-V06",
+        "BL-V07"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "BL08",
+      "work_package": "WP03",
+      "spec": "work_packages/WP03_BOLTZMANN.md",
+      "title": "E polarization and TE",
+      "depends_on": [
+        "BL07"
+      ],
+      "acceptance": "BL-V07",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": false,
+      "gate_ids": [
+        "BL-V07"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "BL09",
+      "work_package": "WP03",
+      "spec": "work_packages/WP03_BOLTZMANN.md",
+      "title": "Native recombination and reionization",
+      "depends_on": [
+        "BL08"
+      ],
+      "acceptance": "BL-V08",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": false,
+      "gate_ids": [
+        "BL-V08"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "BL10",
+      "work_package": "WP03",
+      "spec": "work_packages/WP03_BOLTZMANN.md",
+      "title": "Accuracy profile and parameter grid",
+      "depends_on": [
+        "BL09"
+      ],
+      "acceptance": "BL-V05, BL-V07, BL-V09",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": false,
+      "gate_ids": [
+        "BL-V05",
+        "BL-V07",
+        "BL-V09"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "BL11",
+      "work_package": "WP03",
+      "spec": "work_packages/WP03_BOLTZMANN.md",
+      "title": "Massive relics/lensing/curvature/tensor/DE advanced",
+      "depends_on": [
+        "BL10"
+      ],
+      "acceptance": "Feature-specific new gates, no unsupported claims",
+      "status": "NOT_STARTED",
+      "priority": "G4",
+      "optional": true,
+      "gate_ids": [],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "LK01",
+      "work_package": "WP04",
+      "spec": "work_packages/WP04_CMB_BAO_LIKELIHOODS.md",
+      "title": "Likelihood and covariance contracts",
+      "depends_on": [
+        "BASE04",
+        "BASE07"
+      ],
+      "acceptance": "LK-V01, LK-V02",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "LK-V01",
+        "LK-V02"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "LK02",
+      "work_package": "WP04",
+      "spec": "work_packages/WP04_CMB_BAO_LIKELIHOODS.md",
+      "title": "Pantheon+ adapter regression",
+      "depends_on": [
+        "LK01"
+      ],
+      "acceptance": "LK-V03, LK-V04; regression targets projects/hubble/result.json and projects/dark_energy/wcdm_result.json under their recorded settings",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "LK-V03",
+        "LK-V04"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "LK03",
+      "work_package": "WP04",
+      "spec": "work_packages/WP04_CMB_BAO_LIKELIHOODS.md",
+      "title": "DESI DR2 dataset manifests parser",
+      "depends_on": [
+        "LK02",
+        "BASE05"
+      ],
+      "acceptance": "LK-V02, LK-V09",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "LK-V02",
+        "LK-V09"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "LK04",
+      "work_package": "WP04",
+      "spec": "work_packages/WP04_CMB_BAO_LIKELIHOODS.md",
+      "title": "BAO predictions and free-rd",
+      "depends_on": [
+        "LK03"
+      ],
+      "acceptance": "LK-V05",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "LK-V05"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "LK05",
+      "work_package": "WP04",
+      "spec": "work_packages/WP04_CMB_BAO_LIKELIHOODS.md",
+      "title": "Cobaya BAO independent oracle",
+      "depends_on": [
+        "LK04"
+      ],
+      "acceptance": "LK-V05",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "LK-V05"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "LK06",
+      "work_package": "WP04",
+      "spec": "work_packages/WP04_CMB_BAO_LIKELIHOODS.md",
+      "title": "SN+BAO baseline posterior models",
+      "depends_on": [
+        "LK05",
+        "LK12"
+      ],
+      "acceptance": "LK-V06, LK-V09",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "LK-V06",
+        "LK-V09"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "LK07",
+      "work_package": "WP04",
+      "spec": "work_packages/WP04_CMB_BAO_LIKELIHOODS.md",
+      "title": "Planck official adapter using pinned external Boltzmann",
+      "depends_on": [
+        "LK06",
+        "BASE05"
+      ],
+      "acceptance": "LK-V07",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": false,
+      "gate_ids": [
+        "LK-V07"
+      ],
+      "requires_authorization": true,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "LK08",
+      "work_package": "WP04",
+      "spec": "work_packages/WP04_CMB_BAO_LIKELIHOODS.md",
+      "title": "Native lite likelihood comparison",
+      "depends_on": [
+        "LK07"
+      ],
+      "acceptance": "LK-V07",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": true,
+      "gate_ids": [
+        "LK-V07"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "LK09",
+      "work_package": "WP04",
+      "spec": "work_packages/WP04_CMB_BAO_LIKELIHOODS.md",
+      "title": "Joint CMB+BAO+SN posterior",
+      "depends_on": [
+        "LK06",
+        "LK07"
+      ],
+      "acceptance": "LK-V08, LK-V09, LK-V10",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": false,
+      "gate_ids": [
+        "LK-V08",
+        "LK-V09",
+        "LK-V10"
+      ],
+      "requires_authorization": true,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "LK10",
+      "work_package": "WP04",
+      "spec": "work_packages/WP04_CMB_BAO_LIKELIHOODS.md",
+      "title": "RSD/lensing model extensions",
+      "depends_on": [
+        "LK09"
+      ],
+      "acceptance": "Independence and model appropriateness audit",
+      "status": "NOT_STARTED",
+      "priority": "G4",
+      "optional": true,
+      "gate_ids": [],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "LK11",
+      "work_package": "WP04",
+      "spec": "work_packages/WP04_CMB_BAO_LIKELIHOODS.md",
+      "title": "WP05 whitened predictions/Jacobian interface",
+      "depends_on": [
+        "LK06"
+      ],
+      "acceptance": "LK-V01, LK-V05",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "LK-V01",
+        "LK-V05"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "LK12",
+      "work_package": "WP04",
+      "spec": "work_packages/WP04_CMB_BAO_LIKELIHOODS.md",
+      "title": "Pinned REFERENCE_BACKEND environment: r_drag and linear P(k) providers",
+      "depends_on": [
+        "LK04",
+        "BASE05"
+      ],
+      "acceptance": "LK-V11: r_drag and P(k) from pinned CAMB or CLASS at frozen cosmology recorded with versions; backend label REFERENCE_BACKEND verified by test; any fitting-formula r_drag labelled approximate with measured difference",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "LK-V11"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "DE00",
+      "work_package": "WP05",
+      "spec": "work_packages/WP05_DARK_ENERGY_RECONSTRUCTION.md",
+      "title": "Field survey and novelty review before research claims",
+      "depends_on": [
+        "BASE04"
+      ],
+      "acceptance": "Comparison matrix (dataset, method, priors, modes, coverage) with DOI/arXiv for every row; written go/no-go on the research question with its fail criterion; DE07 and DE10 blocked until done",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "DE01",
+      "work_package": "WP05",
+      "spec": "work_packages/WP05_DARK_ENERGY_RECONSTRUCTION.md",
+      "title": "Flexible DE history and basis",
+      "depends_on": [
+        "BASE04",
+        "BASE07"
+      ],
+      "acceptance": "DE-V01",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "DE-V01"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "DE02",
+      "work_package": "WP05",
+      "spec": "work_packages/WP05_DARK_ENERGY_RECONSTRUCTION.md",
+      "title": "Analytic Jacobian and finite differences",
+      "depends_on": [
+        "DE01"
+      ],
+      "acceptance": "DE-V02",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "DE-V02"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "DE03",
+      "work_package": "WP05",
+      "spec": "work_packages/WP05_DARK_ENERGY_RECONSTRUCTION.md",
+      "title": "Weighted SVD and nuisance projection",
+      "depends_on": [
+        "DE02"
+      ],
+      "acceptance": "DE-V03, DE-V04",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "DE-V03",
+        "DE-V04"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "DE04",
+      "work_package": "WP05",
+      "spec": "work_packages/WP05_DARK_ENERGY_RECONSTRUCTION.md",
+      "title": "Regularized inverse and independent synthetic coverage",
+      "depends_on": [
+        "DE03"
+      ],
+      "acceptance": "DE-V05, DE-V06",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "DE-V05",
+        "DE-V06"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "DE05",
+      "work_package": "WP05",
+      "spec": "work_packages/WP05_DARK_ENERGY_RECONSTRUCTION.md",
+      "title": "GP and hyperprior experiments",
+      "depends_on": [
+        "DE04"
+      ],
+      "acceptance": "DE-V07",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "DE-V07"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "DE06",
+      "work_package": "WP05",
+      "spec": "work_packages/WP05_DARK_ENERGY_RECONSTRUCTION.md",
+      "title": "Nonlinear posterior and predictive tests",
+      "depends_on": [
+        "DE05"
+      ],
+      "acceptance": "DE-V05, DE-V06",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "DE-V05",
+        "DE-V06"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "DE07",
+      "work_package": "WP05",
+      "spec": "work_packages/WP05_DARK_ENERGY_RECONSTRUCTION.md",
+      "title": "Real SN+BAO experiments",
+      "depends_on": [
+        "DE00",
+        "DE06",
+        "LK06",
+        "LK11"
+      ],
+      "acceptance": "DE-V08, DE-V09",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "DE-V08",
+        "DE-V09"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "DE08",
+      "work_package": "WP05",
+      "spec": "work_packages/WP05_DARK_ENERGY_RECONSTRUCTION.md",
+      "title": "Real CMB extension and closure requirements",
+      "depends_on": [
+        "DE07",
+        "LK09"
+      ],
+      "acceptance": "DE-V08, DE-V09",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": true,
+      "gate_ids": [
+        "DE-V08",
+        "DE-V09"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "DE09",
+      "work_package": "WP05",
+      "spec": "work_packages/WP05_DARK_ENERGY_RECONSTRUCTION.md",
+      "title": "Goal-oriented design and information metrics",
+      "depends_on": [
+        "DE07",
+        "BASE06"
+      ],
+      "acceptance": "DE-V04, DE-V07, DE-V10",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": false,
+      "gate_ids": [
+        "DE-V04",
+        "DE-V07",
+        "DE-V10"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "DE10",
+      "work_package": "WP05",
+      "spec": "work_packages/WP05_DARK_ENERGY_RECONSTRUCTION.md",
+      "title": "Novelty survey and reproducible manuscript package",
+      "depends_on": [
+        "DE00",
+        "DE09"
+      ],
+      "acceptance": "All included claims have run IDs; novelty not assumed",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": false,
+      "gate_ids": [],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "HY01",
+      "work_package": "WP06",
+      "spec": "work_packages/WP06_GALAXY_HYDRODYNAMICS.md",
+      "title": "EOS and conservative state",
+      "depends_on": [
+        "BASE04",
+        "BASE07"
+      ],
+      "acceptance": "HY-V01",
+      "status": "NOT_STARTED",
+      "priority": "G2",
+      "optional": false,
+      "gate_ids": [
+        "HY-V01"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "HY02",
+      "work_package": "WP06",
+      "spec": "work_packages/WP06_GALAXY_HYDRODYNAMICS.md",
+      "title": "1D Euler finite volumes",
+      "depends_on": [
+        "HY01"
+      ],
+      "acceptance": "HY-V03",
+      "status": "NOT_STARTED",
+      "priority": "G2",
+      "optional": false,
+      "gate_ids": [
+        "HY-V03"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "HY03",
+      "work_package": "WP06",
+      "spec": "work_packages/WP06_GALAXY_HYDRODYNAMICS.md",
+      "title": "HLLC, MUSCL and exact Riemann fixture",
+      "depends_on": [
+        "HY02"
+      ],
+      "acceptance": "HY-V02, HY-V03",
+      "status": "NOT_STARTED",
+      "priority": "G2",
+      "optional": false,
+      "gate_ids": [
+        "HY-V02",
+        "HY-V03"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "HY04",
+      "work_package": "WP06",
+      "spec": "work_packages/WP06_GALAXY_HYDRODYNAMICS.md",
+      "title": "2D hydrodynamics verification",
+      "depends_on": [
+        "HY03"
+      ],
+      "acceptance": "HY-V04, HY-V05",
+      "status": "NOT_STARTED",
+      "priority": "G2",
+      "optional": false,
+      "gate_ids": [
+        "HY-V04",
+        "HY-V05"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "HY05",
+      "work_package": "WP06",
+      "spec": "work_packages/WP06_GALAXY_HYDRODYNAMICS.md",
+      "title": "Periodic FFT Poisson/CIC",
+      "depends_on": [
+        "HY04"
+      ],
+      "acceptance": "HY-V06",
+      "status": "NOT_STARTED",
+      "priority": "G2",
+      "optional": false,
+      "gate_ids": [
+        "HY-V06"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "HY06",
+      "work_package": "WP06",
+      "spec": "work_packages/WP06_GALAXY_HYDRODYNAMICS.md",
+      "title": "Particle mesh and integration",
+      "depends_on": [
+        "HY05"
+      ],
+      "acceptance": "HY-V07",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": false,
+      "gate_ids": [
+        "HY-V07"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "HY07",
+      "work_package": "WP06",
+      "spec": "work_packages/WP06_GALAXY_HYDRODYNAMICS.md",
+      "title": "Coupled gas gravity/Jeans",
+      "depends_on": [
+        "HY06"
+      ],
+      "acceptance": "HY-V08",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": false,
+      "gate_ids": [
+        "HY-V08"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "HY08",
+      "work_package": "WP06",
+      "spec": "work_packages/WP06_GALAXY_HYDRODYNAMICS.md",
+      "title": "Cosmological expansion and IC",
+      "depends_on": [
+        "HY07"
+      ],
+      "acceptance": "HY-V09",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": false,
+      "depends_on_any": [
+        [
+          "BL06",
+          "LK12"
+        ]
+      ],
+      "gate_ids": [
+        "HY-V09"
+      ],
+      "requires_authorization": false,
+      "evidence": []
+    },
+    {
+      "id": "HY09",
+      "work_package": "WP06",
+      "spec": "work_packages/WP06_GALAXY_HYDRODYNAMICS.md",
+      "title": "Cooling/heating stiff solver",
+      "depends_on": [
+        "HY08"
+      ],
+      "acceptance": "HY-V10",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": false,
+      "gate_ids": [
+        "HY-V10"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "HY10",
+      "work_package": "WP06",
+      "spec": "work_packages/WP06_GALAXY_HYDRODYNAMICS.md",
+      "title": "Star formation and feedback ledger",
+      "depends_on": [
+        "HY09"
+      ],
+      "acceptance": "HY-V11",
+      "status": "NOT_STARTED",
+      "priority": "G4",
+      "optional": false,
+      "gate_ids": [
+        "HY-V11"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "HY11",
+      "work_package": "WP06",
+      "spec": "work_packages/WP06_GALAXY_HYDRODYNAMICS.md",
+      "title": "Advanced 3D/AMR/subgrid (optional)",
+      "depends_on": [
+        "HY10"
+      ],
+      "acceptance": "Resource authorization and resolution/physical scope gates",
+      "status": "NOT_STARTED",
+      "priority": "G4",
+      "optional": true,
+      "gate_ids": [],
+      "requires_authorization": true,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "AS01",
+      "work_package": "WP07",
+      "spec": "work_packages/WP07_ALL_SKY_ASTROMETRY.md",
+      "title": "Projection and FITS convention",
+      "depends_on": [
+        "BASE04",
+        "BASE07"
+      ],
+      "acceptance": "AS-V01",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "AS-V01"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "AS02",
+      "work_package": "WP07",
+      "spec": "work_packages/WP07_ALL_SKY_ASTROMETRY.md",
+      "title": "Gaia pilot query and epoch propagation",
+      "depends_on": [
+        "AS01",
+        "BASE05"
+      ],
+      "acceptance": "AS-V07",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "AS-V07"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "AS03",
+      "work_package": "WP07",
+      "spec": "work_packages/WP07_ALL_SKY_ASTROMETRY.md",
+      "title": "Canonical quad hashing",
+      "depends_on": [
+        "AS02"
+      ],
+      "acceptance": "AS-V02",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "AS-V02"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "AS04",
+      "work_package": "WP07",
+      "spec": "work_packages/WP07_ALL_SKY_ASTROMETRY.md",
+      "title": "Pilot index and coverage",
+      "depends_on": [
+        "AS03"
+      ],
+      "acceptance": "AS-V08",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "AS-V08"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "AS05",
+      "work_package": "WP07",
+      "spec": "work_packages/WP07_ALL_SKY_ASTROMETRY.md",
+      "title": "Blind solving and holdout hypothesis",
+      "depends_on": [
+        "AS04"
+      ],
+      "acceptance": "AS-V03",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "AS-V03"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "AS06",
+      "work_package": "WP07",
+      "spec": "work_packages/WP07_ALL_SKY_ASTROMETRY.md",
+      "title": "Calibrate decision and negative control",
+      "depends_on": [
+        "AS05"
+      ],
+      "acceptance": "AS-V04",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "AS-V04"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "AS07",
+      "work_package": "WP07",
+      "spec": "work_packages/WP07_ALL_SKY_ASTROMETRY.md",
+      "title": "Sharded all-sky index",
+      "depends_on": [
+        "AS06",
+        "BASE05"
+      ],
+      "acceptance": "AS-V08, AS-V09",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": true,
+      "gate_ids": [
+        "AS-V08",
+        "AS-V09"
+      ],
+      "requires_authorization": true,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "AS08",
+      "work_package": "WP07",
+      "spec": "work_packages/WP07_ALL_SKY_ASTROMETRY.md",
+      "title": "Heldout real field solve",
+      "depends_on": [
+        "AS06"
+      ],
+      "acceptance": "AS-V05, AS-V06",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": false,
+      "gate_ids": [
+        "AS-V05",
+        "AS-V06"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "AS09",
+      "work_package": "WP07",
+      "spec": "work_packages/WP07_ALL_SKY_ASTROMETRY.md",
+      "title": "Distortion and crowded/sparse stress",
+      "depends_on": [
+        "AS08"
+      ],
+      "acceptance": "AS-V10",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": false,
+      "gate_ids": [
+        "AS-V10"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "AS10",
+      "work_package": "WP07",
+      "spec": "work_packages/WP07_ALL_SKY_ASTROMETRY.md",
+      "title": "Performance and failure report",
+      "depends_on": [
+        "AS08"
+      ],
+      "acceptance": "AS-V09, AS-V04",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": false,
+      "gate_ids": [
+        "AS-V04",
+        "AS-V09"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "SP01",
+      "work_package": "WP08",
+      "spec": "work_packages/WP08_OBSERVATIONAL_SPECTROSCOPY.md",
+      "title": "Typed spectrum and SDSS reader",
+      "depends_on": [
+        "BASE04",
+        "BASE07",
+        "BASE05"
+      ],
+      "acceptance": "SP-V01",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "SP-V01"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "SP02",
+      "work_package": "WP08",
+      "spec": "work_packages/WP08_OBSERVATIONAL_SPECTROSCOPY.md",
+      "title": "Resampling and resolution",
+      "depends_on": [
+        "SP01"
+      ],
+      "acceptance": "SP-V02",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "SP-V02"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "SP03",
+      "work_package": "WP08",
+      "spec": "work_packages/WP08_OBSERVATIONAL_SPECTROSCOPY.md",
+      "title": "Continuum and line fitting",
+      "depends_on": [
+        "SP02"
+      ],
+      "acceptance": "SP-V03",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "SP-V03"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "SP04",
+      "work_package": "WP08",
+      "spec": "work_packages/WP08_OBSERVATIONAL_SPECTROSCOPY.md",
+      "title": "RV/redshift template fit",
+      "depends_on": [
+        "SP03"
+      ],
+      "acceptance": "SP-V04",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "SP-V04"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "SP05",
+      "work_package": "WP08",
+      "spec": "work_packages/WP08_OBSERVATIONAL_SPECTROSCOPY.md",
+      "title": "SDSS heldout uncertainty study",
+      "depends_on": [
+        "SP04"
+      ],
+      "acceptance": "SP-V05, SP-V06",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "SP-V05",
+        "SP-V06"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "SP06",
+      "work_package": "WP08",
+      "spec": "work_packages/WP08_OBSERVATIONAL_SPECTROSCOPY.md",
+      "title": "DESI coadds and resolution/target ID",
+      "depends_on": [
+        "SP05",
+        "BASE05"
+      ],
+      "acceptance": "SP-V07",
+      "status": "NOT_STARTED",
+      "priority": "G1",
+      "optional": false,
+      "gate_ids": [
+        "SP-V07"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "SP07",
+      "work_package": "WP08",
+      "spec": "work_packages/WP08_OBSERVATIONAL_SPECTROSCOPY.md",
+      "title": "Repeat observations and reference standards",
+      "depends_on": [
+        "SP06",
+        "SP11"
+      ],
+      "acceptance": "SP-V08",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": false,
+      "gate_ids": [
+        "SP-V08"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "SP08",
+      "work_package": "WP08",
+      "spec": "work_packages/WP08_OBSERVATIONAL_SPECTROSCOPY.md",
+      "title": "EW and multi-line systematics",
+      "depends_on": [
+        "SP07"
+      ],
+      "acceptance": "SP-V03, SP-V08",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": false,
+      "gate_ids": [
+        "SP-V03",
+        "SP-V08"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "SP09",
+      "work_package": "WP08",
+      "spec": "work_packages/WP08_OBSERVATIONAL_SPECTROSCOPY.md",
+      "title": "Real calibrated 2D extraction",
+      "depends_on": [
+        "SP08"
+      ],
+      "acceptance": "SP-V09",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": true,
+      "gate_ids": [
+        "SP-V09"
+      ],
+      "requires_authorization": true,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "SP10",
+      "work_package": "WP08",
+      "spec": "work_packages/WP08_OBSERVATIONAL_SPECTROSCOPY.md",
+      "title": "Performance, flags and provenance",
+      "depends_on": [
+        "SP08"
+      ],
+      "acceptance": "SP-V10",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": false,
+      "gate_ids": [
+        "SP-V10"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    },
+    {
+      "id": "SP11",
+      "work_package": "WP08",
+      "spec": "work_packages/WP08_OBSERVATIONAL_SPECTROSCOPY.md",
+      "title": "Barycentric correction prerequisite: TDB and Earth barycentric velocity",
+      "depends_on": [
+        "BASE04",
+        "BASE07"
+      ],
+      "acceptance": "SP-V11: barycentric velocity and BJD_TDB against astropy/erfa oracle at sampled epochs and sites; sign convention test; detects already-corrected input",
+      "status": "NOT_STARTED",
+      "priority": "G3",
+      "optional": false,
+      "gate_ids": [
+        "SP-V11"
+      ],
+      "requires_authorization": false,
+      "depends_on_any": [],
+      "evidence": []
+    }
+  ],
+  "field_notes": {
+    "priority": "G0..G4 as in MASTER_ROADMAP section 3; v1.1 split every 'G3/G4' value",
+    "depends_on": "all must be PASS (or waived) before start",
+    "depends_on_any": "list of alternative groups; at least one task of each group must be PASS",
+    "gate_ids": "machine-readable copy of gate IDs found in 'acceptance'; must exist in the WP spec",
+    "requires_authorization": "large download, paid compute, HPC or aggressive GPU: ask the user first",
+    "evidence": "run IDs / report paths that justify the current status; empty means no claim",
+    "status": "NOT_STARTED | IN_PROGRESS | BLOCKED | FAILED | WAIVED | PASS"
+  }
+}

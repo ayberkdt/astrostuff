@@ -34,7 +34,7 @@ _RAD_UAS = 180.0 / np.pi * 3600.0 * 1e6  # radian → microarcsecond
 def _positive(value: ArrayLike, name: str) -> Array:
     """Convert the value to an array and check that it is positive."""
     x = np.asarray(value, dtype=float)
-    if np.any(~(x > 0.0)):
+    if not np.all(x > 0.0):
         raise ValueError(f"{name} must be positive")
     return x
 
@@ -42,7 +42,7 @@ def _positive(value: ArrayLike, name: str) -> Array:
 def _spin(spin: ArrayLike) -> Array:
     """Convert the dimensionless spin to an array and check that |a_*| ≤ 1."""
     a = np.asarray(spin, dtype=float)
-    if np.any(~(np.abs(a) <= 1.0)):
+    if not np.all(np.abs(a) <= 1.0):
         raise ValueError("dimensionless spin must satisfy |a*| ≤ 1")
     return a
 
@@ -738,7 +738,7 @@ def hawking_mass_loss_rate_kg_s(
     """
     m = _positive(mass_kg, "mass")
     counts = np.array([spin_half, spin_one, spin_two], dtype=float)
-    if np.any(~(counts >= 0.0)) or not np.any(counts > 0.0):
+    if not np.all(counts >= 0.0) or not np.any(counts > 0.0):
         raise ValueError("the numbers of emitted species must not be negative, and at least one must be positive")
     alpha = 1e-5 * (8.1830 * spin_half + 3.3638 * spin_one + 0.3836 * spin_two)
     return alpha * _HBAR * _C**4 / (_G**2 * m**2)
@@ -786,7 +786,7 @@ def hawking_evaporation_time_s(
     """
     m = _positive(mass_kg, "mass")
     counts = np.array([spin_half, spin_one, spin_two], dtype=float)
-    if np.any(~(counts >= 0.0)) or not np.any(counts > 0.0):
+    if not np.all(counts >= 0.0) or not np.any(counts > 0.0):
         raise ValueError("the numbers of emitted species must not be negative, and at least one must be positive")
     alpha = 1e-5 * (8.1830 * spin_half + 3.3638 * spin_one + 0.3836 * spin_two)
     return _G**2 * m**3 / (3.0 * alpha * _HBAR * _C**4)

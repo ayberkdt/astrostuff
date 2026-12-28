@@ -39,6 +39,7 @@ from kozmos.relativity.metrics import (
     flrw_metric,
     kerr_eddington_finkelstein_metric,
     kerr_metric,
+    kottler_metric,
     minkowski_metric,
     reissner_nordstrom_metric,
     schwarzschild_eddington_finkelstein_metric,
@@ -564,3 +565,98 @@ def test_unresolved_curvature_is_zero_with_a_warning_and_never_noise():
     # the same spacetime with a scale factor of order one is resolved: K = 12 [(2/9 / 4)^2 + (1/3)^4]
     resolved = kretschmann_scalar(lambda x: flrw_metric(x, lambda t: t ** (2.0 / 3.0), 0.0), point)
     assert resolved == pytest.approx(12.0 * ((2.0 / 9.0 / 4.0) ** 2 + (1.0 / 3.0) ** 4), rel=1e-8, abs=0)
+
+
+@pytest.mark.parametrize(("mass", "cosmological_constant"), [(1.0, 0.05), (1.0, -0.4), (0.0, 0.3)])
+def test_kottler_solves_the_vacuum_equations_with_a_cosmological_constant(mass, cosmological_constant):
+    """R_mu_nu = Lambda g_mu_nu, hence R = 4 Lambda; the Weyl part of the Kretschmann scalar is that of the mass."""
+    metric = partial(kottler_metric, mass_geometric_m=mass, cosmological_constant=cosmological_constant)
+    x = np.array([0.3, 2.9, 1.1, 0.4])
+    ricci = ricci_tensor(metric, x)
+    assert np.max(np.abs(ricci - cosmological_constant * metric(x))) < 1e-9
+    assert ricci_scalar(metric, x) == pytest.approx(4.0 * cosmological_constant, abs=1e-9)
+    # K = C_abcd C^abcd + 2 R_ab R^ab - R^2 / 3 = 48 M^2 / r^6 + 8 Lambda^2 / 3 in vacuum with Lambda
+    expected = 48.0 * mass**2 / 2.9**6 + 8.0 * cosmological_constant**2 / 3.0
+    assert kretschmann_scalar(metric, x) == pytest.approx(expected, rel=1e-8)
+
+
+# --------------------------------------------------------------------------------------
+# exact second derivatives, method "taylor"
+# --------------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("r", "allowed"),
+    [(2.0001, 5e-12), (4.0, 5e-15), (100.0, 5e-14), (1e5, 1e-10), (1e6, 1e-9), (3e7, 1e-8)],
+)
+def test_exact_derivatives_give_the_kretschmann_scalar_far_from_and_close_to_the_hole(r, allowed):
+    """Finite differences are refused at 2.0001 M and from 1e6 M on."""
+    metric = partial(schwarzschild_metric, mass_geometric_m=1.0)
+    value = kretschmann_scalar(metric, [0.0, r, 1.1, 0.3], method="taylor")
+    assert value == pytest.approx(48.0 / r**6, rel=allowed)
+
+
+def test_exact_derivatives_agree_with_finite_differences_component_by_component():
+    metric = partial(kerr_metric, mass_geometric_m=1.0, spin_a_m=0.9)
+    x = [0.0, 6.0, 1.0, 0.0]
+    exact, finite = riemann_tensor(metric, x, method="taylor"), riemann_tensor(metric, x)
+    assert np.max(np.abs(exact - finite)) < 1e-9 * np.max(np.abs(exact))
+    curvature = np.sqrt(abs(kretschmann_scalar(metric, x, method="taylor")))
+    assert np.max(np.abs(ricci_tensor(metric, x, method="taylor"))) < 1e-13 * curvature
+    # the symmetries of Eq. 3.78-3.81
+    lowered = np.einsum("rl,lsmn->rsmn", metric(np.array(x)), exact)
+    scale = np.max(np.abs(lowered))
+    assert np.max(np.abs(lowered + np.einsum("rsmn->srmn", lowered))) < 1e-13 * scale
+    assert np.max(np.abs(lowered - np.einsum("rsmn->mnrs", lowered))) < 1e-13 * scale
+    cyclic = lowered + np.einsum("rsmn->rmns", lowered) + np.einsum("rsmn->rnsm", lowered)
+    assert np.max(np.abs(cyclic)) < 1e-13 * scale
+
+
+def test_exact_derivatives_in_an_expanding_universe_and_with_a_cosmological_constant():
+    dust = partial(flrw_metric, scale_factor=lambda t: t ** (2.0 / 3.0), spatial_curvature=0.0)
+    x = [1.3, 0.4, 1.1, 0.2]
+    # R = 8 pi rho = 3 H^2 with H = 2 / (3 t)
+    assert ricci_scalar(dust, x, method="taylor") == pytest.approx(4.0 / 3.0 / 1.3**2, rel=1e-13)
+    einstein = einstein_tensor(dust, x, method="taylor")
+    assert einstein[0, 0] == pytest.approx(4.0 / 3.0 / 1.3**2, rel=1e-13)
+    assert np.max(np.abs(einstein[1:, 1:])) < 1e-13
+    kottler = partial(kottler_metric, mass_geometric_m=1.0, cosmological_constant=0.01)
+    y = np.array([0.0, 5.0, 1.1, 0.0])
+    assert np.allclose(einstein_tensor(kottler, y, method="taylor"), -0.01 * kottler(y), atol=1e-13)
+
+
+def test_exact_derivatives_refuse_and_warn_like_finite_differences():
+    metric = partial(schwarzschild_metric, mass_geometric_m=1.0)
+    with pytest.raises(curvature.CurvaturePrecisionError):
+        riemann_tensor(metric, [0.0, 1e9, 1.1, 0.3], method="taylor")
+    flat = partial(schwarzschild_metric, mass_geometric_m=0.0)
+    with pytest.warns(curvature.CurvaturePrecisionWarning, match="vanishes within"):
+        assert not np.any(riemann_tensor(flat, [0.0, 3.0, 1.1, 0.3], method="taylor"))
+    with pytest.raises(ValueError, match="method"):
+        riemann_tensor(metric, [0.0, 5.0, 1.1, 0.3], method="complex")  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize("method", ["finite", "taylor"])
+def test_spheres_and_a_black_hole_in_other_dimensions(method):
+    """Constant curvature 1/a^2: R_ab = (n - 1) g_ab / a^2, R = n (n - 1) / a^2, K = 2 n (n - 1) / a^4."""
+    radius = 1.5
+    for n in (2, 3, 5):
+
+        def sphere(x):
+            scale = 1.0 + 0.0 * x[0]
+            rows = [[0.0 * x[0]] * x.size for _ in range(x.size)]
+            for i in range(x.size):
+                rows[i][i] = radius**2 * scale
+                scale = scale * np.sin(x[i]) ** 2
+            return np.array(rows)
+
+        x = np.linspace(0.9, 1.4, n)
+        g = np.asarray(sphere(x), dtype=float)
+        assert np.allclose(ricci_tensor(sphere, x, method=method), (n - 1) / radius**2 * g, atol=1e-8)
+        assert ricci_scalar(sphere, x, method=method) == pytest.approx(n * (n - 1) / radius**2, rel=1e-8)
+        assert kretschmann_scalar(sphere, x, method=method) == pytest.approx(2 * n * (n - 1) / radius**4, rel=1e-8)
+        # in two dimensions the Einstein tensor vanishes for every metric
+        expected = (n - 1) * (1.0 - n / 2.0) / radius**2 * g
+        assert np.allclose(einstein_tensor(sphere, x, method=method), expected, atol=1e-8)
+    with pytest.raises(ValueError, match="shape"):
+        ricci_scalar(sphere, [1.0], method=method)

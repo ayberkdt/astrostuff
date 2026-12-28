@@ -572,7 +572,7 @@ def test_four_momentum_and_boost_matrix_accept_a_speed_just_below_c():
 
 
 # --------------------------------------------------------------------------------------
-# accuracy near the speed of light (plan/AUDIT_2026-11-26.md, twelfth round)
+# accuracy near the speed of light (plan/archive/2026-11-26_library-audit/AUDIT_2026-11-26.md, twelfth round)
 # --------------------------------------------------------------------------------------
 
 

@@ -27,7 +27,7 @@ _C = SPEED_OF_LIGHT.value
 def _beta(velocity_m_s: ArrayLike) -> Array:
     """Return v / c as an array and check |v| < c (signed velocities are allowed)."""
     beta = np.asarray(velocity_m_s, dtype=float) / _C
-    if np.any(~(np.abs(beta) < 1.0)):
+    if not np.all(np.abs(beta) < 1.0):
         raise ValueError("speed must be smaller than the speed of light")
     return beta
 
@@ -740,7 +740,7 @@ def four_momentum(mass_kg: ArrayLike, velocity_m_s: ArrayLike) -> Array:
     v = _vector3(velocity_m_s, "velocity_m_s")
     beta = v / _C
     b2 = np.sum(beta * beta, axis=-1)
-    if np.any(~(b2 < 1.0)):
+    if not np.all(b2 < 1.0):
         raise ValueError("speed must be smaller than the speed of light")
     gamma = 1.0 / np.sqrt(1.0 - b2)
     m = np.asarray(mass_kg, dtype=float)

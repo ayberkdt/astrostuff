@@ -174,6 +174,13 @@ QUANTITY_WORDS = {
 }  # fmt: skip
 
 NO_UNIT_SUFFIX: dict[str, str] = {
+    **_group("a number of particles", "corrected_halo_size"),
+    **_group(
+        "geometric units, G = c = hbar = k = 1, as the module docstring says",
+        "inverse_temperature",
+        "kerr_newman_ads_mass",
+        "kerr_newman_ads_temperature",
+    ),
     **_group(
         "dimensionless by definition: a ratio, fraction, redshift or coefficient (the quantity word names the "
         "numerator, not the unit)",
@@ -191,6 +198,28 @@ NO_UNIT_SUFFIX: dict[str, str] = {
         "equivalent_width_sigma_vollmann_eversberg",
         "resolving_power_from_velocity",
         "half_amplitude_wavenumber",
+        "neutrino_density_h2",
+        "neutrino_mass_factor",
+        "photon_density_h2",
+        "disc_mass_fraction",
+        "nfw_energy_factor",
+        "nfw_mass_fraction",
+        "radius_ratio",
+        "zeldovich_density",
+    ),
+    **_group(
+        "in units of a scale of the same object, named in the docstring (R / R_d, V / sqrt(G M_d / R_d))",
+        "exponential_disc_velocity",
+        "radius_over_scale_length",
+    ),
+    **_group(
+        "energy per unit mass [km^2/s^2], documented in the docstring; the suffixes have no such unit",
+        "specific_energy",
+    ),
+    **_group(
+        "distance in units of the Hubble distance c / H0 (the name says so)",
+        "bao_distance_hubble_units",
+        "comoving_distance_hubble_units",
     ),
     **_group(
         "solar masses, documented [M_sun] in the docstring (mass_msun is the only suffixed spelling)",
@@ -231,6 +260,7 @@ NO_UNIT_SUFFIX: dict[str, str] = {
         "catalog_magnitude",
         "distance_modulus",
         "distance_modulus_from_pc",
+        "distance_modulus_shape",
         "magnitude",
         "vega_magnitude_from_flux",
     ),
@@ -247,11 +277,36 @@ NO_UNIT_SUFFIX: dict[str, str] = {
     ),
     **_group(
         "unit chosen by the caller: any consistent unit of the sampled quantity (frequency 1 / time unit of times)",
+        "acoustic_buoyant_frequency",
+        "bottleneck_distance",
+        "wasserstein_distance",
         "frequency",
         "frequency_grid",
+        "waves_at_frequency",
         "max_frequency",
         "times",
         "autocorrelation_time",
+        "gaussian_wavenumber",
+        "wavenumber",
+        "box_size",
+        "lagrangian_radius",
+        "linking_length",
+        "softening_length",
+        "rate",
+    ),
+    **_group("G m / H0^2 of one particle: the cube of the caller's unit of length", "mass_strength"),
+    **_group(
+        "geometric units: the metric given by the caller fixes the one unit of length for mass, charge and time",
+        "killing_flux_form",
+        "komar_mass",
+        "time_vector",
+    ),
+    **_group(
+        "unit chosen by the caller: one unit of length for all arguments; a potential follows from it and from gm",
+        "half_width",
+        "focal_radius",
+        "half_distance",
+        "reference_radius",
     ),
     **_group(
         "image / detector quantity in counts or pixels, not a physical unit of the SI",

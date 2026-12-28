@@ -22,7 +22,9 @@ def test_xi1_and_central_density_ratio_increase_with_n(n, dn):
     # A larger n gives a more centrally condensed, wider sphere.
     assert structure.lane_emden_first_zero(n + dn) > structure.lane_emden_first_zero(n)
     assert structure.lane_emden_central_to_mean_density(n + dn) > structure.lane_emden_central_to_mean_density(n)
-    assert structure.lane_emden_central_to_mean_density(n) >= 1.0 - 1e-12
+    assert (
+        structure.lane_emden_central_to_mean_density(n) >= 1.0 - 1e-11
+    )  # the integration has a tolerance of 1e-12 per step
 
 
 @given(st.floats(0.0, 4.9))

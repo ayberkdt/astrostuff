@@ -1,0 +1,40 @@
+schema = "ykn-theory/1"
+title = "Why two fixed centres have a third integral of motion"
+about = "A star between two masses that stand still. Neither the angular momentum about the one nor that about the other is conserved, but their product, corrected by the two potentials, is. Discs and planets whose orbits do not wander behave as if there were such a pair. In kozmos: mechanics.axisymmetric.two_centre_potential, found there by a search; source: [Markakis2014]."
+
+[quantities]
+r = { means = "position from the first mass", unit = "m", vector = 3, varies = true }
+s = { means = "position from the second mass", unit = "m", vector = 3, varies = true }
+n = { means = "direction from the second mass to the first", unit = "1", vector = 3 }
+a = { means = "half the distance of the masses", unit = "m", sign = "positive" }
+p = { means = "distance from the first mass", unit = "m", sign = "positive", varies = true }
+q = { means = "distance from the second mass", unit = "m", sign = "positive", varies = true }
+G1 = { means = "G times the first mass", unit = "m^3/s^2" }
+G2 = { means = "G times the second mass", unit = "m^3/s^2" }
+I = { means = "the third integral", unit = "m^4/s^2", varies = true }
+
+[assumptions.axis]
+says = "s = r + 2*a*n"
+basis = "condition"
+means = "the masses stand still"
+
+[assumptions.first_distance]
+says = "p^2 = dot(r, r)"
+basis = "mathematics"
+
+[assumptions.second_distance]
+says = "q^2 = dot(s, s)"
+basis = "mathematics"
+
+[assumptions.gravity]
+says = "r'' = -G1*r/p^3 - G2*s/q^3"
+basis = "law"
+means = "both masses attract as 1 / distance^2"
+
+[assumptions.integral]
+says = "I = dot(cross(r, r'), cross(s, s')) - 2*a*(G1*dot(r, n)/p - G2*dot(s, n)/q)"
+basis = "definition"
+
+[results.conserved]
+says = "I' = 0"
+means = "the third integral, quadratic in the velocity"

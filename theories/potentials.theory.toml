@@ -1,0 +1,53 @@
+schema = "ykn-theory/1"
+title = "Potentials of galaxies and planets"
+about = "Closed potentials, the force on the axis or in the plane, and the functions of kozmos.galaxies.potentials and kozmos.mechanics.axisymmetric. Sources: [VieiraRamosCaro2014], [Markakis2014]."
+
+[quantities]
+x = { means = "distance from the axis", unit = "m", sign = "positive" }
+z = { means = "height above the plane", unit = "m" }
+GM = { means = "G times the mass", unit = "m^3/s^2", sign = "positive" }
+GN = { means = "G times the other mass", unit = "m^3/s^2", sign = "positive" }
+a = { means = "a length", unit = "m", sign = "positive" }
+b = { means = "another length", unit = "m", sign = "positive" }
+r = { means = "distance from the centre", unit = "m", sign = "positive" }
+w = { means = "sqrt(z^2 + b^2)", unit = "m", sign = "positive" }
+d1 = { means = "distance from the first mass", unit = "m", sign = "positive" }
+d2 = { means = "distance from the second mass", unit = "m", sign = "positive" }
+v0 = { means = "speed of circular orbits far out", unit = "m/s", sign = "positive" }
+q = { means = "flattening", unit = "1", sign = "positive" }
+
+[assumptions.distance]
+says = "r = sqrt(x^2 + z^2)"
+basis = "definition"
+
+[assumptions.smooth_height]
+says = "w = sqrt(z^2 + b^2)"
+basis = "definition"
+
+[assumptions.first]
+says = "d1 = sqrt(x^2 + (z - a)^2)"
+basis = "definition"
+
+[assumptions.second]
+says = "d2 = sqrt(x^2 + (z + a)^2)"
+basis = "definition"
+
+[code.hernquist]
+function = "kozmos.galaxies.potentials.hernquist_potential"
+gives = "-GM/(r + b)"
+takes = { radius = "x", height = "z", gm = "GM", c = "b" }
+
+[code.miyamoto_nagai]
+function = "kozmos.galaxies.potentials.miyamoto_nagai_potential"
+gives = "-GM/sqrt(x^2 + (a + w)^2)"
+takes = { radius = "x", height = "z", gm = "GM" }
+
+[code.logarithmic]
+function = "kozmos.galaxies.potentials.logarithmic_potential"
+gives = "v0^2*log(x^2 + (z/q)^2 + b^2)"
+takes = { radius = "x", height = "z", v = "v0", d = "b" }
+
+[code.two_centres]
+function = "kozmos.mechanics.axisymmetric.two_centre_potential"
+gives = "-GM/d1 - GN/d2"
+takes = { radius = "x", height = "z", gm_1 = "GM", gm_2 = "GN", half_distance = "a" }

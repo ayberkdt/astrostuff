@@ -1,0 +1,77 @@
+schema = "ykn-theory/1"
+title = "A satellite, a comet, a planet: motion around one mass"
+about = "Kepler's problem and the functions of kozmos.ephemeris.kepler, kozmos.mechanics.energy and kozmos.relativity.weak_field that belong to it."
+
+[quantities]
+mu = { means = "G times the mass", unit = "m^3/s^2", sign = "positive" }
+a = { means = "semi-major axis", unit = "m", sign = "positive" }
+r = { means = "distance", unit = "m", sign = "positive" }
+v = { means = "speed", unit = "m/s", sign = "nonnegative" }
+T = { means = "period", unit = "s", sign = "positive" }
+n = { means = "mean motion", unit = "1/s", sign = "positive" }
+h = { means = "energy per unit mass", unit = "m^2/s^2" }
+ve = { means = "speed of escape", unit = "m/s", sign = "positive" }
+l = { means = "angular momentum per unit mass", unit = "m^2/s", sign = "positive" }
+e = { means = "eccentricity", unit = "1", sign = "nonnegative" }
+rp = { means = "smallest distance", unit = "m", sign = "positive" }
+vp = { means = "speed there", unit = "m/s", sign = "positive" }
+
+[assumptions.third_law]
+says = "n^2*a^3 = mu"
+basis = "law"
+
+[assumptions.period]
+says = "T = 2*pi/n"
+basis = "definition"
+
+[assumptions.energy]
+says = "h = v^2/2 - mu/r"
+basis = "law"
+
+[assumptions.size]
+says = "h = -mu/(2*a)"
+basis = "law"
+means = "the energy depends on the size of the orbit alone"
+
+[assumptions.escape]
+says = "ve^2/2 - mu/r = 0"
+basis = "condition"
+means = "just enough to come to rest far away"
+
+[assumptions.nearest]
+says = "rp = a*(1 - e)"
+basis = "law"
+
+[assumptions.bound]
+says = "e < 1"
+basis = "condition"
+
+[assumptions.at_the_nearest_point]
+says = "vp^2/2 - mu/rp = -mu/(2*a)"
+basis = "law"
+
+[assumptions.momentum]
+says = "l = rp*vp"
+basis = "definition"
+
+[results.vis_viva]
+says = "v^2 = mu*(2/r - 1/a)"
+
+[results.eccentricity]
+says = "e^2 = 1 - l^2/(mu*a)"
+means = "energy and angular momentum give the shape"
+
+[code.period]
+function = "kozmos.ephemeris.kepler.orbital_period_s"
+gives = "T"
+takes = { semi_major_axis_m = "a", gm_m3_s2 = "mu" }
+
+[code.speed]
+function = "kozmos.ephemeris.kepler.orbital_speed_m_s"
+gives = "v"
+takes = { distance_m = "r", semi_major_axis_m = "a", gm_m3_s2 = "mu" }
+
+[code.escape]
+function = "kozmos.mechanics.energy.escape_speed_m_s"
+gives = "ve"
+takes = { gm_m3_s2 = "mu", distance_m = "r" }

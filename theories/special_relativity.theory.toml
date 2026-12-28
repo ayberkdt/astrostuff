@@ -1,0 +1,91 @@
+schema = "ykn-theory/1"
+title = "Clocks, lengths and velocities in special relativity"
+about = "What two postulates give, and the functions of kozmos.relativity.special that use it."
+
+[quantities]
+v = { means = "speed", unit = "m/s" }
+u = { means = "speed of the frame", unit = "m/s" }
+c = { means = "speed of light", unit = "m/s", sign = "positive" }
+g = { means = "Lorentz factor", unit = "1", sign = "positive" }
+y = { means = "rapidity", unit = "1" }
+t = { means = "time between two ticks for the observer", unit = "s", sign = "positive" }
+tau = { means = "the same for the clock", unit = "s", sign = "positive" }
+m = { means = "mass", unit = "kg", sign = "positive" }
+E = { means = "energy", unit = "J", sign = "positive" }
+p = { means = "momentum", unit = "kg*m/s" }
+L0 = { means = "length at rest", unit = "m", sign = "positive" }
+
+[assumptions.slower_than_light]
+says = "v^2 < c^2"
+basis = "condition"
+
+[assumptions.frame_slower]
+says = "u^2 < c^2"
+basis = "condition"
+
+[assumptions.interval]
+says = "c^2*tau^2 = c^2*t^2 - v^2*t^2"
+basis = "law"
+means = "the interval between two ticks is the same for both"
+
+[assumptions.gamma]
+says = "g = t/tau"
+basis = "definition"
+
+[assumptions.shell]
+says = "E^2 = p^2*c^2 + m^2*c^4"
+basis = "law"
+
+[assumptions.motion]
+says = "p = E*v/c^2"
+basis = "law"
+
+[assumptions.angle]
+says = "v = c*tanh(y)"
+basis = "definition"
+
+[results.lorentz]
+says = "g = 1/sqrt(1 - v^2/c^2)"
+
+[results.energy]
+says = "E = m*c^2/sqrt(1 - v^2/c^2)"
+
+[code.lorentz]
+function = "kozmos.relativity.special.lorentz_factor"
+gives = "g"
+takes = { velocity_m_s = "v", _C = "c" }
+
+[code.dilation]
+function = "kozmos.relativity.special.dilated_time_s"
+gives = "t"
+takes = { proper_time_s = "tau", velocity_m_s = "v", _C = "c" }
+
+[code.proper_time]
+function = "kozmos.relativity.special.proper_time_s"
+gives = "tau"
+takes = { coordinate_time_s = "t", velocity_m_s = "v", _C = "c" }
+
+[code.contraction]
+function = "kozmos.relativity.special.contracted_length_m"
+gives = "L0/g"
+takes = { proper_length_m = "L0", velocity_m_s = "v", _C = "c" }
+
+[code.velocity]
+function = "kozmos.relativity.special.velocity_from_rapidity_m_s"
+gives = "v"
+takes = { rapidity = "y", _C = "c" }
+
+[code.addition]
+function = "kozmos.relativity.special.add_velocities_collinear_m_s"
+gives = "(v + u)/(1 + v*u/c^2)"
+takes = { velocity_m_s = "v", frame_velocity_m_s = "u", _C = "c" }
+
+[code.energy]
+function = "kozmos.relativity.special.total_energy_j"
+gives = "E"
+takes = { mass_kg = "m", velocity_m_s = "v", _C = "c" }
+
+[code.energy_of_momentum]
+function = "kozmos.relativity.special.energy_from_momentum_j"
+gives = "E"
+takes = { mass_kg = "m", momentum = "p", _C = "c" }

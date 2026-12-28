@@ -90,8 +90,9 @@ def test_metric_inverse_is_the_inverse():
     for metric, x in [(sch(), [0, 6.0, 1.0, 0.2]), (kerr(), [0, 6.0, 1.0, 0.2])]:
         g = metric(np.array(x))
         assert metric_inverse(g) @ g == pytest.approx(np.eye(4), abs=1e-14)
-    with pytest.raises(ValueError):
-        metric_inverse(np.eye(3))
+    assert np.array_equal(metric_inverse(np.diag([2.0, 4.0, 5.0])), np.diag([0.5, 0.25, 0.2]))
+    with pytest.raises(ValueError, match="shape"):
+        metric_inverse(np.ones((3, 4)))
 
 
 def test_metrics_are_complex_safe_and_reject_wrong_shape():
@@ -947,3 +948,45 @@ def test_integrate_geodesic_default_atol_keeps_the_small_components_accurate():
     xl, ul = integrate_geodesic(_y_dependent_metric, x0, u0, lam, atol=1e-11)
     loose = max(abs(tangent_norm_squared(_y_dependent_metric, x, u) + 1.0) for x, u in zip(xl, ul, strict=True))
     assert loose > 1e-13
+
+
+def test_other_dimensions_a_great_circle_and_a_circular_orbit_in_five_dimensions():
+    """The functions hold for any number of coordinates."""
+
+    def sphere(x):
+        return np.array([[4.0, 0.0 * x[0]], [0.0 * x[0], 4.0 * np.sin(x[0]) ** 2]])  # radius 2
+
+    # Gamma^theta_phi_phi = -sin cos, Gamma^phi_theta_phi = cot
+    gamma = christoffel_symbols(sphere, [0.8, 0.3])
+    assert gamma[0, 1, 1] == pytest.approx(-np.sin(0.8) * np.cos(0.8), rel=1e-13)
+    assert gamma[1, 0, 1] == gamma[1, 1, 0] == pytest.approx(1.0 / np.tan(0.8), rel=1e-13)
+    # a great circle from the equator at 40 degrees: sin(latitude) = sin(40 deg) sin(arc), closed after 2 pi
+    tilt, arc = np.radians(40.0), np.linspace(0.0, 2.0 * np.pi, 33)
+    x, u = integrate_geodesic(sphere, [np.pi / 2.0, 0.0], [-np.sin(tilt), np.cos(tilt)], arc)
+    assert np.allclose(np.cos(x[:, 0]), np.sin(tilt) * np.sin(arc), atol=1e-9)
+    assert np.allclose(x[-1], [np.pi / 2.0, 2.0 * np.pi], atol=1e-9) and x.shape == u.shape == (33, 2)
+
+    def black_hole(x):  # five dimensions, f = 1 - (r_s / r)^2, angles (theta, phi, psi) of the Hopf type
+        _, r, theta, _, _ = x
+        f, zero = 1.0 - 1.0 / r**2, 0.0 * r
+        s, c = np.sin(theta) ** 2, np.cos(theta) ** 2
+        return np.array(
+            [
+                [-f, zero, zero, zero, zero], [zero, 1.0 / f, zero, zero, zero], [zero, zero, r**2, zero, zero],
+                [zero, zero, zero, r**2 * s, zero], [zero, zero, zero, zero, r**2 * c],
+            ]
+        )  # fmt: skip
+
+    # circular orbit in the plane theta = pi/2: (dphi/dt)^2 = f'(r) / (2 r) = 1 / r^4
+    r = 3.0
+    u0 = normalize_tangent(black_hole, [0.0, r, np.pi / 2.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0])
+    ut = 1.0 / np.sqrt(1.0 - 1.0 / r**2 - r**2 / r**4)
+    assert u0[0] == pytest.approx(1.0 / np.sqrt(1.0 - 1.0 / r**2), rel=1e-14)
+    x, _ = integrate_geodesic(
+        black_hole, [0.0, r, np.pi / 2.0, 0.0, 0.0], [ut, 0.0, 0.0, ut / r**2, 0.0], np.linspace(0.0, 2.0, 5)
+    )
+    assert np.allclose(x[:, 1], r, atol=1e-9)
+    with pytest.raises(ValueError, match="same length"):
+        integrate_geodesic(sphere, [1.0, 0.0], [0.0, 1.0, 0.0], [0.0, 1.0])
+    with pytest.raises(ValueError, match="shape"):
+        christoffel_symbols(sphere, [1.0])

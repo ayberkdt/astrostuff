@@ -13,7 +13,8 @@ complex-step derivative of ``kozmos.core._differentiation`` needs (see ``kozmos.
 
 Sources: Carroll [Carroll1997] for Minkowski, Schwarzschild, Eddington-Finkelstein, Reissner-Nordstrom, Kerr and
 Robertson-Walker; Visser [Visser2007] for Kerr in Boyer-Lindquist and in Kerr's original (advanced
-Eddington-Finkelstein) coordinates; Abramowicz and Fragile [Abramowicz2013] for the Kerr components.
+Eddington-Finkelstein) coordinates; Abramowicz and Fragile [Abramowicz2013] for the Kerr components; Perlick, Tsupko
+and Bisnovatyi-Kogan [Perlick2018] for Kottler (Schwarzschild-de Sitter).
 """
 
 from __future__ import annotations
@@ -347,6 +348,58 @@ def kerr_eddington_finkelstein_metric(x: ArrayLike, mass_geometric_m: float, spi
 
 
 @source(
+    "Perlick2018",
+    where="Eq. (1), Eq. (2): f(r) = 1 - 2m/r - Lambda r^2 / 3; Eq. (4): two horizons for 0 < Lambda < 1/(9 m^2)",
+    status="read",
+    note="c = 1; arXiv:1804.04898 page 2",
+)
+def kottler_metric(x: ArrayLike, mass_geometric_m: float, cosmological_constant: float) -> NDArray:
+    """Return the Kottler (Schwarzschild-de Sitter) metric in static coordinates (t, r, theta, phi).
+
+    The vacuum solution around a spherical mass with a cosmological constant: a black hole in a universe whose
+    only other content is dark energy with w = -1.
+
+    Parameters
+    ----------
+    x : ndarray, shape (4,)
+        Coordinates (t, r, theta, phi).
+    mass_geometric_m : float
+        Geometric mass m = G M / c^2 [m].
+    cosmological_constant : float
+        Lambda, in the inverse square of the unit of length (see ``cosmological_constant_lambda`` for its value in
+        a cosmology). Negative values (anti-de Sitter) are accepted.
+
+    Returns
+    -------
+    ndarray, shape (4, 4)
+        g_{mu nu}: diag(-f, 1/f, r^2, r^2 sin^2 theta) with f = 1 - 2m/r - Lambda r^2 / 3.
+
+    References
+    ----------
+    [Perlick2018] Eq. (1), Eq. (2).
+
+    Validity
+    --------
+    For 0 < Lambda < 1/(9 m^2) the static region lies between the black-hole horizon and the cosmological horizon,
+    2m < r_H1 < 3m < r_H2 (Eq. (4)); outside it t is not a time coordinate. The horizons are not guarded.
+
+    Verification
+    ------------
+    tests/unit/test_curvature.py: R_mu_nu = Lambda g_mu_nu; tests/unit/test_light_rings.py: the light ring at
+    r = 3m for every Lambda, with E^2 / L^2 = 1/(27 m^2) - Lambda / 3.
+    """
+    arr = _coordinates(x)
+    r, theta = arr[1], arr[2]
+    f = 1.0 - 2.0 * mass_geometric_m / r - cosmological_constant * r**2 / 3.0
+    g = _zeros(arr)
+    g[0, 0] = -f
+    g[1, 1] = 1.0 / f
+    g[2, 2] = r**2
+    g[3, 3] = r**2 * np.sin(theta) ** 2
+    return g
+
+
+@source(
     "Carroll1997",
     where="Section 8, Eq. 8.7 (TeX line 11409)",
     status="read",
@@ -409,12 +462,12 @@ def metric_inverse(metric_matrix: ArrayLike) -> NDArray:
 
     Parameters
     ----------
-    metric_matrix : ndarray, shape (4, 4)
+    metric_matrix : ndarray, shape (n, n)
         Covariant components g_{mu nu}, real or complex.
 
     Returns
     -------
-    ndarray, shape (4, 4)
+    ndarray, shape (n, n)
         g^{mu nu} with g^{mu nu} g_{nu sigma} = delta^mu_sigma.
 
     References
@@ -433,8 +486,8 @@ def metric_inverse(metric_matrix: ArrayLike) -> NDArray:
     tests/unit/test_geodesics.py: g^{mu nu} g_{nu sigma} = delta for Schwarzschild and Kerr to rounding.
     """
     g = np.asarray(metric_matrix)
-    if g.shape != (4, 4):
-        raise ValueError("the metric must have shape (4, 4)")
+    if g.ndim != 2 or g.shape[0] != g.shape[1]:
+        raise ValueError("the metric must have shape (n, n)")
     # The components can differ by forty orders of magnitude (g_tt of order one next to g_phiphi = r^2 with r in
     # metres), which a plain inversion does not survive. The matrix is scaled to unit diagonal with real
     # constants first; the result is the same function of the entries, so it stays analytic.

@@ -39,7 +39,7 @@ _KAPPA_ES = _SIGMA_T / _M_P  # pure hydrogen, fully ionized [m² kg⁻¹]
 def _positive(value: ArrayLike, name: str) -> Array:
     """Convert the value to an array and check that it is positive."""
     x = np.asarray(value, dtype=float)
-    if np.any(~(x > 0.0)):
+    if not np.all(x > 0.0):
         raise ValueError(f"{name} must be positive")
     return x
 
@@ -47,7 +47,7 @@ def _positive(value: ArrayLike, name: str) -> Array:
 def _efficiency(efficiency: ArrayLike) -> Array:
     """Convert the radiative efficiency to an array and check that 0 < η < 1."""
     e = np.asarray(efficiency, dtype=float)
-    if np.any(~((e > 0.0) & (e < 1.0))):
+    if not (np.all(e > 0.0) and np.all(e < 1.0)):
         raise ValueError("radiative efficiency must be between 0 and 1")
     return e
 

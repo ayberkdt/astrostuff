@@ -1,0 +1,30 @@
+schema = "ykn-theory/1"
+title = "Why galaxies spin"
+about = "One particle of a cloud of matter, seen from the centre of the cloud. A force that is the same in all directions keeps the angular momentum; the tide of the surroundings does not. In kozmos: galaxies.angular_momentum; source: [Schaefer2009]."
+
+[quantities]
+r  = { means = "position from the centre of the cloud", unit = "m", vector = 3, varies = true }
+l  = { means = "angular momentum per unit mass", unit = "m^2/s", vector = 3, varies = true }
+g  = { means = "how strongly the cloud holds the particle", unit = "1/s^2", varies = true }
+T1 = { means = "tide along the first axis", unit = "1/s^2", varies = true }
+T2 = { means = "tide along the second axis", unit = "1/s^2", varies = true }
+T3 = { means = "tide along the third axis", unit = "1/s^2", varies = true }
+
+[assumptions.momentum]
+says = "l = cross(r, r')"
+basis = "definition"
+
+[assumptions.isotropic]
+says = "r'' = -g*r"
+basis = "idealization"
+means = "the force points to the centre and is the same in all directions: rotations are a symmetry"
+
+[assumptions.tide]
+says = "r'' = -g*r - vec(T1*r.x, T2*r.y, T3*r.z)"
+basis = "condition"
+instead_of = "isotropic"
+means = "matter around the cloud pulls it with the tidal field diag(T1, T2, T3)"
+
+[results.conserved]
+says = "l' = 0"
+means = "the angular momentum stays the same"

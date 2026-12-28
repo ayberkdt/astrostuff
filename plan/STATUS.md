@@ -2,11 +2,11 @@
 
 This file is generated from the source registry by `python bibliography/registry_report.py`; do not edit it by hand.
 
-- Public functions tied to a source: 414
-- Functions whose records were all read from the source text: 414
-- Source records: 476 (read: 476, pending: 0)
+- Public functions tied to a source: 597
+- Functions whose records were all read from the source text: 597
+- Source records: 670 (read: 670, pending: 0)
 - Constants with a source: 35 (awaiting verification: 0)
-- Test functions: 1004 (parametrized and property tests count as one)
+- Test functions: 1431 (parametrized and property tests count as one)
 - Infrastructure functions exempt from the source rule: 4
 
 `read`: the equation was read from the text of the source while the code was written. `pending`: the equation
@@ -14,11 +14,25 @@ was written as remembered and tested, but the text of the source has not been op
 
 ## Functions
 
+### `kozmos.archives.distance_data`
+
+- `load_desi_bao`: [DESI2025DR2] Table IV (arXiv:2503.14738 page 14) and the machine-readable file desi_gaussian_bao_ALL_GCcomb (read)
+- `load_supernovae`: [DESI2025DR2] Section IV.C: the samples Pantheon+, Union3 and DESY5 (arXiv:2503.14738 page 18) (read)
+- `read_bao_table`: [DESI2025DR2] file format of desi_gaussian_bao_ALL_GCcomb_mean.txt (read)
+- `read_des_dovekie`: [Popovic2025] files DES-Dovekie_HD.csv and covtot_inv_000.npz of the sample (read)
+- `read_des_y5`: [DES2024SN5YR] files DESY5/DES-SN5YR_HD.csv and covsys_000.txt of the sample (read)
+- `read_union3`: [Rubin2023] files Union3/lcparam_full.txt and mag_covmat.txt of the sample (read)
+
 ### `kozmos.archives.gaia`
 
 - `absolute_magnitude`: [Babusiaux2018] Section 2: M_G = G + 5 + 5 log10(ϖ/1000), ϖ in milliarcseconds (read)
 - `cone_search`: [ADQL2023] Section 4.2.11 (CIRCLE), 4.2.12 (CONTAINS), 4.2.18 (POINT) (read); [IRSA2026] TAP_SCHEMA.columns, table_name = 'gaia_dr3_source' (read)
 - `nearby_stars`: [IRSA2026] TAP_SCHEMA.columns, table_name = 'gaia_dr3_source' (read); [Babusiaux2018] Appendix B: archive query and filters; Section 2 (read)
+
+### `kozmos.archives.growth_data`
+
+- `load_sdss_growth`: [Alam2021] Table III, BAO+RSD measurements (arXiv:2007.08991 page 13) (read)
+- `read_growth_table`: [Alam2021] files sdss_DR16_BAOplus_*_FSBAO_DMDHfs8 of the release: redshift, value, name of the quantity (read)
 
 ### `kozmos.archives.heasarc`
 
@@ -31,6 +45,11 @@ was written as remembered and tested, but the text of the source has not been op
 - `load`: [Brout2022] data repository README (read)
 - `read_covariance`: [Brout2022] data repository README: .cov format (read)
 - `read_table`: [Brout2022] data repository README: column definitions (read)
+
+### `kozmos.archives.planck_lite`
+
+- `load_planck_lite`: [PrinceDunkley2019] text after Eq. (1): the plik-lite spectra are estimates of the CMB bandpowers with the foregrounds already marginalized (arXiv:1909.05869 page 2), and the data directory of the authors' repository (read)
+- `read_planck_lite`: [PrinceDunkley2019] Section II.A: two low-l temperature bins, 2 <= l <= 15 and 16 <= l <= 29 (arXiv:1909.05869 page 2); file layout from planck_lite_py.py of the same authors (read)
 
 ### `kozmos.archives.skyview`
 
@@ -132,6 +151,13 @@ was written as remembered and tested, but the text of the source has not been op
 - `kerr_vertical_epicyclic_frequency_hz`: [Abramowicz2013] 'Summary: characteristic radii and frequencies', (omega_theta*)^2 (TeX label epicyclic-vertical) (read)
 - `merger_radiated_fraction_bound`: [Carroll1997] Section 7, Eq. 7.149 (M_irr) and Eq. 7.152 (M >= M_irr) (read); [Sathyaprakash2009] Section 'Tests of general relativity' (no TeX label, article.tex line 5867): the area theorem for a merger (read)
 
+### `kozmos.black_holes.thermodynamic_topology`
+
+- `kerr_newman_ads_mass`: [Caldarelli1999] Eq. (43): generalized Smarr formula (arXiv:hep-th/9908022 page 11) (read)
+- `kerr_newman_ads_temperature`: [Caldarelli1999] Eq. (44) (arXiv:hep-th/9908022 page 11) (read)
+- `thermodynamic_number`: [WeiLiuMann2022] Eq. (6), (10): total winding number of the whole plane (arXiv:2208.01932 pages 2-3) (read)
+- `thermodynamic_states`: [WeiLiuMann2022] Eq. (4)-(6), (10), (14)-(17), table I (arXiv:2208.01932 pages 2-4) (read)
+
 ### `kozmos.coordinates.precession`
 
 - `bias_precession_matrix`: [ERFA2023] pmat06.c, fw2m.c (read)
@@ -157,10 +183,31 @@ was written as remembered and tested, but the text of the source has not been op
 - `wrap_0_2pi`: [ERFA2023] anp.c (read)
 - `wrap_pm_pi`: [ERFA2023] anpm.c (read)
 
+### `kozmos.core.finite_field`
+
+- `modular_echelon`: [Dumas2009] Section 5.1: triangular form of a singular matrix on top of the matrix product (arXiv:cs/0601133 page 24) (read)
+- `modular_null_space`: [Dumas2009] Section 5: rank and null space from a triangular form (arXiv:cs/0601133 page 24) (read)
+- `modular_product`: [Dumas2009] Eq. (1) and section 2.1: products in double precision with delayed reduction (arXiv:cs/0601133 page 7) (read)
+- `modular_variables`: [Izzo2016] Section 3 (truncated power series as an algebra), here with coefficients in a finite field (read)
+- `rational_from_residue`: [Peraro2016] Eq. (A.5)-(A.8): rational reconstruction by the extended Euclidean algorithm (arXiv:1608.01902 page 36) (read)
+- `residue`: [Peraro2016] Eq. (2.2), (2.3): the image of a rational number in a prime field (arXiv:1608.01902 page 6) (read)
+
+### `kozmos.core.taylor`
+
+- `partial_derivatives`: [Izzo2016] Eq. (2): the coefficient of (x - a)^alpha is (partial^alpha f)(a) / alpha! (arXiv:1611.04766 page 4) (read)
+- `taylor_coefficients`: [Izzo2016] Section 3: the algebra of truncated polynomials, Eq. (1) for the inverse and Eq. (2) for the link to derivatives; section 3.2 for functions that are not rational (arXiv:1611.04766 pages 3-5) (read)
+- `taylor_variables`: [Izzo2016] Section 3.1, Eq. (2) and the example after it: the variables are x_i = a_i + dx_i (arXiv:1611.04766 page 4) (read)
+
 ### `kozmos.core.units`
 
 - `unit_from_suffix`: [SIBrochure9] Table 7 (SI prefixes, p. 138), Table 8 (non-SI units, pp. 140-141), Section 5.2 (unit symbols, p. 142) (read)
 - `with_units`: [SIBrochure9] Section 2.3.3 and Table 3 (dimensions of quantities, p. 132), Section 5.2 (p. 142) (read)
+
+### `kozmos.cosmology.cmb_likelihood`
+
+- `bandpower_residuals`: [PrinceDunkley2019] Eq. (1) (arXiv:1909.05869 page 2); the code of the paper (planck_lite_py.py, commit 2c0d0f6) divides the theory by the square of the calibration (read)
+- `bandpowers`: [PrinceDunkley2019] Eq. (1): -2 ln L = (C_th - C_data)^T Q^-1 (C_th - C_data) for the binned spectra (arXiv:1909.05869 page 2) (read)
+- `bin_spectrum`: [PrinceDunkley2019] Eq. (4), Eq. (5): C_b = sum_l w_l C_l with w_l = l (l + 1) / sum_l l (l + 1) (arXiv:1909.05869 page 3) (read)
 
 ### `kozmos.cosmology.dark_energy`
 
@@ -182,6 +229,14 @@ was written as remembered and tested, but the text of the source has not been op
 - `omega_radiation`: [Frieman2008] Eq. q (sec2.tex line 140); rho_R ∝ (1+z)^4 (sec2.tex lines 87-88) (read)
 - `total_eos`: [Frieman2008] Eq. q (sec2.tex line 136-137) and w_i = p_i/rho_i (sec2.tex line 68) (read)
 
+### `kozmos.cosmology.distance_likelihood`
+
+- `acoustic_scale_h_mpc`: [DESI2025DR2] Eq. (17): h r_d in Mpc, with h = H0 / (100 km/s/Mpc) (arXiv:2503.14738 page 19) (read)
+- `bao_distance_hubble_units`: [DESI2025DR2] Eq. (3)-(5) for D_M and D_H; text after Eq. (12): D_V = (z D_M^2 D_H)^(1/3) (arXiv:2503.14738 pages 4, 11) (read)
+- `bao_fit`: [DESI2025DR2] Section II.A and Eq. (17): BAO alone constrain Omega_m and h r_d (arXiv:2503.14738 pages 4, 19) (read)
+- `supernova_data`: [DESI2025DR2] Section IV.C: supernova magnitudes with their full covariance matrix (arXiv:2503.14738 page 18) (read)
+- `supernova_fit`: [DESI2025DR2] Section IV.C: the absolute magnitude is marginalized over (arXiv:2503.14738 page 18) (read)
+
 ### `kozmos.cosmology.distances`
 
 - `angular_diameter_distance_mpc`: [Hogg1999] Eq. 18 (read)
@@ -200,6 +255,17 @@ was written as remembered and tested, but the text of the source has not been op
 - `peculiar_velocity_km_s`: [Hogg1999] Eq. 10 (read)
 - `transverse_comoving_distance_mpc`: [Hogg1999] Eq. 16 (read)
 
+### `kozmos.cosmology.early_universe`
+
+- `cmb_prior_chi2`: [DESI2025DR2] Appendix A, Eq. (A1), (A2) (arXiv:2503.14738 page 40) (read)
+- `decoupling_redshift`: [Aizpuru2021] Eq. (A4): fit to CLASS with HyRec-2, accurate to 0.0005 % (arXiv:2106.00428 page 7) (read)
+- `drag_redshift`: [Aizpuru2021] Eq. (A2): fit to CLASS with HyRec-2, accurate to 0.001 % (arXiv:2106.00428 page 6) (read)
+- `neutrino_density_h2`: [Komatsu2011] Eq. (23)-(25) (arXiv:1001.4538 page 15) (read)
+- `neutrino_mass_factor`: [Komatsu2011] Eq. (25): f(y) = 120 / (7 pi^4) integral_0^inf dx x^2 sqrt(x^2 + y^2) / (e^x + 1) (arXiv:1001.4538 page 15) (read)
+- `photon_density_h2`: [Komatsu2011] text after Eq. (27): Omega_gamma = 2.469e-5 h^-2 for T = 2.725 K (arXiv:1001.4538 page 16) (read)
+- `sound_horizon_mpc`: [Komatsu2011] Eq. (15) with H(a) of Eq. (27) (arXiv:1001.4538 pages 13, 16) (read)
+- `with_radiation`: [Komatsu2011] Eq. (27) (arXiv:1001.4538 page 16) (read)
+
 ### `kozmos.cosmology.growth`
 
 - `fsigma8`: [Linder2005] Eq. grot (groexpprdv2.tex line 192): the growth equation is linear and scale independent (read)
@@ -210,12 +276,58 @@ was written as remembered and tested, but the text of the source has not been op
 - `growth_suppression`: [Frieman2008] Eq. growth (sec2.tex lines 300-303), solution in matter domination delta ∝ a (read); [Linder2005] Eq. groq (groexpprdv2.tex lines 215-216) with g = delta/a (line 204), primes = d/dln a (line 210) (read)
 - `growth_suppression_from_index`: [Linder2005] Eq. gapx (groexpprdv2.tex line 341): g(a) = exp ∫_0^a dln a [Omega_m(a)^gamma - 1] (read)
 
+### `kozmos.cosmology.growth_likelihood`
+
+- `growth_fit`: [Alam2021] Section V.B.1: sigma_8 from the growth measurements alone in a flat LCDM model (arXiv:2007.08991 page 24) (read)
+- `growth_residuals`: [Alam2021] Table III, rows f sigma_8 (arXiv:2007.08991 page 13) (read)
+
+### `kozmos.cosmology.history`
+
+- `comoving_distance_hubble_units`: [DESI2025DR2] Eq. (4): D_M(z) = (c / H0) integral_0^z dz' / (H(z') / H0) in a flat universe (arXiv:2503.14738 page 4) (read)
+- `distance_modulus_shape`: [DESI2025DR2] text after Eq. (5) and Section I (arXiv:2503.14738 page 5): D_L(z) = (1 + z) D_M(z) (read)
+- `linear_growth`: [Demianski2004] Eq. (28): delta'' + 2 H delta' - 4 pi G rho_m delta = 0, and Eq. (33): f = d ln delta / d ln a (arXiv:astro-ph/0410445 pages 6-7) (read)
+
 ### `kozmos.cosmology.hubble_diagram`
 
 - `best_absolute_magnitude`: [Brout2022] eq:likelihood (read)
 - `log_likelihood`: [Brout2022] eq:likelihood, eq:sh0eslikelihood (read)
 - `prepare_data`: [Brout2022] Section 4: z < ~0.01 is not used in the Hubble diagram; eq:dmuprime (read)
 - `residual_vector`: [Brout2022] eq:dmu, eq:dmuprime, eq:dl (read)
+
+### `kozmos.cosmology.noether_dark_energy`
+
+- `flat_minisuperspace_lagrangian`: [TsamparlisPaliathanasis2018] Eq. (120), Eq. (121) with Eq. (117)-(119), epsilon = 1 (arXiv:1806.05888 pages 25-26) (read)
+- `minisuperspace_coordinates`: [TsamparlisPaliathanasis2018] Eq. (117), Eq. (118): r = sqrt(8/3) a^(3/2), theta = sqrt(3/8) phi, x = r cosh theta, y = r sinh theta (read)
+- `minisuperspace_lagrangian`: [TsamparlisPaliathanasis2018] Eq. (116) with epsilon = 1 (arXiv:1806.05888 page 25) (read)
+- `symmetric_growth`: [Demianski2004] Eq. (31): delta ~ t^(2/3) 2F1(1/3, 7/6; 11/6; (3 H0 - 2) / (3 H0 - 4) t^2), and Eq. (34) for the growth rate (arXiv:astro-ph/0410445 pages 6-7) (read)
+- `symmetric_potential`: [RubanoScudellaro2002] Eq. (8), Eq. (9): V = B^2 exp(-sigma phi), sigma^2 = 12 pi G / c^2 (arXiv:astro-ph/0103335 page 3) (read)
+- `thawing_age_gyr`: [RubanoScudellaro2002] Eq. (46) and the text after it (arXiv:astro-ph/0103335 page 8): t_s = 1.14 / H0 and t_0 = 13e9 years for Omega_m = 0.3, h = 0.7 (read)
+- `thawing_e_function`: [RubanoScudellaro2002] Eq. (32)-(35) (arXiv:astro-ph/0103335 page 6): a(tau), (1 + z)^3, H and Omega_m of the solution with u_2 = v_2 = 0 (read)
+- `thawing_eos`: [RubanoScudellaro2002] Eq. (22) (equation of state in the variables u, v) and Eq. (31): w = -(3 + 2 tau^2) / (3 + 4 tau^2) (arXiv:astro-ph/0103335 pages 5-6) (read)
+- `thawing_potential_amplitudes`: [RubanoScudellaro2002] Eq. (45): tau_0 as a function of Omega_m0 (arXiv:astro-ph/0103335 page 8) (read)
+
+### `kozmos.cosmology.particle_mesh`
+
+- `evolve`: [KlypinHoltzman1997] Eq. (8), (10), (14): leapfrog in the scale factor (arXiv:astro-ph/9712217 page 3) (read)
+- `lagrangian_growth`: [Crocce2006] Eq. (A3), (A5)-(A6): the equation for the displacement and its solution -3/7 a^2 for Omega_m = 1 (arXiv:astro-ph/0606505 page 13) (read)
+- `lagrangian_start`: [Crocce2006] Eq. (A5)-(A8): x = q - D_1 grad phi_1 + D_2 grad phi_2 and the velocities (arXiv:astro-ph/0606505 page 13) (read)
+- `mesh_force`: [KlypinHoltzman1997] Section 3: density with cloud-in-cell weights, Eq. (16) for the acceleration on the grid, the same weights for the interpolation (arXiv:astro-ph/9712217 pages 3-4) (read)
+- `mesh_potential`: [KlypinHoltzman1997] Eq. (9) and (15): the Laplacian as a sum over the six neighbours, solved exactly with a Fourier transform (arXiv:astro-ph/9712217 page 3) (read)
+
+### `kozmos.cosmology.power_spectrum`
+
+- `linear_power`: [Schaefer2009] Eq. (7) and the text before Eq. (9): P(k) ~ k^n T^2(k), normalized to sigma_8 (arXiv:0808.0203 page 2) (read)
+- `no_wiggle_transfer`: [EisensteinHu1998] Eq. (26), (28)-(31): transfer function without acoustic oscillations (arXiv:astro-ph/9709112 pages 12-15) (read)
+- `top_hat_sigma`: [Schaefer2009] Eq. (9): sigma_R^2 = (1 / 2 pi^2) integral dk k^2 P(k) W^2(k R) (arXiv:0808.0203 page 2) (read)
+- `top_hat_window`: [Schaefer2009] text after Eq. (9): W(x) = 3 j_1(x) / x (arXiv:0808.0203 page 2) (read)
+
+### `kozmos.cosmology.random_field`
+
+- `cloud_in_cell`: [Sefusatti2016] Eq. (7), (13), (16): cloud-in-cell weights 1 - |s| (arXiv:1512.07295 page 3) (read)
+- `displacement_field`: [Schaefer2009] Eq. (24) with Laplace Psi = delta (arXiv:0808.0203 page 4) (read)
+- `gaussian_random_field`: [Schaefer2009] Eq. (6): <delta(k) delta(k')> = (2 pi)^3 delta_D(k + k') P(k) (arXiv:0808.0203 page 2) (read)
+- `tidal_tensor`: [Schaefer2009] Eq. (27): Psi_ij = d_i d_j Psi (arXiv:0808.0203 page 4) (read)
+- `zeldovich_density`: [Schaefer2009] Eq. (17), (18), (24): x = q - D grad Psi (arXiv:0808.0203 pages 3-4) (read)
 
 ### `kozmos.cosmology.scalar_field`
 
@@ -229,6 +341,8 @@ was written as remembered and tested, but the text of the source has not been op
 - `scalar_rho`: [Copeland2006] text after Eq. (T_mu_nu): rho = phi_dot^2/2 + V (hepthv3.tex line 2614) (read)
 - `scalar_w_eff`: [Copeland2006] Eq. weffquin (hepthv3.tex line 3881): w_eff = w_m + (1-w_m) x^2 - (1+w_m) y^2 (read)
 - `scalar_w_phi`: [Copeland2006] Eq. wphiquin (hepthv3.tex line 3865): w_phi = (x^2 - y^2)/(x^2 + y^2) (read)
+- `slow_roll_eos`: [ScherrerSen2008] Eq. (23): 1 + w = (lambda_0^2 / 3) [1 / sqrt(O) - (1 / O - 1) artanh sqrt(O)]^2 with O = Omega_phi (arXiv:0712.3450 page 3) (read)
+- `thawing_history`: [Copeland2006] Eq. phieqF (hepthv3.tex line 2586) and Eq. H2 (line 2622), as in ``integrate_quintessence`` (read)
 
 ### `kozmos.ephemeris.kepler`
 
@@ -237,6 +351,65 @@ was written as remembered and tested, but the text of the source has not been op
 - `orbital_speed_m_s`: [MurrayCorreia2010] TeX label eq30 (read)
 - `true_anomaly`: [MurrayCorreia2010] TeX label eq17 and eq33 (read)
 
+### `kozmos.galaxies.angular_momentum`
+
+- `halo_spin_parameter`: [Bullock2001] Eq. (5): lambda' = J / (sqrt 2 M V R) (arXiv:astro-ph/0011001 page 3) (read)
+- `second_moments`: [Schaefer2009] Eq. (28): I_bs = rho_0 a^3 integral d^3q (q - q_mean)_b (q - q_mean)_s (arXiv:0808.0203 page 4) (read)
+- `spin_parameter`: [Schaefer2009] Eq. (62): lambda = L sqrt|E| / (G M^(5/2)) (arXiv:0808.0203 page 8) (read)
+- `tidal_angular_momentum`: [Schaefer2009] Eq. (23)-(29) (arXiv:0808.0203 page 4) (read)
+- `turnaround_spin_parameter`: [Schaefer2009] Eq. (29), (62), and the text after Eq. (29): the torque works until turnaround (arXiv:0808.0203 pages 4, 8) (read)
+
+### `kozmos.galaxies.halo`
+
+- `disc_in_nfw_halo`: [MoMaoWhite1998] Eq. (24)-(31) and the iteration described after Eq. (31) (arXiv:astro-ph/9707093 pages 10-12) (read)
+- `exponential_disc_velocity`: [MoMaoWhite1998] Eq. (30) and the text after Eq. (31): rotation curve of the disc alone (arXiv:astro-ph/9707093 page 11-12) (read)
+- `isothermal_disc_scale_length_kpc`: [MoMaoWhite1998] Eq. (12): R_d = (1 / sqrt 2) (j_d / m_d) lambda r_200 (arXiv:astro-ph/9707093 page 6) (read)
+- `nfw_energy_factor`: [MoMaoWhite1998] Eq. (22), (23): E = -(G M^2 / 2 r_200) f_c (arXiv:astro-ph/9707093 page 10) (read)
+- `nfw_mass_fraction`: [MoMaoWhite1998] Eq. (18)-(21), the profile of [NFW1997] (arXiv:astro-ph/9707093 pages 9-10) (read)
+- `virial_mass_msun`: [MoMaoWhite1998] Eq. (2): M = V_c^3 / (10 G H) (arXiv:astro-ph/9707093 page 5) (read)
+- `virial_radius_kpc`: [MoMaoWhite1998] Eq. (2): r_200 = V_c / (10 H) (arXiv:astro-ph/9707093 page 5) (read)
+
+### `kozmos.galaxies.halo_finder`
+
+- `bound_members`: [Porciani2002] Section 3: iterative removal of the most unbound particle (arXiv:astro-ph/0105123 page 4) (read)
+- `corrected_halo_size`: [Warren2006] Eq. (3) (arXiv:astro-ph/0506395 page 2) (read)
+- `friends_of_friends`: [Porciani2002] Section 3: groups with a linking length of 0.2 mean particle separations (arXiv:astro-ph/0105123 page 4) (read)
+- `halo_angular_momentum`: [Porciani2002] Eq. (1) and (3): angular momentum about the centre of mass (arXiv:astro-ph/0105123 pages 2-3) (read)
+- `halo_multiplicity`: [Warren2006] Eq. (5), (8): f = A (sigma^-a + b) exp(-c / sigma^2) (arXiv:astro-ph/0506395 pages 2-3) (read); [Jenkins2001] Eq. (9): f = 0.315 exp(-|ln(1/sigma) + 0.61|^3.8) for friends-of-friends haloes with a linking length of 0.2 (arXiv:astro-ph/0005260 page 9) (read)
+
+### `kozmos.galaxies.potentials`
+
+- `hernquist_potential`: [Helmi2004] Eq. (3): spherical bulge of Hernquist (arXiv:astro-ph/0309579 page 2) (read)
+- `kuzmin_kutuzov_potential`: [VieiraRamosCaro2014] Eq. (5) (arXiv:1305.7078 page 4) (read)
+- `logarithmic_potential`: [Helmi2004] Eq. (1): Phi = v^2 ln(R^2 + z^2 / q^2 + d^2) (arXiv:astro-ph/0309579 page 2) (read)
+- `milky_way_potential_km2_s2`: [Helmi2004] Eq. (1)-(3) and the parameters below them (arXiv:astro-ph/0309579 page 2) (read)
+- `miyamoto_nagai_potential`: [Helmi2004] Eq. (2): disc of Miyamoto and Nagai (arXiv:astro-ph/0309579 page 2); also [VieiraRamosCaro2014] Eq. (4) (read)
+- `spheroidal_coordinates`: [VieiraRamosCaro2014] Eq. (6) and (7), without the factor 2 on their left sides: coordinate hyperbolae and ellipses (arXiv:1305.7078 page 4) (read)
+
+### `kozmos.galaxies.spherical_halo`
+
+- `halo_spin`: [Bullock2001] Eq. (4), (5): angular momentum about the centre of mass, lambda' = J / (sqrt 2 M V R) (arXiv:astro-ph/0011001 page 3) (read)
+- `spherical_haloes`: [Bullock2001] Section 2.1: distinct haloes, virial radius from the mean overdensity (arXiv:astro-ph/0011001 page 3) (read)
+
+### `kozmos.geometry.cartan`
+
+- `connection_forms`: [GibbonsKallosh1995] Eq. (8) and the spin connection 1-form (arXiv:hep-th/9407118 page 8) (read)
+- `curvature_forms`: [GibbonsKallosh1995] Eq. (8) (arXiv:hep-th/9407118 page 8) (read)
+- `euler_form`: [GibbonsKallosh1995] Eq. (7) for four dimensions (arXiv:hep-th/9407118 page 8) (read)
+- `pontryagin_form`: [GibbonsKallosh1995] Eq. (8) for the curvature; the invariant tr R ^ R beside Eq. (7) (arXiv:hep-th/9407118 page 8) (read)
+
+### `kozmos.geometry.forms`
+
+- `codifferential`: [Carroll1997] Eq. (1.82), (1.87), (1.88): the exterior derivative and the dual (arXiv:gr-qc/9712019 pages 22, 23) (read)
+- `coordinate_forms`: [Carroll1997] Eq. (1.79): the coordinate basis dx^mu (arXiv:gr-qc/9712019 page 21) (read)
+- `exterior_derivative`: [Carroll1997] Eq. (1.82)-(1.84) (arXiv:gr-qc/9712019 page 22) (read)
+- `hodge_star`: [Carroll1997] Eq. (1.87), (1.88) with the tensor of Eq. (2.42) (arXiv:gr-qc/9712019 pages 23, 52) (read)
+- `integrate_form`: [Carroll1997] Eq. (2.45)-(2.49): integration of forms, Stokes' theorem (arXiv:gr-qc/9712019 pages 53, 54) (read)
+- `interior_product`: [Carroll1997] Eq. (5.5): the value of a form on a vector (arXiv:gr-qc/9712019 page 130) (read)
+- `lie_derivative`: [Carroll1997] Eq. (5.19)-(5.24): Lie derivative of a tensor (arXiv:gr-qc/9712019 page 136) (read)
+- `pullback`: [Carroll1997] Eq. (5.5), (5.6): the pullback of 1-forms (arXiv:gr-qc/9712019 page 130) (read)
+- `wedge`: [Carroll1997] Eq. (1.79), (1.81) (arXiv:gr-qc/9712019 pages 21, 22) (read)
+
 ### `kozmos.io.fits`
 
 - `list_hdus`: [FITS2018] Eq. 1 and 2 (data size), Section 3.3-3.4 (HDU order), XTENSION keyword (read)
@@ -244,6 +417,13 @@ was written as remembered and tested, but the text of the source has not been op
 - `read_fits`: [FITS2018] Table 8 (BITPIX), Eq. 3 (BZERO, BSCALE), Section 5 (big-endian byte order), Fig. 1 (axis order) (read)
 - `read_table`: [FITS2018] Section 7.3.1 (mandatory keywords, Eq. 8), 7.3.2 (TTYPEn, TSCALn, TZEROn, TNULLn, TDIMn, Table 19; Eq. 7 is printed in Section 7.2.2), 7.3.3 (Table 18, data types, main table), 7.3.5 (variable-length arrays, THEAP) (read)
 - `write_fits`: [FITS2018] Section 3.3.1, 4.4.1 (mandatory keywords), Table 8, Section 5 (read)
+
+### `kozmos.mechanics.axisymmetric`
+
+- `axisymmetric_integrals`: [Markakis2014] Sections 2.1-2.5: H = p^2 / 2 + Phi, invariants K^{ij} p_i p_j + K that commute with L_z (arXiv:1202.5228 pages 3-5) (read)
+- `two_centre_potential`: [Markakis2014] Eq. (32): two masses at z = a and z = -a (arXiv:1202.5228 page 5), and [Cariglia2014] Eq. (77) for unequal ones (read)
+- `vinti_potential`: [Markakis2014] Eq. (33), (34): the oblate case, Vinti's potential of a planet (arXiv:1202.5228 page 5) (read)
+- `zonal_potential`: [Markakis2014] Eq. (29): Phi = -sum_L M_L P_L(z/r) / r^(L+1) (arXiv:1202.5228 page 5) (read)
 
 ### `kozmos.mechanics.energy`
 
@@ -272,6 +452,16 @@ was written as remembered and tested, but the text of the source has not been op
 - `integrate_hamiltonian`: [BanadosReyes2016] Hamilton's equations, lines 402-403 (after Eq. (Poissonpoint)) (read)
 - `observable_derivative`: [BanadosReyes2016] Eq. (GH) (line 409): dG/dt = [G, H] + dG/dt (explicit) (read)
 - `poisson_bracket`: [BanadosReyes2016] Eq. (Poissonpoint) (line 397): [F, G] = dF/dq dG/dp - dF/dp dG/dq (read)
+
+### `kozmos.mechanics.hidden_symmetry`
+
+- `lifted_metric`: [Cariglia2014] Section IV.B, Eq. (177): the metric with one more coordinate; Eq. (145), (147) for the momenta p_i - A_i (arXiv:1411.1262 pages 25 and 22) (read)
+- `polynomial_integrals`: [Cariglia2014] Section IV.B, Eq. (180)-(185): a polynomial integral of degree p and a Killing tensor of rank p are the same thing (arXiv:1411.1262 pages 25-26) (read)
+
+### `kozmos.mechanics.integrability`
+
+- `axisymmetric_integral_bound`: [Markakis2014] Sections 2.1-2.5: invariants polynomial in the momenta that commute with L_z (arXiv:1202.5228 pages 3-5) (read)
+- `polynomial_integral_bound`: [KruglikovMatveev2012] Section 2: an upper bound from the prolongation at one point (arXiv:1111.4690 pages 2-6) (read); [Cariglia2014] Section IV.B, Eq. (177), (180)-(185): integrals of degree d are Killing tensors of rank d of the lifted metric (arXiv:1411.1262 pages 25-26) (read)
 
 ### `kozmos.mechanics.integrators`
 
@@ -307,6 +497,21 @@ was written as remembered and tested, but the text of the source has not been op
 - `translation_generator`: [BanadosReyes2016] Eq. (sss) (line 127): translations of x and y are a symmetry; Eq. (Ip2) (line 374): joint translation of two particles (read)
 - `weyl_boundary_term`: [BanadosReyes2016] line 301: 'the boundary term is K = -tL' for the Weyl symmetry (read)
 - `weyl_generator`: [BanadosReyes2016] line 292: delta_s x = -eps t xdot + (eps/2) x, for the action of Eq. (Iconformal) (line 264) (read)
+
+### `kozmos.mechanics.symmetry`
+
+- `generalized_symmetries`: [Otto2023] Section 7.1, Proposition 11, Eq. (57) (a finite sample has the same null space almost surely) (read); [BanadosReyes2016] Eq. (sym) (line 139) and Eq. (sym3) (line 226): delta_s L = dK/dt for any q(t) (read)
+- `point_symmetries`: [Otto2023] Section 5, Theorem 4, Eq. (32) (symmetries are the null space of a linear operator); Section 7.1, Proposition 11, Eq. (57) (a finite sample has the same null space almost surely) (read); [TsamparlisPaliathanasis2018] Section 5.4-5.5, Eq. (48) (Noether condition), Eq. (49) (generalized Killing equations), Eq. (47) (first integral), arXiv:1806.05888 pages 10-11 (read)
+- `symmetry_algebra`: [BanadosReyes2016] Section 2.2, Eq. (2.47) (a charge generates its symmetry through the Poisson bracket) and Eq. (2.51) (read); [Govaerts2008] Section 5.5, Eq. (401) and Eq. (404): {gamma^a, gamma^b} = C^ab_c gamma^c + C^ab with constants C^ab, the central extension; Eq. (442)-(445): the free particle, C^ab = m; arXiv:0812.0721 pages 70, 76 (read)
+- `symmetry_boundary_term`: [TsamparlisPaliathanasis2018] Eq. (47): the terms f - L xi, arXiv:1806.05888 page 10 (read)
+- `symmetry_charge`: [TsamparlisPaliathanasis2018] Eq. (47): I = f - L xi - dL/dqdot^i (eta^i - xi qdot^i), arXiv:1806.05888 page 10 (read)
+- `symmetry_generator`: [TsamparlisPaliathanasis2018] Eq. (47): the combination eta^i - xi qdot^i, arXiv:1806.05888 page 10 (read)
+
+### `kozmos.mechanics.variational`
+
+- `discrete_noether_charge`: [LeokShingel2011] section 1.3, discrete Noether's theorem: J . xi = <-D_1 L_d, xi_Q(q_k)> (arXiv:1102.2685 page 4) (read)
+- `variational_path`: [LeokShingel2011] section 2 (Galerkin variational integrators) and section 1.3 (discrete Noether theorem, variational error analysis) (arXiv:1102.2685 pages 3-5) (read)
+- `variational_step_matrix`: [LeokShingel2011] section 1.2: the map is symplectic (arXiv:1102.2685 page 3) (read)
 
 ### `kozmos.observing.detector`
 
@@ -378,6 +583,13 @@ was written as remembered and tested, but the text of the source has not been op
 - `subtract_dynamic_sky`: [Schirmer2013] 'Static and dynamic background models' section: dynamic model (read)
 - `subtract_static_sky`: [Schirmer2013] 'Static and dynamic background models' section: static model (read)
 
+### `kozmos.relativity.charges`
+
+- `electric_charge`: [Carroll1997] Eq. (1.77): partial_m F^{n m} = 4 pi J^n (arXiv:gr-qc/9712019 page 21), integrated with Eq. (1.87), (2.49) (read)
+- `killing_flux_form`: [Gourgoulhon2007] Eq. (7.90), (7.100): the integrand nabla^m xi^n dS_mn (arXiv:gr-qc/0703035 pages 119, 121) (read)
+- `komar_angular_momentum`: [Gourgoulhon2007] Eq. (7.100): J_K = (1 / 16 pi) oint nabla^m phi^n dS_mn (arXiv:gr-qc/0703035 page 121) (read)
+- `komar_mass`: [Gourgoulhon2007] Eq. (7.71) as used in (7.86)-(7.91): M_K = -(1 / 8 pi) oint nabla^m k^n dS_mn (arXiv:gr-qc/0703035 page 119) (read)
+
 ### `kozmos.relativity.curvature`
 
 - `einstein_tensor`: [Carroll1997] Section 3, Eq. 3.95 (TeX line 4591) (read)
@@ -397,16 +609,52 @@ was written as remembered and tested, but the text of the source has not been op
 - `stationary_axisymmetric_constants`: [Carroll1997] Section 7, Eq. 7.43 and Eq. 7.44 (TeX lines 9418, 9422) (read)
 - `tangent_norm_squared`: [Carroll1997] Section 7, Eq. 7.39 (TeX line 9376) and Section 1, Eq. 1.99 (TeX line 1676) (read)
 
+### `kozmos.relativity.kerr_alternatives`
+
+- `johannsen_metric`: [Johannsen2013] Eq. (51)-(56) at the lowest order of each function (arXiv:1501.02809 page 7) (read)
+- `johannsen_psaltis_metric`: [JohannsenPsaltis2011] Eq. (44) (arXiv:1105.3191 page 4) with Eq. (55), h = epsilon_3 M^3 r / Sigma^2 (page 5) (read)
+- `kerr_sen_metric`: [Houri2010] Eq. (3.2), (3.3): the black hole of Sen in the string frame and in the Einstein frame (arXiv:1004.1032 page 12) (read)
+- `rotating_bounce_metric`: [Mazza2021] Eq. (2.16) (arXiv:2102.01105 page 5) (read)
+
+### `kozmos.relativity.killing`
+
+- `killing_tensors`: [Houri2017] Eq. (5): the largest possible number is C(n + d, d + 1) C(n + d - 1, d) / n, reached in spaces of constant curvature (arXiv:1704.02074 page 3) (read); [KruglikovSteneker2022] Algorithm 1 (prolongation of {I, H} = 0 at a regular point, stopped when two values of delta agree) and Algorithm 2 (products of Killing tensors) (arXiv:2207.03474 pages 4-5) (read)
+- `killing_vectors`: [Houri2017] Eq. (2)-(4): the Killing equation and its prolongation (arXiv:1704.02074 pages 2-3) (read)
+
+### `kozmos.relativity.killing_exact`
+
+- `conformal_killing_tensor_bound`: [KruglikovMatveev2012] Section 2: prolongation at one rational point (arXiv:1111.4690 pages 2-6) (read); [KubiznakKrtous2007] Eq. (6) and footnote 1: conformal Killing tensors, defined up to multiples of the metric, are the quantities that null geodesics conserve (arXiv:0707.0409 page 2) (read)
+- `independent_products`: [Vollmer2016] the number Lambda^0_d of trivial integrals in section 3.1.1 (arXiv:1602.08968 page 9), there for one tensor of degree 2 (read)
+- `killing_tensor_bound`: [Vollmer2016] Sections 2, 3 and theorems 1-3 (arXiv:1602.08968 pages 3-13) (read); [KruglikovMatveev2012] Section 2: prolongation at one rational point, rank of the exact linear system (arXiv:1111.4690 pages 2-6) (read)
+- `maximal_killing_tensors`: [Houri2017] Eq. (5): the number of Killing tensors of a space of constant curvature, the largest possible (read)
+
+### `kozmos.relativity.killing_yano`
+
+- `killing_yano_forms`: [HouriYasui2015] Eq. (25)-(32): the equations of a Killing-Yano form as a connection on forms of rank p and p + 1, the largest number of forms (arXiv:1410.1023v2 pages 6-7); Eq. (37), (40): conditions from its curvature (page 7) (read)
+
+### `kozmos.relativity.light_rings`
+
+- `find_light_rings`: [CunhaBertiHerdeiro2017] Eq. (8): the second derivatives of the effective potential V have the sign of pm d^2 H_pm; Eq. (9) (read); [CunhaHerdeiro2020] Eq. (1)-(3): light rings are the zeros of v; the total charge is the sum of the charges inside (read)
+- `light_ring_charge`: [CunhaHerdeiro2020] Eq. (3) and the contour of Eq. (4)-(6): r_0 <= r <= R, delta <= theta <= pi - delta (read)
+- `light_ring_field`: [CunhaHerdeiro2020] Eq. (2): v_r = d_r H / sqrt(g_rr), v_theta = d_theta H / sqrt(g_theta_theta) (read)
+- `light_ring_potential`: [CunhaHerdeiro2020] Eq. (1): H_pm = (-g_t_phi pm sqrt(D)) / g_phi_phi, D = g_t_phi^2 - g_tt g_phi_phi (read)
+
 ### `kozmos.relativity.metrics`
 
 - `flrw_metric`: [Carroll1997] Section 8, Eq. 8.7 (TeX line 11409) (read)
 - `kerr_eddington_finkelstein_metric`: [Visser2007] section 'Kerr's original coordinates', Eq. E:K1 (TeX lines 203-215) (read)
 - `kerr_metric`: [Abramowicz2013] Kerr metric in Boyer-Lindquist coordinates, Eq. kerr-metric (TeX lines 543-580) (read)
+- `kottler_metric`: [Perlick2018] Eq. (1), Eq. (2): f(r) = 1 - 2m/r - Lambda r^2 / 3; Eq. (4): two horizons for 0 < Lambda < 1/(9 m^2) (read)
 - `metric_inverse`: [Carroll1997] Section 2, Eq. 2.28 (TeX line 2640) (read)
 - `minkowski_metric`: [Carroll1997] Section 1, Eq. 1.8 (TeX line 447) (read)
 - `reissner_nordstrom_metric`: [Carroll1997] Section 7, Eq. 7.110 and Eq. 7.111 (TeX lines 10602, 10607) (read)
 - `schwarzschild_eddington_finkelstein_metric`: [Carroll1997] Section 7, Eq. 7.69 (TeX line 9861) (read)
 - `schwarzschild_metric`: [Carroll1997] Section 7, Eq. 7.29 (TeX line 9217) (read)
+
+### `kozmos.relativity.prolate_metrics`
+
+- `tomimatsu_sato_metric`: [Vollmer2016] Eq. (8), (9a)-(9g): the metric of Tomimatsu and Sato for delta = 2 (arXiv:1602.08968 pages 8, 9) (read)
+- `zipoy_voorhees_metric`: [KruglikovMatveev2012] the family of metrics in section 3 (arXiv:1111.4690 page 6); Eq. (1.1) is delta = 2 (read)
 
 ### `kozmos.relativity.special`
 
@@ -584,6 +832,10 @@ was written as remembered and tested, but the text of the source has not been op
 - `mad_scale`: [Astropy2022] stats/funcs.py, median_absolute_deviation and mad_std (read)
 - `sigma_clip`: [Astropy2022] stats/sigma_clipping.py, SigmaClip docstring (read)
 
+### `kozmos.statistics.scatter`
+
+- `intrinsic_scatter`: [Maccio2007] Eq. (6), (7): weights 1 / (sigma_int^2 + sigma_i^2), iterated together with the scatter (arXiv:astro-ph/0608157 page 5) (read)
+
 ### `kozmos.time.julian`
 
 - `calendar_to_jd`: [ERFA2023] cal2jd.c; erfam.h ERFA_DJM0 (read)
@@ -608,11 +860,68 @@ was written as remembered and tested, but the text of the source has not been op
 - `lomb_scargle`: [VanderPlas2018] eq:floating-mean-model, eq:chi2-with-errors, eq:lomb-scargle-normalized (read)
 - `lomb_scargle_classical`: [VanderPlas2018] eq:lomb-scargle-periodogram, eq:tau-def (read)
 
+### `kozmos.topology.berry`
+
+- `berry_curvature`: [Delplace2017] caption of figure 3: B_n = -i curl (Psi_n^dagger grad Psi_n) (arXiv:1702.07583 page 6) (read)
+- `berry_phase`: [Fukui2005] Eq. (7), (8), (16): product of the link variables along a closed path (read)
+- `chern_numbers`: [Fukui2005] Eq. (6)-(9), (13)-(16) (arXiv:cond-mat/0503172 pages 2, 3) (read)
+- `lattice_field_strength`: [Fukui2005] Eq. (7)-(9), (12), (16): lattice field strength and Chern number (arXiv:cond-mat/0503172 pages 2, 3) (read)
+- `monopole_charges`: [Fukui2005] Eq. (7)-(9), used here on a mesh of a sphere (read); [Delplace2017] figures 2, 3 and the text on Berry monopoles: flux through a closed surface around a band crossing (arXiv:1702.07583 pages 5, 6) (read)
+- `quantum_geometric_tensor`: [Cheng2010] Eq. (5), (6), (11): the tensor as a sum over the other states (arXiv:1012.1337 pages 4, 5) (read)
+- `spectral_flow`: [Faure2023] section 2.2 and theorem 2.7: the number of eigenvalues that move upwards through a gap equals the Chern index (arXiv:1901.10592 pages 7, 8) (read)
+
+### `kozmos.topology.cubical`
+
+- `betti_curves`: [Pranav2019] Section 3.3: Betti numbers of the superlevel sets as functions of the threshold (arXiv:1812.07310 page 9) (read)
+- `betti_numbers`: [Pranav2019] Section 3.3: beta_0 components, beta_1 tunnels, beta_2 cavities; Eq. (35) (arXiv:1812.07310 pages 8-9) (read)
+- `cell_counts`: [SchmalzingBuchert1997] Eq. (5)-(10): numbers of cubes, faces, edges and lattice points of the body (arXiv:astro-ph/9702130 page 4) (read)
+- `component_lengths`: [NewmanZiff2001] Section II.D, 'Cluster wrapping': displacement vectors to the root of the cluster (arXiv:cond-mat/0101295 pages 8-9) (read)
+- `component_persistence`: [NewmanZiff2001] Section II.B: weighted union-find, sites added in a given order (arXiv:cond-mat/0101295 pages 5-6) (read)
+- `euler_characteristic`: [Pranav2019] Eq. (35): chi = beta_0 - beta_1 + beta_2 (arXiv:1812.07310 page 9) (read)
+- `wrapping_rank`: [NewmanZiff2001] Section II.D, 'Cluster wrapping': displacement vectors to the root of the cluster (arXiv:cond-mat/0101295 pages 8-9) (read)
+
+### `kozmos.topology.degree`
+
+- `find_zeros`: [CunhaHerdeiro2020] text after Eq. (3): for any curve C the total w is the sum of the individual charges within C (read)
+- `jacobian_index`: [CunhaBertiHerdeiro2017] text before Eq. (9) and Eq. (9): deg(f) = sum over the zeros of sign(J_n), J_n = det(df/dx) at the zero (read)
+- `winding_number`: [CunhaHerdeiro2020] Eq. (3) and the paragraphs after it: the closed-loop integral of dOmega equals 2 pi w; deforming the curve without crossing a zero does not change w; the total w is the sum of the charges inside (read)
+- `zero_index`: [CunhaHerdeiro2020] text after Eq. (3): when the curve encloses a single zero, the integer w is its topological charge (read)
+
+### `kozmos.topology.minkowski`
+
+- `gaussian_minkowski_functionals`: [SchmalzingBuchert1997] Eq. (14) (arXiv:astro-ph/9702130 page 5) (read)
+- `gaussian_wavenumber`: [SchmalzingBuchert1997] Eq. (11): lambda = sqrt(|xi''(0)| / (2 pi xi(0))) (arXiv:astro-ph/9702130 page 5) (read)
+- `minkowski_functionals`: [SchmalzingBuchert1997] Eq. (10), Crofton's formula on a cubic lattice (arXiv:astro-ph/9702130 page 4) (read)
+
+### `kozmos.topology.persistence`
+
+- `bottleneck_distance`: [KerberMorozovNigmetov2016] Lemma 2 and Eq. (2): the bottleneck cost of a matching with the diagonal (arXiv:1606.03357 pages 4-5) (read)
+- `gaussian_critical_points`: [GayPichonPogosyan2012] Eq. (42)-(44) and (76), first terms; R* = sigma_1 / sigma_2 on page 3 (arXiv:1110.0261 pages 3, 10, 16) (read)
+- `persistence_diagram`: [Bleile2022] Theorem 6.1: [p, q) in dimension k becomes [-q, -p) in dimension d - k - 1 (arXiv:2102.11397 page 16) (read); [Reininghaus2012] Algorithm 1: the gradient, one lower star after the other (arXiv:1208.6523 page 5) (read)
+- `wasserstein_distance`: [KerberMorozovNigmetov2016] Lemma 2 and Eq. (2): the q-Wasserstein cost of a matching with the diagonal (arXiv:1606.03357 pages 4-5) (read)
+
 ### `kozmos.visualization.stretch`
 
 - `asinh_stretch`: [Lupton2004] Section 2, footnote: f(x) = asinh(α Q (x − m)) / Q (read)
 - `lupton_rgb`: [Lupton2004] Section 2, TeX label EqIntensityStretch (read)
 - `percentile_scale`: [Lupton2004] Section 2: linear mapping and the maximum value M (read)
+
+### `kozmos.waves.shallow_water`
+
+- `equatorial_wave_frequencies`: [Faure2023] Proposition 4.2, Eq. (4.6) and the Kelvin and Yanai modes (arXiv:1901.10592 page 27) (read)
+- `shallow_water_matrix`: [Faure2023] Eq. (4.4): the symbol of Matsuno's model on (eta, u, v) (arXiv:1901.10592 page 26) (read)
+- `waves_at_frequency`: [Faure2023] Eq. (4.3) and theorem 2.7: the net number of branches through a gap (arXiv:1901.10592 pages 8, 26) (read)
+- `zonal_waves`: [Faure2023] Eq. (4.3): the operator with x = f and xi = -i d/dy (arXiv:1901.10592 page 26) (read)
+
+### `kozmos.waves.stellar`
+
+- `acoustic_buoyant_frequency`: [Leclerc2022] Eq. (3), (A4) (arXiv:2210.02783 pages 2, 7) (read)
+- `oscillation_frequencies`: [Leclerc2022] section 3 and figure 3: spectrum against the angular degree (arXiv:2210.02783 pages 3, 4) (read)
+- `polytropic_wave_profile`: [Leclerc2022] appendix B, Eq. (B5)-(B10) (arXiv:2210.02783 pages 7, 8) (read)
+- `radial_operator`: [Leclerc2022] Eq. (1), (A2) after separation of the angles, (4)-(7) (arXiv:2210.02783 pages 2, 7) (read)
+- `stellar_wave_matrix`: [Leclerc2022] Eq. (12), (C26) (arXiv:2210.02783 pages 3, 9) (read)
+- `topological_mode`: [Leclerc2022] sections 3 and 4, Eq. (25), appendix D: Chern numbers +-1 and one mode through the gap (arXiv:2210.02783 pages 3, 5, 10) (read)
+- `wave_band_edges`: [Leclerc2022] Eq. (12) and figure 1: the two bands of the local dispersion relation (arXiv:2210.02783 page 3) (read)
 
 ## Constants
 
@@ -656,77 +965,139 @@ was written as remembered and tested, but the text of the source has not been op
 
 - [ADQL2023]: 2
 - [Abramowicz2013]: 22
+- [Aizpuru2021]: 2
+- [Alam2021]: 4
 - [Armitage2011]: 3
 - [Astropy2022]: 8
 - [Babusiaux2018]: 2
-- [BanadosReyes2016]: 27
+- [BanadosReyes2016]: 29
 - [Bardeen1972]: 1
+- [Bleile2022]: 1
 - [Bludman2010]: 13
 - [Brout2022]: 8
+- [Bullock2001]: 3
 - [CODATA2022]: 3
 - [CalabrettaGreisen2002]: 6
-- [Carroll1997]: 48
+- [Caldarelli1999]: 2
+- [Cariglia2014]: 3
+- [Carroll1997]: 58
 - [Chabrier2003]: 8
+- [Cheng2010]: 1
 - [ChevallierPolarski2001]: 1
 - [Chiang2020]: 1
 - [Chin2003]: 3
 - [Cohen2003]: 3
-- [Copeland2006]: 11
+- [Copeland2006]: 12
 - [CraigChambers2026]: 3
+- [Crocce2006]: 2
+- [CunhaBertiHerdeiro2017]: 2
+- [CunhaHerdeiro2020]: 7
+- [DES2024SN5YR]: 1
+- [DESI2025DR2]: 11
 - [DehnenRead2011]: 11
+- [Delplace2017]: 2
+- [Demianski2004]: 2
+- [Dumas2009]: 3
 - [EHT2019]: 4
 - [ERFA2023]: 33
+- [EisensteinHu1998]: 1
 - [FITS2018]: 5
+- [Faure2023]: 5
 - [ForemanMackey2013]: 3
 - [Frieman2008]: 17
+- [Fukui2005]: 4
+- [GayPichonPogosyan2012]: 1
+- [GibbonsKallosh1995]: 4
+- [Gourgoulhon2007]: 3
+- [Govaerts2008]: 1
 - [Groth1986]: 3
+- [Helmi2004]: 4
 - [Hierarch2009]: 1
 - [HoffleitWarren1991]: 1
 - [Hogg1999]: 21
 - [HoggBovyLang2010]: 3
 - [Horne1986]: 3
+- [Houri2010]: 1
+- [Houri2017]: 3
+- [HouriYasui2015]: 1
 - [Howell1989]: 1
 - [IRAF2026]: 1
 - [IRSA2026]: 3
 - [Inayoshi2020]: 5
+- [Izzo2016]: 4
+- [Jenkins2001]: 1
+- [Johannsen2013]: 1
+- [JohannsenPsaltis2011]: 1
 - [Kennicutt1998]: 2
 - [Kennicutt2012]: 2
+- [KerberMorozovNigmetov2016]: 2
+- [KlypinHoltzman1997]: 3
+- [Komatsu2011]: 5
 - [Komossa2015]: 2
 - [Kroupa2001]: 8
+- [KruglikovMatveev2012]: 4
+- [KruglikovSteneker2022]: 1
 - [Krumholz2015]: 17
+- [KubiznakKrtous2007]: 1
+- [Leclerc2022]: 7
+- [LeokShingel2011]: 3
 - [Linder2003]: 3
 - [Linder2005]: 7
 - [Liu1995]: 11
 - [Lupton2004]: 3
+- [Maccio2007]: 1
 - [Mamajek2015]: 2
+- [Markakis2014]: 5
+- [Mazza2021]: 1
 - [McKee2007]: 21
+- [MoMaoWhite1998]: 7
 - [Moffat1969]: 1
 - [Morton1991]: 3
 - [MurrayCorreia2010]: 12
+- [NewmanZiff2001]: 3
+- [Otto2023]: 2
 - [Page2005]: 13
 - [Paxton2013]: 2
+- [Peraro2016]: 2
+- [Perlick2018]: 1
 - [Photutils2026]: 3
 - [PhotutilsPSF2026]: 2
 - [Pols2011]: 1
+- [Popovic2025]: 1
+- [Porciani2002]: 3
+- [Pranav2019]: 3
+- [PrinceDunkley2019]: 5
 - [Prsa2016]: 4
 - [Pugliese2011]: 2
+- [Reininghaus2012]: 1
 - [Reynolds2021]: 4
+- [RubanoScudellaro2002]: 5
+- [Rubin2023]: 1
 - [SExtractorDocs2026]: 2
 - [SIBrochure9]: 2
 - [Salpeter1955]: 4
 - [Sathyaprakash2009]: 7
+- [Schaefer2009]: 11
+- [ScherrerSen2008]: 1
 - [Schirmer2013]: 2
+- [SchmalzingBuchert1997]: 4
 - [SciPyDocs2026]: 2
 - [Scolnic2022]: 1
+- [Sefusatti2016]: 1
 - [Shupe2005]: 4
 - [SkyView2026]: 1
 - [Stetson1987]: 1
 - [TAP2019]: 3
 - [TonryDavis1979]: 11
+- [TsamparlisPaliathanasis2018]: 7
 - [VanderPlas2018]: 4
 - [Vehtari2021]: 3
+- [VieiraRamosCaro2014]: 2
 - [Visser2007]: 2
 - [VollmannEversberg2006]: 2
+- [Vollmer2016]: 3
+- [Warren2006]: 2
+- [WeiLiuMann2022]: 2
 - [Will2014]: 6
 - [Wright2010]: 3
 - [Zaghloul2011]: 1

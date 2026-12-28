@@ -1,0 +1,152 @@
+{
+  "time": "2026-12-28T11:45:40+00:00",
+  "duration_s": 301.0,
+  "code": {
+    "kozmos": "0.2.0"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "cosmology": {
+    "omega_m": 0.31,
+    "h": 0.68,
+    "omega_b_h2": 0.0224,
+    "spectral_index": 0.966,
+    "sigma8": 0.81
+  },
+  "results": {
+    "percolation_of_gaussian_fields": {
+      "n = -2": {
+        "threshold": 1.404931640625,
+        "scatter_between_fields": 0.07449569808844655,
+        "published": 1.6,
+        "published_error": 0.1,
+        "euler_characteristic_over_components_at_threshold": 0.7288580092750403
+      },
+      "n = -1": {
+        "threshold": 1.2890625,
+        "scatter_between_fields": 0.025121334171089867,
+        "published": 1.4,
+        "published_error": 0.1,
+        "euler_characteristic_over_components_at_threshold": 0.7926880143947251
+      },
+      "n = 0": {
+        "threshold": 1.208203125,
+        "scatter_between_fields": 0.016071876003375788,
+        "published": 1.3,
+        "published_error": 0.1,
+        "euler_characteristic_over_components_at_threshold": 0.8107472218581817
+      }
+    },
+    "cosmic_web": {
+      "box_mpc": 256.0,
+      "cells": 128,
+      "smoothing_mpc": 4.0,
+      "fields": 8,
+      "initial": {
+        "standard_deviation": 1.001352343529795,
+        "filled_volume_when_dense_regions_percolate": [
+          0.0904841423034668,
+          0.009691172576053512
+        ],
+        "filled_volume_when_empty_regions_percolate": [
+          0.0960383415222168,
+          0.011450420264719345
+        ]
+      },
+      "evolved": {
+        "standard_deviation": 1.1978880764270108,
+        "filled_volume_when_dense_regions_percolate": [
+          0.020263195037841797,
+          0.00384915727157405
+        ],
+        "filled_volume_when_empty_regions_percolate": [
+          0.3300166130065918,
+          0.024283884945259085
+        ]
+      }
+    },
+    "proto_galaxies": {
+      "mass_msun": 1000000000000.0,
+      "box_mpc": 96.0,
+      "cells": 160,
+      "fields": 4,
+      "cells_per_object": 116,
+      "smoothing_mpc": 1.16868076703284,
+      "standard_deviation_in_spheres_of_this_mass": 2.21032130880317,
+      "objects": 1651,
+      "median_growth_factor_at_collapse": 0.444620399182816,
+      "spin_at_turnaround": {
+        "median": 0.06483391007381897,
+        "ln_scatter_half_width_of_68_percent": 0.9623248992271503,
+        "published_haloes": {
+          "median": [
+            0.035,
+            0.005
+          ],
+          "ln_scatter": [
+            0.5,
+            0.03
+          ]
+        },
+        "by_height_of_the_peak": {
+          "1.5 to 2 sigma": {
+            "objects": 517,
+            "median_spin": 0.09153150202270655
+          },
+          "2 to 2.5 sigma": {
+            "objects": 495,
+            "median_spin": 0.07074076716469038
+          },
+          "2.5 to 3 sigma": {
+            "objects": 373,
+            "median_spin": 0.04921272179370513
+          },
+          "3 to 3.5 sigma": {
+            "objects": 190,
+            "median_spin": 0.04060617210375911
+          },
+          "above 3.5 sigma": {
+            "objects": 76,
+            "median_spin": 0.03130984561454073
+          }
+        }
+      },
+      "tidal_formula_against_direct_sum": {
+        "median_cosine_of_the_angle": 0.9955495147536431,
+        "fraction_within_30_degrees": 0.9509388249545729,
+        "median_ratio_of_lengths": 0.9978436670844057
+      },
+      "mean_cos2_with_tidal_axes_from_smallest_to_largest_eigenvalue": {
+        "values": [
+          0.1773308683775644,
+          0.497369907105508,
+          0.3252992245169276
+        ],
+        "errors": [
+          0.006433021445705158,
+          0.008359844466525398,
+          0.007922438635426183
+        ],
+        "without_a_preference": 0.3333333333333333
+      },
+      "correlation_of_peak_height_and_ln_spin": -0.354162019004146,
+      "disc_example": {
+        "halo_velocity_km_s": 163.0,
+        "halo_mass_msun": 1480787745582.8328,
+        "concentration": 10.0,
+        "disc_mass_fraction": 0.05,
+        "spin 0.035": {
+          "scale_length_kpc": 3.3041957696379765,
+          "velocity_at_3_scale_lengths_km_s": 276.981305998096
+        },
+        "spin 0.065": {
+          "scale_length_kpc": 7.037517174363562,
+          "velocity_at_3_scale_lengths_km_s": 239.55148721972137
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+schema = "ykn-theory/1"
+title = "How fast a black hole can grow"
+about = "Eddington's limit, the time in which a black hole grows by a factor e, and the functions of kozmos.black_holes.accretion and kozmos.stars.scaling. Source of the laws: [Inayoshi2020]."
+
+[quantities]
+M = { means = "mass", unit = "kg", sign = "positive" }
+G = { means = "constant of gravitation", unit = "m^3/(kg*s^2)", sign = "positive" }
+c = { means = "speed of light", unit = "m/s", sign = "positive" }
+mp = { means = "mass of a proton", unit = "kg", sign = "positive" }
+sT = { means = "cross-section of an electron for light", unit = "m^2", sign = "positive" }
+kap = { means = "opacity, cross-section per unit mass", unit = "m^2/kg", sign = "positive" }
+r = { means = "distance", unit = "m", sign = "positive" }
+L = { means = "largest luminosity", unit = "W", sign = "positive" }
+eta = { means = "part of the rest energy that is radiated", unit = "1", sign = "positive" }
+A = { means = "mass that arrives per unit time at this luminosity", unit = "kg/s", sign = "positive" }
+B = { means = "mass by which the hole grows per unit time", unit = "kg/s", sign = "positive" }
+t = { means = "time in which the mass grows by a factor e", unit = "s", sign = "positive" }
+
+[assumptions.balance]
+says = "L*sT/(4*pi*r^2*c) = G*M*mp/r^2"
+basis = "law"
+means = "light pushes the electron as strongly as gravity pulls the proton that belongs to it"
+
+[assumptions.opacity]
+says = "kap = sT/mp"
+basis = "definition"
+means = "ionized hydrogen"
+
+[assumptions.radiated]
+says = "L = eta*A*c^2"
+basis = "law"
+
+[assumptions.kept]
+says = "B = (1 - eta)*A"
+basis = "law"
+means = "what is radiated does not add to the mass"
+
+[assumptions.efficiency]
+says = "eta < 1"
+basis = "condition"
+
+[assumptions.growth]
+says = "t = M/B"
+basis = "definition"
+
+[results.limit]
+says = "L = 4*pi*G*M*c/kap"
+
+[results.salpeter]
+says = "t = eta/(1 - eta)*sT*c/(4*pi*G*mp)"
+means = "the mass drops out: all black holes grow at the same rate"
+
+[code.luminosity]
+function = "kozmos.black_holes.accretion.eddington_luminosity_w"
+gives = "L"
+takes = { mass_kg = "M", _G = "G", _C = "c", _M_P = "mp", _SIGMA_T = "sT" }
+
+[code.rate]
+function = "kozmos.black_holes.accretion.eddington_accretion_rate_kg_s"
+gives = "A"
+takes = { mass_kg = "M", efficiency = "eta", _G = "G", _C = "c", _M_P = "mp", _SIGMA_T = "sT" }
+
+[code.radiation]
+function = "kozmos.black_holes.accretion.accretion_luminosity_w"
+gives = "L"
+takes = { accretion_rate_kg_s = "A", efficiency = "eta", _C = "c" }
+
+[code.time]
+function = "kozmos.black_holes.accretion.salpeter_time_s"
+gives = "t"
+takes = { efficiency = "eta", _G = "G", _C = "c", _M_P = "mp", _SIGMA_T = "sT" }

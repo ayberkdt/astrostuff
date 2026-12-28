@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.3",
+  "method_id": "geometry.cartan.euler_form",
+  "summary": "Euler number of a space from its curvature",
+  "implementations": [
+    {
+      "symbol": "kozmos.geometry.cartan.euler_form"
+    }
+  ],
+  "citations": [],
+  "required_claims": [
+    {
+      "claim_id": "geometry.cartan.euler_form#closed_spaces",
+      "proposition": "2 for spheres of two and four dimensions, 0 for a torus, 3 for the complex projective plane, 2 for a Euclidean black hole (Gibbons and Kallosh 1995), within 1e-6",
+      "scope": {
+        "space": {
+          "set": [
+            "sphere_2",
+            "torus",
+            "sphere_4",
+            "projective_plane",
+            "black_hole"
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    }
+  ]
+}

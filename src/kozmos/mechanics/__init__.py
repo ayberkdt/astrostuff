@@ -1,6 +1,21 @@
 """Analytical mechanics: Lagrangians, Hamiltonians, Noether charges, symplectic integrators and the energy of particle systems."""
 
-from kozmos.mechanics import energy, hamiltonian, integrators, lagrangian, noether
+from kozmos.mechanics import (
+    axisymmetric,
+    energy,
+    hamiltonian,
+    hidden_symmetry,
+    integrators,
+    lagrangian,
+    noether,
+    symmetry,
+)
+from kozmos.mechanics.axisymmetric import (
+    axisymmetric_integrals,
+    two_centre_potential,
+    vinti_potential,
+    zonal_potential,
+)
 from kozmos.mechanics.energy import (
     accelerations_m_s2,
     barycenter_m,
@@ -30,6 +45,16 @@ from kozmos.mechanics.hamiltonian import (
     integrate_hamiltonian,
     observable_derivative,
     poisson_bracket,
+)
+from kozmos.mechanics.hidden_symmetry import (
+    PolynomialIntegrals,
+    lifted_metric,
+    polynomial_integrals,
+)
+from kozmos.mechanics.integrability import (
+    IntegralBound,
+    axisymmetric_integral_bound,
+    polynomial_integral_bound,
 )
 from kozmos.mechanics.integrators import (
     SCHEMES,
@@ -70,11 +95,33 @@ from kozmos.mechanics.noether import (
     weyl_boundary_term,
     weyl_generator,
 )
+from kozmos.mechanics.symmetry import (
+    GeneralizedSymmetrySearch,
+    PointSymmetry,
+    SymmetryAlgebra,
+    SymmetryResolutionError,
+    SymmetrySearch,
+    generalized_symmetries,
+    point_symmetries,
+    symmetry_algebra,
+    symmetry_boundary_term,
+    symmetry_charge,
+    symmetry_generator,
+)
+from kozmos.mechanics.variational import (
+    DiscretePath,
+    discrete_noether_charge,
+    variational_path,
+    variational_step_matrix,
+)
 
 __all__ = [
     "Acceleration",
     "accelerations_m_s2",
     "action",
+    "axisymmetric",
+    "axisymmetric_integral_bound",
+    "axisymmetric_integrals",
     "barycenter_m",
     "barycenter_velocity_m_s",
     "boost_boundary_term",
@@ -83,6 +130,8 @@ __all__ = [
     "canonical_symmetry_variation",
     "conformal_particle_charges",
     "DerivativePrecisionError",
+    "discrete_noether_charge",
+    "DiscretePath",
     "eccentricity_from_vis_viva_constant",
     "energy",
     "escape_speed_m_s",
@@ -91,12 +140,17 @@ __all__ = [
     "forest_ruth_step",
     "generalized_forces",
     "generalized_momenta",
+    "generalized_symmetries",
+    "GeneralizedSymmetrySearch",
     "Generator",
     "hamilton_equations",
     "Hamiltonian",
     "hamiltonian",
     "hamiltonian_from_lagrangian",
+    "hidden_symmetry",
     "inertia_matrix",
+    "integrability",
+    "IntegralBound",
     "integrate",
     "integrate_hamiltonian",
     "integrate_lagrangian",
@@ -109,12 +163,18 @@ __all__ = [
     "leapfrog_kdk_step",
     "LegendreHamiltonian",
     "LegendreTransformError",
+    "lifted_metric",
     "noether",
     "noether_charge",
     "Observable",
     "observable_derivative",
     "planar_rotation_generator",
+    "point_symmetries",
+    "PointSymmetry",
     "poisson_bracket",
+    "polynomial_integral_bound",
+    "polynomial_integrals",
+    "PolynomialIntegrals",
     "potential_energy_j",
     "relative_drift",
     "rotation_generator",
@@ -122,8 +182,16 @@ __all__ = [
     "semi_major_axis_from_vis_viva_constant_m",
     "SingularInertiaError",
     "specific_angular_momentum_m2_s",
+    "symmetry",
+    "symmetry_algebra",
+    "symmetry_boundary_term",
+    "symmetry_charge",
     "symmetry_defect",
+    "symmetry_generator",
     "symmetry_variation",
+    "SymmetryAlgebra",
+    "SymmetryResolutionError",
+    "SymmetrySearch",
     "symplectic_step_separable",
     "t_translation_boundary_term",
     "t_translation_generator",
@@ -131,9 +199,15 @@ __all__ = [
     "total_energy_j",
     "total_momentum",
     "translation_generator",
+    "two_centre_potential",
     "uniform_sphere_binding_energy_j",
+    "variational",
+    "variational_path",
+    "variational_step_matrix",
+    "vinti_potential",
     "virial_ratio",
     "vis_viva_constant_m2_s2",
     "weyl_boundary_term",
     "weyl_generator",
+    "zonal_potential",
 ]

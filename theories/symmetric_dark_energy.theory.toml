@@ -1,0 +1,60 @@
+schema = "ykn-theory/1"
+title = "The conserved charge of a universe with an exponential potential"
+about = "A flat universe with matter and a scalar field, in units 8 pi G = 1. For one slope of the potential the variable w = a^(3/2) exp(-sqrt(3/8) phi) grows evenly in time, whatever the matter density is. In kozmos: cosmology.noether_dark_energy; source: [RubanoScudellaro2002]."
+
+[quantities]
+a   = { means = "scale factor", unit = "1", sign = "positive", varies = true }
+phi = { means = "scalar field", unit = "1", varies = true }
+H   = { means = "expansion rate", unit = "1/s", varies = true }
+rho = { means = "density of the matter", unit = "1/s^2", sign = "nonnegative", varies = true }
+V   = { means = "potential energy of the field", unit = "1/s^2", sign = "positive", varies = true }
+s   = { means = "slope of the potential, -dV/dphi over V", unit = "1", sign = "positive", varies = true }
+k   = { means = "the number sqrt(3/8)", unit = "1", sign = "positive" }
+w   = { means = "a variable in which the equations are linear", unit = "1", sign = "positive", varies = true }
+
+[assumptions.rate]
+says = "H = a'/a"
+basis = "definition"
+
+[assumptions.number]
+says = "k = sqrt(3/8)"
+basis = "definition"
+
+[assumptions.variable]
+says = "w = a*sqrt(a)*exp(-k*phi)"
+basis = "definition"
+
+[assumptions.friedmann]
+says = "3*H^2 = rho + phi'^2/2 + V"
+basis = "law"
+means = "Einstein's equation for a flat universe with matter and the field"
+
+[assumptions.dust]
+says = "2*H' = -rho - phi'^2"
+basis = "idealization"
+means = "the second of Einstein's equations for matter without pressure"
+
+[assumptions.radiation]
+says = "2*H' = -4/3*rho - phi'^2"
+basis = "condition"
+instead_of = "dust"
+means = "the same equation when the matter is radiation, as in the first 50 000 years"
+
+[assumptions.field]
+says = "phi'' = -3*H*phi' + s*V"
+basis = "law"
+means = "the equation of motion of the field"
+
+[assumptions.slope]
+says = "s = sqrt(3/2)"
+basis = "hypothesis"
+means = "the slope for which the Lagrangian has six symmetries instead of two"
+
+[results.even_growth]
+says = "w'' = 0"
+means = "w grows evenly: its rate of change is the conserved charge of a symmetry"
+
+[results.any_slope]
+says = "w'' = (3/4 - k*s)*V*w"
+means = "how the charge changes for any other potential"
+using = ["rate", "number", "variable", "friedmann", "dust", "field"]

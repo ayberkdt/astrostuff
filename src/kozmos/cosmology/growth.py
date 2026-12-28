@@ -53,7 +53,7 @@ def _solve(cosmology: Cosmology, z_start: float, rtol: float):  # type: ignore[n
     _require_positive_e_squared(np.expm1(np.linspace(0.0, np.log1p(z_start), _BOUNCE_SCAN_POINTS)), cosmology)
 
     def rhs(n: float, y: Array) -> list[float]:
-        z = np.expm1(-n)
+        z = np.expm1(-min(n, 0.0))  # SciPy 1.13 tries a first step that ends far beyond today, where E(z) overflows
         q = float(deceleration_parameter(z, cosmology))
         if not np.isfinite(q):  # NaN exactly where E^2 <= 0
             _require_positive_e_squared(z, cosmology)

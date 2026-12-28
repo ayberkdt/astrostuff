@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.3",
+  "method_id": "mechanics.integrability.polynomial_integral_bound",
+  "summary": "Upper bound for the number of integrals of motion that are polynomials in the momenta",
+  "implementations": [
+    {
+      "symbol": "kozmos.mechanics.integrability.polynomial_integral_bound"
+    }
+  ],
+  "citations": [],
+  "required_claims": [
+    {
+      "claim_id": "mechanics.integrability.polynomial_integral_bound#henon_heiles",
+      "proposition": "each of the seven integrable potentials of Conte et al. (2005) allows one further integral, of the degree they give",
+      "scope": {
+        "case": {
+          "set": [
+            "SK",
+            "KdV5",
+            "KK",
+            "1:2:1",
+            "1:6:1",
+            "1:6:8",
+            "1:12:16"
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    },
+    {
+      "claim_id": "mechanics.integrability.polynomial_integral_bound#nothing_else",
+      "proposition": "the original Henon-Heiles potential has no further integral that is a polynomial of this degree",
+      "scope": {
+        "degree": {
+          "points": [
+            2,
+            4,
+            6,
+            8,
+            10
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    }
+  ]
+}

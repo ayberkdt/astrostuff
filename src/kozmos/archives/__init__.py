@@ -1,15 +1,39 @@
-"""Access to archives and data releases: TAP queries, Gaia, 2MASS, the Bright Star Catalogue, SkyView cutouts, Pantheon+."""
+"""Access to archives and data releases: TAP queries, Gaia, 2MASS, the Bright Star Catalogue, SkyView cutouts, Pantheon+, DESI."""
 
-from kozmos.archives import cache, gaia, heasarc, pantheon, skyview, tap, twomass
+from kozmos.archives import (
+    cache,
+    distance_data,
+    gaia,
+    growth_data,
+    heasarc,
+    pantheon,
+    planck_lite,
+    skyview,
+    tap,
+    twomass,
+)
 from kozmos.archives.cache import (
     USER_AGENT,
     key,
+)
+from kozmos.archives.distance_data import (
+    SUPERNOVA_SAMPLES,
+    load_desi_bao,
+    load_supernovae,
+    read_bao_table,
+    read_des_dovekie,
+    read_des_y5,
+    read_union3,
 )
 from kozmos.archives.gaia import (
     IRSA_TAP,
     absolute_magnitude,
     cone_search,
     nearby_stars,
+)
+from kozmos.archives.growth_data import (
+    load_sdss_growth,
+    read_growth_table,
 )
 from kozmos.archives.heasarc import (
     TAP,
@@ -23,6 +47,11 @@ from kozmos.archives.pantheon import (
     load,
     read_covariance,
     read_table,
+)
+from kozmos.archives.planck_lite import (
+    PLANCK_LITE_FILES,
+    load_planck_lite,
+    read_planck_lite,
 )
 from kozmos.archives.skyview import (
     ATTEMPTS,
@@ -45,24 +74,39 @@ __all__ = [
     "bright_stars",
     "cache",
     "cone_search",
+    "distance_data",
     "download_cutout",
     "ENDPOINT",
     "FILES",
     "gaia",
+    "growth_data",
     "heasarc",
     "IRSA_TAP",
     "key",
     "load",
+    "load_desi_bao",
+    "load_planck_lite",
+    "load_sdss_growth",
+    "load_supernovae",
     "nearby_stars",
     "pantheon",
     "PantheonData",
+    "planck_lite",
+    "PLANCK_LITE_FILES",
     "point_sources",
     "query",
+    "read_bao_table",
     "read_covariance",
     "read_csv",
+    "read_des_dovekie",
+    "read_des_y5",
+    "read_growth_table",
     "read_pipe_text",
+    "read_planck_lite",
     "read_table",
+    "read_union3",
     "skyview",
+    "SUPERNOVA_SAMPLES",
     "SURVEYS",
     "TAP",
     "tap",

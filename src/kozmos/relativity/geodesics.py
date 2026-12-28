@@ -1,8 +1,9 @@
 """Christoffel symbols, geodesics and Killing vectors for a metric given as a function of the coordinates.
 
-A metric is a callable ``metric(x) -> g`` that takes a length-4 coordinate array and returns the covariant
-4 x 4 components (see ``kozmos.relativity.metrics``). Parameters are bound with ``functools.partial`` or a
-lambda, for example ``partial(schwarzschild_metric, mass_geometric_m=1.0)``. Units are geometric (G = c = 1).
+A metric is a callable ``metric(x) -> g`` that takes an array of n coordinates (four for a spacetime; spaces of any other
+dimension from two on work in the same way) and returns the covariant n x n components (see ``kozmos.relativity.metrics``).
+Parameters are bound with ``functools.partial`` or a lambda, for example
+``partial(schwarzschild_metric, mass_geometric_m=1.0)``. Units are geometric (G = c = 1).
 
 Derivatives of the metric are taken with the helper ``kozmos.core._differentiation``: by default the
 complex-step method, which is exact to rounding (the metric function must then be complex safe, as the
@@ -36,9 +37,17 @@ Metric = Callable[[NDArray], NDArray]
 
 def _point(x: ArrayLike, name: str = "x") -> Array:
     arr = np.asarray(x, dtype=float)
-    if arr.shape != (4,):
-        raise ValueError(f"{name} must have shape (4,)")
+    if arr.ndim != 1 or arr.size < 2:
+        raise ValueError(f"{name} must have shape (n,), n = 4 for a spacetime")
     return arr
+
+
+def _metric_at(metric: Metric, point: Array) -> Array:
+    """The covariant components at a point, checked to belong to a point with that many coordinates."""
+    g = np.asarray(metric(point), dtype=float)
+    if g.shape != (point.size, point.size):
+        raise ValueError(f"the metric has the shape {g.shape}, but the point has {point.size} coordinates")
+    return g
 
 
 def _christoffel_from(ginv: Array, dg: Array) -> Array:
@@ -64,7 +73,7 @@ def _christoffel(metric: Metric, point: Array, method: Method, check: bool, neig
     ``neighbours`` extends the check to one first step away along every coordinate (for the callers that
     difference the symbols: a metric written with np.abs(x)**2 has the right first derivatives at x = 0 only).
     """
-    g = np.asarray(metric(point), dtype=float)
+    g = _metric_at(metric, point)
     dg = jacobian(metric, point, method=method, check=check)
     if neighbours and check and method == "complex":
         _check_neighbours(metric, point)
@@ -84,8 +93,8 @@ def christoffel_symbols(metric: Metric, x: ArrayLike, method: Method = "complex"
     Parameters
     ----------
     metric : callable
-        metric(x) -> ndarray of shape (4, 4), covariant components; complex safe when method is "complex".
-    x : ndarray, shape (4,)
+        metric(x) -> ndarray of shape (n, n), covariant components; complex safe when method is "complex".
+    x : ndarray, shape (n,)
         Coordinates of the point.
     method : {"complex", "finite"}, optional
         Derivative method of kozmos.core._differentiation.jacobian. "complex" is exact to rounding and checks
@@ -99,7 +108,7 @@ def christoffel_symbols(metric: Metric, x: ArrayLike, method: Method = "complex"
 
     Returns
     -------
-    ndarray, shape (4, 4, 4)
+    ndarray, shape (n, n, n)
         Gamma[a, b, c] = Gamma^a_bc, symmetric in b and c.
 
     References
@@ -134,10 +143,10 @@ def geodesic_acceleration(metric: Metric, x: ArrayLike, u: ArrayLike, check: boo
     Parameters
     ----------
     metric : callable
-        metric(x) -> (4, 4) covariant components.
-    x : ndarray, shape (4,)
+        metric(x) -> (n, n) covariant components.
+    x : ndarray, shape (n,)
         Coordinates.
-    u : ndarray, shape (4,)
+    u : ndarray, shape (n,)
         Tangent vector dx^mu / d lambda.
     check : bool, optional
         Compare the complex-step derivative of the metric with finite differences and refuse a metric that is
@@ -146,7 +155,7 @@ def geodesic_acceleration(metric: Metric, x: ArrayLike, u: ArrayLike, check: boo
 
     Returns
     -------
-    ndarray, shape (4,)
+    ndarray, shape (n,)
         Second derivative of the coordinates with respect to the affine parameter.
 
     References
@@ -181,10 +190,10 @@ def tangent_norm_squared(metric: Metric, x: ArrayLike, u: ArrayLike) -> float:
     Parameters
     ----------
     metric : callable
-        metric(x) -> (4, 4) covariant components.
-    x : ndarray, shape (4,)
+        metric(x) -> (n, n) covariant components.
+    x : ndarray, shape (n,)
         Coordinates.
-    u : ndarray, shape (4,)
+    u : ndarray, shape (n,)
         Tangent vector (the four-velocity for a massive particle parametrised by proper time).
 
     Returns
@@ -205,7 +214,7 @@ def tangent_norm_squared(metric: Metric, x: ArrayLike, u: ArrayLike) -> float:
     tests/unit/test_geodesics.py: stays at -1 to the measured drift along integrated geodesics; a null vector
     from normalize_tangent has norm 0 to rounding; the photons of the deflection test keep norm 0 to 1e-11.
     """
-    g = np.asarray(metric(_point(x)), dtype=float)
+    g = _metric_at(metric, _point(x))
     uu = _point(u, "u")
     return float(uu @ g @ uu)
 
@@ -225,17 +234,17 @@ def normalize_tangent(
     Parameters
     ----------
     metric : callable
-        metric(x) -> (4, 4) covariant components.
-    x : ndarray, shape (4,)
+        metric(x) -> (n, n) covariant components.
+    x : ndarray, shape (n,)
         Coordinates; the time coordinate is the first.
-    spatial_u : ndarray, shape (3,)
-        The components u^1, u^2, u^3 of the tangent vector.
+    spatial_u : ndarray, shape (n - 1,)
+        The components u^1, u^2, u^3 (and so on) of the tangent vector.
     kind : {"timelike", "null"}, optional
         Normalisation.
 
     Returns
     -------
-    ndarray, shape (4,)
+    ndarray, shape (n,)
         (u^t, u^1, u^2, u^3) with u^t > 0.
 
     References
@@ -259,9 +268,9 @@ def normalize_tangent(
         raise ValueError("kind must be 'timelike' or 'null'")
     point = _point(x)
     spatial = np.asarray(spatial_u, dtype=float)
-    if spatial.shape != (3,):
-        raise ValueError("spatial_u must have shape (3,)")
-    g = np.asarray(metric(point), dtype=float)
+    if spatial.shape != (point.size - 1,):
+        raise ValueError(f"spatial_u must have shape ({point.size - 1},), without the time component")
+    g = _metric_at(metric, point)
     kappa = -1.0 if kind == "timelike" else 0.0
     a = g[0, 0]
     b = float(g[0, 1:] @ spatial)
@@ -296,12 +305,12 @@ def killing_conserved_quantity(metric: Metric, x: ArrayLike, u: ArrayLike, killi
     Parameters
     ----------
     metric : callable
-        metric(x) -> (4, 4) covariant components.
-    x : ndarray, shape (4,)
+        metric(x) -> (n, n) covariant components.
+    x : ndarray, shape (n,)
         Coordinates.
-    u : ndarray, shape (4,)
+    u : ndarray, shape (n,)
         Tangent vector.
-    killing_vector : ndarray, shape (4,)
+    killing_vector : ndarray, shape (n,)
         Components K^mu at x (for example (1, 0, 0, 0) for d/dt, (0, 0, 0, 1) for d/dphi).
 
     Returns
@@ -323,7 +332,7 @@ def killing_conserved_quantity(metric: Metric, x: ArrayLike, u: ArrayLike, killi
     tests/unit/test_geodesics.py: equals -E and L of Eq. 7.43 and 7.44 in Schwarzschild (the drift of the same
     quantities along integrated geodesics in Schwarzschild and Kerr is measured there).
     """
-    g = np.asarray(metric(_point(x)), dtype=float)
+    g = _metric_at(metric, _point(x))
     return float(_point(killing_vector, "killing_vector") @ g @ _point(u, "u"))
 
 
@@ -341,10 +350,10 @@ def stationary_axisymmetric_constants(metric: Metric, x: ArrayLike, u: ArrayLike
     Parameters
     ----------
     metric : callable
-        metric(x) -> (4, 4) covariant components, independent of the first and the last coordinate.
-    x : ndarray, shape (4,)
+        metric(x) -> (n, n) covariant components, independent of the first and the last coordinate.
+    x : ndarray, shape (n,)
         Coordinates (t, ., ., phi).
-    u : ndarray, shape (4,)
+    u : ndarray, shape (n,)
         Tangent vector. For a massive particle with u normalised to -1 these are the energy and the axial angular
         momentum per unit rest mass; for a photon they are the (arbitrarily scaled) energy and angular momentum.
 
@@ -366,7 +375,7 @@ def stationary_axisymmetric_constants(metric: Metric, x: ArrayLike, u: ArrayLike
     tests/unit/test_geodesics.py: reproduces Eq. 7.43 and 7.44 in Schwarzschild; constant along integrated
     geodesics in Schwarzschild and Kerr (generic inclined orbit).
     """
-    g = np.asarray(metric(_point(x)), dtype=float)
+    g = _metric_at(metric, _point(x))
     uu = _point(u, "u")
     return float(-(g[0] @ uu)), float(g[3] @ uu)
 
@@ -386,18 +395,18 @@ def killing_equation_defect(
     Parameters
     ----------
     metric : callable
-        metric(x) -> (4, 4) covariant components.
-    x : ndarray, shape (4,)
+        metric(x) -> (n, n) covariant components.
+    x : ndarray, shape (n,)
         Coordinates of the point.
     killing_field : callable
-        V(x) -> ndarray of shape (4,), the components V^mu as a function of the coordinates (complex safe for
+        V(x) -> ndarray of shape (n,), the components V^mu as a function of the coordinates (complex safe for
         method "complex").
     method : {"complex", "finite"}, optional
         Derivative method of the helper.
 
     Returns
     -------
-    ndarray, shape (4, 4)
+    ndarray, shape (n, n)
         (L_V g)_mn = V^l d_l g_mn + g_ln d_m V^l + g_ml d_n V^l; the zero matrix (to rounding) if V is a
         Killing vector at x.
 
@@ -415,7 +424,7 @@ def killing_equation_defect(
     for d/dr; rotation generators of flat space are Killing, a dilation is not.
     """
     point = _point(x)
-    g = np.asarray(metric(point), dtype=float)
+    g = _metric_at(metric, point)
     v = np.asarray(killing_field(point), dtype=float)
     dg = jacobian(metric, point, method=method)  # dg[m, n, l] = d_l g_mn
     dv = jacobian(killing_field, point, method=method)  # dv[l, m] = d_m V^l
@@ -443,12 +452,12 @@ def integrate_geodesic(
     Parameters
     ----------
     metric : callable
-        metric(x) -> (4, 4) covariant components.
-    x0 : ndarray, shape (4,)
+        metric(x) -> (n, n) covariant components.
+    x0 : ndarray, shape (n,)
         Initial coordinates.
-    u0 : ndarray, shape (4,)
+    u0 : ndarray, shape (n,)
         Initial tangent vector.
-    affine_parameters : ndarray, shape (n,)
+    affine_parameters : ndarray, shape (m,)
         Values of the affine parameter at which the solution is returned; the first value is the initial one.
         Must be strictly monotonic.
     rtol, atol : float, optional
@@ -461,7 +470,7 @@ def integrate_geodesic(
 
     Returns
     -------
-    x, u : ndarray, shape (n, 4)
+    x, u : ndarray, shape (m, n)
         Coordinates and tangent vector at the requested parameters.
 
     References
@@ -489,13 +498,16 @@ def integrate_geodesic(
     if not (np.all(diffs > 0.0) or np.all(diffs < 0.0)):
         raise ValueError("affine_parameters must be strictly monotonic")
     start = np.concatenate([_point(x0, "x0"), _point(u0, "u0")])
+    n = np.size(x0)
+    if start.size != 2 * n:
+        raise ValueError("x0 and u0 must have the same length")
 
     # the metric is checked for analyticity at the first point and at every output point; in between the
     # complex-step derivative is used without the check
-    _christoffel(metric, start[:4], method, True)
+    _christoffel(metric, start[:n], method, True)
 
     def rhs(_lam: float, y: Array) -> Array:
-        position, tangent = y[:4], y[4:]
+        position, tangent = y[:n], y[n:]
         gamma = _christoffel(metric, position, method, False)
         return np.concatenate([tangent, -np.einsum("abc,b,c->a", gamma, tangent, tangent)])
 
@@ -503,5 +515,5 @@ def integrate_geodesic(
     if not result.success:
         raise RuntimeError(f"geodesic integration failed: {result.message}")
     for k in _check_indices(params.size):
-        _christoffel(metric, result.y[:4, k], method, True)
-    return result.y[:4].T.copy(), result.y[4:].T.copy()
+        _christoffel(metric, result.y[:n, k], method, True)
+    return result.y[:n].T.copy(), result.y[n:].T.copy()

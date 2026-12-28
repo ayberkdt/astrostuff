@@ -49,7 +49,7 @@ def _orbit_radius(radius_rg: ArrayLike, spin: Array) -> Array:
 def _circular_angular_momentum(r: Array, a: Array) -> Array:
     """L of a circular orbit, [Pugliese2011] Eq. LPM with the signed spin: (x^2 - 2 a sqrt(x) + a^2) / sqrt(x^2 (x - 3) + 2 a x^{3/2})."""
     radicand = r**2 * (r - 3.0) + 2.0 * a * r**1.5
-    if np.any(~(radicand > 0.0)):
+    if not np.all(radicand > 0.0):
         raise ValueError(
             "the radius is too close to the photon orbit: the orbit cannot be resolved in double precision"
         )
@@ -1072,6 +1072,6 @@ def kerr_newman_horizon_radius_rg(spin: ArrayLike, charge_parameter: ArrayLike) 
     a = _spin(spin)
     q = np.asarray(charge_parameter, dtype=float)
     disc = 1.0 - a**2 - q**2
-    if np.any(~(disc >= 0.0)):
+    if not np.all(disc >= 0.0):
         raise ValueError("a_*^2 + Q_*^2 must not exceed 1: there is no horizon (naked singularity)")
     return 1.0 + np.sqrt(disc)

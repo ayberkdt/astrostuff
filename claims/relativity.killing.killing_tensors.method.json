@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.3",
+  "method_id": "relativity.killing.killing_tensors",
+  "summary": "Number of Killing tensors of valence 2, in floating point",
+  "implementations": [
+    {
+      "symbol": "kozmos.relativity.killing.killing_tensors"
+    }
+  ],
+  "citations": [],
+  "required_claims": [
+    {
+      "claim_id": "relativity.killing.killing_tensors#table_1",
+      "proposition": "the numbers of Houri et al. (2017), table 1: 50 in flat space, 11 for Schwarzschild and Reissner-Nordstrom, 5 for Kerr",
+      "scope": {
+        "spacetime": {
+          "set": [
+            "flat",
+            "schwarzschild",
+            "reissner_nordstrom",
+            "kerr"
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    }
+  ]
+}

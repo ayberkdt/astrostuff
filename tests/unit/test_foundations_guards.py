@@ -3,7 +3,7 @@
 372 hand-written mutants of core/_differentiation.py, mechanics/{lagrangian, hamiltonian, noether, energy,
 integrators}.py and relativity/curvature.py were run against the tests of those modules; 112 survived. Most were
 constants of heuristics or equivalent rewritings. The ones below changed what the library returns or refuses, and
-no test saw it. Each test names the branch it pins (plan/AUDIT_2026-11-26.md, ninth round).
+no test saw it. Each test names the branch it pins (plan/archive/2026-11-26_library-audit/AUDIT_2026-11-26.md, ninth round).
 """
 
 from __future__ import annotations
@@ -221,7 +221,7 @@ def test_kretschmann_scalar_does_not_depend_on_the_unit_of_a_coordinate():
 
 
 # --------------------------------------------------------------------------------------
-# found by the second adversarial probe (plan/AUDIT_2026-11-26.md, tenth round)
+# found by the second adversarial probe (plan/archive/2026-11-26_library-audit/AUDIT_2026-11-26.md, tenth round)
 # --------------------------------------------------------------------------------------
 
 
@@ -396,7 +396,7 @@ def test_two_bodies_in_si_units_are_integrated():
 
 
 # --------------------------------------------------------------------------------------
-# untested in the second mutation run (plan/AUDIT_2026-11-26.md, eleventh round)
+# untested in the second mutation run (plan/archive/2026-11-26_library-audit/AUDIT_2026-11-26.md, eleventh round)
 # --------------------------------------------------------------------------------------
 
 
@@ -574,8 +574,9 @@ def test_argument_checks_name_what_is_wrong():
         lg.euler_lagrange_residual(free, [0.1, 0.2], [0.3, 0.4], [0.0])
     with pytest.raises(ValueError, match=r"shape \(len\(times\), n\)"):
         lg.action(free, [0.0, 1.0, 2.0, 3.0], np.zeros((3, 1)))
-    with pytest.raises(ValueError, match=r"shape \(4,\)"):
-        curvature.riemann_tensor(lambda x: np.diag([-1.0, 1.0, 1.0, 1.0]), [0.0, 1.0, 2.0])
+    for method in ("finite", "taylor"):
+        with pytest.raises(ValueError, match=r"shape \(4, 4\), but the point has 3 coordinates"):
+            curvature.riemann_tensor(lambda x: np.diag([-1.0, 1.0, 1.0, 1.0]), [0.0, 1.0, 2.0], method=method)
 
 
 def test_an_undetermined_element_needs_1e_minus_7_of_the_largest_determined_one():
@@ -614,7 +615,7 @@ def test_precision_guard_of_the_residual_at_its_threshold(monkeypatch):
 
 
 # --------------------------------------------------------------------------------------
-# found by the third adversarial probe (plan/AUDIT_2026-11-26.md, twelfth round)
+# found by the third adversarial probe (plan/archive/2026-11-26_library-audit/AUDIT_2026-11-26.md, twelfth round)
 # --------------------------------------------------------------------------------------
 
 

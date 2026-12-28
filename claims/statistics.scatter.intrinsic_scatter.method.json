@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.3",
+  "method_id": "statistics.scatter.intrinsic_scatter",
+  "summary": "Scatter of a sample without the errors of its values",
+  "implementations": [
+    {
+      "symbol": "kozmos.statistics.scatter.intrinsic_scatter"
+    }
+  ],
+  "citations": [],
+  "required_claims": [
+    {
+      "claim_id": "statistics.scatter.intrinsic_scatter#recovered",
+      "proposition": "a scatter of 0.5 is found within 0.01, on average over 200 samples, when the values have errors of up to this size",
+      "scope": {
+        "largest_error": {
+          "points": [
+            0.2,
+            0.5,
+            1
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    }
+  ]
+}

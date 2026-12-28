@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.3",
+  "method_id": "black_holes.thermodynamic_topology.thermodynamic_number",
+  "summary": "Sum of the winding numbers of all black hole states at one temperature",
+  "implementations": [
+    {
+      "symbol": "kozmos.black_holes.thermodynamic_topology.thermodynamic_number"
+    }
+  ],
+  "citations": [],
+  "required_claims": [
+    {
+      "claim_id": "black_holes.thermodynamic_topology.thermodynamic_number#classes",
+      "proposition": "-1 for Schwarzschild, 0 with charge or rotation, 1 with charge in anti-de Sitter space, at every temperature (Wei, Liu and Mann 2022, table I; Wu 2023, table I)",
+      "scope": {
+        "black_hole": {
+          "set": [
+            "schwarzschild",
+            "reissner_nordstrom",
+            "kerr",
+            "kerr_newman",
+            "rn_ads"
+          ]
+        },
+        "inverse_temperature": {
+          "points": [
+            5,
+            27,
+            200
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.3",
+  "method_id": "galaxies.halo_finder.friends_of_friends",
+  "summary": "Groups of particles closer than a linking length",
+  "implementations": [
+    {
+      "symbol": "kozmos.galaxies.halo_finder.friends_of_friends"
+    }
+  ],
+  "citations": [],
+  "required_claims": [
+    {
+      "claim_id": "galaxies.halo_finder.friends_of_friends#chains",
+      "proposition": "a chain of points is one group up to the linking length and breaks into its points beyond, also across the border of the box",
+      "scope": {
+        "spacing_over_link": {
+          "points": [
+            0.99,
+            1.01
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    }
+  ]
+}

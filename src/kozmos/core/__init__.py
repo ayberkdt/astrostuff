@@ -1,6 +1,6 @@
 """Core building blocks: physical and astronomical constants, angle arithmetic, quantities with unit checking."""
 
-from kozmos.core import angles, constants, units
+from kozmos.core import angles, constants, finite_field, taylor, units
 from kozmos.core.angles import (
     ARCSEC_RAD,
     DEG_RAD,
@@ -55,6 +55,25 @@ from kozmos.core.constants import (
     Constant,
     all_constants,
 )
+from kozmos.core.finite_field import (
+    FIELD_PRIMES,
+    ExactNumber,
+    IrrationalValueError,
+    ModularSeries,
+    RationalAngle,
+    modular_echelon,
+    modular_null_space,
+    modular_product,
+    modular_variables,
+    rational_from_residue,
+    residue,
+)
+from kozmos.core.taylor import (
+    TaylorSeries,
+    partial_derivatives,
+    taylor_coefficients,
+    taylor_variables,
+)
 from kozmos.core.units import (
     BASE_DIMENSIONS,
     IMPLICIT_INVERSE_STEMS,
@@ -95,12 +114,16 @@ __all__ = [
     "EARTH_POLAR_RADIUS",
     "ELECTRON_MASS",
     "ELEMENTARY_CHARGE",
+    "ExactNumber",
+    "FIELD_PRIMES",
+    "finite_field",
     "GM_EARTH",
     "GM_JUPITER",
     "GM_SUN",
     "GRAVITATIONAL_CONSTANT",
     "HOUR_RAD",
     "IMPLICIT_INVERSE_STEMS",
+    "IrrationalValueError",
     "J2000_JD",
     "JULIAN_CENTURY_DAYS",
     "JULIAN_YEAR_DAYS",
@@ -109,12 +132,21 @@ __all__ = [
     "JUPITER_POLAR_RADIUS",
     "MEGAPARSEC",
     "MJD_ZERO_JD",
+    "modular_echelon",
+    "modular_null_space",
+    "modular_product",
+    "modular_variables",
+    "ModularSeries",
     "ONE",
     "PARSEC",
+    "partial_derivatives",
     "PLANCK",
     "PROTON_MASS",
     "Quantity",
     "rad_to_deg",
+    "rational_from_residue",
+    "RationalAngle",
+    "residue",
     "SECOND_RADIATION_CONSTANT",
     "SI_PREFIXES",
     "SOLAR_CONSTANT",
@@ -126,6 +158,10 @@ __all__ = [
     "spherical_to_unit_vector",
     "STEFAN_BOLTZMANN",
     "SUFFIX_UNITS",
+    "taylor",
+    "taylor_coefficients",
+    "taylor_variables",
+    "TaylorSeries",
     "THOMSON_CROSS_SECTION",
     "TT_MINUS_TAI",
     "TWO_PI",

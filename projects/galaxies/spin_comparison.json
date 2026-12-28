@@ -1,0 +1,556 @@
+{
+  "code": {
+    "kozmos": "0.2.0"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5"
+  },
+  "forces of the tree code, relative errors": {
+    "two particles at a distance of 0.05 (box 10)": 5.5631280087604805e-05,
+    "two particles at a distance of 0.3 (box 10)": 0.006266145738957951,
+    "two particles at a distance of 1.0 (box 10)": 0.010229691676448537,
+    "clustered particles, median": 0.003577728539201865,
+    "clustered particles, 95 per cent below": 0.01078009360934977
+  },
+  "growth and theory": {
+    "published": {
+      "growth": {
+        "100 L(50) / L(0)": 0.96,
+        "L(3) / L(0)": 0.41,
+        "L(1.2) / L(0)": 0.9,
+        "L(0.6) / L(0)": 1.08,
+        "L(0.2) / L(0)": 1.04
+      },
+      "theory at z = 50: mean; 16, 50, 84 per cent; mean angle": [
+        0.95,
+        [
+          0.53,
+          0.83,
+          1.28
+        ],
+        37.0
+      ],
+      "above 1000 particles: mean, median, mean angle": [
+        0.9,
+        0.79,
+        33.0
+      ],
+      "theory at 0.35 t0 / simulation today: median": 1.0
+    },
+    "sigma_8 = 0.51, mesh": {
+      "haloes": 2710,
+      "growth": {
+        "100 L(50) / L(0)": [
+          0.7022597907762802,
+          0.008782005645941093
+        ],
+        "L(3) / L(0)": [
+          0.3120407625680504,
+          0.0036710976685942606
+        ],
+        "L(1.2) / L(0)": [
+          0.6972521957224839,
+          0.00668152144877046
+        ],
+        "L(0.6) / L(0)": [
+          0.904167839443992,
+          0.005332079548822171
+        ],
+        "L(0.2) / L(0)": [
+          0.9954904210804629,
+          0.0028148031196881095
+        ]
+      },
+      "theory at z = 50": {
+        "top hat with the mass of the halo": {
+          "theory / simulation: mean": 1.1617014587285996,
+          "theory / simulation: 16, 50, 84 per cent": [
+            0.7028168349845996,
+            1.0165072465138416,
+            1.5507716355727428
+          ],
+          "mean angle [deg]": 31.692070456115218,
+          "above 1000 particles: mean, median, mean angle": [
+            1.090245857663463,
+            0.9973525430406673,
+            32.535826095928016
+          ],
+          "theory at 0.35 t0 / simulation today: median": 0.9289442144608274
+        },
+        "Gaussian with the mass of the halo": {
+          "theory / simulation: mean": 0.9829063771842924,
+          "theory / simulation: 16, 50, 84 per cent": [
+            0.5861677548944327,
+            0.8677255352933766,
+            1.3091102249699043
+          ],
+          "mean angle [deg]": 32.680201643690715,
+          "above 1000 particles: mean, median, mean angle": [
+            0.9125168027051109,
+            0.8283909811872131,
+            31.929211244327153
+          ],
+          "theory at 0.35 t0 / simulation today: median": 0.7857121951244423
+        },
+        "top hat, 1.25 times as wide": {
+          "theory / simulation: mean": 1.0036195661168954,
+          "theory / simulation: 16, 50, 84 per cent": [
+            0.5790031162088096,
+            0.8808797412839762,
+            1.3552219247351145
+          ],
+          "mean angle [deg]": 33.54052047057079,
+          "above 1000 particles: mean, median, mean angle": [
+            0.9435461494611139,
+            0.8489380837406618,
+            33.33640462068402
+          ],
+          "theory at 0.35 t0 / simulation today: median": 0.7951888695298037
+        }
+      }
+    },
+    "sigma_8 = 0.51, tree": {
+      "haloes": 2658,
+      "growth": {
+        "100 L(50) / L(0)": [
+          0.7603952431569171,
+          0.011298937305142875
+        ],
+        "L(3) / L(0)": [
+          0.3358140423463387,
+          0.0045972122809657765
+        ],
+        "L(1.2) / L(0)": [
+          0.7639774716232695,
+          0.009095480765143753
+        ],
+        "L(0.6) / L(0)": [
+          1.0108573614860912,
+          0.008323862935397818
+        ],
+        "L(0.2) / L(0)": [
+          1.0416045033217205,
+          0.0037167084685004186
+        ]
+      },
+      "theory at z = 50": {
+        "top hat with the mass of the halo": {
+          "theory / simulation: mean": 1.1332090154053671,
+          "theory / simulation: 16, 50, 84 per cent": [
+            0.6752549869746484,
+            0.9972472424244618,
+            1.495725744999665
+          ],
+          "mean angle [deg]": 32.4400024741114,
+          "above 1000 particles: mean, median, mean angle": [
+            1.0549497980422973,
+            0.9602515732294603,
+            33.56006821316432
+          ],
+          "theory at 0.35 t0 / simulation today: median": 0.9912895717319077
+        },
+        "Gaussian with the mass of the halo": {
+          "theory / simulation: mean": 0.9522328953413179,
+          "theory / simulation: 16, 50, 84 per cent": [
+            0.56408502907778,
+            0.8468793429721713,
+            1.2505407404068212
+          ],
+          "mean angle [deg]": 33.528206816503264,
+          "above 1000 particles: mean, median, mean angle": [
+            0.8827550045144874,
+            0.7794919650959055,
+            31.78996999282407
+          ],
+          "theory at 0.35 t0 / simulation today: median": 0.8232864560914583
+        },
+        "top hat, 1.25 times as wide": {
+          "theory / simulation: mean": 0.962086488127669,
+          "theory / simulation: 16, 50, 84 per cent": [
+            0.5597129611923274,
+            0.8477414180761814,
+            1.2930838753305869
+          ],
+          "mean angle [deg]": 35.034777605665745,
+          "above 1000 particles: mean, median, mean angle": [
+            0.9147744565795012,
+            0.7810365224281731,
+            33.88974154554832
+          ],
+          "theory at 0.35 t0 / simulation today: median": 0.8287641481677771
+        }
+      }
+    },
+    "sigma_8 = 0.60, mesh": {
+      "haloes": 2625,
+      "growth": {
+        "100 L(50) / L(0)": [
+          0.8683720235186818,
+          0.011415751959875702
+        ],
+        "L(3) / L(0)": [
+          0.3727721989902619,
+          0.004740100994060841
+        ],
+        "L(1.2) / L(0)": [
+          0.7865300364962423,
+          0.009067038872390557
+        ],
+        "L(0.6) / L(0)": [
+          0.9575810222659739,
+          0.00791709446797061
+        ],
+        "L(0.2) / L(0)": [
+          1.0046646998520028,
+          0.0029270796424975304
+        ]
+      },
+      "theory at z = 50": {
+        "top hat with the mass of the halo": {
+          "theory / simulation: mean": 1.1871893608184538,
+          "theory / simulation: 16, 50, 84 per cent": [
+            0.6905466492549533,
+            1.0244389187381493,
+            1.5595803024030699
+          ],
+          "mean angle [deg]": 31.832807289238147,
+          "above 1000 particles: mean, median, mean angle": [
+            1.1315981823551864,
+            0.9993733215594895,
+            32.75630665370384
+          ],
+          "theory at 0.35 t0 / simulation today: median": 1.1515252126348288
+        },
+        "Gaussian with the mass of the halo": {
+          "theory / simulation: mean": 0.993043266832005,
+          "theory / simulation: 16, 50, 84 per cent": [
+            0.5748928035758544,
+            0.8708790654377006,
+            1.316431983309672
+          ],
+          "mean angle [deg]": 32.09880639845489,
+          "above 1000 particles: mean, median, mean angle": [
+            0.9423745778550936,
+            0.816507810367141,
+            31.092469053282244
+          ],
+          "theory at 0.35 t0 / simulation today: median": 0.9701885139539554
+        },
+        "top hat, 1.25 times as wide": {
+          "theory / simulation: mean": 1.010005335993992,
+          "theory / simulation: 16, 50, 84 per cent": [
+            0.5674056674466842,
+            0.8836813169055319,
+            1.3526639950483224
+          ],
+          "mean angle [deg]": 33.81651229974916,
+          "above 1000 particles: mean, median, mean angle": [
+            0.9607995799201302,
+            0.8190185021438795,
+            33.53064253048276
+          ],
+          "theory at 0.35 t0 / simulation today: median": 0.9746060534882847
+        }
+      }
+    },
+    "sigma_8 = 0.60, tree": {
+      "haloes": 2533,
+      "growth": {
+        "100 L(50) / L(0)": [
+          0.9407303760684552,
+          0.01273740220164926
+        ],
+        "L(3) / L(0)": [
+          0.4059411027160983,
+          0.0055260461937641095
+        ],
+        "L(1.2) / L(0)": [
+          0.8679056505042638,
+          0.010308991717742742
+        ],
+        "L(0.6) / L(0)": [
+          1.075785066543319,
+          0.00815961577456582
+        ],
+        "L(0.2) / L(0)": [
+          1.0466942204015899,
+          0.0036046059714729905
+        ]
+      },
+      "theory at z = 50": {
+        "top hat with the mass of the halo": {
+          "theory / simulation: mean": 1.1596367467345852,
+          "theory / simulation: 16, 50, 84 per cent": [
+            0.6857747911107802,
+            1.006153287419887,
+            1.5329383721021979
+          ],
+          "mean angle [deg]": 32.04421992314473,
+          "above 1000 particles: mean, median, mean angle": [
+            1.1781332174333823,
+            0.9818793119132179,
+            32.08235026529731
+          ],
+          "theory at 0.35 t0 / simulation today: median": 1.2201105472653067
+        },
+        "Gaussian with the mass of the halo": {
+          "theory / simulation: mean": 0.9583792302751755,
+          "theory / simulation: 16, 50, 84 per cent": [
+            0.5686691167429798,
+            0.84440693873802,
+            1.2985221015378199
+          ],
+          "mean angle [deg]": 32.865817624068114,
+          "above 1000 particles: mean, median, mean angle": [
+            0.9743781203387591,
+            0.8011892750101162,
+            30.655534109280335
+          ],
+          "theory at 0.35 t0 / simulation today: median": 1.0259169992488049
+        },
+        "top hat, 1.25 times as wide": {
+          "theory / simulation: mean": 0.9734354915370103,
+          "theory / simulation: 16, 50, 84 per cent": [
+            0.5571637271979843,
+            0.8514514781451424,
+            1.3369476947930252
+          ],
+          "mean angle [deg]": 34.65786685817164,
+          "above 1000 particles: mean, median, mean angle": [
+            0.9847902603260125,
+            0.8088843956950922,
+            33.27706694609296
+          ],
+          "theory at 0.35 t0 / simulation today: median": 1.0223121982005763
+        }
+      }
+    }
+  },
+  "spin parameter": {
+    "published": {
+      "Bullock et al. (2001)": {
+        "median": [
+          0.035,
+          0.005
+        ],
+        "sigma_ln": [
+          0.5,
+          0.03
+        ]
+      },
+      "Maccio et al. (2007), noise removed": {
+        "median": [
+          0.034,
+          0.001
+        ],
+        "sigma_ln": [
+          0.55,
+          0.01
+        ]
+      }
+    },
+    "mesh": {
+      "haloes": 453,
+      "all particles in the sphere": {
+        "median": 0.03798541406770121,
+        "sigma_ln": 0.6849145558077409,
+        "error of sigma_ln": 0.02275476198268988
+      },
+      "bound particles": {
+        "median": 0.036434435326212634,
+        "sigma_ln": 0.6618911925325408,
+        "error of sigma_ln": 0.021989861971548577
+      },
+      "bound particles, noise removed": {
+        "median": 0.03556475848575723,
+        "sigma_ln": 0.5888059656471272,
+        "error of sigma_ln": 0.02072796185879069
+      },
+      "the same, haloes with an offset below 0.07": {
+        "haloes": 146,
+        "median": 0.028686263357663822,
+        "sigma_ln": 0.49095967299478344,
+        "error of sigma_ln": 0.031232631611951465
+      }
+    },
+    "tree": {
+      "haloes": 470,
+      "all particles in the sphere": {
+        "median": 0.035374605631899654,
+        "sigma_ln": 0.6857579121450657,
+        "error of sigma_ln": 0.02236695687053712
+      },
+      "bound particles": {
+        "median": 0.033817146902190634,
+        "sigma_ln": 0.6429609221429762,
+        "error of sigma_ln": 0.020971072969509598
+      },
+      "bound particles, noise removed": {
+        "median": 0.03307462178299498,
+        "sigma_ln": 0.594039238427999,
+        "error of sigma_ln": 0.020597920055857068
+      },
+      "the same, haloes with an offset below 0.07": {
+        "haloes": 316,
+        "median": 0.02844733251791112,
+        "sigma_ln": 0.5182065542012999,
+        "error of sigma_ln": 0.022515520189307414
+      }
+    },
+    "tree, 256^3 particles": {
+      "haloes": 913,
+      "all particles in the sphere": {
+        "median": 0.03593368926858332,
+        "sigma_ln": 0.6547910992141704,
+        "error of sigma_ln": 0.015323302694980065
+      },
+      "bound particles": {
+        "median": 0.032585619383442004,
+        "sigma_ln": 0.5854367384447401,
+        "error of sigma_ln": 0.013700284507099614
+      },
+      "bound particles, noise removed": {
+        "median": 0.03313088084258633,
+        "sigma_ln": 0.5381195893054348,
+        "error of sigma_ln": 0.013311913118816002
+      },
+      "the same, haloes with an offset below 0.07": {
+        "haloes": 669,
+        "median": 0.02968813436954805,
+        "sigma_ln": 0.4944674087938726,
+        "error of sigma_ln": 0.014505153438180712
+      }
+    }
+  },
+  "numbers of haloes": {
+    "mesh": {
+      "8.80e+11 to 1.76e+12": {
+        "found": 1291,
+        "expected, Jenkins et al. (2001)": 1500.2991470390145,
+        "found, sizes corrected": 1189,
+        "expected, Warren et al. (2006)": 1359.6793125954716
+      },
+      "1.76e+12 to 4.40e+12": {
+        "found": 868,
+        "expected, Jenkins et al. (2001)": 977.683935415559,
+        "found, sizes corrected": 837,
+        "expected, Warren et al. (2006)": 910.8565483012266
+      },
+      "4.40e+12 to 8.80e+12": {
+        "found": 339,
+        "expected, Jenkins et al. (2001)": 351.3269301138259,
+        "found, sizes corrected": 329,
+        "expected, Warren et al. (2006)": 342.4548258147859
+      },
+      "8.80e+12 to 1.76e+13": {
+        "found": 208,
+        "expected, Jenkins et al. (2001)": 186.5911239831008,
+        "found, sizes corrected": 207,
+        "expected, Warren et al. (2006)": 188.71813296947653
+      },
+      "1.76e+13 to 4.40e+13": {
+        "found": 149,
+        "expected, Jenkins et al. (2001)": 119.85441043063251,
+        "found, sizes corrected": 147,
+        "expected, Warren et al. (2006)": 124.43409818666169
+      },
+      "4.40e+13 to 1.76e+14": {
+        "found": 82,
+        "expected, Jenkins et al. (2001)": 63.722149394433714,
+        "found, sizes corrected": 82,
+        "expected, Warren et al. (2006)": 66.08360987524242
+      }
+    },
+    "tree": {
+      "8.80e+11 to 1.76e+12": {
+        "found": 1363,
+        "expected, Jenkins et al. (2001)": 1500.2991470390145,
+        "found, sizes corrected": 1248,
+        "expected, Warren et al. (2006)": 1359.6793125954716
+      },
+      "1.76e+12 to 4.40e+12": {
+        "found": 913,
+        "expected, Jenkins et al. (2001)": 977.683935415559,
+        "found, sizes corrected": 880,
+        "expected, Warren et al. (2006)": 910.8565483012266
+      },
+      "4.40e+12 to 8.80e+12": {
+        "found": 340,
+        "expected, Jenkins et al. (2001)": 351.3269301138259,
+        "found, sizes corrected": 330,
+        "expected, Warren et al. (2006)": 342.4548258147859
+      },
+      "8.80e+12 to 1.76e+13": {
+        "found": 207,
+        "expected, Jenkins et al. (2001)": 186.5911239831008,
+        "found, sizes corrected": 205,
+        "expected, Warren et al. (2006)": 188.71813296947653
+      },
+      "1.76e+13 to 4.40e+13": {
+        "found": 148,
+        "expected, Jenkins et al. (2001)": 119.85441043063251,
+        "found, sizes corrected": 145,
+        "expected, Warren et al. (2006)": 124.43409818666169
+      },
+      "4.40e+13 to 1.76e+14": {
+        "found": 77,
+        "expected, Jenkins et al. (2001)": 63.722149394433714,
+        "found, sizes corrected": 76,
+        "expected, Warren et al. (2006)": 66.08360987524242
+      }
+    },
+    "tree, 256^3 particles": {
+      "2.20e+11 to 4.40e+11": {
+        "found": 1604,
+        "expected, Jenkins et al. (2001)": 1609.4626810525165,
+        "found, sizes corrected": 1512,
+        "expected, Warren et al. (2006)": 1510.4767641409592
+      },
+      "4.40e+11 to 8.80e+11": {
+        "found": 778,
+        "expected, Jenkins et al. (2001)": 909.888400504721,
+        "found, sizes corrected": 764,
+        "expected, Warren et al. (2006)": 825.3168322784359
+      },
+      "8.80e+11 to 1.76e+12": {
+        "found": 440,
+        "expected, Jenkins et al. (2001)": 500.09971567967153,
+        "found, sizes corrected": 427,
+        "expected, Warren et al. (2006)": 453.2264375318239
+      },
+      "1.76e+12 to 4.40e+12": {
+        "found": 296,
+        "expected, Jenkins et al. (2001)": 325.89464513851965,
+        "found, sizes corrected": 298,
+        "expected, Warren et al. (2006)": 303.6188494337422
+      },
+      "4.40e+12 to 8.80e+12": {
+        "found": 117,
+        "expected, Jenkins et al. (2001)": 117.10897670460862,
+        "found, sizes corrected": 112,
+        "expected, Warren et al. (2006)": 114.15160860492864
+      },
+      "8.80e+12 to 1.76e+13": {
+        "found": 67,
+        "expected, Jenkins et al. (2001)": 62.19704132770027,
+        "found, sizes corrected": 67,
+        "expected, Warren et al. (2006)": 62.90604432315884
+      },
+      "1.76e+13 to 4.40e+13": {
+        "found": 47,
+        "expected, Jenkins et al. (2001)": 39.95147014354417,
+        "found, sizes corrected": 47,
+        "expected, Warren et al. (2006)": 41.47803272888723
+      },
+      "4.40e+13 to 1.76e+14": {
+        "found": 26,
+        "expected, Jenkins et al. (2001)": 21.24071646481124,
+        "found, sizes corrected": 26,
+        "expected, Warren et al. (2006)": 22.02786995841414
+      }
+    }
+  },
+  "time": "2026-12-28T21:08:35+00:00",
+  "duration_s": 3789.8
+}

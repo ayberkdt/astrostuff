@@ -1,0 +1,39 @@
+schema = "ykn-theory/1"
+title = "The light ring of a black hole in a universe with dark energy"
+about = "Light circles a black hole where f / r^2 has a maximum. With a cosmological constant the radius stays 3 m. In kozmos: relativity.light_rings and relativity.metrics.kottler_metric; source: [Perlick2018]."
+
+[quantities]
+r = { means = "radius of the ring", unit = "m", sign = "positive" }
+m = { means = "mass of the black hole, G M / c^2", unit = "m", sign = "positive" }
+L = { means = "cosmological constant", unit = "1/m^2" }
+f = { means = "-g_tt = 1/g_rr", unit = "1", sign = "positive" }
+p = { means = "how f changes with the radius", unit = "1/m" }
+b = { means = "impact parameter of the light", unit = "m", sign = "positive" }
+
+[assumptions.metric]
+says = "f = 1 - 2*m/r - L*r^2/3"
+basis = "law"
+means = "black hole with a cosmological constant (Kottler)"
+
+[assumptions.slope]
+says = "p = 2*m/r^2 - 2*L*r/3"
+basis = "law"
+means = "df/dr of that metric"
+
+[assumptions.ring]
+says = "r*p = 2*f"
+basis = "condition"
+means = "f / r^2 has an extremum: light can stay on a circle"
+
+[assumptions.impact]
+says = "b = r/sqrt(f)"
+basis = "definition"
+means = "angular momentum over energy of the light"
+
+[results.radius]
+says = "r = 3*m"
+means = "the ring is where it is without dark energy"
+
+[results.shadow]
+says = "1/b^2 = 1/(27*m^2) - L/3"
+means = "but the size of the shadow depends on it"
