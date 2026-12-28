@@ -1,6 +1,6 @@
 """Relativity: special relativity, spacetime metrics, geodesics, curvature tensors and weak-field tests."""
 
-from kozmos.relativity import curvature, geodesics, metrics, special, weak_field
+from kozmos.relativity import curvature, geodesics, light_rings, metrics, special, weak_field
 from kozmos.relativity.curvature import (
     CurvaturePrecisionError,
     CurvaturePrecisionWarning,
@@ -21,10 +21,19 @@ from kozmos.relativity.geodesics import (
     stationary_axisymmetric_constants,
     tangent_norm_squared,
 )
+from kozmos.relativity.light_rings import (
+    LightRing,
+    LightRingCensus,
+    find_light_rings,
+    light_ring_charge,
+    light_ring_field,
+    light_ring_potential,
+)
 from kozmos.relativity.metrics import (
     flrw_metric,
     kerr_eddington_finkelstein_metric,
     kerr_metric,
+    kottler_metric,
     metric_inverse,
     minkowski_metric,
     reissner_nordstrom_metric,
@@ -81,6 +90,7 @@ __all__ = [
     "doppler_factor_source_frame",
     "einstein_tensor",
     "energy_from_momentum_j",
+    "find_light_rings",
     "flrw_metric",
     "four_momentum",
     "geodesic_acceleration",
@@ -94,8 +104,15 @@ __all__ = [
     "killing_conserved_quantity",
     "killing_equation_defect",
     "kinetic_energy_j",
+    "kottler_metric",
     "kretschmann_scalar",
     "light_deflection_angle_rad",
+    "light_ring_charge",
+    "light_ring_field",
+    "light_ring_potential",
+    "light_rings",
+    "LightRing",
+    "LightRingCensus",
     "lorentz_factor",
     "Metric",
     "metric_inverse",

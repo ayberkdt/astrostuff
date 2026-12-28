@@ -1,6 +1,6 @@
 """Analytical mechanics: Lagrangians, Hamiltonians, Noether charges, symplectic integrators and the energy of particle systems."""
 
-from kozmos.mechanics import energy, hamiltonian, integrators, lagrangian, noether
+from kozmos.mechanics import energy, hamiltonian, integrators, lagrangian, noether, symmetry
 from kozmos.mechanics.energy import (
     accelerations_m_s2,
     barycenter_m,
@@ -70,6 +70,19 @@ from kozmos.mechanics.noether import (
     weyl_boundary_term,
     weyl_generator,
 )
+from kozmos.mechanics.symmetry import (
+    GeneralizedSymmetrySearch,
+    PointSymmetry,
+    SymmetryAlgebra,
+    SymmetryResolutionError,
+    SymmetrySearch,
+    generalized_symmetries,
+    point_symmetries,
+    symmetry_algebra,
+    symmetry_boundary_term,
+    symmetry_charge,
+    symmetry_generator,
+)
 
 __all__ = [
     "Acceleration",
@@ -91,6 +104,8 @@ __all__ = [
     "forest_ruth_step",
     "generalized_forces",
     "generalized_momenta",
+    "generalized_symmetries",
+    "GeneralizedSymmetrySearch",
     "Generator",
     "hamilton_equations",
     "Hamiltonian",
@@ -114,6 +129,8 @@ __all__ = [
     "Observable",
     "observable_derivative",
     "planar_rotation_generator",
+    "point_symmetries",
+    "PointSymmetry",
     "poisson_bracket",
     "potential_energy_j",
     "relative_drift",
@@ -122,8 +139,16 @@ __all__ = [
     "semi_major_axis_from_vis_viva_constant_m",
     "SingularInertiaError",
     "specific_angular_momentum_m2_s",
+    "symmetry",
+    "symmetry_algebra",
+    "symmetry_boundary_term",
+    "symmetry_charge",
     "symmetry_defect",
+    "symmetry_generator",
     "symmetry_variation",
+    "SymmetryAlgebra",
+    "SymmetryResolutionError",
+    "SymmetrySearch",
     "symplectic_step_separable",
     "t_translation_boundary_term",
     "t_translation_generator",

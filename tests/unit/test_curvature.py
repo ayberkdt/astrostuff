@@ -39,6 +39,7 @@ from kozmos.relativity.metrics import (
     flrw_metric,
     kerr_eddington_finkelstein_metric,
     kerr_metric,
+    kottler_metric,
     minkowski_metric,
     reissner_nordstrom_metric,
     schwarzschild_eddington_finkelstein_metric,
@@ -564,3 +565,16 @@ def test_unresolved_curvature_is_zero_with_a_warning_and_never_noise():
     # the same spacetime with a scale factor of order one is resolved: K = 12 [(2/9 / 4)^2 + (1/3)^4]
     resolved = kretschmann_scalar(lambda x: flrw_metric(x, lambda t: t ** (2.0 / 3.0), 0.0), point)
     assert resolved == pytest.approx(12.0 * ((2.0 / 9.0 / 4.0) ** 2 + (1.0 / 3.0) ** 4), rel=1e-8, abs=0)
+
+
+@pytest.mark.parametrize(("mass", "cosmological_constant"), [(1.0, 0.05), (1.0, -0.4), (0.0, 0.3)])
+def test_kottler_solves_the_vacuum_equations_with_a_cosmological_constant(mass, cosmological_constant):
+    """R_mu_nu = Lambda g_mu_nu, hence R = 4 Lambda; the Weyl part of the Kretschmann scalar is that of the mass."""
+    metric = partial(kottler_metric, mass_geometric_m=mass, cosmological_constant=cosmological_constant)
+    x = np.array([0.3, 2.9, 1.1, 0.4])
+    ricci = ricci_tensor(metric, x)
+    assert np.max(np.abs(ricci - cosmological_constant * metric(x))) < 1e-9
+    assert ricci_scalar(metric, x) == pytest.approx(4.0 * cosmological_constant, abs=1e-9)
+    # K = C_abcd C^abcd + 2 R_ab R^ab - R^2 / 3 = 48 M^2 / r^6 + 8 Lambda^2 / 3 in vacuum with Lambda
+    expected = 48.0 * mass**2 / 2.9**6 + 8.0 * cosmological_constant**2 / 3.0
+    assert kretschmann_scalar(metric, x) == pytest.approx(expected, rel=1e-8)
