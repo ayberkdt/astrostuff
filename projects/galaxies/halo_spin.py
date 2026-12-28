@@ -16,7 +16,8 @@ simulated haloes. Here the haloes themselves are made: particles move under thei
 What the numbers depend on. The forces of a particle mesh are too weak inside two cells. The spin parameter is measured only
 for haloes of more than 1000 particles, whose virial radii are 2.7 cells and more. For the growth, the simulation is
 repeated in smaller boxes with cells twice as large ("resolution"), and haloes are also defined with a shorter linking
-length ("linking").
+length ("linking"). ``spin_comparison.py`` repeats the simulations with a second code, whose forces are right down to the
+softening of the papers, and finds why some numbers here differ from theirs.
 
 Usage (about seven minutes per simulation with two cores, nine simulations; 3 GB of memory):
     python projects/galaxies/halo_spin.py [number of realizations of each cosmology] [folder]

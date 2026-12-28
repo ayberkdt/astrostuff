@@ -1,0 +1,212 @@
+{
+  "code": {
+    "kozmos": "0.2.0"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5"
+  },
+  "smoothing_length_cells": 2.56,
+  "thresholds in units of sigma": {
+    "n = -2": {
+      "published": [
+        1.6,
+        0.1
+      ],
+      "box of 25 smoothing lengths": {
+        "cells": 64,
+        "fields": 40,
+        "as long as the box": {
+          "mean": 1.5154705083511348,
+          "error": 0.015897428472282447
+        },
+        "winds in one direction": {
+          "mean": 1.30429497124176,
+          "error": 0.014364323141990801
+        },
+        "winds in two directions": {
+          "mean": 1.11964984257872,
+          "error": 0.015795258402599995
+        },
+        "winds in three directions": {
+          "mean": 0.9495785401783039,
+          "error": 0.016285321918134255
+        }
+      },
+      "box of 50 smoothing lengths": {
+        "cells": 128,
+        "fields": 20,
+        "as long as the box": {
+          "mean": 1.5623663403041381,
+          "error": 0.018500884373870347
+        },
+        "winds in one direction": {
+          "mean": 1.381348273897888,
+          "error": 0.01406421694207753
+        },
+        "winds in two directions": {
+          "mean": 1.2542922858015886,
+          "error": 0.014992803717675212
+        },
+        "winds in three directions": {
+          "mean": 1.1158342787146964,
+          "error": 0.02072112062920916
+        }
+      },
+      "box of 100 smoothing lengths": {
+        "cells": 256,
+        "fields": 5,
+        "as long as the box": {
+          "mean": 1.5436815613793098,
+          "error": 0.022351901771275925
+        },
+        "winds in one direction": {
+          "mean": 1.4245897645043095,
+          "error": 0.013091294612725452
+        },
+        "winds in two directions": {
+          "mean": 1.3378252194962659,
+          "error": 0.014415577198490478
+        },
+        "winds in three directions": {
+          "mean": 1.2560427484280612,
+          "error": 0.009297737913535647
+        }
+      }
+    },
+    "n = -1": {
+      "published": [
+        1.4,
+        0.1
+      ],
+      "box of 25 smoothing lengths": {
+        "cells": 64,
+        "fields": 40,
+        "as long as the box": {
+          "mean": 1.4736426756603387,
+          "error": 0.018057642966561316
+        },
+        "winds in one direction": {
+          "mean": 1.2660560057384636,
+          "error": 0.013426389175434603
+        },
+        "winds in two directions": {
+          "mean": 1.15317873560516,
+          "error": 0.012202421724355315
+        },
+        "winds in three directions": {
+          "mean": 1.0337673250782908,
+          "error": 0.013110257863059024
+        }
+      },
+      "box of 50 smoothing lengths": {
+        "cells": 128,
+        "fields": 20,
+        "as long as the box": {
+          "mean": 1.4443247170194695,
+          "error": 0.01256447968078245
+        },
+        "winds in one direction": {
+          "mean": 1.2999643654569697,
+          "error": 0.0107380442236723
+        },
+        "winds in two directions": {
+          "mean": 1.22686963893814,
+          "error": 0.009544152881669807
+        },
+        "winds in three directions": {
+          "mean": 1.142980817211631,
+          "error": 0.013492392067179768
+        }
+      },
+      "box of 100 smoothing lengths": {
+        "cells": 256,
+        "fields": 5,
+        "as long as the box": {
+          "mean": 1.3740446127662038,
+          "error": 0.01677700373376397
+        },
+        "winds in one direction": {
+          "mean": 1.291573909641204,
+          "error": 0.0063016002671344
+        },
+        "winds in two directions": {
+          "mean": 1.254965762023209,
+          "error": 0.003761321178423232
+        },
+        "winds in three directions": {
+          "mean": 1.2214019087125851,
+          "error": 0.006633321887333849
+        }
+      }
+    },
+    "n = 0": {
+      "published": [
+        1.3,
+        0.1
+      ],
+      "box of 25 smoothing lengths": {
+        "cells": 64,
+        "fields": 40,
+        "as long as the box": {
+          "mean": 1.4074491541710625,
+          "error": 0.014199615377338498
+        },
+        "winds in one direction": {
+          "mean": 1.2123685877648127,
+          "error": 0.012886301742566058
+        },
+        "winds in two directions": {
+          "mean": 1.123880800676486,
+          "error": 0.008950816165284228
+        },
+        "winds in three directions": {
+          "mean": 1.0528003061925868,
+          "error": 0.0084062868099333
+        }
+      },
+      "box of 50 smoothing lengths": {
+        "cells": 128,
+        "fields": 20,
+        "as long as the box": {
+          "mean": 1.3097766711701122,
+          "error": 0.009076192581210283
+        },
+        "winds in one direction": {
+          "mean": 1.2106433703888624,
+          "error": 0.007926452737393558
+        },
+        "winds in two directions": {
+          "mean": 1.1749958292624636,
+          "error": 0.006214911169661592
+        },
+        "winds in three directions": {
+          "mean": 1.1410048346581259,
+          "error": 0.004987167628883557
+        }
+      },
+      "box of 100 smoothing lengths": {
+        "cells": 256,
+        "fields": 5,
+        "as long as the box": {
+          "mean": 1.2560094294259383,
+          "error": 0.009709881692142245
+        },
+        "winds in one direction": {
+          "mean": 1.2094273981759387,
+          "error": 0.00526234698890132
+        },
+        "winds in two directions": {
+          "mean": 1.2012740525931096,
+          "error": 0.00428533566103393
+        },
+        "winds in three directions": {
+          "mean": 1.1873727542240275,
+          "error": 0.005555842563355327
+        }
+      }
+    }
+  },
+  "time": "2026-12-28T18:47:55+00:00",
+  "duration_s": 2725.3
+}

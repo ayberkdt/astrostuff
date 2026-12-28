@@ -76,12 +76,12 @@ def test_persistence_in_all_dimensions(shape, corners, periodic):
 
 
 def test_distances_between_diagrams():
-    gudhi = pytest.importorskip("gudhi", reason="GUDHI is not installed (extra: oracles)")
+    """Hera has the BSD licence; ``gudhi.bottleneck_distance`` is GPL, because it uses CGAL, and is not needed."""
     hera = pytest.importorskip("gudhi.hera", reason="GUDHI is not installed (extra: oracles)")
     rng = np.random.default_rng(3)
     for n, m in ((1, 0), (3, 5), (40, 25), (150, 160)):
         a, b = (np.sort(rng.normal(size=(size, 2)), axis=1)[:, ::-1] for size in (n, m))
-        assert bottleneck_distance(a, b) == pytest.approx(gudhi.bottleneck_distance(-a, -b), abs=1e-12)
+        assert bottleneck_distance(a, b) == pytest.approx(hera.bottleneck_distance(-a, -b, delta=1e-9), rel=2e-9)
         for power in (1.0, 2.0):
             reference = hera.wasserstein_distance(-a, -b, order=power, internal_p=np.inf, delta=1e-7)
             assert wasserstein_distance(a, b, power) == pytest.approx(reference, rel=1e-6)

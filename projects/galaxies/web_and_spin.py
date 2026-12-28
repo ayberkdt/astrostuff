@@ -4,7 +4,8 @@ Three numerical experiments with the functions of ``kozmos.cosmology.random_fiel
 ``kozmos.galaxies``; no observational data.
 
 1. Percolation of Gaussian fields with P(k) ~ k^n: the threshold at which the dense regions, or the empty ones, wind
-   around the periodic box. Published values: [Colombi2000], page 2.
+   around the periodic box. Published values: [Colombi2000], page 2. They belong to another definition, see
+   ``percolation.py``.
 2. The cosmic web: a Gaussian field with the spectrum of cold dark matter before and after the matter has moved
    (Zel'dovich approximation). Betti numbers and percolation at equal filled volume, so that the change of the
    distribution of densities alone has no effect.

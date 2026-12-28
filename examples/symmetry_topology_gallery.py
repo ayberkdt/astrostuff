@@ -15,6 +15,8 @@
 - ``galaxy_spin``: spin of proto-galaxies from the tides around them, from the same project;
 - ``halo_spin``: how the matter of simulated haloes gains its angular momentum, and their spin today, from
   ``projects/galaxies/halo_spin.py``;
+- ``spin_comparison``: the same with a second N-body code, and with one way of measuring changed at a time, from
+  ``projects/galaxies/spin_comparison.py``;
 - ``topological_waves``: waves along the equator of a planet and oscillations of a star, with the modes that an integer
   protects.
 
@@ -469,6 +471,65 @@ def halo_spin() -> None:
 # --------------------------------------------------------------------------------------
 
 
+def spin_comparison() -> None:
+    record = json.loads((ROOT / "projects" / "galaxies" / "spin_comparison.json").read_text(encoding="utf-8"))
+    fig, axes = _plotting.figure("web", target="web-640", ratio=0.62, mosaic=[["growth", "spin"]])
+
+    ax = axes["growth"]
+    growth = record["growth and theory"]
+    time = (1.0 + np.array([50.0, 3.0, 1.2, 0.6, 0.2, 0.0])) ** -1.5  # in units of the age today, Omega_m = 1
+    published = list(growth["published"]["growth"].values())
+    for sigma, color in (("0.60", ACCENT), ("0.51", BLUE)):
+        for code, dashes in (("tree", "-"), ("mesh", (0, (3, 2)))):
+            rows = [v[0] for v in growth[f"sigma_8 = {sigma}, {code}"]["growth"].values()]
+            ax.plot(
+                time, [rows[0] / 100.0, *rows[1:], 1.0], color=color, lw=2 if code == "tree" else 1.4, ls=dashes,
+                label=f"σ₈ = {sigma}, {'fine' if code == 'tree' else 'coarse'}",
+            )  # fmt: skip
+    ax.plot(
+        time, [published[0] / 100.0, *published[1:], 1.0], "D", ms=6.5, color=INK, mec="white", mew=1.2, zorder=5,
+        label="published",
+    )  # fmt: skip
+    ax.legend(loc="lower right", frameon=False, labelcolor=INK, borderaxespad=0.2, handlelength=1.8)
+    ax.set_xlim(0.0, 1.03)
+    ax.set_ylim(0.0, 1.15)
+    ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0], ["0", "25%", "50%", "75%", "today"])
+    ax.set_yticks([0, 0.5, 1.0])
+    ax.set_xlabel("Age of the universe")
+    ax.set_title("Spin gained, relative to today")
+    _quiet(ax)
+
+    ax = axes["spin"]
+    steps = record["spin parameter"]["tree, 256^3 particles"]
+    rows = [
+        ("all particles", steps["all particles in the sphere"]),
+        ("only bound ones", steps["bound particles"]),
+        ("noise removed", steps["bound particles, noise removed"]),
+        ("no recent merger", steps["the same, haloes with an offset below 0.07"]),
+    ]
+    places = np.arange(len(rows))[::-1]
+    for value, error, name, side in ((0.50, 0.03, "Bullock", "right"), (0.55, 0.01, "Macciò", "left")):
+        ax.axvspan(value - error, value + error, color="#dfe3e8" if name == "Bullock" else "#c9ced6", lw=0, zorder=0)
+        ax.text(value + (0.03 if side == "right" else 0.016), 3.62, name, ha=side, va="center", color=MUTED)
+    ax.errorbar(
+        [r["sigma_ln"] for _, r in rows], places, xerr=[r["error of sigma_ln"] for _, r in rows], fmt="o", ms=8,
+        color=ACCENT, mec="white", mew=1.2, elinewidth=2, zorder=3,
+    )  # fmt: skip
+    for (name, _), y in zip(rows, places, strict=True):
+        ax.text(0.278, y, name, ha="left", va="center", color=INK)
+    ax.set_xlim(0.275, 0.70)
+    ax.set_ylim(-0.6, 3.95)
+    ax.set_yticks([])
+    ax.set_xticks([0.5, 0.6, 0.7], ["0.5", "0.6", "0.7"])
+    ax.set_xlabel("Scatter of ln(spin)")
+    ax.set_title("Spin of haloes, one step at a time")
+    _quiet(ax, grid=False)
+    _plotting.save(fig, str(OUT_DIR / "spin_comparison"), formats=("png",))
+
+
+# --------------------------------------------------------------------------------------
+
+
 def topological_waves() -> None:
     fig, axes = _plotting.figure("web", target="web-640", ratio=0.6, mosaic=[["planet", "star"]])
 
@@ -521,6 +582,7 @@ FIGURES = {
     "cosmic_web": cosmic_web,
     "galaxy_spin": galaxy_spin,
     "halo_spin": halo_spin,
+    "spin_comparison": spin_comparison,
     "topological_waves": topological_waves,
 }
 

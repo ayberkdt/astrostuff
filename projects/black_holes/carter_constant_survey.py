@@ -9,7 +9,7 @@ separates the Dirac equation. This script counts both for metrics that differ fr
 - how many Killing-Yano forms of rank 2 and 3 exist (``kozmos.relativity.killing_yano``).
 
 Each count is made at three places; different answers would stop the script. The search is numerical and local: evidence,
-not a proof.
+not a proof. ``projects/hidden_symmetry/proofs.py`` counts in exact arithmetic, for matter and for light.
 
 Usage (about one minute):
     python projects/black_holes/carter_constant_survey.py

@@ -198,7 +198,8 @@ def polynomial_integrals(
     --------
     Integrals that do not depend on time explicitly. The count is that of ``killing.killing_tensors``: an upper bound, exact
     at almost every point. That there is none up to some degree is a result of numerical linear algebra with a known margin,
-    not a proof, and says nothing about higher degrees or integrals that are not polynomials.
+    not a proof (``mechanics.integrability`` has one), and says nothing about higher degrees or integrals that are not
+    polynomials.
 
     Verification
     ------------

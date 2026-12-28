@@ -34,10 +34,10 @@ Rows are in package order.
 | Pantheon+ DataRelease | WP04, WP05, PLAN-SYMMETRY | DATA (existing `archives.pantheon`) | no licence file in the repository | papers of the release | not redistributed | `THIRD_PARTY_NOTICES.md`, section Data |
 | Union3 compressed sample | PLAN-SYMMETRY | DATA, from CobayaSampler/sn_data at commit 61d9643 | no licence file there; the authors' release rubind/union3_release has the MIT licence | arXiv:2311.12098 | not redistributed | 28 December 2026 |
 | DES-SN5YR and DES-Dovekie samples | PLAN-SYMMETRY | DATA, from CobayaSampler/sn_data at commit 61d9643 | no licence file there or in des-science/DES-SN5YR | arXiv:2401.02929, arXiv:2511.07517 | not redistributed | 28 December 2026 |
-| GUDHI | PLAN-SYMMETRY | OPTIONAL_EXTRA in tests marked `oracle_heavy` (cubical complexes only) | 3.13.0: MIT | none beyond the notice | none | `LICENSE` in the PyPI wheel, 28 December 2026 |
+| GUDHI | PLAN-SYMMETRY | OPTIONAL_EXTRA in tests marked `oracle_heavy` (cubical complexes, Hera) | 3.13.0: MIT; its module `hera` BSD-3-Clause; the modules that use CGAL, among them `bottleneck_distance`, GPLv3 and not used here | none beyond the notices | none | `LICENSE` and the module headers in the PyPI wheel, 28 December 2026 |
 | scikit-image | PLAN-SYMMETRY | OPTIONAL_EXTRA in tests marked `oracle_heavy` | 0.26.0: BSD-3-Clause for the package's own files | none beyond the notice | none | `LICENSE.txt` in the PyPI wheel, 28 December 2026 |
 | Stats-Lab / Uncertis | WP05 | OPTIONAL_EXTRA | | | | |
-| YKN | WP00, WP05, PLAN-SYMMETRY | ORACLE_PROCESS (`theories/`, `tests/oracle/test_theories.py`) | 0.0.1.dev0, commit b72e275: BSD-3-Clause | none beyond the notice | none | `LICENSE` of the repository, 28 December 2026 |
+| YKN | WP00, WP05, PLAN-SYMMETRY | ORACLE_PROCESS (`theories/`, `claims/`, `tests/claims/`, `tests/oracle/test_theories.py`, `.github/workflows/claims.yml`) | 0.0.1.dev0, commit e337f7d: BSD-3-Clause | none beyond the notice | none | `LICENSE` of the repository, 28 December 2026 |
 | AREPO / GADGET outputs | WP06 | DATA (comparison) | | | | |
 | Cooling tables (to be selected) | WP06 | DATA | | | | |
 | Gaia DR3 | WP07, WP08 | DATA (existing `archives.gaia`) | | | | |

@@ -3,7 +3,8 @@
 For every field below the number of integrals of motion that are polynomials in the momenta is counted, degree by degree
 (``kozmos.mechanics.axisymmetric``, ``kozmos.relativity.killing``). Integrals that follow from the energy and the angular
 momentum L_z are not counted. The search is local; it is repeated at three places, and a degree is entered only if the answer
-is the same at all places where rounding errors allow one.
+is the same at all places where rounding errors allow one. This is evidence; ``projects/hidden_symmetry/proofs.py`` counts in
+exact arithmetic.
 
 The second part draws surfaces of section: where stars of the same energy and L_z cross the plane of the galaxy upwards.
 With a third integral every star stays on a curve. Without one, some stars fill an area. For every star the rate at which a
