@@ -64,9 +64,9 @@ Acceptance: agreement with GUDHI for 180 random fields in two and three dimensio
 
 ## Phase 11: Why comparisons did not agree (done)
 
-Written: `projects/galaxies/percolation.py`, `projects/galaxies/spin_comparison.py` with a second N-body code in `projects/galaxies/tree_code/`, `projects/dark_energy/posterior.py`, `galaxies/spherical_halo.py`, `statistics/scatter.py`.
+Written: `projects/galaxies/percolation.py`, `projects/galaxies/spin_comparison.py` with a second N-body code in `projects/galaxies/tree_code/`, `projects/dark_energy/posterior.py`, `galaxies/spherical_halo.py`, `statistics/scatter.py`, the mass function and the size correction of [Warren2006] in `galaxies/halo_finder.py`.
 
-Acceptance: every disagreement of phases 2 to 4 has a cause that was changed alone and removes it, or is written down as not decided. Not decided: how the tide was averaged in [Porciani2002].
+Acceptance: every disagreement of phases 2 to 4 has a cause that was changed alone and removes it, or is written down as not decided. Not decided: how the tide was averaged in [Porciani2002]; whether the 11 to 15 % more large haloes in three small boxes are chance.
 
 ## Phase 12: Claims and evidence (done, grows with the library)
 
