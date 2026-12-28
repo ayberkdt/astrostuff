@@ -1,6 +1,6 @@
 """Access to archives and data releases: TAP queries, Gaia, 2MASS, the Bright Star Catalogue, SkyView cutouts, Pantheon+, DESI."""
 
-from kozmos.archives import cache, distance_data, gaia, heasarc, pantheon, skyview, tap, twomass
+from kozmos.archives import cache, distance_data, gaia, heasarc, pantheon, planck_lite, skyview, tap, twomass
 from kozmos.archives.cache import (
     USER_AGENT,
     key,
@@ -33,6 +33,11 @@ from kozmos.archives.pantheon import (
     read_covariance,
     read_table,
 )
+from kozmos.archives.planck_lite import (
+    PLANCK_LITE_FILES,
+    load_planck_lite,
+    read_planck_lite,
+)
 from kozmos.archives.skyview import (
     ATTEMPTS,
     ENDPOINT,
@@ -64,10 +69,13 @@ __all__ = [
     "key",
     "load",
     "load_desi_bao",
+    "load_planck_lite",
     "load_supernovae",
     "nearby_stars",
     "pantheon",
     "PantheonData",
+    "planck_lite",
+    "PLANCK_LITE_FILES",
     "point_sources",
     "query",
     "read_bao_table",
@@ -76,6 +84,7 @@ __all__ = [
     "read_des_dovekie",
     "read_des_y5",
     "read_pipe_text",
+    "read_planck_lite",
     "read_table",
     "read_union3",
     "skyview",

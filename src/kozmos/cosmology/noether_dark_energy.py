@@ -43,9 +43,11 @@ from collections.abc import Callable
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
 from scipy.optimize import brentq
+from scipy.special import hyp2f1
 
 from kozmos._sources import source
 from kozmos.core.constants import JULIAN_YEAR_SECONDS, MEGAPARSEC
+from kozmos.cosmology.history import LinearGrowth
 
 Array = NDArray[np.float64]
 Potential = Callable[[ArrayLike], ArrayLike]
@@ -455,3 +457,58 @@ def thawing_potential_amplitudes(omega_m: float, exponential_fraction: float = 1
     _check(omega_m, exponential_fraction)
     _, v = _today(omega_m, exponential_fraction)
     return (1.0 - exponential_fraction) * v, exponential_fraction * v
+
+
+@source(
+    "Demianski2004",
+    where="Eq. (31): delta ~ t^(2/3) 2F1(1/3, 7/6; 11/6; (3 H0 - 2) / (3 H0 - 4) t^2), and Eq. (34) for the growth rate "
+    "(arXiv:astro-ph/0410445 pages 6-7)",
+    status="read",
+    note="with tau of [RubanoScudellaro2002], tau^2 = (3/4) s^2 of the module docstring, the argument is -tau^2",
+)
+def symmetric_growth(z: ArrayLike, omega_m: float) -> LinearGrowth:
+    """Compute the growth of structure in a universe with the pure symmetric potential, in closed form.
+
+    delta ~ tau^(2/3) F(1/3, 7/6; 11/6; -tau^2) with the hypergeometric function F, and
+
+        f = (1 + tau^2) / (1 + 2 tau^2) [1 - (7/11) tau^2 F(4/3, 13/6; 17/6; -tau^2) / F(1/3, 7/6; 11/6; -tau^2)].
+
+    Parameters
+    ----------
+    z : float or ndarray
+        Redshift, larger than -1.
+    omega_m : float
+        Matter density parameter today, between 0 and 1.
+
+    Returns
+    -------
+    LinearGrowth
+        D(z) = delta(z) / delta(0), f(z) and the growth since the matter era.
+
+    References
+    ----------
+    [Demianski2004] Eq. (31), (34).
+
+    Validity
+    --------
+    ``exponential_fraction`` = 1 and a field that starts at rest; growing mode only, field without clustering, no
+    radiation. For other fractions use ``history.linear_growth`` with ``thawing_e_function``.
+
+    Verification
+    ------------
+    tests/unit/test_noether_dark_energy.py: ``history.linear_growth``; the exponent 0.57 of f = Omega_m(z)^alpha
+    today that the source quotes.
+    """
+    _check(omega_m, 1.0)
+    s, s0, _ = _times(z, omega_m, 1.0)
+    t2, t2_today = 0.75 * s**2, 0.75 * s0**2
+
+    def mode(x: ArrayLike) -> Array:
+        return hyp2f1(1.0 / 3.0, 7.0 / 6.0, 11.0 / 6.0, -np.asarray(x))
+
+    factor = np.cbrt(t2 / t2_today) * mode(t2) / mode(t2_today)
+    slope = 1.0 - 7.0 / 11.0 * t2 * hyp2f1(4.0 / 3.0, 13.0 / 6.0, 17.0 / 6.0, -t2) / mode(t2)
+    rate = (1.0 + t2) / (1.0 + 2.0 * t2) * slope
+    # a^3 = tau^2 (1 + tau^2) / [tau_0^2 (1 + tau_0^2)], so that delta / a tends to [tau_0^2 (1 + tau_0^2)]^(1/3) early
+    since = float(mode(t2_today) / np.cbrt(1.0 + t2_today))
+    return LinearGrowth(factor[()], rate[()], since)

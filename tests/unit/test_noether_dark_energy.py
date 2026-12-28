@@ -7,6 +7,9 @@ import pytest
 from scipy.integrate import quad
 
 from kozmos.cosmology import noether_dark_energy as nde
+from kozmos.cosmology.distances import Cosmology
+from kozmos.cosmology.growth import growth_suppression
+from kozmos.cosmology.history import linear_growth
 from kozmos.cosmology.scalar_field import integrate_quintessence
 from kozmos.mechanics.symmetry import point_symmetries
 
@@ -191,3 +194,36 @@ def test_bad_parameters_are_rejected():
         nde.thawing_e_function(-1.0, 0.3)
     with pytest.raises(ValueError, match="h0"):
         nde.thawing_age_gyr(0.0, 0.0, 0.3)
+
+
+# ------------------------------------------------------------------ growth of structure
+
+
+@pytest.mark.parametrize("omega_m", [0.1, 0.3, 0.6])
+def test_the_closed_form_of_the_growth_solves_the_growth_equation(omega_m):
+    z = np.array([0.0, 0.15, 0.7, 1.48, 10.0, 200.0])
+    exact = nde.symmetric_growth(z, omega_m)
+    numerical = linear_growth(z, lambda x: nde.thawing_e_function(x, omega_m), omega_m)
+    assert np.allclose(exact.factor, numerical.factor, rtol=2e-9)
+    assert np.allclose(exact.rate, numerical.rate, rtol=1e-9)
+    assert exact.since_matter_era == pytest.approx(numerical.since_matter_era, rel=2e-8)  # starts at z = 1000
+
+
+def test_the_exponent_of_the_growth_rate_that_the_source_quotes():
+    """[Demianski2004] page 7: f = Omega_m(z)^alpha with alpha about 0.57, for H0 t0 = 0.97 (Omega_m = 0.257)."""
+    h0_t0 = 0.97
+    omega_m = 2.0 * (4.0 - 3.0 * h0_t0) / (9.0 * h0_t0**2)  # Eq. (11)
+    z = np.linspace(0.0, 1.0, 11)
+    rate = nde.symmetric_growth(z, omega_m).rate
+    omega_z = omega_m * (1.0 + z) ** 3 / nde.thawing_e_function(z, omega_m) ** 2
+    slope = np.polyfit(np.log(omega_z), np.log(rate), 1)[0]
+    assert slope == pytest.approx(0.57, abs=0.005)
+
+
+def test_the_symmetric_potential_slows_the_growth_of_structure():
+    """With the same matter density the exponential dominates earlier than a constant: less growth since the matter era."""
+    amounts = [
+        linear_growth(0.0, lambda z, f=f: nde.thawing_e_function(z, 0.31, f), 0.31).since_matter_era for f in FRACTIONS
+    ]
+    assert np.all(np.diff(amounts) < 0.0)
+    assert amounts[0] == pytest.approx(growth_suppression(0.0, Cosmology.flat(70.0, 0.31)), rel=1e-8)

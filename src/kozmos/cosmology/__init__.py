@@ -11,6 +11,12 @@ from kozmos.cosmology import (
     noether_dark_energy,
     scalar_field,
 )
+from kozmos.cosmology.cmb_likelihood import (
+    Bandpowers,
+    bandpower_residuals,
+    bandpowers,
+    bin_spectrum,
+)
 from kozmos.cosmology.dark_energy import (
     acceleration_onset_redshift,
     age_gyr,
@@ -78,8 +84,10 @@ from kozmos.cosmology.growth import (
     growth_suppression_from_index,
 )
 from kozmos.cosmology.history import (
+    LinearGrowth,
     comoving_distance_hubble_units,
     distance_modulus_shape,
+    linear_growth,
 )
 from kozmos.cosmology.hubble_diagram import (
     HubbleData,
@@ -92,6 +100,7 @@ from kozmos.cosmology.noether_dark_energy import (
     flat_minisuperspace_lagrangian,
     minisuperspace_coordinates,
     minisuperspace_lagrangian,
+    symmetric_growth,
     symmetric_potential,
     thawing_age_gyr,
     thawing_e_function,
@@ -134,12 +143,17 @@ __all__ = [
     "angular_diameter_distance_mpc",
     "angular_diameter_distance_z1_z2_mpc",
     "AutonomousSolution",
+    "bandpower_residuals",
+    "Bandpowers",
+    "bandpowers",
     "bao_distance_hubble_units",
     "bao_fit",
     "BaoData",
     "best_absolute_magnitude",
     "big_rip_time_gyr",
+    "bin_spectrum",
     "cloud_in_cell",
+    "cmb_likelihood",
     "cmb_prior_chi2",
     "comoving_distance_hubble_units",
     "comoving_distance_mpc",
@@ -185,8 +199,10 @@ __all__ = [
     "HubbleData",
     "integrate_exponential_quintessence",
     "integrate_quintessence",
+    "linear_growth",
     "linear_power",
     "LinearFit",
+    "LinearGrowth",
     "log_likelihood",
     "lookback_time_gyr",
     "luminosity_distance_mpc",
@@ -220,6 +236,7 @@ __all__ = [
     "supernova_data",
     "supernova_fit",
     "SupernovaData",
+    "symmetric_growth",
     "symmetric_potential",
     "thawing_age_gyr",
     "thawing_e_function",
