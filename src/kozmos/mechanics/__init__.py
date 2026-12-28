@@ -1,6 +1,21 @@
 """Analytical mechanics: Lagrangians, Hamiltonians, Noether charges, symplectic integrators and the energy of particle systems."""
 
-from kozmos.mechanics import energy, hamiltonian, integrators, lagrangian, noether, symmetry
+from kozmos.mechanics import (
+    axisymmetric,
+    energy,
+    hamiltonian,
+    hidden_symmetry,
+    integrators,
+    lagrangian,
+    noether,
+    symmetry,
+)
+from kozmos.mechanics.axisymmetric import (
+    axisymmetric_integrals,
+    two_centre_potential,
+    vinti_potential,
+    zonal_potential,
+)
 from kozmos.mechanics.energy import (
     accelerations_m_s2,
     barycenter_m,
@@ -30,6 +45,11 @@ from kozmos.mechanics.hamiltonian import (
     integrate_hamiltonian,
     observable_derivative,
     poisson_bracket,
+)
+from kozmos.mechanics.hidden_symmetry import (
+    PolynomialIntegrals,
+    lifted_metric,
+    polynomial_integrals,
 )
 from kozmos.mechanics.integrators import (
     SCHEMES,
@@ -88,6 +108,8 @@ __all__ = [
     "Acceleration",
     "accelerations_m_s2",
     "action",
+    "axisymmetric",
+    "axisymmetric_integrals",
     "barycenter_m",
     "barycenter_velocity_m_s",
     "boost_boundary_term",
@@ -111,6 +133,7 @@ __all__ = [
     "Hamiltonian",
     "hamiltonian",
     "hamiltonian_from_lagrangian",
+    "hidden_symmetry",
     "inertia_matrix",
     "integrate",
     "integrate_hamiltonian",
@@ -124,6 +147,7 @@ __all__ = [
     "leapfrog_kdk_step",
     "LegendreHamiltonian",
     "LegendreTransformError",
+    "lifted_metric",
     "noether",
     "noether_charge",
     "Observable",
@@ -132,6 +156,8 @@ __all__ = [
     "point_symmetries",
     "PointSymmetry",
     "poisson_bracket",
+    "polynomial_integrals",
+    "PolynomialIntegrals",
     "potential_energy_j",
     "relative_drift",
     "rotation_generator",
@@ -156,9 +182,12 @@ __all__ = [
     "total_energy_j",
     "total_momentum",
     "translation_generator",
+    "two_centre_potential",
     "uniform_sphere_binding_energy_j",
+    "vinti_potential",
     "virial_ratio",
     "vis_viva_constant_m2_s2",
     "weyl_boundary_term",
     "weyl_generator",
+    "zonal_potential",
 ]

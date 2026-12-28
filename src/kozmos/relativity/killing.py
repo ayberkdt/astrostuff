@@ -87,8 +87,9 @@ class KillingSearch:
     dimension : int
         Number of linearly independent Killing tensors.
     reducible : int
-        How many of these are combinations of products of Killing tensors of lower valence and of the metric. The basis is
-        ordered: numbers 0 to ``reducible`` - 1 span these, the remaining ones are the hidden symmetries.
+        How many of these are known beforehand: combinations of products of Killing tensors of lower valence and of the
+        metric, and for valence 1 the directions named as ``ignorable``. The basis is ordered: numbers 0 to
+        ``reducible`` - 1 span these, the remaining ones are new.
     sequence : tuple of int
         delta_0, delta_1, ...: free derivatives of K after 0, 1, 2, ... derivatives of the Killing equation.
     separation : float
@@ -122,7 +123,7 @@ class KillingSearch:
 
     @property
     def irreducible(self) -> int:
-        """Killing tensors that no symmetry of lower valence explains."""
+        """Killing tensors that no symmetry known beforehand explains."""
         return self.dimension - self.reducible
 
     @property
@@ -638,21 +639,29 @@ def killing_tensors(
     n = len(local.signs)
     reducible, defect = 0, 0.0
     series = solution.series
-    if valence > 1:
+    rows = []
+    if valence == 1:
+        inverse_frame = np.linalg.inv(local.frame)
+        for c in ignorable:  # the momentum p_c in terms of F^T p, a constant
+            row = np.zeros((1 + local.active, n))
+            row[0] = inverse_frame[:, c]
+            rows.append(row.reshape(1, -1))
+    else:
         lower = {}
         for d in range(1, valence):
             other, found = _prolong(metric, x0, ignorable, d, max(max_order, valence + 1), max(extra, valence - d))
             ratio = float(np.linalg.norm(local.frame) / np.linalg.norm(other.frame))
             values, alpha, sigma = _truncated(found, n, local.active, d, valence)
             lower[d] = (values * ratio ** alpha.sum(axis=1)[None, :, None], alpha, sigma)
-        rows = [_metric_power(local, valence)] if valence == 2 else []
+        if valence == 2:
+            rows.append(_metric_power(local, valence))
         for d in range(1, valence // 2 + 1):
             if len(lower[d][0]) and len(lower[valence - d][0]):
                 rows.append(_products(lower[d], lower[valence - d], valence, same=2 * d == valence))
-        if rows:
-            space = _truncated(solution, n, local.active, valence, valence)[0].reshape(solution.sequence[-1], -1)
-            reducible, defect, basis = _reducible_part(np.concatenate(rows), space, solution.resolution)
-            series = [block @ basis for block in series]
+    if rows:
+        space = _truncated(solution, n, local.active, valence, valence)[0].reshape(solution.sequence[-1], -1)
+        reducible, defect, basis = _reducible_part(np.concatenate(rows), space, solution.resolution)
+        series = [block @ basis for block in series]
     return KillingSearch(
         valence=valence,
         dimension=solution.sequence[-1],

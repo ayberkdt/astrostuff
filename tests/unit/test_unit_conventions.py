@@ -282,6 +282,12 @@ NO_UNIT_SUFFIX: dict[str, str] = {
         "rate",
     ),
     **_group(
+        "unit chosen by the caller: one unit of length for all arguments; a potential follows from it and from gm",
+        "focal_radius",
+        "half_distance",
+        "reference_radius",
+    ),
+    **_group(
         "image / detector quantity in counts or pixels, not a physical unit of the SI",
         "flux",
         "flux_sigma",

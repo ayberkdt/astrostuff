@@ -71,15 +71,19 @@ class _Algebra:
         return np.add.reduceat(a[self.left] * b[self.right], self.first)
 
 
+@lru_cache(maxsize=1024)
 def _exponents(n: int, degree: int) -> NDArray[np.int64]:
-    """All exponents of n variables with the given sum, in descending lexicographic order."""
+    """All exponents of n variables with the given sum, in descending lexicographic order (read-only)."""
     if n == 1:
-        return np.array([[degree]], dtype=np.int64)
-    blocks = []
-    for head in range(degree, -1, -1):
-        tail = _exponents(n - 1, degree - head)
-        blocks.append(np.column_stack([np.full(len(tail), head, dtype=np.int64), tail]))
-    return np.concatenate(blocks)
+        out = np.array([[degree]], dtype=np.int64)
+    else:
+        blocks = []
+        for head in range(degree, -1, -1):
+            tail = _exponents(n - 1, degree - head)
+            blocks.append(np.column_stack([np.full(len(tail), head, dtype=np.int64), tail]))
+        out = np.concatenate(blocks)
+    out.setflags(write=False)
+    return out
 
 
 @lru_cache(maxsize=32)
