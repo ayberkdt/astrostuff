@@ -1,6 +1,16 @@
 """Relativity: special relativity, spacetime metrics, geodesics, curvature tensors and weak-field tests."""
 
-from kozmos.relativity import curvature, geodesics, killing, killing_yano, light_rings, metrics, special, weak_field
+from kozmos.relativity import (
+    curvature,
+    geodesics,
+    kerr_alternatives,
+    killing,
+    killing_yano,
+    light_rings,
+    metrics,
+    special,
+    weak_field,
+)
 from kozmos.relativity.curvature import (
     CurvaturePrecisionError,
     CurvaturePrecisionWarning,
@@ -20,6 +30,12 @@ from kozmos.relativity.geodesics import (
     normalize_tangent,
     stationary_axisymmetric_constants,
     tangent_norm_squared,
+)
+from kozmos.relativity.kerr_alternatives import (
+    johannsen_metric,
+    johannsen_psaltis_metric,
+    kerr_sen_metric,
+    rotating_bounce_metric,
 )
 from kozmos.relativity.killing import (
     KillingResolutionError,
@@ -109,8 +125,12 @@ __all__ = [
     "geodetic_precession_vector_rad_s",
     "integrate_geodesic",
     "invariant_mass_kg",
+    "johannsen_metric",
+    "johannsen_psaltis_metric",
+    "kerr_alternatives",
     "kerr_eddington_finkelstein_metric",
     "kerr_metric",
+    "kerr_sen_metric",
     "killing",
     "killing_conserved_quantity",
     "killing_equation_defect",
@@ -147,6 +167,7 @@ __all__ = [
     "ricci_scalar",
     "ricci_tensor",
     "riemann_tensor",
+    "rotating_bounce_metric",
     "schwarzschild_clock_ratio",
     "schwarzschild_eddington_finkelstein_metric",
     "schwarzschild_metric",

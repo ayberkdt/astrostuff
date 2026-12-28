@@ -270,15 +270,24 @@ def test_the_form_behind_the_carter_constant():
     found = killing_yano_forms(KERR, x, 2, extra=4)
     results = [_multiple(found.form(0, y), _kerr_form(y)) for y in (x, x + np.array([1.0, 0.3, -0.1, 2.0]))]
     assert max(r[0] for r in results) < 1e-12 and results[0][1] == pytest.approx(results[1][1], rel=1e-12)
-    # its square is a Killing tensor, and not one that the visible symmetries explain
-    tensors = killing_tensors(KERR, x)
-    space = np.array([tensors.tensor(i, x).ravel() for i in range(tensors.dimension)]).T
-    square = found.killing_tensor(0, 0, x)
-    weights = np.linalg.lstsq(space, square.ravel(), rcond=None)[0]
-    assert np.abs(space @ weights - square.ravel()).max() < 1e-11 * np.abs(square).max()
-    known = space[:, : tensors.reducible]
-    rest = square.ravel() - known @ np.linalg.lstsq(known, square.ravel(), rcond=None)[0]
-    assert np.abs(rest).max() > 1e-3 * np.abs(square).max()
+    # its square is a Killing tensor, and not one that the visible symmetries explain; several points, because at a single
+    # one the five Killing tensors span every tensor with the same principal directions
+    tensors = killing_tensors(KERR, x, extra=4)
+    points = [
+        x,
+        x + np.array([0.0, 0.1, 0.02, 0.0]),
+        x + np.array([0.0, -0.08, 0.03, 0.0]),
+        x - np.array([0.0, 0.0, 0.05, 0.0]),
+    ]
+    space = np.array(
+        [np.concatenate([tensors.tensor(i, y).ravel() for y in points]) for i in range(tensors.dimension)]
+    ).T
+    square = np.concatenate([found.killing_tensor(0, 0, y).ravel() for y in points])
+
+    def rest(columns):
+        return np.abs(square - columns @ np.linalg.lstsq(columns, square, rcond=None)[0]).max() / np.abs(square).max()
+
+    assert rest(space) < 1e-8 and rest(space[:, : tensors.reducible]) > 1e-3
 
 
 def test_a_vector_is_carried_along_and_its_length_is_carters_constant():
