@@ -271,6 +271,8 @@ NO_UNIT_SUFFIX: dict[str, str] = {
     **_group(
         "unit chosen by the caller: any consistent unit of the sampled quantity (frequency 1 / time unit of times)",
         "acoustic_buoyant_frequency",
+        "bottleneck_distance",
+        "wasserstein_distance",
         "frequency",
         "frequency_grid",
         "waves_at_frequency",

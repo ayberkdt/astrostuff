@@ -283,7 +283,9 @@ def betti_numbers(mask: ArrayLike, *, periodic: bool = False) -> tuple[int, ...]
 
     Validity
     --------
-    Two or three dimensions; homology with coefficients in a field (a region of a grid has no torsion).
+    Two or three dimensions; rational homology. In a periodic box of three dimensions the field of the coefficients can
+    matter: outside a tube that winds twice around the box before it closes, homology modulo two, as in
+    ``persistence_diagram``, has one tunnel and one cavity more.
 
     Verification
     ------------

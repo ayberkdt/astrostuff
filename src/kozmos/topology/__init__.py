@@ -1,6 +1,6 @@
 """Topology: winding numbers and indices of vector fields, Betti numbers and Minkowski functionals of fields."""
 
-from kozmos.topology import berry, cubical, degree, minkowski
+from kozmos.topology import berry, cubical, degree, minkowski, persistence
 from kozmos.topology.berry import (
     BandTouchingError,
     ChernNumbers,
@@ -35,6 +35,13 @@ from kozmos.topology.minkowski import (
     gaussian_wavenumber,
     minkowski_functionals,
 )
+from kozmos.topology.persistence import (
+    PersistenceDiagram,
+    bottleneck_distance,
+    gaussian_critical_points,
+    persistence_diagram,
+    wasserstein_distance,
+)
 
 __all__ = [
     "BandTouchingError",
@@ -43,6 +50,7 @@ __all__ = [
     "berry_phase",
     "betti_curves",
     "betti_numbers",
+    "bottleneck_distance",
     "cell_counts",
     "chern_numbers",
     "ChernNumbers",
@@ -53,6 +61,7 @@ __all__ = [
     "degree",
     "euler_characteristic",
     "find_zeros",
+    "gaussian_critical_points",
     "gaussian_minkowski_functionals",
     "gaussian_wavenumber",
     "jacobian_index",
@@ -60,8 +69,12 @@ __all__ = [
     "minkowski",
     "minkowski_functionals",
     "monopole_charges",
+    "persistence",
+    "persistence_diagram",
+    "PersistenceDiagram",
     "quantum_geometric_tensor",
     "spectral_flow",
+    "wasserstein_distance",
     "Winding",
     "winding_number",
     "wrapping_rank",

@@ -7,6 +7,7 @@ import pytest
 from scipy.ndimage import gaussian_filter
 
 from kozmos.topology.cubical import betti_curves, betti_numbers, component_persistence, euler_characteristic
+from kozmos.topology.persistence import bottleneck_distance, persistence_diagram, wasserstein_distance
 
 pytestmark = pytest.mark.oracle_heavy
 
@@ -47,6 +48,43 @@ def test_persistence(periodic):
     assert len(ours.birth) == len(reference)
     pairs = sorted(zip((-reference[:, 0]).tolist(), (-reference[:, 1]).tolist(), strict=True), reverse=True)
     assert np.allclose(ours.birth, [p[0] for p in pairs]) and np.allclose(ours.death[1:], [p[1] for p in pairs][1:])
+
+
+@pytest.mark.parametrize("periodic", [False, True])
+@pytest.mark.parametrize("corners", [False, True])
+@pytest.mark.parametrize("shape", [(5, 4), (12, 9), (3, 3, 3), (6, 5, 7), (9, 8, 9)])
+def test_persistence_in_all_dimensions(shape, corners, periodic):
+    """Noise, smooth fields and fields with many equal values; cells joined through corners or through faces."""
+    gudhi = pytest.importorskip("gudhi", reason="GUDHI is not installed (extra: oracles)")
+    rng = np.random.default_rng(sum(shape) + 2 * periodic + corners)
+    for kind in range(9):
+        field = rng.normal(size=shape)
+        if kind % 3 == 1:
+            field = gaussian_filter(field, 0.8, mode="wrap")
+        if kind % 3 == 2:
+            field = np.round(2.0 * field)
+        cells = {"top_dimensional_cells" if corners else "vertices": -field}
+        if periodic:
+            c = gudhi.PeriodicCubicalComplex(**cells, periodic_dimensions=[True] * field.ndim)
+        else:
+            c = gudhi.CubicalComplex(**cells)
+        pairs = c.persistence(homology_coeff_field=2, min_persistence=0.0)
+        ours = persistence_diagram(field, periodic=periodic, corners=corners)
+        for k in range(field.ndim + 1):
+            reference = sorted((-p[1][0], -p[1][1]) for p in pairs if p[0] == k)
+            assert sorted(map(tuple, ours.of_dimension(k).tolist())) == reference  # both only copy values of the field
+
+
+def test_distances_between_diagrams():
+    gudhi = pytest.importorskip("gudhi", reason="GUDHI is not installed (extra: oracles)")
+    hera = pytest.importorskip("gudhi.hera", reason="GUDHI is not installed (extra: oracles)")
+    rng = np.random.default_rng(3)
+    for n, m in ((1, 0), (3, 5), (40, 25), (150, 160)):
+        a, b = (np.sort(rng.normal(size=(size, 2)), axis=1)[:, ::-1] for size in (n, m))
+        assert bottleneck_distance(a, b) == pytest.approx(gudhi.bottleneck_distance(-a, -b), abs=1e-12)
+        for power in (1.0, 2.0):
+            reference = hera.wasserstein_distance(-a, -b, order=power, internal_p=np.inf, delta=1e-7)
+            assert wasserstein_distance(a, b, power) == pytest.approx(reference, rel=1e-6)
 
 
 def test_euler_characteristic():
