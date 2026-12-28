@@ -2,7 +2,7 @@
 
 **Why a separate document?** v1.0 mentions the license in every package as "to be checked" but does not define where
 the result of the check is to be written. The repo is "All rights reserved" (`LICENSE`); this can make **copying or adapting** external code
-incompatible with the external license. In the table below the license column is **deliberately empty**: no
+incompatible with the external license. In the table below an empty license column means that the text has not been read; no
 license text was read while this document was written. In the task where the agent first uses a tool or data, it opens the license text, writes it
 here together with the version, and keeps it consistent with `THIRD_PARTY_NOTICES.md`. The tool of an unfilled row may be
 referred to only with the label "BLOCKED: license".
@@ -24,14 +24,18 @@ Rows are in package order.
 | Einstein Toolkit / McLachlan | WP01 | ORACLE_PROCESS | | | | |
 | ipole | WP02 | REFERENCE_ONLY, possible ORACLE_PROCESS | | | | |
 | EHT code-to-code comparison data | WP02 | DATA | | | | |
-| CAMB | WP03, WP04 | ORACLE_PROCESS | | | | |
+| CAMB | WP03, WP04, PLAN-SYMMETRY | OPTIONAL_EXTRA in tests marked `oracle_heavy`; ORACLE_PROCESS | 2.0.5: LGPLv3 with conditions: a publication that uses results of the code goes to arXiv no later than to a journal, and confirmed bugs are reported | the condition also touches `early_universe.decoupling_redshift`, which contains a three-number fit to CAMB output | no code or output in the repository except that fit | `LICENCE.txt` in the PyPI wheel, 28 December 2026 |
 | CLASS | WP03, WP04 | ORACLE_PROCESS | | | | |
-| Cobaya | WP04 | ORACLE_PROCESS | | | | |
+| Cobaya | WP04, PLAN-SYMMETRY | ORACLE_PROCESS (`projects/dark_energy/compare_with_cobaya.py`) | 3.6.2: LGPL with the same two conditions as CAMB | as CAMB, for results of the comparison | none | `LICENCE.txt` of CobayaSampler/cobaya, 28 December 2026 |
 | Planck likelihood (clik) and its data | WP04 | ORACLE_PROCESS + DATA | | | | |
-| DESI DR2 BAO table/covariance | WP04, WP05 | DATA | | | | |
-| Pantheon+ DataRelease | WP04, WP05 | DATA (existing `archives.pantheon`) | | | | |
+| DESI DR2 BAO table/covariance | WP04, WP05, PLAN-SYMMETRY | DATA (`archives.distance_data`), downloaded from CobayaSampler/bao_data at commit bb0c1c9 | no licence file in the repository | the README names arXiv:2503.14738 and arXiv:2503.14739 | not redistributed | 28 December 2026 |
+| Pantheon+ DataRelease | WP04, WP05, PLAN-SYMMETRY | DATA (existing `archives.pantheon`) | no licence file in the repository | papers of the release | not redistributed | `THIRD_PARTY_NOTICES.md`, section Data |
+| Union3 compressed sample | PLAN-SYMMETRY | DATA, from CobayaSampler/sn_data at commit 61d9643 | no licence file there; the authors' release rubind/union3_release has the MIT licence | arXiv:2311.12098 | not redistributed | 28 December 2026 |
+| DES-SN5YR and DES-Dovekie samples | PLAN-SYMMETRY | DATA, from CobayaSampler/sn_data at commit 61d9643 | no licence file there or in des-science/DES-SN5YR | arXiv:2401.02929, arXiv:2511.07517 | not redistributed | 28 December 2026 |
+| GUDHI | PLAN-SYMMETRY | OPTIONAL_EXTRA in tests marked `oracle_heavy` (cubical complexes only) | 3.13.0: MIT | none beyond the notice | none | `LICENSE` in the PyPI wheel, 28 December 2026 |
+| scikit-image | PLAN-SYMMETRY | OPTIONAL_EXTRA in tests marked `oracle_heavy` | 0.26.0: BSD-3-Clause for the package's own files | none beyond the notice | none | `LICENSE.txt` in the PyPI wheel, 28 December 2026 |
 | Stats-Lab / Uncertis | WP05 | OPTIONAL_EXTRA | | | | |
-| YKN | WP00, WP05 | OPTIONAL_EXTRA | | | | |
+| YKN | WP00, WP05, PLAN-SYMMETRY | ORACLE_PROCESS (`theories/`, `tests/oracle/test_theories.py`) | 0.0.1.dev0, commit b72e275: BSD-3-Clause | none beyond the notice | none | `LICENSE` of the repository, 28 December 2026 |
 | AREPO / GADGET outputs | WP06 | DATA (comparison) | | | | |
 | Cooling tables (to be selected) | WP06 | DATA | | | | |
 | Gaia DR3 | WP07, WP08 | DATA (existing `archives.gaia`) | | | | |

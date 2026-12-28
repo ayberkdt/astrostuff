@@ -28,6 +28,18 @@
       }
     },
     {
+      "id": "PLAN-SYMMETRY",
+      "title": "Symmetry and topology: from conserved quantities to dark energy, light rings, the cosmic web and the spin of galaxies",
+      "state": "active",
+      "path": "plan/active/symmetry-topology",
+      "entry": "README.md",
+      "opened": "2026-12-28",
+      "tracker": {
+        "kind": "roadmap",
+        "path": "ROADMAP.md"
+      }
+    },
+    {
       "id": "ARCH-LIBRARY-AUDIT-2026-11-26",
       "title": "Audit of the mechanics, relativity, Kerr and dark energy modules (twelve rounds)",
       "state": "archived",

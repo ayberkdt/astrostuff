@@ -14,9 +14,9 @@ At run time the library uses only NumPy and SciPy. Astropy and ERFA are used to 
 
 | | |
 |---|---|
-| **414** functions, **35** constants | every one with a source record; in all 476 records the equation was read from the text of the source |
-| **3656** tests | run on every push ([CI](.github/workflows/ci.yml): Linux, Windows and macOS, Python 3.12 and 3.13) |
-| **21** packages | from FITS files and photometry to Lagrangians, geodesics and dark energy |
+| **488** functions, **35** constants | every one with a source record; in all 554 records the equation was read from the text of the source |
+| **4650** tests | run on every push ([CI](.github/workflows/ci.yml): Linux, Windows and macOS, Python 3.12 and 3.13) |
+| **23** packages | from FITS files and photometry to Lagrangians, geodesics, topology and dark energy |
 
 Current numbers, generated from the code: [plan/STATUS.md](plan/STATUS.md).
 
@@ -116,11 +116,69 @@ Is dark energy a cosmological constant? With its equation of state left free (fl
 - **w = −0.91 (+0.14, −0.16)** (published −0.90 ± 0.14)
 - **Ωm = 0.298 (+0.063, −0.076)** (published 0.309 +0.063 −0.069)
 
-The numbers are the median and the 16th and 84th percentiles of the marginal posteriors, with flat priors 0.02 < Ωm < 0.60 and −2.5 < w < −0.3; the published values were read from the arXiv source of Brout et al. (2022). A cosmological constant lies 0.5σ from the median, and the extra parameter lowers χ² by 0.34. Record: [projects/dark_energy/wcdm_result.json](projects/dark_energy/wcdm_result.json). The w0-wa model was not fitted.
+The numbers are the median and the 16th and 84th percentiles of the marginal posteriors, with flat priors 0.02 < Ωm < 0.60 and −2.5 < w < −0.3; the published values were read from the arXiv source of Brout et al. (2022). A cosmological constant lies 0.5σ from the median, and the extra parameter lowers χ² by 0.34. Record: [projects/dark_energy/wcdm_result.json](projects/dark_energy/wcdm_result.json). The w0-wa model is fitted further down, together with newer data.
 
 ![Phase plane of a scalar field with an exponential potential: twelve trajectories from different starting points spiral into the same fixed point](figures/quintessence.png)
 
 Dark energy need not be a constant. For a scalar field with an exponential potential (slope λ = 2) in a universe that also holds matter, twelve different starting states all flow to the same point: the field ends up holding 75% of the density whatever it started with (the trajectories end within 2 × 10⁻¹² of the fixed point). The fixed points and their stability are computed from the table of Copeland, Sami & Tsujikawa (2006). Record: [quintessence.json](figures/quintessence.json).
+
+### Symmetry and topology: from conserved quantities to the sky
+
+A symmetry of a Lagrangian gives a conserved quantity. A topological number is conserved for another reason: it is an integer, so it cannot change a little. The library computes both and follows them to dark energy, black holes and the birth of galaxies. The methods are known; who has done what with them is in the [field survey](plan/active/symmetry-topology/FIELD_SURVEY.md).
+
+#### Finding symmetries instead of guessing them
+
+The condition for a symmetry is linear in the transformation, so all symmetries up to a chosen polynomial order are the null space of one matrix. `point_symmetries` returns them, with the evidence that there are no more:
+
+```python
+import numpy as np
+from kozmos.cosmology.noether_dark_energy import flat_minisuperspace_lagrangian
+from kozmos.mechanics.symmetry import point_symmetries
+
+
+def search(slope):  # matter and a scalar field with the potential V ~ exp(-slope * phi)
+    universe = flat_minisuperspace_lagrangian(lambda phi: np.exp(-slope * phi))
+    region = [(1.0, 2.0), (-0.6, 0.6)]  # where the two coordinates are sampled
+    return point_symmetries(universe, 2, order=3, q_range=region, rng=np.random.default_rng(1))
+
+
+len(search(1.0).symmetries)  # 2
+found = search(np.sqrt(1.5))
+len(found.symmetries)  # 6
+found.separation  # 1e12: gap between symmetries and the rest; below 1e3 the function refuses to answer
+```
+
+![Singular values of the symmetry condition against the slope of an exponential potential: two are zero at every slope, four more fall to zero at the slope square root of 3/2](figures/symmetry_search.png)
+
+A universe with matter and a scalar field in an exponential potential has two symmetries at any slope and six at one slope, √(3/2). At that slope the equations of motion have a closed solution. Symmetry singles out this potential, so it is the one to test.
+
+#### Testing the symmetric dark energy
+
+![Difference of chi-square from the cosmological constant against the share of the symmetric exponential in the potential, for three supernova samples, without and with the microwave background](figures/symmetric_dark_energy.png)
+
+The horizontal axis goes from a cosmological constant (f = 0) to the pure symmetric potential (f = 1); below zero the fit is better than that of the cosmological constant. With DESI DR2 distances and supernovae alone (left) the answer depends on the supernova sample. A prior on three numbers of the microwave background (right) decides it: the pure symmetric potential has as many free parameters as the cosmological constant and fits worse with every sample, by 4 to 20 in χ². **The most symmetric potential is not the dark energy of our universe**, as far as these data go. The best mixture gains 2.5 to 3.8 for one more parameter, or 8.7 with the Dark Energy Survey sample before its new calibration (DES-SN5YR, not in the figure); the w0-wa model gains 7.6 to 18.0, for two.
+
+The calculation was checked from outside. For the DESI data alone it returns the published Ωm = 0.2975 and h r_d = 101.54 Mpc; its gains for w0-wa agree with five published values within 0.1; its χ² agrees with the code Cobaya within 10⁻⁸ at 40 points. Records: [symmetric_result.json](projects/dark_energy/symmetric_result.json), [cobaya_comparison.json](projects/dark_energy/cobaya_comparison.json).
+
+#### Counting light rings
+
+![A vector field around a rotating black hole with one light ring of charge minus one, and around a horizonless star with two light rings of charges plus one and minus one](figures/light_ring_charge.png)
+
+Light can circle a compact object on a closed orbit, a light ring. Each ring has a topological charge: the number of turns that a vector field makes around it. In a stationary, axisymmetric, asymptotically flat spacetime the total is −1 for a non-extremal black hole and 0 for a star without a horizon, counted for one direction of travel ([Cunha & Herdeiro 2020](https://arxiv.org/abs/2003.06445), [Cunha, Berti & Herdeiro 2017](https://arxiv.org/abs/1708.04211)). A star that is compact enough to have one ring therefore has a second one, and one of the two is stable if the matter obeys the null energy condition. `find_light_rings` finds the rings and their charges for a metric that you write as a function.
+
+#### The cosmic web in integers
+
+![Slices through the density before and after gravity has moved the matter, and the numbers of islands, tunnels and cavities against the filled part of the volume](figures/cosmic_web.png)
+
+Islands, tunnels and cavities of the densest part of the volume, before and after gravity has moved the matter (Zel'dovich approximation, eight boxes of 256 Mpc). Before, dense and empty regions are alike: each connects through the whole box when it fills 9 to 10% of the volume. After, 2% is enough for the dense regions, and the empty ones need 33%: filaments connect, voids are walled off. The Betti numbers agree with GUDHI on 240 random regions. The percolation thresholds of Gaussian fields follow the published trend but come out 0.09 to 0.20 σ below it (published uncertainty 0.1); the reason was not found.
+
+#### Why galaxies spin
+
+![Distribution of the spin parameter of 1651 proto-galaxies compared with haloes in simulations, and the preference of the spin for the middle axis of the tide](figures/galaxy_spin.png)
+
+A force that is the same in all directions cannot turn anything; the tide of the surroundings is not the same in all directions. For 1651 regions that hold the mass of a galaxy with its halo, the tidal formula gives the direction of the directly summed angular momentum to 5° (median), and the spin prefers the middle axis of the tide. The amount is too large: the median spin parameter is 0.065 where simulated haloes have 0.035, with twice their scatter. Linear theory is stretched to its limit here, and the regions around low peaks are more elongated than what really collapses; for the highest peaks the median is 0.031. The size of a disc follows from the spin: with 5% of the mass of a halo of 163 km/s in the disc, a spin of 0.035 gives a scale length of 3.3 kpc. Record: [web_and_spin.json](projects/galaxies/web_and_spin.json).
+
+The assumptions behind three of these statements are written down in [theories/](theories/README.md), where [YKN](https://github.com/ayberkdt/YKN) checks in exact algebra which of them each result needs.
 
 ### Stars and gas
 
@@ -230,7 +288,7 @@ The 9096 stars of the Bright Star Catalogue (5th edition) that carry a position 
 
 **Observing and data**
 
-- `archives`: TAP client, Gaia DR3 star samples and cone search (epoch transfer with proper motion), 2MASS point source cone search, Bright Star Catalogue, SkyView image cutouts (DSS2, 2MASS, WISE), Pantheon+ data; every download is recorded with a SHA-256 digest, and transient network errors are retried
+- `archives`: TAP client, Gaia DR3 star samples and cone search (epoch transfer with proper motion), 2MASS point source cone search, Bright Star Catalogue, SkyView image cutouts (DSS2, 2MASS, WISE), Pantheon+ data, DESI DR2 distances and the supernova samples Union3, DES-SN5YR and DES-Dovekie; every download is recorded with a SHA-256 digest, and transient network errors are retried
 - `io`: FITS reader and writer (from the FITS 4.0 standard); primary unit, image extensions, binary table extensions (all column types, variable-length arrays, scaling and nulls) and ESO HIERARCH header cards
 - `observing`: target visibility and airmass (with precession and atmospheric refraction), CCD signal model, synthetic raw frame, signal-to-noise ratio
 - `reduction`: frame combining with sigma clipping, bias/dark/flat-field correction, gain and read-noise measurement, single-frame cosmic-ray cleaning (L.A.Cosmic), sky subtraction from dithered infrared frames
@@ -244,15 +302,17 @@ The 9096 stars of the Bright Star Catalogue (5th edition) that carry a position 
 **Astrophysics**
 
 - `black_holes`: Schwarzschild and Kerr radii, shadow size, accretion (Eddington, Bondi, thin disk), Hawking radiation, gravitational-wave frequency of merging binaries; Kerr circular orbits at any radius (energy, angular momentum, angular velocity), epicyclic and precession frequencies, frame dragging, horizon area, irreducible mass, surface gravity, temperature and entropy of a rotating hole, the area theorem for mergers
-- `relativity`: special relativity (boosts, velocity addition, Doppler shift and aberration, four-momentum); metrics (Minkowski, Schwarzschild, Reissner-Nordström, Kerr, FLRW, two horizon-penetrating forms); Christoffel symbols and geodesic integration for any metric given as a function, Killing constants and a Killing-equation check; Riemann, Ricci and Einstein tensors and the Kretschmann scalar; perihelion advance, light deflection, Shapiro delay, geodetic precession
+- `relativity`: special relativity (boosts, velocity addition, Doppler shift and aberration, four-momentum); metrics (Minkowski, Schwarzschild, Schwarzschild-de Sitter, Reissner-Nordström, Kerr, FLRW, two horizon-penetrating forms); light rings and their topological charge for any stationary, axisymmetric metric; Christoffel symbols and geodesic integration for any metric given as a function, Killing constants and a Killing-equation check; Riemann, Ricci and Einstein tensors and the Kretschmann scalar; perihelion advance, light deflection, Shapiro delay, geodetic precession
 - `stars`: Lane-Emden polytropes, stellar scaling relations, Chandrasekhar mass, initial mass functions
 - `star_formation`: Jeans and Bonnor-Ebert masses, free-fall time, virial parameter, Kennicutt-Schmidt law, Toomre Q
-- `cosmology`: distance measures for w0-wa dark energy with curvature and radiation, Hubble diagram likelihood; equation of state, density parameters, deceleration parameter, onset of acceleration, age, big-rip time; linear growth factor, growth rate and growth index; quintessence (the autonomous system of the exponential potential with its fixed points, and a scalar field with any potential)
+- `cosmology`: distance measures for w0-wa dark energy with curvature and radiation, Hubble diagram likelihood; equation of state, density parameters, deceleration parameter, onset of acceleration, age, big-rip time; linear growth factor, growth rate and growth index; quintessence (the autonomous system of the exponential potential with its fixed points, and a scalar field with any potential); the dark energy potential with the most Noether symmetries, in closed form; likelihoods for acoustic-scale and supernova distances and a microwave-background prior; sound horizon, drag and decoupling redshifts; linear power spectrum without oscillations; Gaussian random fields, tidal fields and Zel'dovich displacements
+- `galaxies`: angular momentum from tidal torques, spin parameters, NFW haloes, and the size and rotation curve of a disc that pulls its halo inwards
 - `ephemeris`: Kepler's equation and orbit relations
 
 **Foundations**
 
-- `mechanics`: for a Lagrangian given as a Python function: momenta, the Euler-Lagrange equations and their integration, the energy function, the action of a path; the Legendre transform to a Hamiltonian, Hamilton's equations and Poisson brackets; Noether charges, with a number that says by how much a transformation fails to be a symmetry (translations, rotations, boosts, time translation and scale transformations are built in); leapfrog and fourth-order symplectic integrators; kinetic, potential and total energy, momentum, angular momentum and virial ratio of a particle system
+- `mechanics`: for a Lagrangian given as a Python function: momenta, the Euler-Lagrange equations and their integration, the energy function, the action of a path; the Legendre transform to a Hamiltonian, Hamilton's equations and Poisson brackets; Noether charges, with a number that says by how much a transformation fails to be a symmetry (translations, rotations, boosts, time translation and scale transformations are built in); all point symmetries of a Lagrangian up to a polynomial order, velocity-dependent symmetries within a family you write down, and the Lie algebra they form; leapfrog and fourth-order symplectic integrators; kinetic, potential and total energy, momentum, angular momentum and virial ratio of a particle system
+- `topology`: winding number, index of a zero and a census of the zeros of a vector field; Betti numbers, Euler characteristic, percolation through a periodic box and persistence of components for a region on a grid; Minkowski functionals and their mean values in a Gaussian field
 
 **Infrastructure**
 
@@ -282,14 +342,16 @@ def comoving_distance_mpc(z, cosmology):
 
 For every public function, a test checks that the record exists, that the key is defined in the [bibliography](bibliography/), that the docstring cites the same source, and that the test file it points to exists. The entries in the bibliography are also tested: [bibliography/verify.py](bibliography/verify.py) queries every DOI at Crossref and every arXiv identifier at arXiv.
 
-Opening the text of a source changed results. Four of the things found while reading:
+Opening the text of a source changed results. Six of the things found while reading:
 
 - The Kerr photon orbit formula in a review article, as printed, gives the retrograde orbit, not the prograde one.
 - The two common definitions of the Jeans mass differ by a factor of 4π/3; the function offers both by name.
 - The mass coefficient column of the polytrope table in one source agrees with the standard definition only for n = 3.
 - A set of lecture notes prints the curvature invariant of the Schwarzschild metric as 12 G²M²/r⁶; the value is 48 G²M²/r⁶, which the curvature module computes from the metric and a second source confirms.
+- A review of galaxy spin prints the formula for the tidal torque with the wrong sign; direct sums over the displaced matter show it.
+- A review of symmetries in cosmology lists three symmetries for the special exponential potential; there are six.
 
-The details are in [plan/active/library/04_physics/08_black_holes_stars_and_star_formation.md](plan/active/library/04_physics/08_black_holes_stars_and_star_formation.md).
+The details are in [plan/active/library/04_physics/08_black_holes_stars_and_star_formation.md](plan/active/library/04_physics/08_black_holes_stars_and_star_formation.md) and [plan/active/symmetry-topology/README.md](plan/active/symmetry-topology/README.md).
 
 ## Installation and usage
 
@@ -299,6 +361,8 @@ Python 3.12 or later is required.
 pip install -e ".[verification,dev,plotting]"
 pytest -m "not network"
 ```
+
+The tests against CAMB, GUDHI and scikit-image need `pip install -e ".[oracles]"` and run with `pytest -m oracle_heavy`; without these codes they are skipped. On GitHub they are a separate workflow that is started by hand.
 
 To reproduce the figures (the scripts download the data themselves):
 
@@ -310,6 +374,9 @@ python examples/optical_infrared.py
 python examples/physics_gallery.py
 python examples/relativity_gallery.py      # banner, orbits, energy conservation, quintessence, dark energy; about 3 minutes
 python projects/dark_energy/wcdm_analysis.py   # about 3 minutes
+python projects/dark_energy/symmetric_analysis.py    # about 6 minutes
+python projects/galaxies/web_and_spin.py             # about 5 minutes
+python examples/symmetry_topology_gallery.py         # reads the records of the two scripts above
 python examples/sky_map.py
 python examples/real_image_validation.py
 python examples/cosmic_rays_real_data.py
@@ -317,11 +384,11 @@ python examples/infrared_reduction.py      # the SOFI frames must be downloaded 
 python projects/hubble/h0_uncertainty_check.py
 ```
 
-The figures in the repository were produced with a local figure-audit tool (`datawiz`); the tool is not in this repository. If the tool is not installed, the scripts draw the same data with plain matplotlib ([examples/_plotting.py](examples/_plotting.py)); the appearance then differs from the figures in the repository.
+The figures in the repository were produced with a local figure-audit tool (`datawiz`); the tool is not in this repository. If the tool is not installed, the scripts draw the same data with plain matplotlib ([examples/_plotting.py](examples/_plotting.py)); the appearance then differs from the figures in the repository. The five figures of the section on symmetry and topology were drawn this way.
 
 ## Limits
 
-- The newly written physics modules were tested with their own tests, closed-form solutions and the numbers in the sources. A comparison with an independent library exists in the time, coordinates, cosmology, statistics, FITS and periodogram modules.
+- The newly written physics modules were tested with their own tests, closed-form solutions and the numbers in the sources. A comparison with an independent library exists in the time, coordinates, cosmology, statistics, FITS, periodogram and topology modules, for the sound horizon and the power spectrum (CAMB) and for the distance likelihoods (Cobaya).
 - Observation planning includes frame bias, precession and optional refraction; it has no nutation, aberration or UT1 − UTC difference. On 30 random targets the largest direction difference from astropy is 0.45 arcmin (26 arcmin in the calculation without precession). The refraction model is invalid below an altitude of about 5°.
 - The FITS reader reads the primary unit, image extensions and binary tables. ASCII tables are not read and tile-compressed images are not decompressed. The binary-table reader was tested against astropy on written files and against hand-made files; no archive file with a binary table was at hand, so it has not been run on one.
 - Source deblending separates pairs with a clear saddle between them: at a separation of 2 FWHM, 92-98% of the pairs with a flux ratio up to 2 are separated, and 14% at a ratio of 3 with the default setting. Aperture photometry underestimates by a few percent in narrow apertures.
@@ -335,6 +402,9 @@ The figures in the repository were produced with a local figure-audit tool (`dat
 - The advanced modules are tied to the foundations in [tests/unit/test_foundations_cross_check.py](tests/unit/test_foundations_cross_check.py): the geodesic equation equals the Euler-Lagrange equation of ½ g u u for the Kerr metric (1.9e-11), Killing constants equal Noether charges, the Kerr circular-orbit formulas satisfy the geodesic equation (residual 3e-17), the Klein-Gordon equation follows from the scalar-field Lagrangian, and a null geodesic of the FLRW metric reproduces the cosmological redshift (2e-12).
 - Relativity: the geodesic integrator has no stopping condition at a horizon, and curvature loses accuracy far from the source (Ricci residual 1e-7 of the curvature scale at 30 gravitational radii). There is no Lense-Thirring precession formula, no ray tracing of images, and nothing beyond test particles (no perturbation theory, no numerical relativity). The angular momentum of Kerr circular orbits follows a printed closed form (Pugliese, Quevedo & Ruffini 2011); the energy is derived in this project from it and from the metric, and agrees with the energy printed in the same paper to 1.4e-14 on a grid of radii and spins. The epicyclic frequencies agree with the oscillations of an integrated, slightly perturbed geodesic to 4e-9 (radial) and 7e-6 (vertical); the precession frequencies are differences of the printed frequencies.
 - Dark energy: growth assumes smooth dark energy and matter-dominated initial conditions (error 1e-6 when radiation is included). The growth-index approximation reproduces the growth factor to the accuracy Linder states (0.05% for ΛCDM) but the growth rate only to 0.6-1.1%. The big-rip formula of the source holds for a universe of dark energy alone and is 14% short for Ωm = 0.3, w = −1.5. Against astropy, distances agree to 8e-12 up to z = 10 and to 3e-12 at z = 1100 with radiation.
+- Symmetry search: "no symmetry" means none that is a polynomial of the chosen order in the chosen coordinates. The harmonic oscillator has five point symmetries, and four of them contain sin and cos of the time and are not found. Close to a special parameter value the singular values do not separate and the function refuses to answer.
+- Symmetric dark energy: the microwave background enters as a prior on three numbers, not as its full likelihood, and the growth of structure is not used. The field starts at rest. `sound_horizon_mpc` agrees with CAMB to 2e-6; the power spectrum has no acoustic oscillations and differs from CAMB by up to 7%.
+- Cosmic web and spin: linear theory and the Zel'dovich approximation, no N-body simulation and no gas. The spin parameter is overestimated, as described above. The published fits for disc sizes are reproduced within the 15% their authors state, except for the lowest spin and disc mass together, where two independent solutions of ours differ from the fit by up to 38%.
 - SkyView cutouts are resampled images; photometric calibration needs the original archive data.
 
 ## Plan
@@ -343,6 +413,6 @@ The [plan/](plan/00_README.md) folder holds the design of the project: field sur
 
 ## License
 
-Copyright © 2026 Ayberk. All rights reserved; see the [LICENSE](LICENSE) file for details. The notice for the ERFA algorithms that some functions follow is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The data used by the analyses is not put in the repository; it is downloaded from its source at run time. Some of the figures are derived from DSS2, 2MASS, WISE, Gaia, Bright Star Catalogue, Pantheon+, Hubble STIS and ESO SOFI data; the reservation of rights does not cover these figures. `optical_infrared.png`, which contains DSS data, is shared under CC BY-NC-SA 4.0, and Gaia data is licensed under CC BY-NC 3.0 IGO. The terms of each survey and the requested acknowledgement texts are in the same notice file.
+Copyright © 2026 Ayberk. All rights reserved; see the [LICENSE](LICENSE) file for details. The notice for the ERFA algorithms that some functions follow is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The data used by the analyses is not put in the repository; it is downloaded from its source at run time. Some of the figures are derived from DSS2, 2MASS, WISE, Gaia, Bright Star Catalogue, Pantheon+, Union3, Dark Energy Survey, DESI, Hubble STIS and ESO SOFI data; the reservation of rights does not cover these figures. `optical_infrared.png`, which contains DSS data, is shared under CC BY-NC-SA 4.0, and Gaia data is licensed under CC BY-NC 3.0 IGO. The terms of each survey and the requested acknowledgement texts are in the same notice file.
 
 This publication makes use of data products from the Two Micron All Sky Survey, which is a joint project of the University of Massachusetts and the Infrared Processing and Analysis Center/California Institute of Technology, funded by the National Aeronautics and Space Administration and the National Science Foundation. This publication makes use of data products from the Wide-field Infrared Survey Explorer, which is a joint project of the University of California, Los Angeles, and the Jet Propulsion Laboratory/California Institute of Technology, funded by the National Aeronautics and Space Administration. This research has made use of the NASA/IPAC Infrared Science Archive, which is funded by the National Aeronautics and Space Administration and operated by the California Institute of Technology. This research is based on observations made with the NASA/ESA Hubble Space Telescope obtained from the Space Telescope Science Institute, which is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS5-26555. These observations are associated with programs 8310 and 7245. Based on observations collected at the European Southern Observatory under ESO programme 184.D-1152(F).

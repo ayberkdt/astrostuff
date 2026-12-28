@@ -53,6 +53,8 @@ The presence of this notice here is not a legal assessment; the licence obligati
 
 The datasets used by the analyses are not put in the repository; they are downloaded from their source at run time. The repository of the Pantheon+SH0ES data release has no licence file; the data is used with reference to the papers of Scolnic et al. (2022), Brout et al. (2022) and Riess et al. (2022).
 
+The acoustic-scale measurements of DESI DR2 (DESI Collaboration 2025, arXiv:2503.14738 and arXiv:2503.14739) and the supernova samples Union3 (Rubin et al. 2023), DES-SN5YR (DES Collaboration 2024) and DES-Dovekie (Popovic et al. 2025) are downloaded from the repositories CobayaSampler/bao_data and CobayaSampler/sn_data at fixed commits; these repositories have no licence file. The table of what was read about each licence is in `plan/active/expansion/research/LICENSE_LEDGER.md`.
+
 ## Survey data used in the figures
 
 Some of the figures in the `figures/` folder are derived from third-party observational data. The reservation of rights in the repository does not cover these figures; each is subject to the terms below. The terms were read from the relevant pages on 25 November 2026.
@@ -65,6 +67,7 @@ Some of the figures in the `figures/` folder are derived from third-party observ
 | `hr_diagram.png` | Gaia DR3 | CC BY-NC 3.0 IGO |
 | `sky_map.png` | Bright Star Catalogue, 5th edition (HEASARC `bsc5p`) | See the note below |
 | `hubble_diagram.png` | Pantheon+SH0ES data release | Not read |
+| `symmetric_dark_energy.png` | DESI DR2 distances; Pantheon+, Union3 and DES-Dovekie supernovae (fits, no single measurement is shown) | No licence file in the repositories the data was downloaded from; see [Data](#data) |
 | `cosmic_rays_real_data.png` | Hubble STIS, program 8310 (MAST); program 7245 is also used in the measurements | MAST data use page: CC0 under NASA policy; an acknowledgement text is expected |
 | `infrared_reduction.png` | ESO NTT/SOFI, program 184.D-1152(F) | CC BY 4.0; the copyright is held by ESO |
 

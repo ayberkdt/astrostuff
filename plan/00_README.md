@@ -73,6 +73,12 @@ Opening a plan: create `active/<slug>/` with an entry document and a tracker, ad
 5. [work_packages/](active/expansion/work_packages/): WP00 baseline and WP01-WP08, one file per research area.
 6. [agent/backlog.json](active/expansion/agent/backlog.json): the task graph and the tracker.
 
+## Symmetry and topology (PLAN-SYMMETRY): reading order
+
+1. [README.md](active/symmetry-topology/README.md): the line, the results and what they do not say, slips found in the sources.
+2. [ROADMAP.md](active/symmetry-topology/ROADMAP.md): phases and acceptance criteria; the tracker.
+3. [FIELD_SURVEY.md](active/symmetry-topology/FIELD_SURVEY.md): what others have done, and what was not searched for.
+
 ## Citation rule
 
 The keys in square brackets (`[Hogg1999]`) point to entries in `bibliography/references.bib`. The key can be followed by the location inside the source (`[Meeus1998, Section 7]`).
