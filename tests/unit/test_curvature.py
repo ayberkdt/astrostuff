@@ -634,3 +634,29 @@ def test_exact_derivatives_refuse_and_warn_like_finite_differences():
         assert not np.any(riemann_tensor(flat, [0.0, 3.0, 1.1, 0.3], method="taylor"))
     with pytest.raises(ValueError, match="method"):
         riemann_tensor(metric, [0.0, 5.0, 1.1, 0.3], method="complex")  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize("method", ["finite", "taylor"])
+def test_spheres_and_a_black_hole_in_other_dimensions(method):
+    """Constant curvature 1/a^2: R_ab = (n - 1) g_ab / a^2, R = n (n - 1) / a^2, K = 2 n (n - 1) / a^4."""
+    radius = 1.5
+    for n in (2, 3, 5):
+
+        def sphere(x):
+            scale = 1.0 + 0.0 * x[0]
+            rows = [[0.0 * x[0]] * x.size for _ in range(x.size)]
+            for i in range(x.size):
+                rows[i][i] = radius**2 * scale
+                scale = scale * np.sin(x[i]) ** 2
+            return np.array(rows)
+
+        x = np.linspace(0.9, 1.4, n)
+        g = np.asarray(sphere(x), dtype=float)
+        assert np.allclose(ricci_tensor(sphere, x, method=method), (n - 1) / radius**2 * g, atol=1e-8)
+        assert ricci_scalar(sphere, x, method=method) == pytest.approx(n * (n - 1) / radius**2, rel=1e-8)
+        assert kretschmann_scalar(sphere, x, method=method) == pytest.approx(2 * n * (n - 1) / radius**4, rel=1e-8)
+        # in two dimensions the Einstein tensor vanishes for every metric
+        expected = (n - 1) * (1.0 - n / 2.0) / radius**2 * g
+        assert np.allclose(einstein_tensor(sphere, x, method=method), expected, atol=1e-8)
+    with pytest.raises(ValueError, match="shape"):
+        ricci_scalar(sphere, [1.0], method=method)

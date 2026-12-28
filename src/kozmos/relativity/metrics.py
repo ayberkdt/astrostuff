@@ -462,12 +462,12 @@ def metric_inverse(metric_matrix: ArrayLike) -> NDArray:
 
     Parameters
     ----------
-    metric_matrix : ndarray, shape (4, 4)
+    metric_matrix : ndarray, shape (n, n)
         Covariant components g_{mu nu}, real or complex.
 
     Returns
     -------
-    ndarray, shape (4, 4)
+    ndarray, shape (n, n)
         g^{mu nu} with g^{mu nu} g_{nu sigma} = delta^mu_sigma.
 
     References
@@ -486,8 +486,8 @@ def metric_inverse(metric_matrix: ArrayLike) -> NDArray:
     tests/unit/test_geodesics.py: g^{mu nu} g_{nu sigma} = delta for Schwarzschild and Kerr to rounding.
     """
     g = np.asarray(metric_matrix)
-    if g.shape != (4, 4):
-        raise ValueError("the metric must have shape (4, 4)")
+    if g.ndim != 2 or g.shape[0] != g.shape[1]:
+        raise ValueError("the metric must have shape (n, n)")
     # The components can differ by forty orders of magnitude (g_tt of order one next to g_phiphi = r^2 with r in
     # metres), which a plain inversion does not survive. The matrix is scaled to unit diagonal with real
     # constants first; the result is the same function of the entries, so it stays analytic.

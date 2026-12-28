@@ -1,5 +1,7 @@
 """Curvature tensors of a metric given as a function of the coordinates, in geometric units (G = c = 1).
 
+The formulas hold in any dimension n from two on, with any signature; n = 4 for a spacetime.
+
 Conventions follow Carroll [Carroll1997]: signature (-, +, +, +), Riemann tensor
 R^rho_{sigma mu nu} = d_mu Gamma^rho_{nu sigma} - d_nu Gamma^rho_{mu sigma} + Gamma^rho_{mu lambda}
 Gamma^lambda_{nu sigma} - Gamma^rho_{nu lambda} Gamma^lambda_{mu sigma} (Eq. 3.67), Ricci tensor
@@ -65,8 +67,8 @@ class CurvaturePrecisionWarning(RuntimeWarning):
 
 def _point(x: ArrayLike) -> Array:
     arr = np.asarray(x, dtype=float)
-    if arr.shape != (4,):
-        raise ValueError("x must have shape (4,)")
+    if arr.ndim != 1 or arr.size < 2:
+        raise ValueError("x must have shape (n,), n = 4 for a spacetime")
     return arr
 
 
@@ -74,7 +76,7 @@ def _exact_connection(metric: Metric, point: Array) -> tuple[Array, Array, Array
     """Gamma^a_bc, d_l Gamma^a_bc and the rounding errors of both, from exact derivatives of the metric."""
     g, dg, ddg = partial_derivatives(metric, point, 2)  # dg[m, n, l] = d_l g_mn, ddg[m, n, l, k] = d_l d_k g_mn
     # the same derivatives with another unit of every coordinate: the difference shows the rounding error of the metric
-    again = partial_derivatives(lambda y: metric(point + 1.37 * y), np.zeros(4), 2)
+    again = partial_derivatives(lambda y: metric(point + 1.37 * y), np.zeros(point.size), 2)
     eps = np.finfo(float).eps
     e_dg = np.abs(again[1] / 1.37 - dg) + 2.0 * eps * np.abs(dg)
     e_ddg = np.abs(again[2] / 1.37**2 - ddg) + 2.0 * eps * np.abs(ddg)
@@ -117,8 +119,8 @@ def riemann_tensor(metric: Metric, x: ArrayLike, rtol: float = 1e-6, method: Met
     Parameters
     ----------
     metric : callable
-        metric(x) -> ndarray of shape (4, 4), covariant components; must be complex safe.
-    x : ndarray, shape (4,)
+        metric(x) -> ndarray of shape (n, n), covariant components; must be complex safe.
+    x : ndarray, shape (n,)
         Coordinates of the point.
     rtol : float, optional
         Relative accuracy required of the Riemann tensor (estimated from the finite differences of the
@@ -129,7 +131,7 @@ def riemann_tensor(metric: Metric, x: ArrayLike, rtol: float = 1e-6, method: Met
 
     Returns
     -------
-    ndarray, shape (4, 4, 4, 4)
+    ndarray, shape (n, n, n, n)
         R[rho, sigma, mu, nu] = R^rho_{sigma mu nu}, antisymmetric in the last two indices.
 
     References
@@ -228,8 +230,8 @@ def ricci_tensor(metric: Metric, x: ArrayLike, rtol: float = 1e-6, method: Metho
     Parameters
     ----------
     metric : callable
-        metric(x) -> (4, 4) covariant components; must be complex safe.
-    x : ndarray, shape (4,)
+        metric(x) -> (n, n) covariant components; must be complex safe.
+    x : ndarray, shape (n,)
         Coordinates of the point.
     rtol : float, optional
         Relative accuracy required of the Riemann tensor (estimated from the finite differences of the
@@ -240,7 +242,7 @@ def ricci_tensor(metric: Metric, x: ArrayLike, rtol: float = 1e-6, method: Metho
 
     Returns
     -------
-    ndarray, shape (4, 4)
+    ndarray, shape (n, n)
         R_{mu nu}, symmetric.
 
     References
@@ -271,8 +273,8 @@ def ricci_scalar(metric: Metric, x: ArrayLike, rtol: float = 1e-6, method: Metho
     Parameters
     ----------
     metric : callable
-        metric(x) -> (4, 4) covariant components; must be complex safe.
-    x : ndarray, shape (4,)
+        metric(x) -> (n, n) covariant components; must be complex safe.
+    x : ndarray, shape (n,)
         Coordinates of the point.
     rtol : float, optional
         Relative accuracy required of the Riemann tensor (estimated from the finite differences of the
@@ -316,8 +318,8 @@ def einstein_tensor(metric: Metric, x: ArrayLike, rtol: float = 1e-6, method: Me
     Parameters
     ----------
     metric : callable
-        metric(x) -> (4, 4) covariant components; must be complex safe.
-    x : ndarray, shape (4,)
+        metric(x) -> (n, n) covariant components; must be complex safe.
+    x : ndarray, shape (n,)
         Coordinates of the point.
     rtol : float, optional
         Relative accuracy required of the Riemann tensor (estimated from the finite differences of the
@@ -328,7 +330,7 @@ def einstein_tensor(metric: Metric, x: ArrayLike, rtol: float = 1e-6, method: Me
 
     Returns
     -------
-    ndarray, shape (4, 4)
+    ndarray, shape (n, n)
         G_{mu nu}, symmetric.
 
     References
@@ -367,8 +369,8 @@ def kretschmann_scalar(metric: Metric, x: ArrayLike, rtol: float = 1e-6, method:
     Parameters
     ----------
     metric : callable
-        metric(x) -> (4, 4) covariant components; must be complex safe.
-    x : ndarray, shape (4,)
+        metric(x) -> (n, n) covariant components; must be complex safe.
+    x : ndarray, shape (n,)
         Coordinates of the point.
     rtol : float, optional
         Relative accuracy required of the Riemann tensor (estimated from the finite differences of the
