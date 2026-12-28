@@ -33,3 +33,17 @@ jobs:
       - name: Report failed tests as annotations
         if: failure()
         run: python .github/annotate_failures.py test-report.xml
+
+  # CAMB, GUDHI and scikit-image are large; the tests that compare with them run once, on one system.
+  oracles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install
+        run: python -m pip install -e ".[verification,oracles,dev]"
+      - name: Test against independent codes
+        run: python -m pytest -m oracle

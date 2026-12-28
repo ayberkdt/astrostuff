@@ -14,6 +14,8 @@ dependencies = ["numpy>=2.0", "scipy>=1.13"]
 
 [project.optional-dependencies]
 verification = ["astropy>=7", "pyerfa>=2.0.1"]
+# Independent codes for tests/oracle/test_early_universe_oracle.py and test_topology_oracle.py (skipped without them).
+oracles = ["camb>=1.6", "gudhi>=3.10", "scikit-image>=0.24"]
 dev = ["pytest>=8", "hypothesis>=6", "ruff", "mypy"]
 plotting = ["matplotlib>=3.9"]
 

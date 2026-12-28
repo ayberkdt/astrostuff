@@ -191,6 +191,14 @@ NO_UNIT_SUFFIX: dict[str, str] = {
         "equivalent_width_sigma_vollmann_eversberg",
         "resolving_power_from_velocity",
         "half_amplitude_wavenumber",
+        "neutrino_density_h2",
+        "neutrino_mass_factor",
+        "photon_density_h2",
+    ),
+    **_group(
+        "distance in units of the Hubble distance c / H0 (the name says so)",
+        "bao_distance_hubble_units",
+        "comoving_distance_hubble_units",
     ),
     **_group(
         "solar masses, documented [M_sun] in the docstring (mass_msun is the only suffixed spelling)",
@@ -231,6 +239,7 @@ NO_UNIT_SUFFIX: dict[str, str] = {
         "catalog_magnitude",
         "distance_modulus",
         "distance_modulus_from_pc",
+        "distance_modulus_shape",
         "magnitude",
         "vega_magnitude_from_flux",
     ),
@@ -252,6 +261,8 @@ NO_UNIT_SUFFIX: dict[str, str] = {
         "max_frequency",
         "times",
         "autocorrelation_time",
+        "gaussian_wavenumber",
+        "wavenumber",
     ),
     **_group(
         "image / detector quantity in counts or pixels, not a physical unit of the SI",

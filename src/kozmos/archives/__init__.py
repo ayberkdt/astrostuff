@@ -1,9 +1,18 @@
-"""Access to archives and data releases: TAP queries, Gaia, 2MASS, the Bright Star Catalogue, SkyView cutouts, Pantheon+."""
+"""Access to archives and data releases: TAP queries, Gaia, 2MASS, the Bright Star Catalogue, SkyView cutouts, Pantheon+, DESI."""
 
-from kozmos.archives import cache, gaia, heasarc, pantheon, skyview, tap, twomass
+from kozmos.archives import cache, distance_data, gaia, heasarc, pantheon, skyview, tap, twomass
 from kozmos.archives.cache import (
     USER_AGENT,
     key,
+)
+from kozmos.archives.distance_data import (
+    SUPERNOVA_SAMPLES,
+    load_desi_bao,
+    load_supernovae,
+    read_bao_table,
+    read_des_dovekie,
+    read_des_y5,
+    read_union3,
 )
 from kozmos.archives.gaia import (
     IRSA_TAP,
@@ -45,6 +54,7 @@ __all__ = [
     "bright_stars",
     "cache",
     "cone_search",
+    "distance_data",
     "download_cutout",
     "ENDPOINT",
     "FILES",
@@ -53,16 +63,23 @@ __all__ = [
     "IRSA_TAP",
     "key",
     "load",
+    "load_desi_bao",
+    "load_supernovae",
     "nearby_stars",
     "pantheon",
     "PantheonData",
     "point_sources",
     "query",
+    "read_bao_table",
     "read_covariance",
     "read_csv",
+    "read_des_dovekie",
+    "read_des_y5",
     "read_pipe_text",
     "read_table",
+    "read_union3",
     "skyview",
+    "SUPERNOVA_SAMPLES",
     "SURVEYS",
     "TAP",
     "tap",

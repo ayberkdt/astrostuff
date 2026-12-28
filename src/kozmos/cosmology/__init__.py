@@ -1,6 +1,16 @@
-"""Cosmology: distance measures, dark energy models, growth of structure, scalar-field dark energy and the Hubble-diagram likelihood."""
+"""Cosmology: distance measures, dark energy models, growth of structure, scalar fields, the early universe and distance likelihoods."""
 
-from kozmos.cosmology import dark_energy, distances, growth, hubble_diagram, scalar_field
+from kozmos.cosmology import (
+    dark_energy,
+    distance_likelihood,
+    distances,
+    early_universe,
+    growth,
+    history,
+    hubble_diagram,
+    noether_dark_energy,
+    scalar_field,
+)
 from kozmos.cosmology.dark_energy import (
     acceleration_onset_redshift,
     age_gyr,
@@ -20,6 +30,16 @@ from kozmos.cosmology.dark_energy import (
     omega_radiation,
     total_eos,
 )
+from kozmos.cosmology.distance_likelihood import (
+    BaoData,
+    LinearFit,
+    SupernovaData,
+    acoustic_scale_h_mpc,
+    bao_distance_hubble_units,
+    bao_fit,
+    supernova_data,
+    supernova_fit,
+)
 from kozmos.cosmology.distances import (
     Cosmology,
     angular_diameter_distance_mpc,
@@ -38,6 +58,16 @@ from kozmos.cosmology.distances import (
     peculiar_velocity_km_s,
     transverse_comoving_distance_mpc,
 )
+from kozmos.cosmology.early_universe import (
+    cmb_prior_chi2,
+    decoupling_redshift,
+    drag_redshift,
+    neutrino_density_h2,
+    neutrino_mass_factor,
+    photon_density_h2,
+    sound_horizon_mpc,
+    with_radiation,
+)
 from kozmos.cosmology.growth import (
     fsigma8,
     growth_factor,
@@ -47,12 +77,26 @@ from kozmos.cosmology.growth import (
     growth_suppression,
     growth_suppression_from_index,
 )
+from kozmos.cosmology.history import (
+    comoving_distance_hubble_units,
+    distance_modulus_shape,
+)
 from kozmos.cosmology.hubble_diagram import (
     HubbleData,
     best_absolute_magnitude,
     log_likelihood,
     prepare_data,
     residual_vector,
+)
+from kozmos.cosmology.noether_dark_energy import (
+    flat_minisuperspace_lagrangian,
+    minisuperspace_coordinates,
+    minisuperspace_lagrangian,
+    symmetric_potential,
+    thawing_age_gyr,
+    thawing_e_function,
+    thawing_eos,
+    thawing_potential_amplitudes,
 )
 from kozmos.cosmology.scalar_field import (
     AutonomousSolution,
@@ -72,12 +116,18 @@ from kozmos.cosmology.scalar_field import (
 
 __all__ = [
     "acceleration_onset_redshift",
+    "acoustic_scale_h_mpc",
     "age_gyr",
     "angular_diameter_distance_mpc",
     "angular_diameter_distance_z1_z2_mpc",
     "AutonomousSolution",
+    "bao_distance_hubble_units",
+    "bao_fit",
+    "BaoData",
     "best_absolute_magnitude",
     "big_rip_time_gyr",
+    "cmb_prior_chi2",
+    "comoving_distance_hubble_units",
     "comoving_distance_mpc",
     "comoving_volume_element_mpc3_sr",
     "comoving_volume_mpc3",
@@ -89,14 +139,20 @@ __all__ = [
     "de_mass_density_kg_m3",
     "de_rho_ratio",
     "deceleration_parameter",
+    "decoupling_redshift",
+    "distance_likelihood",
     "distance_modulus",
+    "distance_modulus_shape",
     "distances",
     "doppler_redshift",
     "doppler_velocity_km_s",
+    "drag_redshift",
     "e_function",
+    "early_universe",
     "exponential_fixed_points",
     "exponential_quintessence_rhs",
     "FixedPoint",
+    "flat_minisuperspace_lagrangian",
     "fsigma8",
     "growth",
     "growth_factor",
@@ -105,6 +161,7 @@ __all__ = [
     "growth_log_slope_from_index",
     "growth_suppression",
     "growth_suppression_from_index",
+    "history",
     "hubble_diagram",
     "hubble_distance_mpc",
     "hubble_parameter_km_s_mpc",
@@ -112,16 +169,23 @@ __all__ = [
     "HubbleData",
     "integrate_exponential_quintessence",
     "integrate_quintessence",
+    "LinearFit",
     "log_likelihood",
     "lookback_time_gyr",
     "luminosity_distance_mpc",
     "matter_de_equality_redshift",
     "matter_radiation_equality_redshift",
+    "minisuperspace_coordinates",
+    "minisuperspace_lagrangian",
+    "neutrino_density_h2",
+    "neutrino_mass_factor",
+    "noether_dark_energy",
     "omega_curvature",
     "omega_de",
     "omega_matter",
     "omega_radiation",
     "peculiar_velocity_km_s",
+    "photon_density_h2",
     "prepare_data",
     "QuintessenceSolution",
     "residual_vector",
@@ -132,6 +196,16 @@ __all__ = [
     "scalar_rho",
     "scalar_w_eff",
     "scalar_w_phi",
+    "sound_horizon_mpc",
+    "supernova_data",
+    "supernova_fit",
+    "SupernovaData",
+    "symmetric_potential",
+    "thawing_age_gyr",
+    "thawing_e_function",
+    "thawing_eos",
+    "thawing_potential_amplitudes",
     "total_eos",
     "transverse_comoving_distance_mpc",
+    "with_radiation",
 ]
