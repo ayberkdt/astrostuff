@@ -175,7 +175,7 @@ def minisuperspace_coordinates(a: ArrayLike, phi: ArrayLike) -> tuple[Array, Arr
     """
     r = np.sqrt(8.0 / 3.0) * np.asarray(a, dtype=float) ** 1.5
     theta = np.sqrt(0.375) * np.asarray(phi, dtype=float)
-    return (r * np.cosh(theta))[()], (r * np.sinh(theta))[()]
+    return r * np.cosh(theta), r * np.sinh(theta)
 
 
 @source(
@@ -331,7 +331,7 @@ def thawing_e_function(z: ArrayLike, omega_m: float, exponential_fraction: float
     _check(omega_m, exponential_fraction)
     s, _, v = _times(z, omega_m, exponential_fraction)
     g, dg = _g(s, exponential_fraction)
-    return (np.sqrt(v) * dg / (3.0 * g))[()]
+    return np.sqrt(v) * dg / (3.0 * g)
 
 
 @source(
@@ -376,7 +376,7 @@ def thawing_eos(z: ArrayLike, omega_m: float, exponential_fraction: float = 1.0)
     u = big_s + 4.5 * f * big_r
     kinetic = (4.5 * f * (dr * big_s - big_r * ds) / (u * big_s)) ** 2 / 9.0
     potential = (1.0 - f) + f * big_s / u
-    return ((kinetic - potential) / (kinetic + potential))[()]
+    return (kinetic - potential) / (kinetic + potential)
 
 
 @source(
@@ -419,7 +419,7 @@ def thawing_age_gyr(z: ArrayLike, h0: float, omega_m: float, exponential_fractio
         raise ValueError("h0 must be positive")
     s, _, v = _times(z, omega_m, exponential_fraction)
     hubble_time_gyr = MEGAPARSEC.value / (h0 * 1e3) / (JULIAN_YEAR_SECONDS.value * 1e9)
-    return (s / np.sqrt(v) * hubble_time_gyr)[()]
+    return s / np.sqrt(v) * hubble_time_gyr
 
 
 @source(

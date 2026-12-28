@@ -174,6 +174,7 @@ QUANTITY_WORDS = {
 }  # fmt: skip
 
 NO_UNIT_SUFFIX: dict[str, str] = {
+    **_group("a number of particles", "corrected_halo_size"),
     **_group(
         "geometric units, G = c = hbar = k = 1, as the module docstring says",
         "inverse_temperature",

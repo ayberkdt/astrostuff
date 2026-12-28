@@ -77,7 +77,7 @@ def photon_density_h2(temperature_k: ArrayLike = CMB_TEMPERATURE) -> Array:
     h100 = 1e5 / MEGAPARSEC.value  # s^-1
     critical = 3.0 * h100**2 / (8.0 * np.pi * GRAVITATIONAL_CONSTANT.value)
     t = np.asarray(temperature_k, dtype=float)
-    return (4.0 * STEFAN_BOLTZMANN.value * t**4 / SPEED_OF_LIGHT.value**3 / critical)[()]
+    return 4.0 * STEFAN_BOLTZMANN.value * t**4 / SPEED_OF_LIGHT.value**3 / critical
 
 
 @source(
@@ -211,7 +211,7 @@ def drag_redshift(omega_b_h2: ArrayLike, omega_m_h2: ArrayLike) -> Array:
     tests/oracle/test_early_universe_oracle.py: within 0.1 of CAMB.
     """
     wb, wm = np.asarray(omega_b_h2, dtype=float), np.asarray(omega_m_h2, dtype=float)
-    return ((1.0 + 428.169 * wb**0.256459 * wm**0.616388 + 925.56 * wm**0.751615) / wm**0.714129)[()]
+    return (1.0 + 428.169 * wb**0.256459 * wm**0.616388 + 925.56 * wm**0.751615) / wm**0.714129
 
 
 @source(

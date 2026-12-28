@@ -21,6 +21,7 @@ from kozmos.galaxies.halo import (
 from kozmos.galaxies.halo_finder import (
     HaloMembers,
     bound_members,
+    corrected_halo_size,
     friends_of_friends,
     halo_angular_momentum,
     halo_multiplicity,
@@ -43,6 +44,7 @@ from kozmos.galaxies.spherical_halo import (
 __all__ = [
     "angular_momentum",
     "bound_members",
+    "corrected_halo_size",
     "disc_in_nfw_halo",
     "exponential_disc_velocity",
     "friends_of_friends",

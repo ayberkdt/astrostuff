@@ -156,7 +156,7 @@ def spin_parameter(specific_angular_momentum: ArrayLike, specific_energy: ArrayL
     """
     e = np.abs(np.asarray(specific_energy, dtype=float))
     spin = np.asarray(specific_angular_momentum, dtype=float) * np.sqrt(e)
-    return (spin / (G_KPC_KM2_S2_MSUN * np.asarray(mass_msun, dtype=float)))[()]
+    return spin / (G_KPC_KM2_S2_MSUN * np.asarray(mass_msun, dtype=float))
 
 
 @source(
@@ -194,7 +194,7 @@ def halo_spin_parameter(specific_angular_momentum: ArrayLike, velocity_km_s: Arr
     tests/unit/test_angular_momentum.py
     """
     product = np.asarray(velocity_km_s, dtype=float) * np.asarray(radius_kpc, dtype=float)
-    return (np.asarray(specific_angular_momentum, dtype=float) / (np.sqrt(2.0) * product))[()]
+    return np.asarray(specific_angular_momentum, dtype=float) / (np.sqrt(2.0) * product)
 
 
 @source(

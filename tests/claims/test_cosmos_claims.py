@@ -5,7 +5,8 @@ import pytest
 from ykn_case import observe_scenario
 
 from kozmos.cosmology import drag_redshift, sound_horizon_mpc
-from kozmos.galaxies import SphericalHalo, friends_of_friends, halo_spin
+from kozmos.cosmology.power_spectrum import linear_power, top_hat_sigma
+from kozmos.galaxies import SphericalHalo, friends_of_friends, halo_multiplicity, halo_spin
 from kozmos.statistics import intrinsic_scatter
 
 
@@ -59,3 +60,15 @@ def test_error_of_a_spin(particles):
                       softening_length=0.01, bound=False)
         )  # fmt: skip
     assert np.std([f.spin for f in found]) == pytest.approx(np.mean([f.error for f in found]), rel=0.15)
+
+
+@pytest.mark.ykn_claim("galaxies.halo_finder.halo_multiplicity#two_fits")
+@pytest.mark.parametrize(
+    ("mass", "difference", "error"), [(1e10, -0.23, 0.02), (3e11, 0.11, 0.01), (1e13, 0.0, 0.04), (1e14, 0.0, 0.04)]
+)
+def test_two_fits_of_the_number_of_haloes(mass, difference, error):
+    observe_scenario(mass=mass)
+    radius = (3.0 * mass / (4.0 * np.pi * 0.3 * 2.7754e11)) ** (1.0 / 3.0) / 0.7  # Mpc
+    sigma = top_hat_sigma(radius, linear_power(0.3, 0.7, 0.04 * 0.7**2, 1.0, 0.9))
+    ratio = halo_multiplicity(sigma) / halo_multiplicity(sigma, fit="warren")
+    assert ratio - 1.0 == pytest.approx(difference, abs=error)

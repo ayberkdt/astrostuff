@@ -18,6 +18,7 @@ Without YKN the tests are ordinary tests: `python -m pytest tests/claims`.
 | `black_holes.thermodynamic_topology.thermodynamic_states` | reissner_nordstrom | for the inverse temperature 34.48 and the charge 1 two states, stable at the radius 1.46 and unstable at 2.15, with heat capacities of 18.01 and -64.81 (Wei, Liu and Mann 2022, page 3) | 2 |
 | `cosmology.early_universe.sound_horizon_mpc` | scaling | the scaling with the densities used by DESI (2025), 147.05 Mpc at their reference values, within 0.5 per cent | 9 |
 | `galaxies.halo_finder.friends_of_friends` | chains | a chain of points is one group up to the linking length and breaks into its points beyond, also across the border of the box | 2 |
+| `galaxies.halo_finder.halo_multiplicity` | two_fits | for the cosmology of Warren et al. (2006) the fit of Jenkins et al. (2001) lies 23 per cent below theirs at 1e10 solar masses / h, 11 per cent above at 3e11 and within 4 per cent at 1e13 and 1e14 (their figure 2) | 4 |
 | `galaxies.spherical_halo.halo_spin` | error | over 300 realizations of a rotating sphere of this many particles the spin scatters by the stated error, within 15 per cent | 3 |
 | `geometry.cartan.euler_form` | closed_spaces | 2 for spheres of two and four dimensions, 0 for a torus, 3 for the complex projective plane, 2 for a Euclidean black hole (Gibbons and Kallosh 1995), within 1e-6 | 5 |
 | `mechanics.integrability.polynomial_integral_bound` | henon_heiles | each of the seven integrable potentials of Conte et al. (2005) allows one further integral, of the degree they give | 7 |

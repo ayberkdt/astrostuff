@@ -5,7 +5,14 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from kozmos.galaxies.halo_finder import bound_members, friends_of_friends, halo_angular_momentum, halo_multiplicity
+from kozmos.cosmology.power_spectrum import linear_power, top_hat_sigma
+from kozmos.galaxies.halo_finder import (
+    bound_members,
+    corrected_halo_size,
+    friends_of_friends,
+    halo_angular_momentum,
+    halo_multiplicity,
+)
 
 
 def _brute_force(x, length, box):
@@ -74,6 +81,30 @@ def test_the_multiplicity_function():
     f = halo_multiplicity(np.exp(-x))
     assert np.max(f) <= 0.315 and np.all(np.diff(f[x > -0.6]) < 0.0)
     assert np.log(halo_multiplicity(np.exp(-0.98))) == pytest.approx(-7.0, abs=0.3)
+
+
+def test_two_multiplicity_functions():
+    """[Warren2006] Fig. 2, cosmology of Eq. (1): the fit of Jenkins et al. lies 0.23 below at 1e10 solar masses / h, at most
+    0.11 above, at 3e11, and crosses between 3e12 and 6e12."""
+    power = linear_power(0.3, 0.7, 0.04 * 0.7**2, 1.0, 0.9)
+    mass = np.geomspace(1e10, 1e14, 81)
+    sigma = top_hat_sigma((3.0 * mass / (4.0 * np.pi * 0.3 * 2.7754e11)) ** (1.0 / 3.0) / 0.7, power)
+    ratio = halo_multiplicity(sigma) / halo_multiplicity(sigma, fit="warren") - 1.0
+    assert ratio[0] == pytest.approx(-0.23, abs=0.02)
+    assert np.max(ratio) == pytest.approx(0.11, abs=0.01)
+    assert mass[np.argmax(ratio)] == pytest.approx(3e11, rel=0.2)
+    assert np.all(ratio[(mass > 1e11) & (mass < 3e12)] > 0.0) and np.all(ratio[mass > 6e12] < 0.0)
+    assert halo_multiplicity(1.0, fit="warren") == pytest.approx(0.7234 * 1.2538 * np.exp(-1.1982), rel=1e-15)
+    with pytest.raises(ValueError, match="jenkins"):
+        halo_multiplicity(1.0, fit="press")
+
+
+def test_size_of_a_halo_of_few_particles():
+    assert corrected_halo_size(32) == 28.0  # 32^0.6 = 8
+    assert corrected_halo_size(np.array([1, 1024])).tolist() == [0.0, 1008.0]  # 1024^0.6 = 64
+    assert corrected_halo_size(400) == pytest.approx(389.0, abs=0.1)
+    with pytest.raises(ValueError, match="at least one"):
+        corrected_halo_size(0)
 
 
 # --------------------------------------------------------------------------------------

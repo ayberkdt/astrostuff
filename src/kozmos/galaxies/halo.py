@@ -91,7 +91,7 @@ def virial_radius_kpc(velocity_km_s: ArrayLike, hubble_km_s_mpc: ArrayLike) -> A
     ------------
     tests/unit/test_halo.py: mean density 200 times the critical one.
     """
-    return (100.0 * np.asarray(velocity_km_s, dtype=float) / np.asarray(hubble_km_s_mpc, dtype=float))[()]
+    return 100.0 * np.asarray(velocity_km_s, dtype=float) / np.asarray(hubble_km_s_mpc, dtype=float)
 
 
 @source(
@@ -125,7 +125,7 @@ def virial_mass_msun(velocity_km_s: ArrayLike, hubble_km_s_mpc: ArrayLike) -> Ar
     tests/unit/test_halo.py
     """
     v = np.asarray(velocity_km_s, dtype=float)
-    return (v**2 * virial_radius_kpc(v, hubble_km_s_mpc) / G_KPC_KM2_S2_MSUN)[()]
+    return v**2 * virial_radius_kpc(v, hubble_km_s_mpc) / G_KPC_KM2_S2_MSUN
 
 
 @source(
@@ -164,7 +164,7 @@ def nfw_mass_fraction(radius_ratio: ArrayLike, concentration: float) -> Array:
     x = np.asarray(radius_ratio, dtype=float)
     if np.any(x < 0.0):
         raise ValueError("the radius must not be negative")
-    return (_mu(c * x) / _mu(np.array(c)))[()]
+    return _mu(c * x) / _mu(np.array(c))
 
 
 @source(
@@ -280,7 +280,7 @@ def isothermal_disc_scale_length_kpc(
     tests/unit/test_halo.py: 8.8 kpc / h for lambda = 0.05 and 250 km/s, the number of the source.
     """
     product = np.asarray(spin, dtype=float) * np.asarray(virial_radius_kpc, dtype=float)
-    return (np.asarray(angular_momentum_retention, dtype=float) * product / np.sqrt(2.0))[()]
+    return np.asarray(angular_momentum_retention, dtype=float) * product / np.sqrt(2.0)
 
 
 _U = np.concatenate([np.geomspace(1e-4, 0.05, 30, endpoint=False), np.linspace(0.05, 40.0, 1600)])  # R / R_d

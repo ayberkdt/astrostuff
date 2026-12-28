@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Literal
 
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
@@ -266,13 +267,21 @@ def halo_angular_momentum(positions: ArrayLike, momenta: ArrayLike, box_size: fl
     "(arXiv:astro-ph/0005260 page 9)",
     status="read",
 )
-def halo_multiplicity(sigma: ArrayLike) -> Array:
+@source(
+    "Warren2006",
+    where="Eq. (5), (8): f = A (sigma^-a + b) exp(-c / sigma^2) (arXiv:astro-ph/0506395 pages 2-3)",
+    status="read",
+)
+def halo_multiplicity(sigma: ArrayLike, *, fit: Literal["jenkins", "warren"] = "jenkins") -> Array:
     """Compute the fraction of mass in haloes per unit of ln(1 / sigma): f = (M / rho_mean) dn / dln(1 / sigma).
 
     Parameters
     ----------
     sigma : float or ndarray
         Standard deviation of the linear density contrast in spheres that contain the mass M on average.
+    fit : {"jenkins", "warren"}
+        Whose fit to simulations. That of Warren et al. belongs to sizes of haloes that were corrected with
+        ``corrected_halo_size``; it has up to 10 % fewer small haloes.
 
     Returns
     -------
@@ -281,15 +290,61 @@ def halo_multiplicity(sigma: ArrayLike) -> Array:
 
     References
     ----------
-    [Jenkins2001] Eq. (9).
+    [Jenkins2001] Eq. (9); [Warren2006] Eq. (5), (8).
 
     Validity
     --------
-    -1.2 <= ln(1 / sigma) <= 1.05, better than 20 % for matter densities between 0.3 and 1.
+    Friends-of-friends haloes with a linking length of 0.2 mean separations. "jenkins": -1.2 <= ln(1 / sigma) <= 1.05, better
+    than 20 % for matter densities between 0.3 and 1. "warren": for a flat universe with a matter density near 0.3, where
+    the simulations scatter by a few per cent around the fit; other parameters change it by 5 to 20 %.
 
     Verification
     ------------
-    tests/unit/test_halo_finder.py: the largest value; projects/galaxies/halo_spin.py: haloes of a simulation.
+    tests/unit/test_halo_finder.py: the largest value; the difference between the two fits in Fig. 2 of [Warren2006].
+    projects/galaxies/spin_comparison.py: haloes of simulations with two codes.
     """
     s = np.asarray(sigma, dtype=float)
-    return 0.315 * np.exp(-(np.abs(0.61 - np.log(s)) ** 3.8))[()]
+    if fit == "jenkins":
+        return 0.315 * np.exp(-(np.abs(0.61 - np.log(s)) ** 3.8))
+    if fit == "warren":
+        return 0.7234 * (s**-1.625 + 0.2538) * np.exp(-1.1982 / s**2)
+    raise ValueError(f"fit must be 'jenkins' or 'warren', not {fit!r}")
+
+
+@source("Warren2006", where="Eq. (3) (arXiv:astro-ph/0506395 page 2)", status="read")
+def corrected_halo_size(particles: ArrayLike) -> Array:
+    """Correct the size of a friends-of-friends halo for its finite number of particles.
+
+    corrected = particles (1 - particles^(-0.6))
+
+    Neighbours that happen to lie close to each other link particles outside a halo to it. The fewer particles, the larger
+    the effect.
+
+    Parameters
+    ----------
+    particles : int, float or ndarray
+        Number of particles of the group, at least one.
+
+    Returns
+    -------
+    float or ndarray
+        Number of particles of the same halo in a simulation with very many particles.
+
+    References
+    ----------
+    [Warren2006] Eq. (3).
+
+    Validity
+    --------
+    A linking length of 0.2 mean separations. Found by leaving out particles of simulations; the source uses it from 400
+    particles on, where it takes away 2.7 %.
+
+    Verification
+    ------------
+    tests/unit/test_halo_finder.py: by hand. projects/galaxies/spin_comparison.py: the same box with eight times more
+    particles.
+    """
+    n = np.asarray(particles, dtype=float)
+    if np.any(n < 1.0):
+        raise ValueError("a halo has at least one particle")
+    return n * (1.0 - n**-0.6)

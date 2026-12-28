@@ -892,4 +892,4 @@ def slow_roll_eos(omega_phi: ArrayLike, lam: float) -> Array:
     if not (np.all(o > 0.0) and np.all(o < 1.0)):
         raise ValueError("omega_phi must lie between 0 and 1")
     root = np.sqrt(o)
-    return (lam**2 / 3.0 * (1.0 / root - (1.0 / o - 1.0) * np.arctanh(root)) ** 2 - 1.0)[()]
+    return lam**2 / 3.0 * (1.0 / root - (1.0 / o - 1.0) * np.arctanh(root)) ** 2 - 1.0

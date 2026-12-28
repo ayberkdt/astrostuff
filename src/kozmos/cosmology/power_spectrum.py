@@ -69,7 +69,7 @@ def no_wiggle_transfer(
     gamma = omega_m_h2 * (alpha + (1.0 - alpha) / (1.0 + (0.43 * k * s) ** 4))
     q = k * (temperature_k / 2.7) ** 2 / gamma
     logarithm = np.log(2.0 * np.e + 1.8 * q)
-    return (logarithm / (logarithm + (14.2 + 731.0 / (1.0 + 62.5 * q)) * q**2))[()]
+    return logarithm / (logarithm + (14.2 + 731.0 / (1.0 + 62.5 * q)) * q**2)
 
 
 @source(
