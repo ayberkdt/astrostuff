@@ -1,6 +1,6 @@
 """Core building blocks: physical and astronomical constants, angle arithmetic, quantities with unit checking."""
 
-from kozmos.core import angles, constants, units
+from kozmos.core import angles, constants, taylor, units
 from kozmos.core.angles import (
     ARCSEC_RAD,
     DEG_RAD,
@@ -54,6 +54,12 @@ from kozmos.core.constants import (
     WIEN_WAVELENGTH,
     Constant,
     all_constants,
+)
+from kozmos.core.taylor import (
+    TaylorSeries,
+    partial_derivatives,
+    taylor_coefficients,
+    taylor_variables,
 )
 from kozmos.core.units import (
     BASE_DIMENSIONS,
@@ -111,6 +117,7 @@ __all__ = [
     "MJD_ZERO_JD",
     "ONE",
     "PARSEC",
+    "partial_derivatives",
     "PLANCK",
     "PROTON_MASS",
     "Quantity",
@@ -126,6 +133,10 @@ __all__ = [
     "spherical_to_unit_vector",
     "STEFAN_BOLTZMANN",
     "SUFFIX_UNITS",
+    "taylor",
+    "taylor_coefficients",
+    "taylor_variables",
+    "TaylorSeries",
     "THOMSON_CROSS_SECTION",
     "TT_MINUS_TAI",
     "TWO_PI",
