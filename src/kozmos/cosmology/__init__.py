@@ -83,6 +83,11 @@ from kozmos.cosmology.growth import (
     growth_suppression,
     growth_suppression_from_index,
 )
+from kozmos.cosmology.growth_likelihood import (
+    GrowthData,
+    growth_fit,
+    growth_residuals,
+)
 from kozmos.cosmology.history import (
     LinearGrowth,
     comoving_distance_hubble_units,
@@ -124,6 +129,7 @@ from kozmos.cosmology.scalar_field import (
     AutonomousSolution,
     FixedPoint,
     QuintessenceSolution,
+    ThawingHistory,
     exponential_fixed_points,
     exponential_quintessence_rhs,
     integrate_exponential_quintessence,
@@ -134,6 +140,8 @@ from kozmos.cosmology.scalar_field import (
     scalar_rho,
     scalar_w_eff,
     scalar_w_phi,
+    slow_roll_eos,
+    thawing_history,
 )
 
 __all__ = [
@@ -186,11 +194,15 @@ __all__ = [
     "gaussian_random_field",
     "growth",
     "growth_factor",
+    "growth_fit",
     "growth_index_gamma",
+    "growth_likelihood",
     "growth_log_slope",
     "growth_log_slope_from_index",
+    "growth_residuals",
     "growth_suppression",
     "growth_suppression_from_index",
+    "GrowthData",
     "history",
     "hubble_diagram",
     "hubble_distance_mpc",
@@ -232,6 +244,7 @@ __all__ = [
     "scalar_rho",
     "scalar_w_eff",
     "scalar_w_phi",
+    "slow_roll_eos",
     "sound_horizon_mpc",
     "supernova_data",
     "supernova_fit",
@@ -241,7 +254,9 @@ __all__ = [
     "thawing_age_gyr",
     "thawing_e_function",
     "thawing_eos",
+    "thawing_history",
     "thawing_potential_amplitudes",
+    "ThawingHistory",
     "tidal_tensor",
     "top_hat_sigma",
     "top_hat_window",

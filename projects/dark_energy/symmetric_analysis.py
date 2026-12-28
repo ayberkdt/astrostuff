@@ -6,9 +6,9 @@ which the equations of a flat universe with dust and a scalar field are linear. 
 * "symmetric": the pure exponential, f = 1; no parameter more than the cosmological constant;
 * "family": f between 0 (cosmological constant) and 1.
 
-For comparison the cosmological constant ("lcdm"), a constant equation of state ("wcdm") and w0-wa ("w0wa") are fitted to
+A third model, "exponential", lets the slope of a pure exponential free; it has no closed solution. For comparison the cosmological constant ("lcdm"), a constant equation of state ("wcdm") and w0-wa ("w0wa") are fitted to
 the same data. The latter two and the cosmological constant reproduce numbers printed in the DESI DR2 paper
-[DESI2025DR2]; the record states every difference.
+[DESI2025DR2], the free slope those of [Akrami2025]; the record states every difference.
 
 Data: 13 acoustic-scale measurements of DESI DR2, one of four supernova samples at a time (they share
 supernovae), and the microwave background compressed to three numbers (Appendix A of the source). The sound horizon, H0
@@ -45,6 +45,7 @@ from kozmos.cosmology.early_universe import (
 )
 from kozmos.cosmology.history import comoving_distance_hubble_units
 from kozmos.cosmology.noether_dark_energy import thawing_age_gyr, thawing_e_function, thawing_eos
+from kozmos.cosmology.scalar_field import thawing_history
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / "data" / "raw"
@@ -69,6 +70,15 @@ PUBLISHED = {
         "bao+des_y5": [-0.872, 0.039],
     },
     "w0wa, bao+cmb": {"omega_m": 0.353, "h0": 63.7, "w0": -0.43, "wa": -1.72},
+    # [Akrami2025] (arXiv:2504.04226 pages 2-3, Table I): DESI DR2, DES-SN5YR, Planck distance priors (other numbers than
+    # here) and a prior on the baryon density; posterior means and the difference of chi-square at the best point
+    "exponential, bao+cmb+des_y5": {
+        "slope": [0.698, 0.173, -0.202],
+        "omega_m": [0.315, 0.005],
+        "h0": [66.81, 0.56],
+        "delta_chi2": -6.72,
+        "delta_chi2 of w0wa": -20.05,
+    },
 }
 
 
@@ -88,11 +98,19 @@ def _symmetric(omega_m: float, fraction: float = 1.0):
     return lambda z: thawing_e_function(z, omega_m, fraction)
 
 
+def _exponential(omega_m: float, slope: float):
+    history = thawing_history(
+        lambda phi: np.exp(-slope * phi), omega_m, potential_derivative=lambda phi: -slope * np.exp(-slope * phi)
+    )
+    return history.e_function
+
+
 # name -> (E(z; omega_m, extra parameters), bounds of the extra parameters, starting values)
 MODELS = {
     "lcdm": (_w0wa, [], [[]]),
     "symmetric": (_symmetric, [], [[]]),
     "family": (_symmetric, [(0.0, 1.0)], [[0.6], [0.1]]),
+    "exponential": (_exponential, [(0.0, 2.0)], [[0.7]]),
     "wcdm": (_w0wa, [(-3.0, 1.0)], [[-0.95]]),
     "w0wa": (_w0wa, [(-3.0, 1.0), (-3.0, 2.0)], [[-0.85, -0.4], [-0.5, -1.5]]),
 }
@@ -181,7 +199,7 @@ def profile(data: Data, grid: np.ndarray) -> np.ndarray:
 
 
 def _describe(data: Data, model: str, x: np.ndarray, chi2: float) -> dict:
-    names = {"family": ["f"], "wcdm": ["w"], "w0wa": ["w0", "wa"]}.get(model, [])
+    names = {"family": ["f"], "exponential": ["slope"], "wcdm": ["w"], "w0wa": ["w0", "wa"]}.get(model, [])
     if data.cmb:
         h, wb, wbc = (float(v) for v in x[:3])
         out = {"h0": 100 * h, "omega_b_h2": wb, "omega_bc_h2": wbc, "omega_m": (wbc + NEUTRINO_MATTER) / h**2}
@@ -195,6 +213,9 @@ def _describe(data: Data, model: str, x: np.ndarray, chi2: float) -> dict:
         out["w_today"] = float(thawing_eos(0.0, out["omega_m"], *(extra or [1.0])))
         if data.cmb:
             out["age_gyr"] = float(thawing_age_gyr(0.0, out["h0"], out["omega_m"], *(extra or [1.0])))
+    if model == "exponential":
+        slope = extra[0]
+        out["w_today"] = float(thawing_history(lambda phi: np.exp(-slope * phi), out["omega_m"]).eos(0.0))
     return {"chi2": chi2, **out}
 
 
@@ -239,6 +260,7 @@ def main() -> None:
 
     published = PUBLISHED["delta_chi2 of w0wa"]
     lcdm, both = results["bao"]["lcdm"], results["bao+cmb"]["w0wa"]
+    free = results["bao+cmb+des_y5"]["exponential"]
     checks = {
         "lcdm omega_m difference in published sigma": (lcdm["omega_m"] - 0.2975) / 0.0086,
         "lcdm h r_d difference in published sigma": (lcdm["h_r_d_mpc"] - 101.54) / 0.73,
@@ -249,6 +271,7 @@ def main() -> None:
             k: (results[k]["wcdm"]["w"] - m) / s for k, (m, s) in PUBLISHED["w of wcdm"].items()
         },
         "w0wa with bao+cmb, ours": {k: both[k] for k in ("omega_m", "h0", "w0", "wa")},
+        "exponential with bao+cmb+des_y5, ours": {k: free[k] for k in ("slope", "omega_m", "h0", "delta_chi2")},
     }
     record = {
         "time": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),

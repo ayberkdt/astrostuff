@@ -12,6 +12,7 @@ from scipy.optimize import brentq
 from kozmos.core._differentiation import jacobian
 from kozmos.cosmology import distances
 from kozmos.cosmology import scalar_field as sf
+from kozmos.cosmology.noether_dark_energy import thawing_e_function, thawing_eos
 
 S6 = np.sqrt(6.0)
 
@@ -394,3 +395,57 @@ def test_negative_total_energy_density_raises_as_documented():
     # ... but the total turns negative later when going forward (matter dilutes): the error names that moment
     with pytest.raises(ValueError, match="not positive"):
         sf.integrate_quintessence(lambda p: -0.5 + 0.0 * p, 0.0, 0.0, (0.0, 3.0), omega_matter_today=1.0)
+
+
+# --- a field that starts at rest ------------------------------------------------------------------------------------
+
+
+def _exponential_with_slope(lam):
+    return lambda phi: np.exp(-lam * phi), lambda phi: float(-lam * np.exp(-lam * phi))
+
+
+def test_thawing_history_against_the_closed_form():
+    """[RubanoScudellaro2002] solves the slope sqrt(3/2) in closed form."""
+    potential, derivative = _exponential_with_slope(np.sqrt(1.5))
+    history = sf.thawing_history(potential, 0.31, potential_derivative=derivative)
+    z = np.array([0.0, 0.1, 0.5, 1.0, 2.33, 10.0, 1000.0])
+    assert np.allclose(history.e_function(z), thawing_e_function(z, 0.31), rtol=5e-9)
+    assert np.allclose(history.eos(z), thawing_eos(z, 0.31), atol=5e-9)
+    assert history.amplitude > 0.69  # part of the density today is kinetic, and the potential has fallen
+
+
+def test_thawing_history_with_a_constant_potential_radiation_and_a_shifted_field():
+    constant = sf.thawing_history(lambda phi: 2.0 + 0.0 * phi, 0.3, omega_r=9e-5)
+    z = np.array([0.0, 0.7, 1000.0])
+    expected = distances.e_function(z, distances.Cosmology.flat(70.0, 0.3, omega_r=9e-5))
+    assert np.allclose(constant.e_function(z), expected, rtol=1e-8)
+    assert constant.amplitude == pytest.approx((0.7 - 9e-5) / 2.0, rel=1e-9)
+    # an exponential has no preferred point: a shift of the field rescales the amplitude
+    potential, derivative = _exponential_with_slope(0.8)
+    here = sf.thawing_history(potential, 0.3, potential_derivative=derivative)
+    there = sf.thawing_history(potential, 0.3, potential_derivative=derivative, phi_start=1.7)
+    assert there.eos(0.0) == pytest.approx(here.eos(0.0), abs=1e-9)
+    assert there.amplitude == pytest.approx(here.amplitude * np.exp(0.8 * 1.7), rel=1e-8)
+
+
+@pytest.mark.parametrize(("lam", "deficit"), [(0.2, 0.0009), (0.7, 0.0119), (np.sqrt(1.5), 0.0400)])
+def test_slow_roll_formula_for_the_equation_of_state(lam, deficit):
+    """[ScherrerSen2008] Eq. (23) is exact for small slopes; the measured error is the one stated in the docstring."""
+    potential, derivative = _exponential_with_slope(lam)
+    w = sf.thawing_history(potential, 0.31, potential_derivative=derivative).eos(0.0)
+    assert 1.0 - (1.0 + sf.slow_roll_eos(0.69, lam)) / (1.0 + w) == pytest.approx(deficit, rel=0.05)
+
+
+def test_thawing_history_refuses_what_it_cannot_solve():
+    potential, derivative = _exponential_with_slope(1.0)
+    with pytest.raises(ValueError, match="sum below 1"):
+        sf.thawing_history(potential, 1.0)
+    with pytest.raises(ValueError, match="positive at phi_start"):
+        sf.thawing_history(lambda phi: phi, 0.3)
+    history = sf.thawing_history(potential, 0.3, potential_derivative=derivative, z_start=1000.0)
+    with pytest.raises(ValueError, match="between 0 and 1000"):
+        history.eos(1001.0)
+    with pytest.raises(ValueError, match="between 0 and 1000"):
+        history.e_function(-0.1)
+    with pytest.raises(ValueError, match="omega_phi"):
+        sf.slow_roll_eos(1.0, 0.5)

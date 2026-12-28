@@ -23,6 +23,8 @@ from dataclasses import dataclass
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
 from scipy.integrate import solve_ivp
+from scipy.interpolate import CubicSpline
+from scipy.optimize import brentq
 
 from kozmos._sources import source
 from kozmos.core._differentiation import gradient
@@ -714,3 +716,180 @@ def integrate_quintessence(
         omega_phi=(kinetic / 6.0 + v) / e2,
         w_phi=(kinetic - 6.0 * v) / (kinetic + 6.0 * v),
     )
+
+
+@dataclass(frozen=True, slots=True)
+class ThawingHistory:
+    """Expansion of a flat universe whose field starts at rest, scaled so that H = H0 today.
+
+    Attributes
+    ----------
+    amplitude : float
+        A in v(phi) = A u(phi): the potential in units of the critical density, for the shape u that was given.
+    solution : QuintessenceSolution
+        The trajectory on which the two functions below interpolate.
+    """
+
+    amplitude: float
+    solution: QuintessenceSolution
+
+    def _at(self, z: ArrayLike) -> Array:
+        n = -np.log1p(np.asarray(z, dtype=float))
+        if np.any(n > 0.0) or np.any(n < self.solution.n[0]) or not np.all(np.isfinite(n)):
+            raise ValueError(f"the redshift must lie between 0 and {np.expm1(-self.solution.n[0]):.6g}")
+        return n
+
+    def e_function(self, z: ArrayLike) -> Array:
+        """H(z) / H0."""
+        n = self._at(z)
+        return np.exp(CubicSpline(self.solution.n, np.log(self.solution.e))(n))[()]
+
+    def eos(self, z: ArrayLike) -> Array:
+        """Equation of state w(z) of the field."""
+        n = self._at(z)
+        return CubicSpline(self.solution.n, self.solution.w_phi)(n)[()]
+
+
+@source(
+    "Copeland2006",
+    where="Eq. phieqF (hepthv3.tex line 2586) and Eq. H2 (line 2622), as in ``integrate_quintessence``",
+    status="read",
+    note="the search for the amplitude that gives H = H0 today is this project's: the density of the field never exceeds "
+    "its initial potential, so the amplitude without motion is a lower bound",
+)
+def thawing_history(
+    potential: Callable[[ArrayLike], ArrayLike],
+    omega_m: float,
+    *,
+    omega_r: float = 0.0,
+    phi_start: float = 0.0,
+    potential_derivative: Callable[[float], float] | None = None,
+    z_start: float = 5000.0,
+    rtol: float = 1e-9,
+) -> ThawingHistory:
+    """Solve for the expansion of a flat universe with a scalar field that is at rest early and rolls today.
+
+    Parameters
+    ----------
+    potential : callable
+        Shape u(phi) of the potential, positive where the field moves; its amplitude is determined here. phi is in
+        units 8 pi G = 1.
+    omega_m : float
+        Matter density parameter today.
+    omega_r : float, optional
+        Radiation density parameter today, default 0.
+    phi_start : float, optional
+        Initial value of the field, default 0. For an exponential it does not matter.
+    potential_derivative : callable, optional
+        du/dphi; default the complex-step derivative, which needs an analytic function.
+    z_start : float, optional
+        Redshift at which the field is at rest, default 5000.
+    rtol : float, optional
+        Relative tolerance of the integration, default 1e-9.
+
+    Returns
+    -------
+    ThawingHistory
+        With the methods ``e_function(z)`` and ``eos(z)``.
+
+    Raises
+    ------
+    ValueError
+        If the densities leave no room for the field, the potential is not positive at ``phi_start``, or no amplitude
+        below 1000 times the lower bound gives H = H0 today.
+
+    References
+    ----------
+    [Copeland2006] Eq. phieqF, Eq. H2.
+
+    Validity
+    --------
+    As ``integrate_quintessence``. The field is held by the expansion at high redshift, so the result does not depend
+    on ``z_start`` as long as matter or radiation dominates there.
+
+    Verification
+    ------------
+    tests/unit/test_scalar_field.py: the closed form for the slope sqrt(3/2)
+    (``noether_dark_energy.thawing_e_function``), a constant potential, and the slow-roll formula for w today.
+    projects/dark_energy/symmetric_analysis.py: a published fit of the exponential potential to DESI DR2.
+    """
+    room, start = 1.0 - omega_m - omega_r, float(np.real(potential(phi_start)))
+    if not (omega_m > 0.0 and omega_r >= 0.0 and room > 0.0):
+        raise ValueError("omega_m must be positive, omega_r not negative, and their sum below 1")
+    if not start > 0.0:
+        raise ValueError("the potential must be positive at phi_start")
+    n_start = -float(np.log1p(z_start))
+    slope = potential_derivative or (lambda phi: float(gradient(lambda p: potential(p[0]), [phi])[0]))
+
+    def run(amplitude: float, n_eval: ArrayLike) -> QuintessenceSolution:
+        return integrate_quintessence(
+            lambda phi: amplitude * potential(phi),
+            phi_start,
+            0.0,
+            (n_start, 0.0),
+            omega_matter_today=omega_m,
+            omega_radiation_today=omega_r,
+            potential_derivative=lambda phi: amplitude * slope(phi),
+            n_eval=n_eval,
+            rtol=rtol,
+        )
+
+    lower = room / start
+
+    def excess(log_ratio: float) -> float:
+        return float(run(lower * np.exp(log_ratio), [0.0]).e[-1]) - 1.0
+
+    high = 0.1
+    while excess(high) < 0.0:
+        high *= 2.0
+        if high > np.log(1000.0):
+            raise ValueError("no amplitude of this potential gives H = H0 today: the field rolls too fast")
+    amplitude = lower * float(np.exp(brentq(excess, 0.0, high, xtol=1e-13, rtol=8.9e-16)))
+    steps = int(np.ceil(-n_start / 0.02)) + 1
+    return ThawingHistory(amplitude, run(amplitude, np.linspace(n_start, 0.0, steps)))
+
+
+@source(
+    "ScherrerSen2008",
+    where="Eq. (23): 1 + w = (lambda_0^2 / 3) [1 / sqrt(O) - (1 / O - 1) artanh sqrt(O)]^2 with O = Omega_phi "
+    "(arXiv:0712.3450 page 3)",
+    status="read",
+)
+def slow_roll_eos(omega_phi: ArrayLike, lam: float) -> Array:
+    """Compute w of a field that starts at rest on a nearly flat potential, from its density parameter.
+
+    Parameters
+    ----------
+    omega_phi : float or ndarray
+        Density parameter of the field at the time of interest, 0 < omega_phi < 1.
+    lam : float
+        Slope -V_phi / V at the initial value of the field, in units 8 pi G = 1.
+
+    Returns
+    -------
+    float or ndarray
+        Equation of state, dimensionless.
+
+    Raises
+    ------
+    ValueError
+        If ``omega_phi`` is not between 0 and 1.
+
+    References
+    ----------
+    [ScherrerSen2008] Eq. (23).
+
+    Validity
+    --------
+    Lowest order in lam^2, for a slope that hardly changes on the way. For exponentials and Omega_phi = 0.69, 1 + w is too
+    small by 0.1 % for lam = 0.2, by 1.2 % for lam = 0.7 and by 4 % for lam = sqrt(3/2) (measured in the tests).
+
+    Verification
+    ------------
+    tests/unit/test_scalar_field.py: ``thawing_history``.
+    """
+    o = np.asarray(omega_phi, dtype=float)
+    if not np.all((o > 0.0) & (o < 1.0)):
+        raise ValueError("omega_phi must lie between 0 and 1")
+    root = np.sqrt(o)
+    return (lam**2 / 3.0 * (1.0 / root - (1.0 / o - 1.0) * np.arctanh(root)) ** 2 - 1.0)[()]
