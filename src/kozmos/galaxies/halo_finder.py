@@ -75,8 +75,8 @@ def friends_of_friends(
 
     Validity
     --------
-    Two haloes that touch are joined, and particles that only pass by are included: the source removes these and finds
-    that 2 to 6 % of the mass is not bound.
+    Two haloes that touch are joined, and particles that only pass by are included; ``bound_members`` removes these. The
+    source finds that 2 to 6 % of the mass is not bound.
 
     Verification
     ------------
@@ -100,6 +100,111 @@ def friends_of_friends(
     order = np.argsort(rank[labels], kind="stable")
     offsets = np.concatenate([[0], np.cumsum(sizes[keep])]).astype(np.int64)
     return HaloMembers(order[: offsets[-1]], offsets)
+
+
+@source(
+    "Porciani2002",
+    where="Section 3: iterative removal of the most unbound particle (arXiv:astro-ph/0105123 page 4)",
+    status="read",
+    note="the source also lets a removed particle return if it becomes bound later; the energy includes the expansion of the "
+    "box, velocity = peculiar velocity + H r, and the potential is that of the members alone (both this project's)",
+)
+def bound_members(
+    positions: ArrayLike,
+    momenta: ArrayLike,
+    box_size: float,
+    *,
+    a: float,
+    hubble_ratio: float,
+    mass_strength: float,
+    softening_length: float,
+) -> NDArray[np.bool_]:
+    """Find the particles of a group that are gravitationally bound to it.
+
+    E_i = |p_i - p_mean + a^2 (H / H0) (x_i - x_mean)|^2 / (2 a^2) - (g / a) sum_j 1 / sqrt(|x_i - x_j|^2 + s^2)
+
+    The particle with the largest energy is removed as long as it is positive, and the mean position, the mean momentum and
+    the potential are updated each time; a removed particle whose energy becomes negative is taken back. Every step lowers
+    the total energy of the group, because the kinetic energy of one particle relative to the others enters it with a factor
+    n / (n - 1) on leaving and n / (n + 1) on returning; so no group occurs twice and the procedure ends.
+
+    Parameters
+    ----------
+    positions : ndarray (3, n)
+        Comoving positions of the members; the group must be smaller than half the box.
+    momenta : ndarray (3, n)
+        a^2 dx/dt in units of H0, as in ``particle_mesh.Particles``.
+    box_size : float
+        Side of the box.
+    a : float
+        Scale factor.
+    hubble_ratio : float
+        H / H0 at that time.
+    mass_strength : float
+        g = G m / H0^2 for the mass m of one particle, in the cube of the unit of length:
+        3 Omega_m0 box_size^3 / (8 pi N) for N particles in the box.
+    softening_length : float
+        s, comoving; about one cell for a particle-mesh simulation.
+
+    Returns
+    -------
+    ndarray of bool (n,)
+        True for the particles that are bound.
+
+    References
+    ----------
+    [Porciani2002] section 3.
+
+    Validity
+    --------
+    Groups of up to some 10^4 particles (the time grows as n^2). The energy ignores the matter around the group.
+
+    Verification
+    ------------
+    tests/unit/test_halo_finder.py: a virialized cluster with fast particles added, a pair that flies apart.
+    """
+    x, p = np.asarray(positions, dtype=float), np.asarray(momenta, dtype=float)
+    if x.shape != p.shape or x.ndim != 2 or x.shape[0] != 3 or x.shape[1] == 0:
+        raise ValueError("positions and momenta must have the same shape (3, n)")
+    n = x.shape[1]
+    centre = halo_angular_momentum(x, p, box_size)[0]
+    d = x - centre[:, None]
+    d -= box_size * np.round(d / box_size)
+    s2 = softening_length**2
+
+    def pull(i: int | slice) -> Array:
+        """Potential at all particles of the given ones, without the prefactor and the share of the particle itself."""
+        r2 = np.sum((d[:, :, None] - d[:, i].reshape(3, 1, -1)) ** 2, axis=0) + s2
+        return np.sum(1.0 / np.sqrt(r2), axis=1)
+
+    potential = np.zeros(n)
+    for start in range(0, n, 512):
+        potential += pull(slice(start, min(start + 512, n)))
+    potential -= 1.0 / softening_length  # no particle attracts itself
+    inside = np.ones(n, dtype=bool)
+    count, sum_x, sum_p = n, d.sum(axis=1), p.sum(axis=1)
+    while count > 1:
+        velocity = p - (sum_p / count)[:, None] + a**2 * hubble_ratio * (d - (sum_x / count)[:, None])
+        energy = np.sum(velocity**2, axis=0) / (2.0 * a**2) - mass_strength / a * potential
+        worst = np.where(inside, energy, -np.inf)
+        i = int(np.argmax(worst))
+        if worst[i] > 0.0:
+            change = -1
+        else:  # nobody to remove: is there somebody to take back?
+            best = np.where(inside, np.inf, energy)
+            i = int(np.argmin(best))
+            if not best[i] < 0.0:
+                break
+            change = 1
+        inside[i] = change > 0
+        count += change
+        sum_x, sum_p = sum_x + change * d[:, i], sum_p + change * p[:, i]
+        share = pull(slice(i, i + 1))
+        share[i] = 0.0
+        potential += change * share
+    if count < 2:
+        inside[:] = False  # a single particle is not a group
+    return inside
 
 
 @source(

@@ -280,8 +280,10 @@ NO_UNIT_SUFFIX: dict[str, str] = {
         "box_size",
         "lagrangian_radius",
         "linking_length",
+        "softening_length",
         "rate",
     ),
+    **_group("G m / H0^2 of one particle: the cube of the caller's unit of length", "mass_strength"),
     **_group(
         "unit chosen by the caller: one unit of length for all arguments; a potential follows from it and from gm",
         "focal_radius",
