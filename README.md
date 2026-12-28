@@ -15,7 +15,7 @@ At run time the library uses only NumPy and SciPy. Astropy and ERFA are used to 
 | | |
 |---|---|
 | **488** functions, **35** constants | every one with a source record; in all 554 records the equation was read from the text of the source |
-| **4650** tests | run on every push ([CI](.github/workflows/ci.yml): Linux, Windows and macOS, Python 3.12 and 3.13) |
+| **4650** tests | run on every push ([CI](.github/workflows/ci.yml): Linux, Windows and macOS, Python 3.12 and 3.13; once more with the oldest NumPy and SciPy allowed) |
 | **23** packages | from FITS files and photometry to Lagrangians, geodesics, topology and dark energy |
 
 Current numbers, generated from the code: [plan/STATUS.md](plan/STATUS.md).
