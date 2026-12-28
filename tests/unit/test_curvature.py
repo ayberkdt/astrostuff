@@ -578,3 +578,59 @@ def test_kottler_solves_the_vacuum_equations_with_a_cosmological_constant(mass, 
     # K = C_abcd C^abcd + 2 R_ab R^ab - R^2 / 3 = 48 M^2 / r^6 + 8 Lambda^2 / 3 in vacuum with Lambda
     expected = 48.0 * mass**2 / 2.9**6 + 8.0 * cosmological_constant**2 / 3.0
     assert kretschmann_scalar(metric, x) == pytest.approx(expected, rel=1e-8)
+
+
+# --------------------------------------------------------------------------------------
+# exact second derivatives, method "taylor"
+# --------------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("r", "allowed"),
+    [(2.0001, 5e-12), (4.0, 5e-15), (100.0, 5e-14), (1e5, 1e-10), (1e6, 1e-9), (3e7, 1e-8)],
+)
+def test_exact_derivatives_give_the_kretschmann_scalar_far_from_and_close_to_the_hole(r, allowed):
+    """Finite differences are refused at 2.0001 M and from 1e6 M on."""
+    metric = partial(schwarzschild_metric, mass_geometric_m=1.0)
+    value = kretschmann_scalar(metric, [0.0, r, 1.1, 0.3], method="taylor")
+    assert value == pytest.approx(48.0 / r**6, rel=allowed)
+
+
+def test_exact_derivatives_agree_with_finite_differences_component_by_component():
+    metric = partial(kerr_metric, mass_geometric_m=1.0, spin_a_m=0.9)
+    x = [0.0, 6.0, 1.0, 0.0]
+    exact, finite = riemann_tensor(metric, x, method="taylor"), riemann_tensor(metric, x)
+    assert np.max(np.abs(exact - finite)) < 1e-9 * np.max(np.abs(exact))
+    curvature = np.sqrt(abs(kretschmann_scalar(metric, x, method="taylor")))
+    assert np.max(np.abs(ricci_tensor(metric, x, method="taylor"))) < 1e-13 * curvature
+    # the symmetries of Eq. 3.78-3.81
+    lowered = np.einsum("rl,lsmn->rsmn", metric(np.array(x)), exact)
+    scale = np.max(np.abs(lowered))
+    assert np.max(np.abs(lowered + np.einsum("rsmn->srmn", lowered))) < 1e-13 * scale
+    assert np.max(np.abs(lowered - np.einsum("rsmn->mnrs", lowered))) < 1e-13 * scale
+    cyclic = lowered + np.einsum("rsmn->rmns", lowered) + np.einsum("rsmn->rnsm", lowered)
+    assert np.max(np.abs(cyclic)) < 1e-13 * scale
+
+
+def test_exact_derivatives_in_an_expanding_universe_and_with_a_cosmological_constant():
+    dust = partial(flrw_metric, scale_factor=lambda t: t ** (2.0 / 3.0), spatial_curvature=0.0)
+    x = [1.3, 0.4, 1.1, 0.2]
+    # R = 8 pi rho = 3 H^2 with H = 2 / (3 t)
+    assert ricci_scalar(dust, x, method="taylor") == pytest.approx(4.0 / 3.0 / 1.3**2, rel=1e-13)
+    einstein = einstein_tensor(dust, x, method="taylor")
+    assert einstein[0, 0] == pytest.approx(4.0 / 3.0 / 1.3**2, rel=1e-13)
+    assert np.max(np.abs(einstein[1:, 1:])) < 1e-13
+    kottler = partial(kottler_metric, mass_geometric_m=1.0, cosmological_constant=0.01)
+    y = np.array([0.0, 5.0, 1.1, 0.0])
+    assert np.allclose(einstein_tensor(kottler, y, method="taylor"), -0.01 * kottler(y), atol=1e-13)
+
+
+def test_exact_derivatives_refuse_and_warn_like_finite_differences():
+    metric = partial(schwarzschild_metric, mass_geometric_m=1.0)
+    with pytest.raises(curvature.CurvaturePrecisionError):
+        riemann_tensor(metric, [0.0, 1e9, 1.1, 0.3], method="taylor")
+    flat = partial(schwarzschild_metric, mass_geometric_m=0.0)
+    with pytest.warns(curvature.CurvaturePrecisionWarning, match="vanishes within"):
+        assert not np.any(riemann_tensor(flat, [0.0, 3.0, 1.1, 0.3], method="taylor"))
+    with pytest.raises(ValueError, match="method"):
+        riemann_tensor(metric, [0.0, 5.0, 1.1, 0.3], method="complex")  # type: ignore[arg-type]

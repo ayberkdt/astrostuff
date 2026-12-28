@@ -13,7 +13,7 @@ Models: the cosmological constant ("lcdm"), the pure symmetric exponential ("sym
 ("family") and w0-wa ("w0wa"). The family is fitted in f^2, the square of the fraction of the exponential: close to the
 cosmological constant 1 + w grows as f^2, so that a step in f itself would not feel any slope at f = 0.
 
-Usage (needs ``pip install -e ".[oracles]"``):
+Usage (needs ``pip install -e ".[oracles]"``; 20 minutes with two cores):
     python projects/dark_energy/spectra_analysis.py
 
 Output: ``projects/dark_energy/spectra_result.json``. CAMB asks that publications which use its results go to arXiv no later
