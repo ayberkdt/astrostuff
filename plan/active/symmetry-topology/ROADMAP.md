@@ -12,7 +12,7 @@ Acceptance: the numbers of symmetries of the free particle, the oscillator and t
 
 Written: `topology/cubical.py`, `topology/minkowski.py`.
 
-Acceptance: the mean Minkowski functionals of a Gaussian field ([SchmalzingBuchert1997] Eq. (14)); the exact wrapping probability at the percolation threshold of the square lattice ([NewmanZiff2001] Eq. (15)); agreement with GUDHI and scikit-image. Open: the percolation thresholds of [Colombi2000] come out 0.09 to 0.20 σ too low.
+Acceptance: the mean Minkowski functionals of a Gaussian field ([SchmalzingBuchert1997] Eq. (14)); the exact wrapping probability at the percolation threshold of the square lattice ([NewmanZiff2001] Eq. (15)); agreement with GUDHI and scikit-image. The percolation thresholds of [Colombi2000], which came out too low, are settled in phase 11.
 
 ## Phase 3: Dark energy with a symmetry (done)
 
@@ -24,7 +24,7 @@ Acceptance: Eq. (17) and five entries of Table VI of [DESI2025DR2] within 0.1 in
 
 Written: `galaxies/angular_momentum.py`, `galaxies/halo.py`, `galaxies/halo_finder.py`, `cosmology/power_spectrum.py`, `cosmology/random_field.py`, `cosmology/particle_mesh.py`, `projects/galaxies/web_and_spin.py`, `projects/galaxies/halo_spin.py`.
 
-Acceptance: the scale length of [MoMaoWhite1998] Eq. (12) and its fits (32) and (34); the median spin parameter of [Bullock2001], 0.0350 ± 0.0014 against 0.035 ± 0.005; the angles of [Porciani2002] Fig. 9 within 2.5° for σ₈ = 0.60. Open: the scatter of the spin parameter is 0.64 where the source has 0.50; the growth of the angular momentum in [Porciani2002] Table 1 comes out 3 to 13 % low for σ₈ = 0.60 and 4 to 27 % low for the printed 0.51.
+Acceptance: the scale length of [MoMaoWhite1998] Eq. (12) and its fits (32) and (34); the median spin parameter of [Bullock2001], 0.0350 ± 0.0014 against 0.035 ± 0.005; the angles of [Porciani2002] Fig. 9 within 2.5° for σ₈ = 0.60. The scatter of the spin parameter and the growth of the angular momentum did not agree; phase 11 has the reasons.
 
 ## Phase 5: Growth of structure and the full spectra (done)
 
@@ -42,4 +42,34 @@ Acceptance: a published genus or Betti curve of the same survey.
 
 Written: `core/taylor.py`, `relativity/killing.py`, `relativity/killing_yano.py`, `mechanics/hidden_symmetry.py`, `mechanics/axisymmetric.py`, `galaxies/potentials.py`, `relativity/kerr_alternatives.py`, `projects/galaxies/third_integral.py`, `projects/black_holes/carter_constant_survey.py`. The exact derivatives also serve `relativity/curvature.py` (`method="taylor"`); curvature and geodesics now work in any dimension.
 
-Acceptance: Table 1 of [Houri2017] and Table 1 of [KruglikovSteneker2022]; the tensors of rank three and four of [Gibbons2011]; the seven integrable systems of [Conte2005]; the integrals of [Cariglia2014] and [Markakis2014]; Tables 1 to 3 of [HouriYasui2015] with one number corrected. Open: valence 9 and more needs more than double precision; conformal Killing tensors, which conserve quantities for light only, are not covered.
+Acceptance: Table 1 of [Houri2017] and Table 1 of [KruglikovSteneker2022]; the tensors of rank three and four of [Gibbons2011]; the seven integrable systems of [Conte2005]; the integrals of [Cariglia2014] and [Markakis2014]; Tables 1 to 3 of [HouriYasui2015] with one number corrected. Higher degrees and light: phase 8.
+
+## Phase 8: Proofs in exact arithmetic (done)
+
+Written: `core/finite_field.py`, `relativity/killing_exact.py`, `relativity/prolate_metrics.py`, `mechanics/integrability.py`, `projects/hidden_symmetry/proofs.py`.
+
+Acceptance: the ranks printed order by order in [KruglikovMatveev2012] for degree 6; the theorems of [Vollmer2016] up to degree 11, 7 and 4; the seven integrable systems of [Conte2005], each with one integral of the published degree; the quantity that only light conserves around an accelerating black hole, [KubiznakKrtous2007]. Open: a second program for the same bounds. Until then the search in floating point (up to degree 7 or 8) and the published degrees are the only independent checks.
+
+## Phase 9: Forms, charges, waves and integrators (done)
+
+Written: `geometry/forms.py`, `geometry/cartan.py`, `relativity/charges.py`, `topology/berry.py`, `waves/shallow_water.py`, `waves/stellar.py`, `mechanics/variational.py`, `black_holes/thermodynamic_topology.py`.
+
+Acceptance: M − Q²/r inside a sphere around a charged black hole and the mass and spin of Kerr's on any surface; the Euler numbers of four closed spaces and of a black hole in imaginary time ([GibbonsKallosh1995]); the Chern numbers of a lattice in a magnetic field ([OsadchyAvron2001]) and of shallow water ([Delplace2017]); one mode of a polytrope that crosses the gap ([Leclerc2022]); the classes of black holes in [WeiLiuMann2022] and [Wu2023]. Open: magnetic fields and rotation in stars; a comparison of the frequencies with observed ones.
+
+## Phase 10: Persistence in all dimensions (done)
+
+Written: `topology/persistence.py`, `topology.cubical.component_lengths`.
+
+Acceptance: agreement with GUDHI for 180 random fields in two and three dimensions, both ways to connect cells, with and without periodic borders; the density of critical points of a Gaussian field, [GayPichonPogosyan2012]. Open: fields above 256³ cells need a compiled program.
+
+## Phase 11: Why comparisons did not agree (done)
+
+Written: `projects/galaxies/percolation.py`, `projects/galaxies/spin_comparison.py` with a second N-body code in `projects/galaxies/tree_code/`, `projects/dark_energy/posterior.py`, `galaxies/spherical_halo.py`, `statistics/scatter.py`.
+
+Acceptance: every disagreement of phases 2 to 4 has a cause that was changed alone and removes it, or is written down as not decided. Not decided: how the tide was averaged in [Porciani2002].
+
+## Phase 12: Claims and evidence (done, grows with the library)
+
+Written: `claims/`, `tests/claims/`, `theories/`, `.github/workflows/claims.yml`.
+
+Acceptance: `ykn test tests/claims` shows every claim, `ykn check` passes, every claim has one test. Rule for new functions of this plan: a published number to compare with goes into a claim before the function is used in a project.

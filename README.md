@@ -14,9 +14,10 @@ At run time the library uses only NumPy and SciPy. Astropy and ERFA are used to 
 
 | | |
 |---|---|
-| **532** functions, **35** constants | every one with a source record; in all 599 records the equation was read from the text of the source |
-| **5101** tests | run on every push ([CI](.github/workflows/ci.yml): Linux, Windows and macOS, Python 3.12 and 3.13; once more with the oldest NumPy and SciPy allowed) |
-| **23** packages | from FITS files and photometry to Lagrangians, geodesics, topology and dark energy |
+| **597** functions, **35** constants | every one with a source record; in all 670 records the equation was read from the text of the source |
+| **5837** tests | run on every push ([CI](.github/workflows/ci.yml): Linux, Windows and macOS, Python 3.12 and 3.13; once more with the oldest NumPy and SciPy allowed) |
+| **31** claims, **15** maps of assumptions | what the functions get right, against which published number, and which assumption each result needs; checked with [YKN](https://github.com/ayberkdt/YKN) |
+| **25** packages | from FITS files and photometry to Lagrangians, geodesics, topology and dark energy |
 
 Current numbers, generated from the code: [plan/STATUS.md](plan/STATUS.md).
 
@@ -187,40 +188,78 @@ This matters for the test whether the dark objects in galaxies are the black hol
 | Johannsen (2013), built to have the constant | yes | no |
 | Kerr-Sen, from string theory | yes | no |
 | Rotating Simpson-Visser, a black hole or wormhole without a singularity | yes | no |
-| Johannsen and Psaltis (2011) | none up to degree 6 | no |
-| Accelerating black hole | none up to degree 7 | no |
+| Johannsen and Psaltis (2011) | none up to degree 12 | no |
+| Accelerating black hole | for light only | no |
 
 The root is lost in every alternative outside the first line, even where the constant survives. Record: [carter_constant_survey.json](projects/black_holes/carter_constant_survey.json).
 
 A trajectory in a gravitational field is a geodesic of a space with one more dimension, so the search for tensors answers an old question about planets and galaxies: do satellites and stars conserve a third quantity besides the energy and the angular momentum about the axis?
 
-| Field | Third integral, polynomial in the momenta | Searched up to degree |
+| Field | Third integral, polynomial in the momenta | Nothing else, proved up to degree |
 |---|---|---|
-| Rotating black hole (Kerr) | yes, quadratic | 7 |
-| Deformed black hole (Zipoy-Voorhees, δ = 2) | none | 8 |
-| Planet: Vinti's field | yes, quadratic | 7 |
-| Planet: flattening J₂ alone | none | 6 |
-| Disc galaxy of Kuzmin and Kutuzov | yes, quadratic | 7 |
-| Disc galaxy of Miyamoto and Nagai (b/a = 0.3) | none | 7 |
-| Milky Way model of Helmi (2004) | none | 8 |
+| Rotating black hole (Kerr) | yes, quadratic | 12 |
+| Deformed black hole (Zipoy-Voorhees, δ = 2) | none | 17 |
+| Planet: Vinti's field | yes, quadratic | 10 |
+| Planet: flattening J₂ alone | none | 10 |
+| Disc galaxy of Kuzmin and Kutuzov | yes, quadratic | 10 |
+| Disc galaxy of Miyamoto and Nagai (b/a = 3/7) | none | 16 |
+| Milky Way model of Helmi (2004) | none | 10 |
 
 ![Where stars of one energy cross the plane of two model galaxies: closed curves in the Kuzmin-Kutuzov disc, and in the logarithmic halo curves and a scattered band from two chaotic stars](figures/third_integral.png)
 
 Each point is a star crossing the plane of its galaxy. With a third integral every star stays on a curve. In a flattened halo without one, two of fifteen stars wander through an area: neighbouring orbits separate exponentially.
 
-"None" means none found by numerical linear algebra, with a margin of at least 1000 between the weakest condition and the rounding errors. It is not a proof, and it says nothing about higher degrees. The search returns the published counts for black holes, spaces of constant curvature and plane waves, the published degrees for all seven integrable Hénon-Heiles systems and for the Toda chain, and eight conserved quantities printed in the literature lie in the spaces it finds. For a black hole that turns too slowly to be told from one at rest it refuses to answer. Record: [third_integral.json](projects/galaxies/third_integral.json).
+"None" is a proof here. The search in floating point finds the quantities and gives evidence that there are no more. The same count can be made in exact arithmetic: the equations are expanded around a point with rational coordinates, and their solutions are counted modulo a prime number. That can only give too many. If the number equals that of the products of the known quantities, there is nothing else:
+
+```python
+from fractions import Fraction
+from kozmos.relativity import killing_tensor_bound, zipoy_voorhees_metric
+
+deformed = partial(zipoy_voorhees_metric, delta=2)
+found = killing_tensor_bound(deformed, [0, Fraction(1, 2), 2, 0], valence=11, ignorable=(0, 3))
+found.bound, found.known  # (42, 42): only products of the energy, the angular momentum and the metric
+```
+
+This took 3 seconds. [Vollmer (2016)](https://arxiv.org/abs/1602.08968) proved it first, up to the same degree, with days of computer algebra. The proofs hold for the parameters given and for almost all others of the same family, and they say nothing about quantities that are not polynomials. The search was tested on the published counts for black holes, spaces of constant curvature and plane waves, on the published degrees for all seven integrable Hénon-Heiles systems and for the Toda chain; eight conserved quantities printed in the literature lie in the spaces it finds. For a black hole that turns too slowly to be told from one at rest it refuses to answer. Records: [proofs.json](projects/hidden_symmetry/proofs.json), [third_integral.json](projects/galaxies/third_integral.json).
+
+#### From symmetry to charge
+
+For a symmetry of a spacetime, Noether's theorem gives a charge that any closed surface around the source measures. The surface is a function, and so is the metric:
+
+```python
+from kozmos.relativity import komar_angular_momentum, komar_mass
+
+
+def dented(u):  # a closed surface around the hole, not a sphere
+    theta, phi = u
+    return [0.0, 6.0 + np.cos(theta) ** 2 + 0.5 * np.sin(theta) * np.cos(phi), theta, phi]
+
+
+komar_mass(hole, dented).value  # 1.0 (error estimate 2e-11)
+komar_angular_momentum(hole, dented).value  # 0.7
+```
+
+The same differential forms lead to integers: the curvature of a closed space, integrated over it, is its Euler number, whatever its shape. It comes out as 2 for a sphere of two or four dimensions, 0 for a torus, 3 for the complex projective plane, and 2 for a black hole in imaginary time ([Gibbons & Kallosh 1995](https://arxiv.org/abs/hep-th/9407118) connect this number with its entropy).
+
+#### Waves that an integer protects
+
+![Left: frequencies of waves along the equator against their wavenumber; two of them cross the gap between the fast and the slow ones, and both run eastward. Right: frequencies of the oscillations of a star against their degree; one of them leaves the gravity modes and joins the pressure modes](figures/topological_waves.png)
+
+Two waves carry their energy along the equator of the Earth in one direction only, eastward. One of them, the Kelvin wave, plays a part in El Niño. No small change can remove them, because their number is an integer: the Coriolis force changes its sign at the equator, and the bands of ordinary waves on both sides carry Chern numbers that differ by two ([Delplace and others 2017](https://arxiv.org/abs/1702.07583)). In a star the same happens between waves driven by buoyancy and by pressure: one mode changes sides ([Leclerc and others 2022](https://arxiv.org/abs/2210.02783)). `monopole_charges` computes the integer from the waves of a uniform medium; `waves_at_frequency` and `topological_mode` count the waves in the real one, without using it. The two agree for the four profiles and the five model stars that were tried.
 
 #### Testing the symmetric dark energy
 
 ![Difference of chi-square from the cosmological constant against the share of the symmetric exponential in the potential, for three supernova samples, without and with the microwave background](figures/symmetric_dark_energy.png)
 
-The horizontal axis goes from a cosmological constant (f = 0) to the pure symmetric potential (f = 1); below zero the fit is better than that of the cosmological constant. With DESI DR2 distances and supernovae alone (left) the answer depends on the supernova sample. A prior on three numbers of the microwave background (right) decides it: the pure symmetric potential has as many free parameters as the cosmological constant and fits worse with every sample, by 4 to 20 in χ². **The most symmetric potential is not the dark energy of our universe**, as far as these data go. The best mixture gains 2.5 to 3.8 for one more parameter, or 8.7 with the Dark Energy Survey sample before its new calibration (DES-SN5YR, not in the figure); the w0-wa model gains 7.6 to 18.0, for two.
+The horizontal axis goes from a cosmological constant (f = 0) to the pure symmetric potential (f = 1); below zero the fit is better than that of the cosmological constant. With DESI DR2 distances and supernovae alone (left) the answer depends on the supernova sample. A prior on three numbers of the microwave background (right) decides it: the pure symmetric potential has as many free parameters as the cosmological constant and fits worse with every sample, by 4 to 20 in χ². **The data speak against the most symmetric potential**, how strongly depends on the sample. The best mixture gains 2.5 to 3.8 for one more parameter, or 8.7 with the Dark Energy Survey sample before its new calibration (DES-SN5YR, not in the figure); the w0-wa model gains 7.6 to 18.0, for two.
 
 Three numbers are a compression, and dark energy also slows the growth of structure. Both were tested:
 
 ![Left: difference of chi-square from the cosmological constant for three models with the full Planck spectra. Right: measured growth of structure at six redshifts, with the curves of the cosmological constant and of the pure exponential, which lies lower](figures/dark_energy_growth.png)
 
 With 613 numbers from the Planck 2018 spectra in place of three, the pure exponential is worse than the cosmological constant by 5 to 21 in χ². It also predicts 7% less growth (f σ₈ at redshift 0.5) than the cosmological constant does, and six measurements of the Sloan Digital Sky Survey prefer the latter: with them the gap widens from 21 to 24. The best mixture gains 2.3 to 3.5 (8.3 with DES-SN5YR), w0-wa 8 to 15 (19).
+
+A best fit is not a probability. Integrated over the other parameters, the data prefer the cosmological constant to the pure exponential by 9 to 1 (Union3), 11 to 1 (DES-SN5YR) and more than 24 000 to 1 (Pantheon+, DES-Dovekie). So two of the four samples exclude it and two only disfavour it. The mixture is preferred to the cosmological constant by less than 3 to 1, or 21 to 1 with DES-SN5YR. Record: [posterior.json](projects/dark_energy/posterior.json).
 
 The calculation was checked from outside. For the DESI data alone it returns the published Ωm = 0.2975 and h r_d = 101.54 Mpc; its gains for w0-wa agree with five published values within 0.1; its χ² agrees with the code Cobaya within 10⁻⁸ at 40 points. The Planck likelihood returns four published reference values to 10⁻¹⁰, and a fit to the microwave background alone returns the published parameters within 0.2σ. Records: [symmetric_result.json](projects/dark_energy/symmetric_result.json), [spectra_result.json](projects/dark_energy/spectra_result.json), [cobaya_comparison.json](projects/dark_energy/cobaya_comparison.json).
 
@@ -230,11 +269,17 @@ The calculation was checked from outside. For the DESI data alone it returns the
 
 Light can circle a compact object on a closed orbit, a light ring. Each ring has a topological charge: the number of turns that a vector field makes around it. In a stationary, axisymmetric, asymptotically flat spacetime the total is −1 for a non-extremal black hole and 0 for a star without a horizon, counted for one direction of travel ([Cunha & Herdeiro 2020](https://arxiv.org/abs/2003.06445), [Cunha, Berti & Herdeiro 2017](https://arxiv.org/abs/1708.04211)). A star that is compact enough to have one ring therefore has a second one, and one of the two is stable if the matter obeys the null energy condition. `find_light_rings` finds the rings and their charges for a metric that you write as a function.
 
+Black holes themselves can be counted like this. All black holes of one temperature are zeros of a vector field, and their winding numbers add up to −1 without charge and rotation, to 0 with either of them, and to 1 with charge in a universe with a negative cosmological constant, at every temperature ([Wei, Liu & Mann 2022](https://arxiv.org/abs/2208.01932)). `thermodynamic_states` returns them all, stable ones and unstable ones.
+
 #### The cosmic web in integers
 
 ![Slices through the density before and after gravity has moved the matter, and the numbers of islands, tunnels and cavities against the filled part of the volume](figures/cosmic_web.png)
 
-Islands, tunnels and cavities of the densest part of the volume, before and after gravity has moved the matter (Zel'dovich approximation, eight boxes of 256 Mpc). Before, dense and empty regions are alike: each connects through the whole box when it fills 9 to 10% of the volume. After, 2% is enough for the dense regions, and the empty ones need 33%: filaments connect, voids are walled off. The Betti numbers agree with GUDHI on 240 random regions. The percolation thresholds of Gaussian fields follow the published trend but come out 0.09 to 0.20 σ below it (published uncertainty 0.1); the reason was not found.
+Islands, tunnels and cavities of the densest part of the volume, before and after gravity has moved the matter (Zel'dovich approximation, eight boxes of 256 Mpc). Before, dense and empty regions are alike: each connects through the whole box when it fills 9 to 10% of the volume. After, 2% is enough for the dense regions, and the empty ones need 33%: filaments connect, voids are walled off. The Betti numbers agree with GUDHI on 240 random regions.
+
+`persistence_diagram` follows every island, tunnel and cavity through all densities at once and returns where it appears and where it vanishes, and the levels at which the region begins to wind around the box. It agrees with GUDHI on 180 random fields and takes 5 seconds for 128³ cells.
+
+Our percolation thresholds of Gaussian fields first came out 0.09 to 0.20 σ below the published ones. The cause is a definition. In a finite box a region can be as long as the box, or wind around it in one, two or three directions, and these four thresholds differ by up to 0.3 σ. The first one gives the published numbers (the paper does not say which it uses): 1.54, 1.37, 1.26 against 1.6, 1.4, 1.3, each ± 0.1, for spectra kⁿ with n = −2, −1, 0. Record: [percolation.json](projects/galaxies/percolation.json).
 
 #### Why galaxies spin
 
@@ -248,11 +293,14 @@ So the collapse itself was computed: nine boxes of the universe, each with two m
 
 Now the amount is right: 379 haloes have the median spin 0.0350 ± 0.0014, the published value is 0.035 ± 0.005. Left: the matter that forms a halo today gains its spin in proportion to time, as the tidal formula says, until about a third of the present age of the universe. Then it collapses, the tide has less to hold on to, and the growth ends.
 
-Two things do not agree. The spins scatter more than the published ones, with more slow haloes (0.64 ± 0.02 in ln λ against 0.50 ± 0.03). And the growth depends on the assumed strength of the density fluctuations, σ₈. The paper with the diamonds, [Porciani and others (2002)](https://arxiv.org/abs/astro-ph/0105123), prints 0.51; [papers on a simulation](https://arxiv.org/abs/astro-ph/9805283) with the same box and particles give 0.60. With 0.60 the medians here lie 3 to 13% below the diamonds, with 0.51 up to 27%, and the directions of the spins also fit 0.60 better. The strength of gravity at small distances is not the reason: an independent code with three times finer forces changes them by a few per cent.
+Two things did not agree at first. The spins scattered more than the published ones, with more slow haloes (0.64 ± 0.02 in ln λ against 0.50 ± 0.03), and the angular momenta grew too little. To find out why, the same boxes were followed with a second program, whose forces are fine down to the resolution of the papers, and every suspected cause was changed alone:
+
+![Left: angular momentum of the matter of a halo against the age of the universe for two strengths of the fluctuations and two force resolutions; only the combination of fine forces with the higher strength meets the published points. Right: the scatter of the spin falls from 0.65 to 0.49 when unbound particles, particle noise and recent mergers are left out, into the range of two published values](figures/spin_comparison.png)
+
+Left: the growth needs two changes at once, fine forces and a higher strength of the density fluctuations, σ₈. The paper with the diamonds, [Porciani and others (2002)](https://arxiv.org/abs/astro-ph/0105123), prints 0.51; [papers on a simulation](https://arxiv.org/abs/astro-ph/9805283) with the same box and particles give 0.60. With 0.60 and fine forces the medians lie within 4% of the diamonds; with the higher strength alone they are up to 13% off, with the finer forces alone up to 21%. Right: the scatter of 913 haloes with eight times more particles. The forces make no difference to it. It shrinks when one leaves out particles that only pass through, removes the noise that a finite number of particles adds, and leaves out haloes that have just swallowed another. After the second step it is 0.54 ± 0.01, where [Macciò and others (2007)](https://arxiv.org/abs/astro-ph/0608157), who remove the noise too, have 0.55 ± 0.01. Record: [spin_comparison.json](projects/galaxies/spin_comparison.json); all six comparisons that failed at first, and what became of them, are in the [plan document](plan/active/symmetry-topology/README.md#why-some-comparisons-did-not-agree).
 
 The size of a disc follows from the spin: with 5% of the mass of a halo of 163 km/s in the disc, a spin of 0.035 gives a scale length of 3.3 kpc. Record: [halo_spin.json](projects/galaxies/halo_spin.json).
 
-The assumptions behind three of these statements are written down in [theories/](theories/README.md), where [YKN](https://github.com/ayberkdt/YKN) checks in exact algebra which of them each result needs.
 
 ### Stars and gas
 
@@ -375,24 +423,26 @@ The 9096 stars of the Bright Star Catalogue (5th edition) that carry a position 
 
 **Astrophysics**
 
-- `black_holes`: Schwarzschild and Kerr radii, shadow size, accretion (Eddington, Bondi, thin disk), Hawking radiation, gravitational-wave frequency of merging binaries; Kerr circular orbits at any radius (energy, angular momentum, angular velocity), epicyclic and precession frequencies, frame dragging, horizon area, irreducible mass, surface gravity, temperature and entropy of a rotating hole, the area theorem for mergers
-- `relativity`: special relativity (boosts, velocity addition, Doppler shift and aberration, four-momentum); metrics (Minkowski, Schwarzschild, Schwarzschild-de Sitter, Reissner-Nordström, Kerr, FLRW, two horizon-penetrating forms); light rings and their topological charge for any stationary, axisymmetric metric; Christoffel symbols and geodesic integration for any metric given as a function, Killing constants and a Killing-equation check; Riemann, Ricci and Einstein tensors and the Kretschmann scalar; perihelion advance, light deflection, Shapiro delay, geodetic precession
+- `black_holes`: Schwarzschild and Kerr radii, shadow size, accretion (Eddington, Bondi, thin disk), Hawking radiation, gravitational-wave frequency of merging binaries; Kerr circular orbits at any radius (energy, angular momentum, angular velocity), epicyclic and precession frequencies, frame dragging, horizon area, irreducible mass, surface gravity, temperature and entropy of a rotating hole, the area theorem for mergers; all black holes of one temperature with their heat capacities and winding numbers, with rotation, charge and a negative cosmological constant
+- `relativity`: special relativity (boosts, velocity addition, Doppler shift and aberration, four-momentum); metrics (Minkowski, Schwarzschild, Schwarzschild-de Sitter, Reissner-Nordström, Kerr, FLRW, two horizon-penetrating forms); light rings and their topological charge for any stationary, axisymmetric metric; all Killing vectors, Killing tensors and Killing-Yano forms of a metric, and proofs in exact arithmetic that there are no others, for matter and for light; metrics that differ from Kerr's (Johannsen, Johannsen-Psaltis, Kerr-Sen, Simpson-Visser, Zipoy-Voorhees, Tomimatsu-Sato); mass and angular momentum inside any closed surface; Christoffel symbols and geodesic integration for any metric given as a function, Killing constants and a Killing-equation check; Riemann, Ricci and Einstein tensors and the Kretschmann scalar; perihelion advance, light deflection, Shapiro delay, geodetic precession
 - `stars`: Lane-Emden polytropes, stellar scaling relations, Chandrasekhar mass, initial mass functions
 - `star_formation`: Jeans and Bonnor-Ebert masses, free-fall time, virial parameter, Kennicutt-Schmidt law, Toomre Q
-- `cosmology`: distance measures for w0-wa dark energy with curvature and radiation, Hubble diagram likelihood; equation of state, density parameters, deceleration parameter, onset of acceleration, age, big-rip time; linear growth factor, growth rate and growth index; quintessence (the autonomous system of the exponential potential with its fixed points, and a scalar field with any potential); the dark energy potential with the most Noether symmetries, in closed form; likelihoods for acoustic-scale and supernova distances and a microwave-background prior; sound horizon, drag and decoupling redshifts; linear power spectrum without oscillations; Gaussian random fields, tidal fields and Zel'dovich displacements
-- `galaxies`: angular momentum from tidal torques, spin parameters, NFW haloes, and the size and rotation curve of a disc that pulls its halo inwards
+- `cosmology`: distance measures for w0-wa dark energy with curvature and radiation, Hubble diagram likelihood; equation of state, density parameters, deceleration parameter, onset of acceleration, age, big-rip time; linear growth factor, growth rate and growth index; quintessence (the autonomous system of the exponential potential with its fixed points, and a scalar field with any potential); the dark energy potential with the most Noether symmetries, in closed form; likelihoods for acoustic-scale and supernova distances and a microwave-background prior; sound horizon, drag and decoupling redshifts; likelihoods for the spectra of the microwave background and the growth of structure; linear power spectrum without oscillations; Gaussian random fields, tidal fields and Zel'dovich displacements; a particle-mesh N-body code
+- `galaxies`: angular momentum from tidal torques, spin parameters with their errors, haloes found by linking or by overdensity and cleaned of unbound particles, NFW haloes, potentials of galaxies, and the size and rotation curve of a disc that pulls its halo inwards
+- `waves`: waves in rotating shallow water and along an equator; adiabatic oscillations of a star, with the mode that topology demands
 - `ephemeris`: Kepler's equation and orbit relations
 
 **Foundations**
 
-- `mechanics`: for a Lagrangian given as a Python function: momenta, the Euler-Lagrange equations and their integration, the energy function, the action of a path; the Legendre transform to a Hamiltonian, Hamilton's equations and Poisson brackets; Noether charges, with a number that says by how much a transformation fails to be a symmetry (translations, rotations, boosts, time translation and scale transformations are built in); all point symmetries of a Lagrangian up to a polynomial order, velocity-dependent symmetries within a family you write down, and the Lie algebra they form; leapfrog and fourth-order symplectic integrators; kinetic, potential and total energy, momentum, angular momentum and virial ratio of a particle system
-- `topology`: winding number, index of a zero and a census of the zeros of a vector field; Betti numbers, Euler characteristic, percolation through a periodic box and persistence of components for a region on a grid; Minkowski functionals and their mean values in a Gaussian field
+- `mechanics`: for a Lagrangian given as a Python function: momenta, the Euler-Lagrange equations and their integration, the energy function, the action of a path; the Legendre transform to a Hamiltonian, Hamilton's equations and Poisson brackets; Noether charges, with a number that says by how much a transformation fails to be a symmetry (translations, rotations, boosts, time translation and scale transformations are built in); all point symmetries of a Lagrangian up to a polynomial order, velocity-dependent symmetries within a family you write down, and the Lie algebra they form; all integrals of motion that are polynomials in the momenta, and proofs that there are no others; integrators of any order derived from a discrete action, which conserve its Noether charges to rounding; leapfrog and fourth-order symplectic integrators; kinetic, potential and total energy, momentum, angular momentum and virial ratio of a particle system
+- `geometry`: differential forms on any space (wedge product, exterior derivative, Hodge star, integrals over surfaces); connection and curvature from a moving frame, Euler and Pontryagin numbers
+- `topology`: winding number, index of a zero and a census of the zeros of a vector field; Betti numbers, Euler characteristic and percolation through a periodic box for a region on a grid; persistence diagrams in one to three dimensions and the distances between them; Minkowski functionals and the density of critical points of a Gaussian field; Berry curvature, Chern numbers and the charge of a point where two bands touch
 
 **Infrastructure**
 
-- `core`: CODATA 2022 constants, IAU nominal values, angle arithmetic, quantities with dimension checking (`core.units`: `with_units` reads the unit from the suffix of each argument name, converts quantities given in other units and rejects a wrong dimension)
+- `core`: exact Taylor series of Python functions, in floating point and modulo a prime number, with linear algebra there; CODATA 2022 constants, IAU nominal values, angle arithmetic, quantities with dimension checking (`core.units`: `with_units` reads the unit from the suffix of each argument name, converts quantities given in other units and rejects a wrong dimension)
 - `time`, `coordinates`: Julian date, leap seconds, sidereal time, galactic and horizontal transforms, IAU 2006 precession
-- `statistics`: linear fitting, MCMC with a convergence-driven stopping rule, convergence diagnostics, robust estimators
+- `statistics`: scatter of a sample without the errors of its values, linear fitting, MCMC with a convergence-driven stopping rule, convergence diagnostics, robust estimators
 
 ## How the source rule works
 
@@ -416,7 +466,9 @@ def comoving_distance_mpc(z, cosmology):
 
 For every public function, a test checks that the record exists, that the key is defined in the [bibliography](bibliography/), that the docstring cites the same source, and that the test file it points to exists. The entries in the bibliography are also tested: [bibliography/verify.py](bibliography/verify.py) queries every DOI at Crossref and every arXiv identifier at arXiv.
 
-Opening the text of a source changed results. Eight of the things found while reading:
+A source says where an equation comes from, not that the function gets it right. That is the second layer: [claims/](claims/README.md) holds 31 statements of the kind "this function returns the published numbers, for these cases", each with one test, and [theories/](theories/README.md) holds 15 maps of assumptions. [YKN](https://github.com/ayberkdt/YKN) records the evidence for the claims and checks the maps in exact algebra: whether a result follows, which assumptions it needs, and whether the code computes it (47 functions). A [workflow](.github/workflows/claims.yml) runs it.
+
+Opening the text of a source changed results. Nine of the things found while reading:
 
 - The Kerr photon orbit formula in a review article, as printed, gives the retrograde orbit, not the prograde one.
 - The two common definitions of the Jeans mass differ by a factor of 4π/3; the function offers both by name.
@@ -425,6 +477,7 @@ Opening the text of a source changed results. Eight of the things found while re
 - A review of galaxy spin prints the formula for the tidal torque with the wrong sign; direct sums over the displaced matter show it.
 - A review of symmetries in cosmology lists three symmetries for the special exponential potential; there are six.
 - A paper that tests spacetimes for symmetries prints two of its metrics with a wrong sign, power or factor; only the corrected ones solve the field equations it names. One of the 52 numbers in its tables is two where it should be four.
+- A paper on the oscillations of stars prints two coefficients of its example wrongly, 7/3 for 7/2 and 2/3 for 2/5; its own definitions give the right ones, checked in exact algebra.
 - A paper on the halo of the Milky Way states a circular velocity of 229 km/s at the Sun; its formula and parameters give 224.
 
 The details are in [plan/active/library/04_physics/08_black_holes_stars_and_star_formation.md](plan/active/library/04_physics/08_black_holes_stars_and_star_formation.md) and [plan/active/symmetry-topology/README.md](plan/active/symmetry-topology/README.md).
@@ -438,7 +491,7 @@ pip install -e ".[verification,dev,plotting]"
 pytest -m "not network"
 ```
 
-The tests against CAMB, GUDHI and scikit-image need `pip install -e ".[oracles]"` and run with `pytest -m oracle_heavy`; without these codes they are skipped. On GitHub they are a separate workflow that is started by hand.
+`ykn test tests/claims` shows the claims and `ykn check --offline` checks them and the theories, if YKN is installed: `pip install git+https://github.com/ayberkdt/YKN`. The tests against CAMB, GUDHI and scikit-image need `pip install -e ".[oracles]"` and run with `pytest -m oracle_heavy`; without these codes they are skipped. On GitHub they are a separate workflow that is started by hand.
 
 To reproduce the figures (the scripts download the data themselves):
 
@@ -452,11 +505,15 @@ python examples/relativity_gallery.py      # banner, orbits, energy conservation
 python projects/dark_energy/wcdm_analysis.py   # about 3 minutes
 python projects/dark_energy/symmetric_analysis.py    # about 6 minutes
 python projects/dark_energy/spectra_analysis.py      # about 20 minutes; needs CAMB: pip install -e ".[oracles]"
+python projects/dark_energy/posterior.py             # about 15 minutes; after symmetric_analysis.py
 python projects/galaxies/web_and_spin.py             # about 5 minutes
+python projects/galaxies/percolation.py              # about 40 minutes
 python projects/galaxies/third_integral.py           # about 6 minutes
 python projects/galaxies/halo_spin.py                # about an hour: nine N-body simulations, 3 GB of memory
+python projects/galaxies/spin_comparison.py data/interim/halo_spin   # about two hours, 6 GB of memory; needs a C compiler
 python projects/black_holes/carter_constant_survey.py    # about 1 minute
-python examples/symmetry_topology_gallery.py         # reads the records of the six scripts above
+python projects/hidden_symmetry/proofs.py            # about 10 minutes
+python examples/symmetry_topology_gallery.py         # reads the records of the scripts above
 python examples/sky_map.py
 python examples/real_image_validation.py
 python examples/cosmic_rays_real_data.py
@@ -464,12 +521,12 @@ python examples/infrared_reduction.py      # the SOFI frames must be downloaded 
 python projects/hubble/h0_uncertainty_check.py
 ```
 
-The figures in the repository were produced with a local figure-audit tool (`datawiz`); the tool is not in this repository. If the tool is not installed, the scripts draw the same data with plain matplotlib ([examples/_plotting.py](examples/_plotting.py)); the appearance then differs from the figures in the repository. The eight figures of the section on symmetry and topology were drawn this way.
+The figures in the repository were produced with a local figure-audit tool (`datawiz`); the tool is not in this repository. If the tool is not installed, the scripts draw the same data with plain matplotlib ([examples/_plotting.py](examples/_plotting.py)); the appearance then differs from the figures in the repository. The ten figures of the section on symmetry and topology were drawn this way.
 
 ## Limits
 
 - The newly written physics modules were tested with their own tests, closed-form solutions and the numbers in the sources. A comparison with an independent library exists in the time, coordinates, cosmology, statistics, FITS, periodogram and topology modules, for the sound horizon and the power spectrum (CAMB) and for the distance likelihoods (Cobaya).
-- The N-body module is a particle mesh for matter without pressure: gravity is too weak inside two cells, all particles take the same steps, and there is no gas. Haloes are resolved inside from about a thousand particles on.
+- The N-body module is a particle mesh for matter without pressure: gravity is too weak inside two cells, all particles take the same steps, and there is no gas. Haloes are resolved inside from about a thousand particles on. The program with finer forces ([projects/galaxies/tree_code/](projects/galaxies/tree_code/)) is written in C, belongs to one project and is not part of the library.
 - Observation planning includes frame bias, precession and optional refraction; it has no nutation, aberration or UT1 − UTC difference. On 30 random targets the largest direction difference from astropy is 0.45 arcmin (26 arcmin in the calculation without precession). The refraction model is invalid below an altitude of about 5°.
 - The FITS reader reads the primary unit, image extensions and binary tables. ASCII tables are not read and tile-compressed images are not decompressed. The binary-table reader was tested against astropy on written files and against hand-made files; no archive file with a binary table was at hand, so it has not been run on one.
 - Source deblending separates pairs with a clear saddle between them: at a separation of 2 FWHM, 92-98% of the pairs with a flux ratio up to 2 are separated, and 14% at a ratio of 3 with the default setting. Aperture photometry underestimates by a few percent in narrow apertures.
@@ -484,8 +541,12 @@ The figures in the repository were produced with a local figure-audit tool (`dat
 - Relativity: the geodesic integrator has no stopping condition at a horizon, and curvature loses accuracy far from the source (Ricci residual 1e-7 of the curvature scale at 30 gravitational radii). There is no Lense-Thirring precession formula, no ray tracing of images, and nothing beyond test particles (no perturbation theory, no numerical relativity). The angular momentum of Kerr circular orbits follows a printed closed form (Pugliese, Quevedo & Ruffini 2011); the energy is derived in this project from it and from the metric, and agrees with the energy printed in the same paper to 1.4e-14 on a grid of radii and spins. The epicyclic frequencies agree with the oscillations of an integrated, slightly perturbed geodesic to 4e-9 (radial) and 7e-6 (vertical); the precession frequencies are differences of the printed frequencies.
 - Dark energy: growth assumes smooth dark energy and matter-dominated initial conditions (error 1e-6 when radiation is included). The growth-index approximation reproduces the growth factor to the accuracy Linder states (0.05% for ΛCDM) but the growth rate only to 0.6-1.1%. The big-rip formula of the source holds for a universe of dark energy alone and is 14% short for Ωm = 0.3, w = −1.5. Against astropy, distances agree to 8e-12 up to z = 10 and to 3e-12 at z = 1100 with radiation.
 - Symmetry search: "no symmetry" means none that is a polynomial of the chosen order in the chosen coordinates. The harmonic oscillator has five point symmetries, and four of them contain sin and cos of the time and are not found. Close to a special parameter value the singular values do not separate and the function refuses to answer.
-- Symmetric dark energy: the microwave background enters as a prior on three numbers, not as its full likelihood, and the growth of structure is not used. The field starts at rest. `sound_horizon_mpc` agrees with CAMB to 2e-6; the power spectrum has no acoustic oscillations and differs from CAMB by up to 7%.
-- Cosmic web and spin: linear theory and the Zel'dovich approximation, no N-body simulation and no gas. The spin parameter is overestimated, as described above. The published fits for disc sizes are reproduced within the 15% their authors state, except for the lowest spin and disc mass together, where two independent solutions of ours differ from the fit by up to 38%.
+- Proofs in exact arithmetic: they exclude polynomials in the momenta up to the degree given, nothing else, and rest on the program being right. Checks from outside are the search in floating point (up to degree 7 or 8), the published proofs (up to 11) and the ranks printed in one of them; there is no second program for the higher degrees. A check from inside: a wrong equation would push the count below the number of products that are known to exist, 140 for a Kerr black hole at degree 12, and that never happens; a missing one could only raise it.
+- Symmetric dark energy: the odds rest on the compressed prior for the microwave background, the fits also on its spectra; its lensing is not used. The field starts at rest. The four supernova samples share many supernovae, so their results must not be multiplied. `sound_horizon_mpc` agrees with CAMB to 2e-6; the power spectrum has no acoustic oscillations and differs from CAMB by up to 7%.
+- Cosmic web and spin: the web is made with the Zel'dovich approximation; haloes come from boxes of 42 and 60 Mpc/h without gas, three per cosmology. The published fits for disc sizes are reproduced within the 15% their authors state, except for the lowest spin and disc mass together, where two independent solutions of ours differ from the fit by up to 38%.
+- Waves: a star is a polytrope that does not rotate and has no magnetic field, its own gravity is held fixed (Cowling's approximation), and the ocean is one layer of water. No frequency was compared with an observed one.
+- Persistence: homology modulo two; the program is NumPy and needs 5 seconds for a smooth field of 128³ cells, a minute and 2 GB for one of 256³; compiled programs are faster.
+- Claims and theories: YKN shows that a test passes and that the algebra is right; it does not judge whether a test is a good one. It can compare 39 of the 268 formulas in docstrings with the code (none differs); most of the others use letters that the code does not have.
 - SkyView cutouts are resampled images; photometric calibration needs the original archive data.
 
 ## Plan

@@ -10,7 +10,8 @@ between the papers and ``halo_spin.py``:
 2. theory: the window with which the tide is averaged, as wide as the halo in mass (top hat), or a Gaussian of the same mass;
 3. spin parameter: all particles inside the sphere or only the bound ones, the noise of a finite number of particles, and
    haloes that have just merged. A simulation with the 256^3 particles of [Bullock2001] is added;
-4. numbers of haloes with both codes and both numbers of particles.
+4. numbers of haloes with both codes and both numbers of particles, also with the correction for the number of particles and
+   the later fit of [Warren2006].
 
 Usage (needs a C compiler with OpenMP; two hours with two cores, 6 GB of memory, 5 GB on the disk):
     python projects/galaxies/spin_comparison.py folder [number of realizations]
@@ -41,7 +42,7 @@ import kozmos
 from kozmos.cosmology.particle_mesh import Particles, lagrangian_growth, lagrangian_start
 from kozmos.cosmology.random_field import gaussian_random_field
 from kozmos.galaxies.angular_momentum import second_moments, tidal_angular_momentum
-from kozmos.galaxies.halo_finder import HaloMembers
+from kozmos.galaxies.halo_finder import HaloMembers, corrected_halo_size, halo_multiplicity
 from kozmos.galaxies.spherical_halo import halo_spin, spherical_haloes
 from kozmos.statistics.scatter import intrinsic_scatter
 
@@ -214,21 +215,28 @@ def summary_of_spins(rows: np.ndarray) -> dict:
     }
 
 
-def numbers(c: first.Cosmology, x: np.ndarray, smallest: float) -> dict[str, list[float]]:
-    """Haloes per bin of mass: found and expected from [Jenkins2001] Eq. (9)."""
-    sizes = groups_of(c, x, 100).sizes * c.particle_mass * first.PER_SIDE**3 / x.shape[1]
+def numbers(c: first.Cosmology, x: np.ndarray, smallest: float) -> dict[str, dict[str, float]]:
+    """Haloes per bin of mass, found and expected, with and without the correction for the number of particles."""
+    sizes = groups_of(c, x, 100).sizes
+    unit = c.particle_mass * first.PER_SIDE**3 / x.shape[1]
     out = {}
     for low, high in zip(MASS_EDGES[:-1], MASS_EDGES[1:], strict=True):
         if low >= smallest:
-            out[f"{low:.2e} to {high:.2e}"] = [int(np.sum((sizes >= low) & (sizes < high))), expected(c, low, high)]
+            found = [int(np.sum((m >= low) & (m < high))) for m in (sizes * unit, corrected_halo_size(sizes) * unit)]
+            out[f"{low:.2e} to {high:.2e}"] = {
+                "found": found[0],
+                "expected, Jenkins et al. (2001)": expected(c, low, high, "jenkins"),
+                "found, sizes corrected": found[1],
+                "expected, Warren et al. (2006)": expected(c, low, high, "warren"),
+            }
     return out
 
 
-def expected(c: first.Cosmology, low: float, high: float) -> float:
+def expected(c: first.Cosmology, low: float, high: float, fit: str) -> float:
     m = np.geomspace(low, high, 40)
     radius = (3.0 * m / (4.0 * np.pi * c.omega_m * first.CRITICAL_DENSITY)) ** (1.0 / 3.0)
     inverse = -np.log(first.top_hat_sigma(radius, c.power()))
-    density = first.halo_multiplicity(np.exp(-inverse)) * c.omega_m * first.CRITICAL_DENSITY / m
+    density = halo_multiplicity(np.exp(-inverse), fit=fit) * c.omega_m * first.CRITICAL_DENSITY / m
     return float(np.trapezoid(density, inverse) * c.box**3)
 
 
@@ -270,7 +278,7 @@ def main() -> None:
                 "Maccio et al. (2007), noise removed": {"median": [0.034, 0.001], "sigma_ln": [0.55, 0.01]},
             }
         },
-        "numbers of haloes, found and expected": {},
+        "numbers of haloes": {},
     }
 
     def say(text: str) -> None:
@@ -297,8 +305,8 @@ def main() -> None:
     for code, parts in measured.items():
         record["spin parameter"][code] = summary_of_spins(np.array([row for rows, _ in parts for row in rows]))
         counts = [n for _, n in parts]
-        record["numbers of haloes, found and expected"][code] = {
-            k: [int(sum(n[k][0] for n in counts)), float(sum(n[k][1] for n in counts))] for k in counts[0]
+        record["numbers of haloes"][code] = {
+            mass: {k: sum(n[mass][k] for n in counts) for k in counts[0][mass]} for mass in counts[0]
         }
         say(f"lcdm, {code}: {record['spin parameter'][code]['haloes']} spherical haloes")
     record |= {
