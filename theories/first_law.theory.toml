@@ -1,0 +1,35 @@
+schema = "ykn-theory/1"
+title = "The first law for a black hole with rotation, charge and a cosmological constant"
+about = "From the mass as a function of entropy, angular momentum and charge to the temperature. In kozmos: black_holes.thermodynamic_topology; source: [Caldarelli1999]. Units G = c = hbar = k_B = 1."
+
+[quantities]
+S = { means = "entropy, a quarter of the area of the horizon", sign = "positive", varies = true }
+M = { means = "mass", sign = "positive", varies = true }
+J = { means = "angular momentum" }
+Q = { means = "charge" }
+u = { means = "1 / l^2 = - Lambda / 3", sign = "nonnegative" }
+T = { means = "temperature", varies = true }
+
+[assumptions.smarr]
+says = "M^2 = S/(4*pi) + pi*(4*J^2 + Q^4)/(4*S) + Q^2/2 + J^2*u + S*u/(2*pi)*(Q^2 + S/pi + S^2*u/(2*pi^2))"
+basis = "law"
+means = "[Caldarelli1999] Eq. (43): the horizon is a zero of the metric function"
+
+[assumptions.temperature]
+says = "T = (1 - pi^2*(4*J^2 + Q^4)/S^2 + 2*u*(Q^2 + 2*S/pi) + 3*S^2*u^2/pi^2)/(8*pi*M)"
+basis = "law"
+means = "[Caldarelli1999] Eq. (44): surface gravity over 2 pi"
+
+[results.first_law]
+says = "M' = T*S'"
+means = "at constant angular momentum and charge, the energy that a black hole takes up is T dS"
+
+[code.mass]
+function = "kozmos.black_holes.thermodynamic_topology.kerr_newman_ads_mass"
+gives = "M"
+takes = { entropy = "S", angular_momentum = "J", charge = "Q", curvature = "u" }
+
+[code.temperature]
+function = "kozmos.black_holes.thermodynamic_topology.kerr_newman_ads_temperature"
+gives = "T"
+takes = { entropy = "S", angular_momentum = "J", charge = "Q", curvature = "u" }

@@ -11,6 +11,8 @@ Each file here writes down one piece of physics of this library as assumptions a
 | [light_ring](light_ring.theory.toml) | The light ring of a black hole stays at 3 m whatever the cosmological constant is. | The size of the shadow does depend on it: 1/b² = 1/(27 m²) − Λ/3. |
 | [charges](charges.theory.toml) | Komar's mass inside a sphere around a charged black hole is m − Q²/r. | It needs the slope of the metric and nothing else; without charge the radius drops out. |
 | [waves_in_stars](waves_in_stars.theory.toml) | The frequency that couples sound to buoyancy in a polytrope is c (1/r + (n + 7/2)/10 · f′/f). | [Leclerc2022] prints 7/3 in place of 7/2 and, for the buoyancy, 2/3 in place of 2/5; its own Eq. (3) gives the numbers here. |
+| [third_integral](third_integral.theory.toml) | A star between two fixed masses keeps L₁·L₂ − 2a (GM₁ z₁/r₁ − GM₂ z₂/r₂). | Neither the angular momentum about the one mass nor that about the other is conserved. The masses must stand still. |
+| [first_law](first_law.theory.toml) | dM = T dS for a black hole with rotation, charge and a negative cosmological constant, at constant J and Q. | The mass formula and the temperature, two functions of the library, belong to each other. |
 | [accretion](accretion.theory.toml) | All black holes grow at the same rate: the time for a factor e does not contain the mass. | An error δ in the balance of light and gravity goes into the time with the factor c² η r² / (G L (η − 1) m_p). |
 | [black_holes](black_holes.theory.toml) | Horizon, light ring, shadow and last stable orbit are 2, 3, 3√3 and 6 G M / c². | Which of them need the metric of Kerr and which only that of Schwarzschild. |
 | [special_relativity](special_relativity.theory.toml) | The Lorentz factor and the energy of a particle, from the interval and the mass shell. | |
@@ -22,12 +24,13 @@ Each file here writes down one piece of physics of this library as assumptions a
 
 ## The code computes the same
 
-A part `[code.NAME]` names a function of the library, what its arguments are called in the theory, and which quantity it returns. YKN reads the source code of the function as a formula, without running it, and derives it from the assumptions. This holds for 45 functions. It covers the formula, not the rounding, the checks of the input or the units of an argument that the file does not name.
+A part `[code.NAME]` names a function of the library, what its arguments are called in the theory, and which quantity it returns. YKN reads the source code of the function as a formula, without running it, and derives it from the assumptions. This holds for 47 functions. It covers the formula, not the rounding, the checks of the input or the units of an argument that the file does not name.
 
 | File | Functions |
 |---|---|
 | accretion | `black_holes.accretion`: `eddington_luminosity_w`, `eddington_accretion_rate_kg_s`, `accretion_luminosity_w`, `salpeter_time_s` |
 | black_holes | `black_holes.basics`: `gravitational_radius_m`, `schwarzschild_radius_m`, `photon_sphere_radius_m`, `critical_impact_parameter_m`, `shadow_angular_diameter_uas`, `schwarzschild_isco_radius_m`, `kerr_horizon_radius_rg`, `kerr_ergosphere_radius_rg` |
+| first_law | `black_holes.thermodynamic_topology`: `kerr_newman_ads_mass`, `kerr_newman_ads_temperature` |
 | orbits | `ephemeris.kepler`: `orbital_period_s`, `orbital_speed_m_s`; `mechanics.energy`: `escape_speed_m_s` |
 | potentials | `galaxies.potentials`: `hernquist_potential`, `miyamoto_nagai_potential`, `logarithmic_potential`; `mechanics.axisymmetric`: `two_centre_potential` |
 | special_relativity | `relativity.special`: `lorentz_factor`, `dilated_time_s`, `proper_time_s`, `contracted_length_m`, `velocity_from_rapidity_m_s`, `add_velocities_collinear_m_s`, `total_energy_j`, `energy_from_momentum_j` |

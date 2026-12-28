@@ -96,7 +96,7 @@ def kerr_newman_ads_mass(
     pi = np.pi
     square = s / (4 * pi) + pi * (4 * j**2 + q**4) / (4 * s) + q**2 / 2 + j**2 * k
     square = square + s * k / (2 * pi) * (q**2 + s / pi + s**2 * k / (2 * pi**2))
-    return np.sqrt(square)[()]
+    return np.sqrt(square)
 
 
 @source("Caldarelli1999", where="Eq. (44) (arXiv:hep-th/9908022 page 11)", status="read")
@@ -133,7 +133,7 @@ def kerr_newman_ads_temperature(
     s = np.asarray(entropy, dtype=float)
     pi = np.pi
     top = 1 - pi**2 * (4 * j**2 + q**4) / s**2 + 2 * k * (q**2 + 2 * s / pi) + 3 * s**2 * k**2 / pi**2
-    return (top / (8 * pi * kerr_newman_ads_mass(s, j, q, k)))[()]
+    return top / (8 * pi * kerr_newman_ads_mass(s, j, q, k))
 
 
 @source(
