@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.3",
+  "method_id": "relativity.charges.komar_mass",
+  "summary": "Mass inside a closed surface",
+  "implementations": [
+    {
+      "symbol": "kozmos.relativity.charges.komar_mass"
+    }
+  ],
+  "citations": [],
+  "required_claims": [
+    {
+      "claim_id": "relativity.charges.komar_mass#kerr",
+      "proposition": "M within 1e-8 for a rotating black hole on spheres of any size and on a dented surface",
+      "scope": {
+        "surface": {
+          "set": [
+            "near",
+            "far",
+            "dented"
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    },
+    {
+      "claim_id": "relativity.charges.komar_mass#charged",
+      "proposition": "M - Q^2 / r for a charged black hole on a sphere of radius r, within 1e-8",
+      "scope": {
+        "radius": {
+          "points": [
+            3,
+            10,
+            50
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    }
+  ]
+}

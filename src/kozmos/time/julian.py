@@ -62,7 +62,7 @@ def calendar_to_mjd(year: ArrayLike, month: ArrayLike, day: ArrayLike) -> NDArra
     id_ = np.asarray(day, dtype=np.int64)
     if np.any(iy < -4799):
         raise ValueError("year cannot be less than -4799")
-    if np.any((im < 1) | (im > 12)):
+    if np.any(im < 1) or np.any(im > 12):
         raise ValueError("month must be in the range 1-12")
     residual = (im == 2) & (iy % 4 == 0) & ((iy % 100 != 0) | (iy % 400 == 0))
     if np.any((id_ < 1) | (id_ > _MONTH_LENGTHS[im - 1] + residual)):
@@ -136,7 +136,7 @@ def jd_to_calendar(
     """
     a = np.asarray(jd1, dtype=float)
     b = np.asarray(jd2, dtype=float)
-    if np.any((a + b < -68569.5) | (a + b > 1e9)):
+    if np.any(a + b < -68569.5) or np.any(a + b > 1e9):
         raise ValueError("Julian date is outside the supported range")
     da, db = np.rint(a), np.rint(b)
     f = (a - da) + (b - db) + 0.5

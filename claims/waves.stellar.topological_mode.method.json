@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.3",
+  "method_id": "waves.stellar.topological_mode",
+  "summary": "The mode that goes from the gravity to the pressure modes of a star",
+  "implementations": [
+    {
+      "symbol": "kozmos.waves.stellar.topological_mode"
+    }
+  ],
+  "citations": [],
+  "required_claims": [
+    {
+      "claim_id": "waves.stellar.topological_mode#polytropes",
+      "proposition": "exactly one mode of a polytrope with gamma = 5/3 crosses the gap (Leclerc et al. 2022 show it for n = 3)",
+      "scope": {
+        "n": {
+          "points": [
+            1.6,
+            2,
+            2.5,
+            3,
+            3.5
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    }
+  ]
+}

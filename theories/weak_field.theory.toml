@@ -1,0 +1,58 @@
+schema = "ykn-theory/1"
+title = "Small effects of gravity on clocks, gyroscopes and planets"
+about = "Post-Newtonian formulas with the parameters gamma and beta, and the functions of kozmos.relativity.weak_field. Source: [Will2014]."
+
+[quantities]
+M = { means = "mass", unit = "kg", sign = "positive" }
+G = { means = "constant of gravitation", unit = "m^3/(kg*s^2)", sign = "positive" }
+c = { means = "speed of light", unit = "m/s", sign = "positive" }
+r = { means = "radius", unit = "m", sign = "positive" }
+Phi = { means = "potential, zero far away", unit = "m^2/s^2" }
+k = { means = "rate of a clock at rest over that of one far away", unit = "1", sign = "positive" }
+v = { means = "speed on a circular orbit", unit = "m/s", sign = "positive" }
+gr = { means = "gradient of the potential", unit = "m/s^2", sign = "positive" }
+gam = { means = "curvature of space per unit mass, 1 in general relativity", unit = "1", sign = "positive" }
+W = { means = "rate at which the axis of a gyroscope turns", unit = "1/s", sign = "positive" }
+
+[assumptions.potential]
+says = "Phi = -G*M/r"
+basis = "law"
+
+[assumptions.clock]
+says = "k^2 = 1 + 2*Phi/c^2"
+basis = "law"
+means = "d tau^2 = -g_00 dt^2 for a clock at rest"
+
+[assumptions.outside]
+says = "r > 2*G*M/c^2"
+basis = "condition"
+
+[assumptions.circle]
+says = "v^2/r = gr"
+basis = "law"
+
+[assumptions.gradient]
+says = "gr = G*M/r^2"
+basis = "law"
+
+[assumptions.gyroscope]
+says = "W = (gam + 1/2)*v*gr/c^2"
+basis = "law"
+
+[results.orbit]
+says = "W = (gam + 1/2)*sqrt((G*M)^3/r^5)/c^2"
+
+[code.static_clock]
+function = "kozmos.relativity.weak_field.static_clock_ratio"
+gives = "k"
+takes = { potential_m2_s2 = "Phi", _C = "c" }
+
+[code.schwarzschild_clock]
+function = "kozmos.relativity.weak_field.schwarzschild_clock_ratio"
+gives = "k"
+takes = { radius_m = "r", mass_kg = "M", _G = "G", _C = "c" }
+
+[code.geodetic]
+function = "kozmos.relativity.weak_field.geodetic_precession_circular_rad_s"
+gives = "W"
+takes = { mass_kg = "M", radius_m = "r", gamma_ppn = "gam", _G = "G", _C = "c" }

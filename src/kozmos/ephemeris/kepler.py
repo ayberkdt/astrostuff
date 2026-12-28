@@ -56,7 +56,7 @@ def eccentric_anomaly(
     """
     m = np.asarray(mean_anomaly_rad, dtype=float)
     e = np.asarray(eccentricity, dtype=float)
-    if np.any((e < 0) | (e >= 1)):
+    if np.any(e < 0) or np.any(e >= 1):
         raise ValueError("eccentricity must be in the range [0, 1)")
     m, e = np.broadcast_arrays(m, e)
     m_wrapped = wrap_pm_pi(m)

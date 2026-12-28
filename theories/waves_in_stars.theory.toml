@@ -1,0 +1,72 @@
+schema = "ykn-theory/1"
+title = "Sound and buoyancy in a star, and where they exchange their roles"
+about = "The acoustic-buoyant frequency S of a polytrope and the bands of the local waves. In kozmos: waves.stellar; source: [Leclerc2022]. Two printed numbers of its appendix B do not follow from its Eq. (3): 7/3 and 2/3 must be 7/2 and 2/5."
+
+[quantities]
+r = { means = "distance from the centre", unit = "1", sign = "positive" }
+f = { means = "Lane-Emden function", unit = "1", sign = "positive" }
+p = { means = "its derivative df/dr", unit = "1", sign = "nonzero" }
+n = { means = "polytropic index", unit = "1", sign = "positive" }
+c = { means = "speed of sound", unit = "1", sign = "positive" }
+k = { means = "derivative of the speed of sound", unit = "1" }
+g = { means = "gravity", unit = "1", sign = "nonzero" }
+B = { means = "square of the buoyancy frequency", unit = "1" }
+S = { means = "acoustic-buoyant frequency", unit = "1" }
+H = { means = "d ln P / dr", unit = "1" }
+D = { means = "d ln rho / dr", unit = "1" }
+L = { means = "Lamb frequency", unit = "1", sign = "positive" }
+q = { means = "speed of sound times radial wavenumber", unit = "1" }
+N = { means = "buoyancy frequency", unit = "1", sign = "positive" }
+w = { means = "frequency of a local wave", unit = "1", sign = "positive" }
+
+[assumptions.sound]
+says = "c = sqrt(5*f/3)"
+basis = "definition"
+means = "c^2 = gamma P / rho in units of P_c / rho_c, gamma = 5/3"
+
+[assumptions.sound_slope]
+says = "k = 5*p/(6*c)"
+basis = "law"
+means = "derivative of the line before"
+
+[assumptions.gravity]
+says = "g = -(n + 1)*p"
+basis = "law"
+means = "hydrostatic equilibrium, P ~ f^(n+1), rho ~ f^n"
+
+[assumptions.pressure]
+says = "H = (n + 1)*p/f"
+basis = "law"
+
+[assumptions.density]
+says = "D = n*p/f"
+basis = "law"
+
+[assumptions.buoyancy]
+says = "B = g*(3*H/5 - D)"
+basis = "law"
+
+[assumptions.coupling]
+says = "S = c/(2*g)*(B - g^2/c^2) - k/2 + c/r"
+basis = "definition"
+means = "[Leclerc2022] Eq. (3)"
+
+[assumptions.bands]
+says = "(N^2 - w^2)*(L^2 + S^2 + q^2 - w^2) = N^2*(S^2 + q^2)"
+basis = "law"
+means = "[Leclerc2022] Eq. (12): w^2 is an eigenvalue of the matrix M"
+
+[results.buoyancy_of_a_polytrope]
+says = "B = 2/5*(n + 1)*(n - 3/2)*p^2/f"
+
+[results.coupling_of_a_polytrope]
+says = "S = c*(1/r + (n + 7/2)/10*p/f)"
+
+[results.no_buoyancy]
+says = "w^2*(L^2 + S^2 + q^2 - w^2 + N^2) = N^2*L^2"
+means = "the product of the two squares is N^2 L^2 for every wavenumber"
+
+[code.coupling]
+function = "kozmos.waves.stellar.acoustic_buoyant_frequency"
+gives = "S"
+takes = { c = "c", c_slope = "k", g = "g", n_squared = "B", radius = "r" }

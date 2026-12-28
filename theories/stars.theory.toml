@@ -1,0 +1,122 @@
+schema = "ykn-theory/1"
+title = "Light, gravity and the time scales of a star"
+about = "Laws of a star from its mass, radius and luminosity, and the functions of kozmos.stars.scaling, kozmos.stars.structure and kozmos.mechanics.energy."
+
+[quantities]
+M = { means = "mass", sign = "positive" }
+R = { means = "radius", sign = "positive" }
+L = { means = "luminosity", sign = "positive" }
+T = { means = "effective temperature", sign = "positive" }
+G = { means = "constant of gravitation", sign = "positive" }
+c = { means = "speed of light", sign = "positive" }
+s = { means = "constant of Stefan and Boltzmann", sign = "positive" }
+h = { means = "constant of Planck", sign = "positive" }
+k = { means = "constant of Boltzmann", sign = "positive" }
+g = { means = "gravity at the surface", sign = "positive" }
+d = { means = "mean density", sign = "positive" }
+tf = { means = "time of free fall", sign = "positive" }
+kap = { means = "opacity", sign = "positive" }
+Le = { means = "luminosity at which light carries the gas away", sign = "positive" }
+W = { means = "rate of rotation at which the equator is lost", sign = "positive" }
+E = { means = "binding energy of a homogeneous sphere", sign = "positive" }
+n = { means = "polytropic index", sign = "nonnegative" }
+
+[assumptions.value_of_g]
+says = "G = 6.6743e-11"
+basis = "law"
+means = "measured; SI units, as in kozmos.core.constants"
+
+[assumptions.value_of_c]
+says = "c = 299792458"
+basis = "law"
+means = "exact, by the definition of the metre"
+
+[assumptions.value_of_h]
+says = "h = 6.62607015e-34"
+basis = "law"
+means = "exact, by the definition of the kilogram"
+
+[assumptions.value_of_k]
+says = "k = 1.380649e-23"
+basis = "law"
+means = "exact, by the definition of the kelvin"
+
+[assumptions.radiation_constant]
+says = "s = 2*pi^5*k^4/(15*h^3*c^2)"
+basis = "law"
+means = "Planck's law, integrated over all wavelengths and directions"
+
+[assumptions.black_body]
+says = "L = 4*pi*R^2*s*T^4"
+basis = "law"
+
+[assumptions.gravity]
+says = "g = G*M/R^2"
+basis = "law"
+
+[assumptions.sphere]
+says = "d = M/(4/3*pi*R^3)"
+basis = "definition"
+
+[assumptions.fall]
+says = "tf^2 = 3*pi/(32*G*d)"
+basis = "law"
+means = "half the period of an orbit of eccentricity 1 with the major axis R"
+
+[assumptions.balance]
+says = "Le*kap/(4*pi*R^2*c) = g"
+basis = "law"
+means = "the push of light on a kilogram equals its weight"
+
+[assumptions.below]
+says = "L < Le"
+basis = "condition"
+
+[assumptions.lost]
+says = "W^2*R = g*(1 - L/Le)"
+basis = "law"
+
+[assumptions.layers]
+says = "E = 3/5*G*M^2/R"
+basis = "law"
+
+[results.time_of_fall]
+says = "tf = pi*sqrt(R^3/(8*G*M))"
+
+[results.eddington]
+says = "Le = 4*pi*c*G*M/kap"
+
+[code.luminosity]
+function = "kozmos.stars.scaling.luminosity_w"
+gives = "L"
+takes = { radius_m = "R", effective_temperature_k = "T", _SIGMA = "s", _SIGMA_SB = "s" }
+
+[code.gravity]
+function = "kozmos.stars.scaling.surface_gravity_m_s2"
+gives = "g"
+takes = { mass_kg = "M", radius_m = "R", _G = "G" }
+
+[code.density]
+function = "kozmos.stars.scaling.mean_density_kg_m3"
+gives = "d"
+takes = { mass_kg = "M", radius_m = "R" }
+
+[code.fall]
+function = "kozmos.stars.scaling.free_fall_time_s"
+gives = "tf"
+takes = { density_kg_m3 = "d", _G = "G" }
+
+[code.limit]
+function = "kozmos.stars.scaling.eddington_luminosity_w"
+gives = "Le"
+takes = { mass_kg = "M", opacity_m2_kg = "kap", _G = "G", _C = "c" }
+
+[code.rotation]
+function = "kozmos.stars.scaling.critical_angular_velocity_rad_s"
+gives = "W"
+takes = { mass_kg = "M", radius_m = "R", luminosity_w = "L", opacity_m2_kg = "kap", _G = "G", _C = "c" }
+
+[code.binding]
+function = "kozmos.mechanics.energy.uniform_sphere_binding_energy_j"
+gives = "E"
+takes = { mass_kg = "M", radius_m = "R", _G = "G" }

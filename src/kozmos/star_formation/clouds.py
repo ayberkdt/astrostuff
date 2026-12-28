@@ -49,7 +49,7 @@ def _positive(**values: ArrayLike) -> list[Array]:
     out = []
     for name, d in values.items():
         a = np.asarray(d, dtype=float)
-        if np.any(~(a > 0.0)):
+        if not np.all(a > 0.0):
             raise ValueError(f"{name} must be strictly positive")
         out.append(a)
     return out

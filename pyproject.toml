@@ -30,6 +30,7 @@ markers = [
     "oracle_heavy: comparison against a large independent code (camb, gudhi, scikit-image); skipped if it is absent",
     "network: requires network access",
     "slow: long-running test",
+    "ykn_claim(claim_id): evidence for a claim of the folder claims/ (recorded if YKN is installed)",
 ]
 
 [tool.ruff]
@@ -44,3 +45,11 @@ ignore = ["E501"]
 [tool.ruff.lint.per-file-ignores]
 "bibliography/**" = ["E501"]
 "projects/**" = ["E501"]
+
+# Claims about results, their evidence, and theories (https://github.com/ayberkdt/YKN). See claims/README.md.
+[tool.ykn]
+roots = ["src"]
+static-dependencies = true
+sidecars = ["claims/*.method.json"]
+claims = ["claims/*.claim.json"]
+theories = ["theories"]

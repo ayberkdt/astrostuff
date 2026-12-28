@@ -1,0 +1,114 @@
+schema = "ykn-theory/1"
+title = "Sizes, temperature and life of black holes"
+about = "From the metrics of Schwarzschild and Kerr to the functions of kozmos.black_holes. Sources of the laws: [Visser2007], [Perlick2018]."
+
+[quantities]
+M = { means = "mass", unit = "kg", sign = "positive" }
+D = { means = "distance from the observer", unit = "m", sign = "positive" }
+G = { means = "constant of gravitation", unit = "m^3/(kg*s^2)", sign = "positive" }
+c = { means = "speed of light", unit = "m/s", sign = "positive" }
+rg = { means = "gravitational radius", unit = "m", sign = "positive" }
+rs = { means = "radius of the horizon without rotation", unit = "m", sign = "positive" }
+rph = { means = "radius on which light can circle", unit = "m", sign = "positive" }
+b = { means = "impact parameter of that light", unit = "m", sign = "positive" }
+ri = { means = "radius of the last stable circular orbit without rotation", unit = "m", sign = "positive" }
+a = { means = "spin, c J / (G M^2)", unit = "1" }
+xh = { means = "radius of the outer horizon in units of r_G", unit = "1", sign = "positive" }
+xe = { means = "radius of the static limit in units of r_G", unit = "1", sign = "positive" }
+th = { means = "polar angle", unit = "rad" }
+
+[assumptions.length]
+says = "rg = G*M/c^2"
+basis = "definition"
+
+[assumptions.horizon]
+says = "1 - 2*rg/rs = 0"
+basis = "law"
+means = "g_tt of the metric of Schwarzschild vanishes"
+
+[assumptions.light]
+says = "rph*(2*rg/rph^2) = 2*(1 - 2*rg/rph)"
+basis = "law"
+means = "f / r^2 has its maximum, f = 1 - 2 r_G / r"
+
+[assumptions.aim]
+says = "b = rph/sqrt(1 - 2*rg/rph)"
+basis = "law"
+means = "angular momentum over energy of light on that circle"
+
+[assumptions.last]
+says = "1 - 6*rg/ri = 0"
+basis = "law"
+means = "small radial oscillations of a circular orbit have the frequency Omega sqrt(1 - 6 r_G / r)"
+
+[assumptions.spinning]
+says = "xh^2 - 2*xh + a^2 = 0"
+basis = "law"
+means = "Delta of the metric of Kerr vanishes"
+
+[assumptions.outer]
+says = "xh >= 1"
+basis = "condition"
+means = "the outer of the two horizons"
+
+[assumptions.static]
+says = "xe^2 - 2*xe + a^2*cos(th)^2 = 0"
+basis = "law"
+means = "g_tt of the metric of Kerr vanishes"
+
+[assumptions.outside]
+says = "xe >= 1"
+basis = "condition"
+means = "the outer of the two surfaces"
+
+[results.schwarzschild]
+says = "rs = 2*G*M/c^2"
+
+[results.photon]
+says = "rph = 3*G*M/c^2"
+
+[results.impact]
+says = "b = 3*sqrt(3)*G*M/c^2"
+
+[results.isco]
+says = "ri = 6*G*M/c^2"
+
+[code.gravitational_radius]
+function = "kozmos.black_holes.basics.gravitational_radius_m"
+gives = "rg"
+takes = { mass_kg = "M", _G = "G", _C = "c" }
+
+[code.schwarzschild]
+function = "kozmos.black_holes.basics.schwarzschild_radius_m"
+gives = "rs"
+takes = { mass_kg = "M", _G = "G", _C = "c" }
+
+[code.photon_sphere]
+function = "kozmos.black_holes.basics.photon_sphere_radius_m"
+gives = "rph"
+takes = { mass_kg = "M", _G = "G", _C = "c" }
+
+[code.impact]
+function = "kozmos.black_holes.basics.critical_impact_parameter_m"
+gives = "b"
+takes = { mass_kg = "M", _G = "G", _C = "c" }
+
+[code.shadow]
+function = "kozmos.black_holes.basics.shadow_angular_diameter_uas"
+gives = "2*b/D*(180/pi*3600*1000000)"
+takes = { mass_kg = "M", distance_m = "D", _G = "G", _C = "c" }
+
+[code.isco]
+function = "kozmos.black_holes.basics.schwarzschild_isco_radius_m"
+gives = "ri"
+takes = { mass_kg = "M", _G = "G", _C = "c" }
+
+[code.kerr_horizon]
+function = "kozmos.black_holes.basics.kerr_horizon_radius_rg"
+gives = "xh"
+takes = { spin = "a" }
+
+[code.ergosphere]
+function = "kozmos.black_holes.basics.kerr_ergosphere_radius_rg"
+gives = "xe"
+takes = { spin = "a", polar_angle_rad = "th" }

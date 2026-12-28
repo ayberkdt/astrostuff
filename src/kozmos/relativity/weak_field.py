@@ -22,7 +22,7 @@ _C = SPEED_OF_LIGHT.value
 
 def _positive(value: ArrayLike, name: str) -> Array:
     x = np.asarray(value, dtype=float)
-    if np.any(~(x > 0.0)):
+    if not np.all(x > 0.0):
         raise ValueError(f"{name} must be positive")
     return x
 
@@ -88,7 +88,7 @@ def perihelion_advance_per_orbit_rad(
     mass = _positive(total_mass_kg, "total_mass_kg")
     a = _positive(semi_major_axis_m, "semi_major_axis_m")
     e = np.asarray(eccentricity, dtype=float)
-    if np.any(~((e >= 0.0) & (e < 1.0))):
+    if not (np.all(e >= 0.0) and np.all(e < 1.0)):
         raise ValueError("eccentricity must satisfy 0 <= e < 1")
     p = a * (1.0 - e**2)
     m_length = _G * mass / _C**2
@@ -281,12 +281,12 @@ def shapiro_round_trip_delay_s(
         raise ValueError("positions must have a last axis of length 3")
     chord = np.linalg.norm(x_earth - x_source, axis=-1)
     path_sum = np.linalg.norm(x_earth, axis=-1) + np.linalg.norm(x_source, axis=-1)
-    if np.any(~(chord > 0.0)):
+    if not np.all(chord > 0.0):
         raise ValueError("the two positions coincide")
     # r_E + r_e - R is b^2 R / (2 r_E r_e) for a small impact parameter b; on a line through the mass it is a rounding
     # residue of three norms, zero on one platform and one unit in the last place on another. Anything within eight
     # rounding errors of r_E + r_e counts as through the mass (b below about 4e-8 of the distances).
-    if np.any(~(path_sum - chord > 8.0 * np.finfo(float).eps * path_sum)):
+    if not np.all(path_sum - chord > 8.0 * np.finfo(float).eps * path_sum):
         raise ValueError("the straight line between the end points passes through the mass")
     # s - R = (s^2 - R^2) / (s + R) = 2 (r_E r_e + x_E . x_e) / (s + R). Behind the mass the bracket cancels in
     # its turn; there r_E r_e + x_E . x_e = |x_E x x_e|^2 / (r_E r_e - x_E . x_e), whose denominator does not.
@@ -342,7 +342,7 @@ def static_clock_ratio(potential_m2_s2: ArrayLike) -> Array:
     Eq. 7.62 to the neglected second order (measured 2.3e-12 at the solar surface).
     """
     arg = 1.0 + 2.0 * np.asarray(potential_m2_s2, dtype=float) / _C**2
-    if np.any(~(arg > 0.0)):
+    if not np.all(arg > 0.0):
         raise ValueError("the potential must satisfy Phi > -c^2 / 2")
     return np.sqrt(arg)
 
@@ -385,7 +385,7 @@ def schwarzschild_clock_ratio(radius_m: ArrayLike, mass_kg: ArrayLike) -> Array:
     r = _positive(radius_m, "radius_m")
     mass = _positive(mass_kg, "mass_kg")
     arg = 1.0 - 2.0 * _G * mass / (r * _C**2)
-    if np.any(~(arg > 0.0)):
+    if not np.all(arg > 0.0):
         raise ValueError("radius_m must be larger than the Schwarzschild radius")
     return np.sqrt(arg)
 

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.3",
+  "method_id": "waves.shallow_water.waves_at_frequency",
+  "summary": "Waves of one frequency along the equator of a planet",
+  "implementations": [
+    {
+      "symbol": "kozmos.waves.shallow_water.waves_at_frequency"
+    }
+  ],
+  "citations": [],
+  "required_claims": [
+    {
+      "claim_id": "waves.shallow_water.waves_at_frequency#equator",
+      "proposition": "two waves more run eastwards than westwards along the line where the Coriolis parameter changes its sign, whatever its profile",
+      "scope": {
+        "profile": {
+          "set": [
+            "linear",
+            "tanh",
+            "step",
+            "wavy"
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    }
+  ]
+}

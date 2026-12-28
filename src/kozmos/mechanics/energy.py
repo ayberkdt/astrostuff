@@ -27,7 +27,7 @@ def _particles(masses_kg: ArrayLike, positions_m: ArrayLike, velocities_m_s: Arr
     x = np.asarray(positions_m, dtype=float)
     if m.ndim != 1 or x.ndim != 2 or x.shape[1] != 3 or x.shape[0] != m.shape[0]:
         raise ValueError("masses_kg must have shape (N,) and positions_m shape (N, 3)")
-    if np.any(~(m > 0.0)):
+    if not np.all(m > 0.0):
         raise ValueError("masses must be positive")
     if velocities_m_s is None:
         return m, x
@@ -80,7 +80,7 @@ def kinetic_energy_j(masses_kg: ArrayLike, velocities_m_s: ArrayLike) -> float:
     v = np.asarray(velocities_m_s, dtype=float)
     if m.ndim != 1 or v.ndim != 2 or v.shape[0] != m.shape[0] or v.shape[1] != 3:
         raise ValueError("masses_kg must have shape (N,) and velocities_m_s shape (N, 3)")
-    if np.any(~(m > 0.0)):
+    if not np.all(m > 0.0):
         raise ValueError("masses must be positive")
     return float(0.5 * np.sum(m * np.einsum("ij,ij->i", v, v)))
 
@@ -320,7 +320,7 @@ def barycenter_velocity_m_s(masses_kg: ArrayLike, velocities_m_s: ArrayLike) -> 
     v = np.asarray(velocities_m_s, dtype=float)
     if m.ndim != 1 or v.ndim != 2 or v.shape[0] != m.shape[0] or v.shape[1] != 3:
         raise ValueError("masses_kg must have shape (N,) and velocities_m_s shape (N, 3)")
-    if np.any(~(m > 0.0)):
+    if not np.all(m > 0.0):
         raise ValueError("masses must be positive")
     return np.einsum("i,ij->j", m, v) / np.sum(m)
 
@@ -362,7 +362,7 @@ def total_momentum(masses_kg: ArrayLike, velocities_m_s: ArrayLike) -> Array:
     v = np.asarray(velocities_m_s, dtype=float)
     if m.ndim != 1 or v.ndim != 2 or v.shape[0] != m.shape[0] or v.shape[1] != 3:
         raise ValueError("masses_kg must have shape (N,) and velocities_m_s shape (N, 3)")
-    if np.any(~(m > 0.0)):
+    if not np.all(m > 0.0):
         raise ValueError("masses must be positive")
     return np.einsum("i,ij->j", m, v)
 
@@ -507,7 +507,7 @@ def vis_viva_constant_m2_s2(relative_position_m: ArrayLike, relative_velocity_m_
     r = np.asarray(relative_position_m, dtype=float)
     v = np.asarray(relative_velocity_m_s, dtype=float)
     distance = np.linalg.norm(r, axis=-1)
-    if np.any(~(distance > 0.0)):
+    if not np.all(distance > 0.0):
         raise ValueError("the relative position must not be zero (and must be finite)")
     return 0.5 * np.einsum("...i,...i->...", v, v) - gm_m3_s2 / distance
 
@@ -686,7 +686,7 @@ def escape_speed_m_s(gm_m3_s2: ArrayLike, distance_m: ArrayLike) -> Array:
     """
     r = np.asarray(distance_m, dtype=float)
     gm = np.asarray(gm_m3_s2, dtype=float)
-    if np.any(~(r > 0.0)):
+    if not np.all(r > 0.0):
         raise ValueError("distance_m must be positive")
     if np.any(gm < 0.0):
         raise ValueError("gm_m3_s2 must be >= 0 (a negative G M has no escape speed)")
@@ -734,6 +734,6 @@ def uniform_sphere_binding_energy_j(mass_kg: ArrayLike, radius_m: ArrayLike) -> 
     """
     m = np.asarray(mass_kg, dtype=float)
     r = np.asarray(radius_m, dtype=float)
-    if np.any(~(m > 0.0)) or np.any(~(r > 0.0)):
+    if not np.all(m > 0.0) or not np.all(r > 0.0):
         raise ValueError("mass_kg and radius_m must be positive")
     return 0.6 * _G * m**2 / r

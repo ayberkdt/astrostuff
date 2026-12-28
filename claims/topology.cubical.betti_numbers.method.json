@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.3",
+  "method_id": "topology.cubical.betti_numbers",
+  "summary": "Betti numbers of a set of cells",
+  "implementations": [
+    {
+      "symbol": "kozmos.topology.cubical.betti_numbers"
+    }
+  ],
+  "citations": [],
+  "required_claims": [
+    {
+      "claim_id": "topology.cubical.betti_numbers#solids",
+      "proposition": "(1,0,0) for a ball, (1,1,0) for a ring, (1,0,1) for a shell, (1,3,3) for a periodic box",
+      "scope": {
+        "solid": {
+          "set": [
+            "ball",
+            "ring",
+            "shell",
+            "torus_box"
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    }
+  ]
+}

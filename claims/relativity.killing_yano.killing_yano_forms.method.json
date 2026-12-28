@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.3",
+  "method_id": "relativity.killing_yano.killing_yano_forms",
+  "summary": "Killing-Yano forms of a metric",
+  "implementations": [
+    {
+      "symbol": "kozmos.relativity.killing_yano.killing_yano_forms"
+    }
+  ],
+  "citations": [],
+  "required_claims": [
+    {
+      "claim_id": "relativity.killing_yano.killing_yano_forms#kerr",
+      "proposition": "a rotating black hole has exactly one Killing-Yano form of degree 2, whatever its spin",
+      "scope": {
+        "spin": {
+          "points": [
+            0.3,
+            0.9
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    }
+  ]
+}

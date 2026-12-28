@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.3",
+  "method_id": "relativity.killing_exact.killing_tensor_bound",
+  "summary": "Upper bound for the number of Killing tensors, in exact arithmetic",
+  "implementations": [
+    {
+      "symbol": "kozmos.relativity.killing_exact.killing_tensor_bound"
+    }
+  ],
+  "citations": [],
+  "required_claims": [
+    {
+      "claim_id": "relativity.killing_exact.killing_tensor_bound#zipoy_voorhees",
+      "proposition": "a deformed black hole (Zipoy-Voorhees, delta = 2) has no Killing tensor of this valence besides the products of the metric and its two Killing vectors, as proved up to valence 11 by Vollmer (2016)",
+      "scope": {
+        "valence": {
+          "points": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    },
+    {
+      "claim_id": "relativity.killing_exact.killing_tensor_bound#tomimatsu_sato",
+      "proposition": "a deformed rotating black hole (Tomimatsu-Sato, delta = 2, p = 3/5) has none either; proved up to valence 7 by Vollmer (2016), here one valence further",
+      "scope": {
+        "valence": {
+          "points": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    },
+    {
+      "claim_id": "relativity.killing_exact.killing_tensor_bound#kerr",
+      "proposition": "a rotating black hole has 2, 5, 8 and 14 Killing tensors of valence 1 to 4 that commute with the energy and the angular momentum, the numbers of Vollmer (2016)",
+      "scope": {
+        "valence": {
+          "points": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    }
+  ]
+}

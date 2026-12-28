@@ -1,0 +1,35 @@
+schema = "ykn-theory/1"
+title = "The mass of a charged black hole, seen from different distances"
+about = "Komar's integral over a sphere. In kozmos: relativity.charges, relativity.metrics; sources: [Gourgoulhon2007], [Carroll1997]."
+
+[quantities]
+r = { means = "radius of the sphere", unit = "m", sign = "positive" }
+m = { means = "mass, G M / c^2", unit = "m", sign = "positive" }
+Q = { means = "charge", unit = "m" }
+f = { means = "-g_tt = 1/g_rr", unit = "1", sign = "positive" }
+p = { means = "df/dr", unit = "1/m" }
+K = { means = "Komar's mass inside the sphere", unit = "m" }
+rh = { means = "radius of the horizon", unit = "m", sign = "positive" }
+
+[assumptions.metric]
+says = "f = 1 - 2*m/r + Q^2/r^2"
+basis = "law"
+
+[assumptions.slope]
+says = "p = 2*m/r^2 - 2*Q^2/r^3"
+basis = "law"
+
+[assumptions.integral]
+says = "K = r^2*p/2"
+basis = "law"
+means = "-(1 / 8 pi) times the integral of * d k over a sphere, d k = -f' dr ^ dt"
+
+[assumptions.uncharged]
+says = "Q = 0"
+basis = "condition"
+instead_of = "metric"
+
+[results.mass]
+says = "K = m - Q^2/r"
+means = "the energy of the field outside the sphere is missing"
+using = ["slope", "integral"]

@@ -1,7 +1,7 @@
 """Angle arithmetic and angular separation on the sphere.
 
-The internal representation is radians. The conversion constants are read
-from the ERFA file ``erfam.h`` [ERFA2023].
+The internal representation is radians. The conversion constants are written
+as fractions of pi and equal, to the last bit, the numbers in the ERFA file ``erfam.h`` [ERFA2023].
 """
 
 from __future__ import annotations
@@ -13,9 +13,9 @@ from numpy.typing import ArrayLike, NDArray
 
 from kozmos._sources import source
 
-TWO_PI = 6.283185307179586476925287  # erfam.h ERFA_D2PI
-DEG_RAD = 1.745329251994329576923691e-2  # erfam.h ERFA_DD2R
-ARCSEC_RAD = 4.848136811095359935899141e-6  # erfam.h ERFA_DAS2R
+TWO_PI = 2.0 * math.pi  # the double nearest to 2 pi, ERFA_D2PI in erfam.h
+DEG_RAD = math.pi / 180.0  # ERFA_DD2R
+ARCSEC_RAD = math.pi / 648000.0  # ERFA_DAS2R
 HOUR_RAD = 15.0 * DEG_RAD
 
 Array = NDArray[np.float64]

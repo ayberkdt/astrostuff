@@ -1,0 +1,79 @@
+schema = "ykn-theory/1"
+title = "From the shift and the width of a line to a velocity"
+about = "Doppler effect and resolution; the functions of kozmos.spectroscopy.wavelengths and kozmos.cosmology.distances that use them."
+
+[quantities]
+lo = { means = "wavelength that arrives", sign = "positive" }
+le = { means = "wavelength at rest", sign = "positive" }
+z = { means = "shift" }
+v = { means = "velocity away from us" }
+c = { means = "speed of light", sign = "positive" }
+dl = { means = "smallest difference in wavelength that is resolved", sign = "positive" }
+R = { means = "resolving power", sign = "positive" }
+dv = { means = "the difference as a velocity", sign = "positive" }
+
+[assumptions.light]
+says = "c = 299792458/1000"
+basis = "definition"
+means = "exact, by the definition of the metre"
+
+[assumptions.shift]
+says = "z = lo/le - 1"
+basis = "definition"
+
+[assumptions.doppler]
+says = "1 + z = sqrt((1 + v/c)/(1 - v/c))"
+basis = "law"
+
+[assumptions.slower_than_light]
+says = "v^2 < c^2"
+basis = "condition"
+
+[assumptions.resolution]
+says = "R = lo/dl"
+basis = "definition"
+
+[assumptions.as_velocity]
+says = "dv = c*dl/lo"
+basis = "definition"
+
+[results.velocity]
+says = "v = c*((1 + z)^2 - 1)/((1 + z)^2 + 1)"
+
+[results.velocity_resolution]
+says = "R = c/dv"
+
+[code.radial_velocity]
+function = "kozmos.spectroscopy.wavelengths.radial_velocity_from_wavelengths"
+gives = "v"
+takes = { wavelength_observed = "lo", wavelength_rest = "le" }
+
+[code.shifted]
+function = "kozmos.spectroscopy.wavelengths.doppler_shifted_wavelength"
+gives = "lo"
+takes = { wavelength_rest = "le", velocity_km_s = "v" }
+
+[code.resolving_power]
+function = "kozmos.spectroscopy.wavelengths.resolving_power"
+gives = "R"
+takes = { wavelength = "lo", delta_wavelength = "dl" }
+
+[code.resolution_as_velocity]
+function = "kozmos.spectroscopy.wavelengths.velocity_resolution_km_s"
+gives = "dv"
+takes = { resolving_power_value = "R" }
+
+[code.power_from_velocity]
+function = "kozmos.spectroscopy.wavelengths.resolving_power_from_velocity"
+gives = "R"
+takes = { velocity_resolution_km_s_value = "dv" }
+
+[code.redshift]
+function = "kozmos.cosmology.distances.doppler_redshift"
+gives = "z"
+takes = { velocity_km_s = "v" }
+
+[code.velocity_of_redshift]
+function = "kozmos.cosmology.distances.doppler_velocity_km_s"
+gives = "v"
+takes = { z = "z" }
