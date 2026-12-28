@@ -14,8 +14,8 @@ At run time the library uses only NumPy and SciPy. Astropy and ERFA are used to 
 
 | | |
 |---|---|
-| **488** functions, **35** constants | every one with a source record; in all 554 records the equation was read from the text of the source |
-| **4650** tests | run on every push ([CI](.github/workflows/ci.yml): Linux, Windows and macOS, Python 3.12 and 3.13; once more with the oldest NumPy and SciPy allowed) |
+| **532** functions, **35** constants | every one with a source record; in all 599 records the equation was read from the text of the source |
+| **5101** tests | run on every push ([CI](.github/workflows/ci.yml): Linux, Windows and macOS, Python 3.12 and 3.13; once more with the oldest NumPy and SciPy allowed) |
 | **23** packages | from FITS files and photometry to Lagrangians, geodesics, topology and dark energy |
 
 Current numbers, generated from the code: [plan/STATUS.md](plan/STATUS.md).
@@ -79,7 +79,7 @@ The `mechanics` package holds the layer under everything else: Euler-Lagrange eq
 
 Left: an orbit between 7 and 30 gravitational radii of a non-rotating black hole. In Newtonian gravity it would be a closed ellipse; here the periapsis advances by 169° on every turn. The energy of the orbit is conserved to 1.2 × 10⁻¹¹ over the integration. Right: the bending of light. Far from the hole the integrated geodesics follow the weak-field formula 4GM/(c²b) (0.577° against 0.573° at an impact parameter of 400 gravitational radii); close to it the formula fails, and at 5.4 radii the ray is turned by 167° where the formula gives 42°. The same formula gives 1.751 arcseconds at the limb of the Sun, and the perihelion formula gives 42.98 arcseconds per century for Mercury. Record: [relativity_orbits.json](figures/relativity_orbits.json).
 
-The metric is a Python function, so the same code integrates geodesics of Schwarzschild, Kerr, Reissner-Nordström and FLRW metrics, or of one you write yourself, and computes its Riemann, Ricci and Einstein tensors.
+The metric is a Python function, so the same code integrates geodesics of Schwarzschild, Kerr, Reissner-Nordström and FLRW metrics, or of one you write yourself, and computes its Riemann, Ricci and Einstein tensors, from exact second derivatives if you ask for them.
 
 ![Radius of the innermost stable orbit and accretion efficiency in a rotating black hole, against the spin parameter](figures/black_hole_spin.png)
 
@@ -152,13 +152,77 @@ found.separation  # 1e12: gap between symmetries and the rest; below 1e3 the fun
 
 A universe with matter and a scalar field in an exponential potential has two symmetries at any slope and six at one slope, √(3/2). At that slope the equations of motion have a closed solution. Symmetry singles out this potential, so it is the one to test.
 
+#### Hidden symmetries
+
+Some conserved quantities have no picture. Light around a rotating black hole conserves four numbers, but the shape of the spacetime explains only three of them. The fourth, Carter's constant, comes from a hidden symmetry, a Killing tensor. `killing_tensors` counts all of them for a metric that you write as a Python function, and returns them:
+
+```python
+from functools import partial
+from kozmos.relativity.killing import killing_tensors
+from kozmos.relativity.metrics import kerr_metric
+
+hole = partial(kerr_metric, mass_geometric_m=1.0, spin_a_m=0.7)
+found = killing_tensors(hole, [0.0, 5.0, 1.1, 0.4], valence=2)  # quadratic in the momentum
+found.dimension, found.irreducible  # (5, 1): one that energy, angular momentum and the metric do not explain
+found.tensor(4, [0.0, 5.0, 1.1, 0.4])  # its components
+```
+
+Many hidden symmetries are squares. The root of Carter's constant is an antisymmetric tensor, a Killing-Yano form: it turns the velocity of a particle into a vector that is carried along the path unchanged. `killing_yano_forms` finds these too, in any dimension:
+
+```python
+from kozmos.relativity.killing_yano import killing_yano_forms
+
+root = killing_yano_forms(hole, [0.0, 5.0, 1.1, 0.4], rank=2)
+root.dimension  # 1
+root.killing_tensor(0, 0, [0.0, 5.0, 1.1, 0.4])  # its square: a Killing tensor that contains Carter's constant
+```
+
+A paper of 2015 counts these forms for sixteen black holes, universes and other spaces of four and five dimensions. The search returns 51 of its 52 numbers. The last one is two in the paper and four here; a paper of 2022 shows that this space is another one of the list in different coordinates, and that one has four.
+
+This matters for the test whether the dark objects in galaxies are the black holes of general relativity. Observations are compared with metrics that differ from Kerr's, and Carter's constant decides whether orbits around them stay regular. Counted here:
+
+| Rotating black hole | Carter's constant | Its root |
+|---|---|---|
+| Kerr; charged (Kerr-Newman); regular, with a mass that depends on the radius | yes | yes |
+| Johannsen (2013), built to have the constant | yes | no |
+| Kerr-Sen, from string theory | yes | no |
+| Rotating Simpson-Visser, a black hole or wormhole without a singularity | yes | no |
+| Johannsen and Psaltis (2011) | none up to degree 6 | no |
+| Accelerating black hole | none up to degree 7 | no |
+
+The root is lost in every alternative outside the first line, even where the constant survives. Record: [carter_constant_survey.json](projects/black_holes/carter_constant_survey.json).
+
+A trajectory in a gravitational field is a geodesic of a space with one more dimension, so the search for tensors answers an old question about planets and galaxies: do satellites and stars conserve a third quantity besides the energy and the angular momentum about the axis?
+
+| Field | Third integral, polynomial in the momenta | Searched up to degree |
+|---|---|---|
+| Rotating black hole (Kerr) | yes, quadratic | 7 |
+| Deformed black hole (Zipoy-Voorhees, δ = 2) | none | 8 |
+| Planet: Vinti's field | yes, quadratic | 7 |
+| Planet: flattening J₂ alone | none | 6 |
+| Disc galaxy of Kuzmin and Kutuzov | yes, quadratic | 7 |
+| Disc galaxy of Miyamoto and Nagai (b/a = 0.3) | none | 7 |
+| Milky Way model of Helmi (2004) | none | 8 |
+
+![Where stars of one energy cross the plane of two model galaxies: closed curves in the Kuzmin-Kutuzov disc, and in the logarithmic halo curves and a scattered band from two chaotic stars](figures/third_integral.png)
+
+Each point is a star crossing the plane of its galaxy. With a third integral every star stays on a curve. In a flattened halo without one, two of fifteen stars wander through an area: neighbouring orbits separate exponentially.
+
+"None" means none found by numerical linear algebra, with a margin of at least 1000 between the weakest condition and the rounding errors. It is not a proof, and it says nothing about higher degrees. The search returns the published counts for black holes, spaces of constant curvature and plane waves, the published degrees for all seven integrable Hénon-Heiles systems and for the Toda chain, and six integrals printed in the literature lie in the spaces it finds. For a black hole that turns too slowly to be told from one at rest it refuses to answer. Record: [third_integral.json](projects/galaxies/third_integral.json).
+
 #### Testing the symmetric dark energy
 
 ![Difference of chi-square from the cosmological constant against the share of the symmetric exponential in the potential, for three supernova samples, without and with the microwave background](figures/symmetric_dark_energy.png)
 
 The horizontal axis goes from a cosmological constant (f = 0) to the pure symmetric potential (f = 1); below zero the fit is better than that of the cosmological constant. With DESI DR2 distances and supernovae alone (left) the answer depends on the supernova sample. A prior on three numbers of the microwave background (right) decides it: the pure symmetric potential has as many free parameters as the cosmological constant and fits worse with every sample, by 4 to 20 in χ². **The most symmetric potential is not the dark energy of our universe**, as far as these data go. The best mixture gains 2.5 to 3.8 for one more parameter, or 8.7 with the Dark Energy Survey sample before its new calibration (DES-SN5YR, not in the figure); the w0-wa model gains 7.6 to 18.0, for two.
 
-The calculation was checked from outside. For the DESI data alone it returns the published Ωm = 0.2975 and h r_d = 101.54 Mpc; its gains for w0-wa agree with five published values within 0.1; its χ² agrees with the code Cobaya within 10⁻⁸ at 40 points. Records: [symmetric_result.json](projects/dark_energy/symmetric_result.json), [cobaya_comparison.json](projects/dark_energy/cobaya_comparison.json).
+Three numbers are a compression, and dark energy also slows the growth of structure. Both were tested:
+
+![Left: difference of chi-square from the cosmological constant for three models with the full Planck spectra. Right: measured growth of structure at six redshifts, with the curves of the cosmological constant and of the pure exponential, which lies lower](figures/dark_energy_growth.png)
+
+With 613 numbers from the Planck 2018 spectra in place of three, the pure exponential is worse than the cosmological constant by 5 to 21 in χ². It also predicts 7% less growth (f σ₈ at redshift 0.5) than the cosmological constant does, and six measurements of the Sloan Digital Sky Survey prefer the latter: with them the gap widens from 21 to 24. The best mixture gains 2.3 to 3.5 (8.3 with DES-SN5YR), w0-wa 8 to 15 (19).
+
+The calculation was checked from outside. For the DESI data alone it returns the published Ωm = 0.2975 and h r_d = 101.54 Mpc; its gains for w0-wa agree with five published values within 0.1; its χ² agrees with the code Cobaya within 10⁻⁸ at 40 points. The Planck likelihood returns four published reference values to 10⁻¹⁰, and a fit to the microwave background alone returns the published parameters within 0.2σ. Records: [symmetric_result.json](projects/dark_energy/symmetric_result.json), [spectra_result.json](projects/dark_energy/spectra_result.json), [cobaya_comparison.json](projects/dark_energy/cobaya_comparison.json).
 
 #### Counting light rings
 
@@ -176,7 +240,17 @@ Islands, tunnels and cavities of the densest part of the volume, before and afte
 
 ![Distribution of the spin parameter of 1651 proto-galaxies compared with haloes in simulations, and the preference of the spin for the middle axis of the tide](figures/galaxy_spin.png)
 
-A force that is the same in all directions cannot turn anything; the tide of the surroundings is not the same in all directions. For 1651 regions that hold the mass of a galaxy with its halo, the tidal formula gives the direction of the directly summed angular momentum to 5° (median), and the spin prefers the middle axis of the tide. The amount is too large: the median spin parameter is 0.065 where simulated haloes have 0.035, with twice their scatter. Linear theory is stretched to its limit here, and the regions around low peaks are more elongated than what really collapses; for the highest peaks the median is 0.031. The size of a disc follows from the spin: with 5% of the mass of a halo of 163 km/s in the disc, a spin of 0.035 gives a scale length of 3.3 kpc. Record: [web_and_spin.json](projects/galaxies/web_and_spin.json).
+A force that is the same in all directions cannot turn anything; the tide of the surroundings is not the same in all directions. For 1651 regions that hold the mass of a galaxy with its halo, the tidal formula gives the direction of the directly summed angular momentum to 5° (median), and the spin prefers the middle axis of the tide. The amount is too large: the median spin parameter is 0.065 where simulated haloes have 0.035, with twice their scatter. Linear theory is stretched to its limit here, and the regions around low peaks are more elongated than what really collapses. Record: [web_and_spin.json](projects/galaxies/web_and_spin.json).
+
+So the collapse itself was computed: nine boxes of the universe, each with two million particles that move under their own gravity from redshift 50 to today.
+
+![Left: angular momentum of the matter of a halo against the age of the universe, growing in proportion to time at first and constant later, for two simulations here and a published one. Right: distribution of the spin parameter of 379 haloes, with the published distribution and the wider one from tides alone](figures/halo_spin.png)
+
+Now the amount is right: 379 haloes have the median spin 0.0350 ± 0.0014, the published value is 0.035 ± 0.005. Left: the matter that forms a halo today gains its spin in proportion to time, as the tidal formula says, until about a third of the present age of the universe. Then it collapses, the tide has less to hold on to, and the growth ends.
+
+Two things do not agree. The spins scatter more than the published ones, with more slow haloes (0.64 ± 0.02 in ln λ against 0.50 ± 0.03). And the growth depends on the assumed strength of the density fluctuations, σ₈. The paper with the diamonds prints 0.51; papers on a simulation with the same box and particles give 0.60. With 0.60 the medians here lie 3 to 13% below the diamonds, with 0.51 up to 27%, and the directions of the spins also fit 0.60 better. The strength of gravity at small distances is not the reason: an independent code with three times finer forces changes them by a few per cent.
+
+The size of a disc follows from the spin: with 5% of the mass of a halo of 163 km/s in the disc, a spin of 0.035 gives a scale length of 3.3 kpc. Record: [halo_spin.json](projects/galaxies/halo_spin.json).
 
 The assumptions behind three of these statements are written down in [theories/](theories/README.md), where [YKN](https://github.com/ayberkdt/YKN) checks in exact algebra which of them each result needs.
 

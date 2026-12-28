@@ -20,20 +20,26 @@ Written: `cosmology/noether_dark_energy.py`, `history.py`, `distance_likelihood.
 
 Acceptance: Eq. (17) and five entries of Table VI of [DESI2025DR2] within 0.1 in χ²; χ² of five likelihoods equal to Cobaya's.
 
-## Phase 4: Spin and size of galaxies (partial)
+## Phase 4: Spin and size of galaxies (done)
 
-Written: `galaxies/angular_momentum.py`, `galaxies/halo.py`, `cosmology/power_spectrum.py`, `cosmology/random_field.py`, `projects/galaxies/web_and_spin.py`.
+Written: `galaxies/angular_momentum.py`, `galaxies/halo.py`, `galaxies/halo_finder.py`, `cosmology/power_spectrum.py`, `cosmology/random_field.py`, `cosmology/particle_mesh.py`, `projects/galaxies/web_and_spin.py`, `projects/galaxies/halo_spin.py`.
 
-Acceptance: the scale length of [MoMaoWhite1998] Eq. (12) and its fits (32) and (34) are reproduced. Missing: the distribution of the spin parameter does not match simulated haloes ([Bullock2001]) and cannot with linear theory; it needs regions from an N-body or second-order calculation (WP06 HY06, HY08).
+Acceptance: the scale length of [MoMaoWhite1998] Eq. (12) and its fits (32) and (34); the median spin parameter of [Bullock2001], 0.0350 ± 0.0014 against 0.035 ± 0.005; the angles of [Porciani2002] Fig. 9 within 2.5° for σ₈ = 0.60. Open: the scatter of the spin parameter is 0.64 where the source has 0.50; the growth of the angular momentum in [Porciani2002] Table 1 comes out 3 to 13 % low for σ₈ = 0.60 and 4 to 27 % low for the printed 0.51.
 
-## Phase 5: Growth of structure with a symmetric field
+## Phase 5: Growth of structure and the full spectra (done)
 
-The symmetric potential changes the growth of structure as well as the expansion; [Demianski and others (2004)](https://arxiv.org/abs/astro-ph/0410445) give the growth in closed form. Growth factor from the exact background, fσ8 against published measurements, and the compressed microwave background replaced by a likelihood (WP04 LK07, LK09).
+Written: `cosmology/history.py` (growth for any expansion history), `noether_dark_energy.symmetric_growth` (closed form of [Demianski2004]), `growth_likelihood.py`, `cmb_likelihood.py`, `archives/growth_data.py`, `archives/planck_lite.py`, `scalar_field.thawing_history`, `projects/dark_energy/spectra_analysis.py`.
 
-Acceptance: fσ8 of the cosmological constant from a published compilation, then the symmetric family.
+Acceptance: the four reference values of the compressed Planck likelihood; the parameters of [Planck2020] Table 2 within 0.2σ; σ₈ from growth measurements alone, 0.85 (+0.08, −0.06) where [Alam2021] has 0.836 (+0.053, −0.062) with priors that are not used here.
 
 ## Phase 6: Topology of the observed galaxies
 
 Betti numbers, wrapping rank and Minkowski functionals of a galaxy survey, with its mask, selection function and redshift distortions, against mock catalogues of the same volume. First a survey of the literature on giant cycles as a statistic of the galaxy distribution.
 
 Acceptance: a published genus or Betti curve of the same survey.
+
+## Phase 7: Hidden symmetries (done)
+
+Written: `core/taylor.py`, `relativity/killing.py`, `relativity/killing_yano.py`, `mechanics/hidden_symmetry.py`, `mechanics/axisymmetric.py`, `galaxies/potentials.py`, `relativity/kerr_alternatives.py`, `projects/galaxies/third_integral.py`, `projects/black_holes/carter_constant_survey.py`. The exact derivatives also serve `relativity/curvature.py` (`method="taylor"`); curvature and geodesics now work in any dimension.
+
+Acceptance: Table 1 of [Houri2017] and Table 1 of [KruglikovSteneker2022]; the tensors of rank three and four of [Gibbons2011]; the seven integrable systems of [Conte2005]; the integrals of [Cariglia2014] and [Markakis2014]; Tables 1 to 3 of [HouriYasui2015] with one number corrected. Open: valence 9 and more needs more than double precision; conformal Killing tensors, which conserve quantities for light only, are not covered.
