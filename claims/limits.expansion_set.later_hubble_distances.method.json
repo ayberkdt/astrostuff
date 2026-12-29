@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.3",
+  "method_id": "limits.expansion_set.later_hubble_distances",
+  "summary": "Smallest and largest 1 / H at a later redshift for a dark energy with limits on its equation of state",
+  "implementations": [
+    {
+      "symbol": "kozmos.limits.expansion_set.later_hubble_distances"
+    }
+  ],
+  "citations": [],
+  "required_claims": [
+    {
+      "claim_id": "limits.expansion_set.later_hubble_distances#constant_w",
+      "proposition": "for w >= -1 the largest 1 / H is the one for which the diagnostic Om of Sahni, Shafieloo and Starobinsky (2008), Eq. (2.5), is the matter density; a dark energy with a constant w between -1 and 1 lies between the two limits",
+      "scope": {
+        "matter": {
+          "points": [
+            0.2,
+            0.3,
+            0.4
+          ]
+        },
+        "redshift": {
+          "points": [
+            0.5,
+            2.33
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    }
+  ]
+}
