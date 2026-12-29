@@ -19,3 +19,10 @@ figures/*.cvd.png
 figures/*.denetim.txt
 .science/
 .ykn/
+papers/**/*.aux
+papers/**/*.bbl
+papers/**/*.blg
+papers/**/*.fdb_latexmk
+papers/**/*.fls
+papers/**/*.log
+papers/**/*.out

@@ -36,7 +36,9 @@ NEUTRINO_MASSES = (0.0, 0.0, 0.06)  # eV; one massive state, the choice of [DESI
 _LAGUERRE_X, _LAGUERRE_W = np.polynomial.laguerre.laggauss(40)
 _LEGENDRE_X, _LEGENDRE_W = np.polynomial.legendre.leggauss(80)
 
-# [DESI2025DR2] Eq. (A1), (A2): theta_star, omega_b, omega_bc
+# [DESI2025DR2] Eq. (A1), (A2): theta_star, omega_b, omega_bc. The third mean is as printed. Table I of [Lemos2023],
+# the same analysis, gives omega_b + omega_c = 0.02223 + 0.1192 = 0.1414; 0.14208 is that sum plus massive neutrinos
+# (0.06 eV: 0.00064). Noticed by [Hauptmann2026]. See projects/cosmic_limits/common.py for fits with 0.14144.
 CMB_PRIOR_MEAN = np.array([0.01041, 0.02223, 0.14208])
 CMB_PRIOR_COVARIANCE = 1e-9 * np.array(
     [[0.006621, 0.12444, -1.1929], [0.12444, 21.344, -94.001], [-1.1929, -94.001, 1488.4]]
@@ -412,7 +414,8 @@ def cmb_prior_chi2(theta_star_rad: float, omega_b_h2: float, omega_bc_h2: float)
     Validity
     --------
     Standard physics before recombination. The integrated Sachs-Wolfe effect and the lensing of the microwave
-    background are not part of it.
+    background are not part of it. The mean of omega_bc as printed in the source seems to contain the neutrinos (table I
+    of [Lemos2023]); 0.14144 without them changes the w0-wa fit from Delta chi^2 = -8.1 to -6.7.
 
     Verification
     ------------
