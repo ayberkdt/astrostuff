@@ -8,6 +8,7 @@ from scipy.special import zeta
 
 from kozmos.cmb import Universe, fermi_dirac_nodes
 from kozmos.cosmology.early_universe import neutrino_density_h2, photon_density_h2, sound_horizon_mpc
+from kozmos.cosmology.history import comoving_distance_hubble_units
 
 
 @pytest.fixture(scope="module")
@@ -104,3 +105,16 @@ def test_guards():
     ):
         with pytest.raises(ValueError):
             Universe(**bad)
+
+
+def test_distances_and_ages(planck):
+    assert planck.age_gyr() == pytest.approx(13.797, abs=0.01)  # Planck 2018, Table 2
+    assert planck.age_gyr(planck.decoupling_redshift) * 1e6 == pytest.approx(372.0, abs=4.0)  # thousands of years
+    z = np.array([0.1, 1.0, 5.0])
+    expansion = lambda t: np.asarray(planck.hubble_km_s_mpc(t)) / 67.36  # noqa: E731
+    direct = np.asarray(comoving_distance_hubble_units(z, expansion)) * 299792.458 / 67.36
+    assert planck.comoving_distance(z) == pytest.approx(direct, rel=2e-5)
+    assert planck.luminosity_distance(z) / planck.angular_diameter_distance(z) == pytest.approx(
+        (1.0 + z) ** 2, rel=1e-14
+    )
+    assert planck.comoving_distance(0.0) == pytest.approx(0.0, abs=1e-6)

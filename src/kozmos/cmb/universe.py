@@ -33,6 +33,7 @@ from kozmos.cmb.recombination import (
 from kozmos.core.constants import (
     BOLTZMANN,
     ELEMENTARY_CHARGE,
+    JULIAN_YEAR_SECONDS,
     MEGAPARSEC,
     SPEED_OF_LIGHT,
     THOMSON_CROSS_SECTION,
@@ -301,6 +302,25 @@ class Universe:
     def age_conformal(self) -> float:
         """Conformal time today [Mpc]: the radius of the observable universe."""
         return float(self.conformal_time[-1])
+
+    def comoving_distance(self, z: ArrayLike) -> Array:
+        """Comoving distance [Mpc] to the redshift z."""
+        return (self.age_conformal - np.asarray(self.time_at(z)))[()]
+
+    def luminosity_distance(self, z: ArrayLike) -> Array:
+        """Luminosity distance [Mpc]: (1 + z) times the comoving distance in a flat universe."""
+        return (self.comoving_distance(z) * (1.0 + np.asarray(z, dtype=float)))[()]
+
+    def angular_diameter_distance(self, z: ArrayLike) -> Array:
+        """Angular diameter distance [Mpc]: the comoving distance over (1 + z) in a flat universe."""
+        return (self.comoving_distance(z) / (1.0 + np.asarray(z, dtype=float)))[()]
+
+    def age_gyr(self, z: ArrayLike = 0.0) -> Array:
+        """Age of the universe [10^9 yr] at the redshift z: the integral of a d(eta)."""
+        proper = CubicSpline(self._log_a, self.scale_factor / self.expansion).antiderivative()
+        first = 0.5 * self.scale_factor[0] / self.expansion[0]  # radiation alone before the first grid point
+        length = proper(-np.log1p(np.asarray(z, dtype=float))) - proper(self._log_a[0]) + first
+        return (length * MEGAPARSEC.value / SPEED_OF_LIGHT.value / (1e9 * JULIAN_YEAR_SECONDS.value))[()]
 
     @property
     def omega_neutrino(self) -> float:
