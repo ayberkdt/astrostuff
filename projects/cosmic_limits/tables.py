@@ -46,6 +46,13 @@ VARIATION = {
     "drift of the magnitudes, 0.1 per ln(1 + z)": "magnitudes drift, 0.1",
     "supernovae at z > 0.1 only": "supernovae at $z>0.1$",
 }
+SPECTRA = {
+    "spectra": "spectra",
+    "spectra, lensing": "\\quad + reconstructed lensing",
+    "spectra, lensing, growth": "\\quad + lensing, growth rate",
+    "spectra, free smoothing": "spectra, smoothing free",
+    "spectra, lensing, growth, free smoothing": "\\quad + lensing, growth rate",
+}
 UNIVERSE = {
     "constant w above -1": "constant $w>-1$",
     "w0wa across -1": "$w_0w_a$ across $-1$",
@@ -305,6 +312,67 @@ def main() -> None:
         rows.append(row)
     head = ["Variation", *(f"\\multicolumn{{2}}{{c}}{{{NAME[n].replace(chr(92) + 'quad ', '')}}}" for n in CURRENT)]
     table("robustness", "lrrrrrrrr", head, rows)
+
+    # ---- the spectra of the microwave background
+    full = read("spectra")
+    rows = [["three numbers (table~\\ref{tab:cost})"]]
+    for name in CURRENT:
+        e = system["variations"][name]["baseline"]
+        rows[0] += [m(e["field"], 1), m(e["w0wa"], 1)]
+    for variant, text in SPECTRA.items():
+        row = [text]
+        for name in CURRENT:
+            e = full["fits"][variant][name]
+            row += [m(-e["best field"]["gain over LCDM"], 1), m(-e["w0wa"]["gain over LCDM"], 1)]
+        rows.append(row)
+    table("spectra", "lrrrrrrrr", ["Microwave background", *head[1:]], rows)
+    everything, free = "spectra, lensing, growth", "spectra, lensing, growth, free smoothing"
+    rows = []
+    for name in CURRENT:
+        e, t = full["fits"][everything][name], full["twins"][name]
+        chances = [
+            full["chance"][name][truth]["phantom: share at least as large as observed"]
+            for truth in ("LCDM", "best field")
+        ]
+        statistic, bound = e["phantom statistic"], e["bound with three degrees of freedom"]
+        least = e["least w that does as well as w0wa"]
+        near, power = t["distance from the closest field"], 100.0 * t["largest power at 5 per cent false alarms"]
+        rows.append(
+            [NAME[name].replace("CMB", "spectra"), m(statistic, 1), m(max(chances), 3), m(bound, 2), m(least, 2), m(near, 2), m(power, 0),
+             m(full["fits"][free][name]["phantom statistic"], 1),
+             m(full["fits"]["spectra, free smoothing"][name]["phantom statistic"], 1)]
+        )  # fmt: skip
+        base = system["variations"][name]["baseline"]
+        macro[f"basestat{SHORT[name]}"] = number(base["field"] - base["w0wa"], 1)
+        macro[f"specstat{SHORT[name]}"] = number(statistic, 1)
+        macro[f"specform{SHORT[name]}"] = number(e["w0wa"]["gain over LCDM"], 1)
+        macro[f"specfield{SHORT[name]}"] = number(e["best field"]["gain over LCDM"], 1)
+        macro[f"specchance{SHORT[name]}"] = number(max(chances), 3 if max(chances) < 0.1 else 2)
+        macro[f"specbound{SHORT[name]}"] = number(bound, 2)
+        macro[f"specfloor{SHORT[name]}"] = number(least, 2)
+        macro[f"spectwin{SHORT[name]}"] = number(near, 1)
+        macro[f"specpower{SHORT[name]}"] = number(power, 0)
+        macro[f"freestat{SHORT[name]}"] = number(full["fits"][free][name]["phantom statistic"], 1)
+        macro[f"freespectra{SHORT[name]}"] = number(
+            full["fits"]["spectra, free smoothing"][name]["phantom statistic"], 1
+        )
+        macro[f"onlyspectra{SHORT[name]}"] = number(full["fits"]["spectra"][name]["phantom statistic"], 1)
+        macro[f"onlyform{SHORT[name]}"] = number(full["fits"]["spectra"][name]["w0wa"]["gain over LCDM"], 1)
+    table(
+        "spectratest",
+        "lrrrrrrrr",
+        ["Data", "statistic", "$p$", "bound", "least $w_-$", "twins", "power [\\%]", "free", "free, spectra"],
+        rows,
+    )
+    chances = [full["chance"][n]["LCDM"]["phantom: share at least as large as observed"] for n in CURRENT]
+    bounds = [full["fits"][everything][n]["bound with three degrees of freedom"] for n in CURRENT]
+    macro["chancelow"], macro["chancehigh"] = number(min(chances), 3), number(max(chances), 2)
+    macro["boundlow"], macro["boundhigh"] = number(min(bounds), 2), number(max(bounds), 2)
+    strength = full["checks"]["LCDM, spectra alone: strength of the smoothing and its error"]
+    macro["strength"], macro["strengtherror"] = number(strength[0], 2), number(strength[1], 2)
+    macro["ppfdifference"] = number(
+        abs(np.subtract(*full["checks"]["chi2 of the best field without supernovae, PPF and fluid"])), 2
+    )
 
     # ---- design
     rows = []

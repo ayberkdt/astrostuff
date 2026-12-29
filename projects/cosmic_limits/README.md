@@ -23,6 +23,7 @@ The data (DESI DR2 and five supernova samples, about 100 MB) are downloaded on f
 | `representations.py` | Steps, lines, splines, polynomials against all functions | 2 min |
 | `spectrum.py` | Linear analysis: modes of $w(z)$ and the evidence in each | seconds |
 | `symmetry.py` | Potentials with and without Noether symmetries | 1 min |
+| `spectra.py`, `spectra.py chance` | The Planck 2018 spectra, the reconstructed lensing and the growth rate in place of three numbers, with and without a free smoothing of the peaks; needs `camb` | 45 min |
 | `verify.py` | Conic solver on a grid, CAMB, scan of the densities, effect of the tangents; needs `cvxpy`, `clarabel`, `camb` | 2 min |
 | `certificate.py export`, `check` | The lower bounds as files, and their proof in interval arithmetic for all densities at once; the check needs only [uncertis](https://github.com/ayberkdt/uncertis) | 1 min |
 | `figures.py`, `tables.py` | Figures and tables of the paper, from `results/` alone; needs `matplotlib` | 1 min |

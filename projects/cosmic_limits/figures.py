@@ -341,6 +341,69 @@ def matter() -> None:
     save(figure, "matter_density")
 
 
+def preference() -> None:
+    """What the preference for a phantom phase rests on: the statistic for changed data and assumptions."""
+    from scipy.stats import chi2
+
+    system, spectra = read("systematics")["variations"], read("spectra")["fits"]
+    groups = (
+        (
+            "Three numbers of the CMB",
+            [
+                ("as they are", "baseline"),
+                ("without the galaxies at z = 0.71", "without LRG2"),
+                ("slightly open universe", "open universe, Omega_k h^2 = 0.001"),
+                ("matter density unknown", "no information on the matter density"),
+            ],
+        ),
+        (
+            "Planck 2018 spectra",
+            [
+                ("spectra", "spectra"),
+                ("+ lensing, growth", "spectra, lensing, growth"),
+                ("the same, smoothing of the peaks free", "spectra, lensing, growth, free smoothing"),
+                ("spectra, smoothing of the peaks free", "spectra, free smoothing"),
+            ],
+        ),
+    )
+    figure, axis = plt.subplots(figsize=(7.2, 4.4), layout="constrained")
+    place, ticks, names = 0.0, [], []
+    for title, rows in groups:
+        axis.text(-0.022, place, title, transform=axis.get_yaxis_transform(), ha="right", va="center", weight="bold")
+        place += 1.0
+        for text, key in rows:
+            for k, name in enumerate(CURRENT):
+                if title.startswith("Three"):
+                    value = system[name][key]["field"] - system[name][key]["w0wa"]
+                else:
+                    value = spectra[key][name]["phantom statistic"]
+                axis.plot(
+                    [value], [place + 0.16 * (k - 1.5)], linestyle="", marker=MARK[name], markersize=7, color=SAMPLE[name],
+                    markeredgecolor="white", label=LABEL[name] if place == 1.0 else None, clip_on=False,
+                )  # fmt: skip
+            ticks.append(place)
+            names.append(text)
+            place += 1.0
+        place += 0.35
+    threshold = chi2.isf(0.05, 3)
+    axis.axvline(0.0, color=MUTED, linewidth=1.0)
+    axis.axvline(threshold, color=INK, linewidth=1.2, linestyle=(0, (4, 3)))
+    axis.annotate("chance does this in\nat most 5 % of the cases", (threshold, -0.95), xytext=(5, 0), textcoords="offset points",
+                  fontsize=9, color=INK, va="center", annotation_clip=False)  # fmt: skip
+    axis.annotate("a scalar field\nfits better", (0.0, -0.95), xytext=(-5, 0), textcoords="offset points", fontsize=9,
+                  color=MUTED, ha="right", va="center", annotation_clip=False)  # fmt: skip
+    axis.annotate("$w_0w_a$\nfits better", (0.0, -0.95), xytext=(5, 0), textcoords="offset points", fontsize=9,
+                  color=MUTED, va="center", annotation_clip=False)  # fmt: skip
+    axis.set_yticks(ticks, names)
+    axis.set_ylim(place - 0.6, -0.4)
+    axis.set_xlim(-6.5, 12.0)
+    axis.set_xticks([-5, 0, 5, 10])
+    axis.grid(axis="y", visible=False)
+    axis.set_xlabel("\u03c7\u00b2 of the best scalar field minus \u03c7\u00b2 of the best $w_0w_a$")
+    figure.legend(*axis.get_legend_handles_labels(), loc="outside lower center", ncols=4)
+    save(figure, "preference", "dark_energy_preference")
+
+
 def modes() -> None:
     """The combinations of w(z) that the data measure best, and the evidence in each."""
     record = read("spectrum")["samples"]
@@ -373,7 +436,7 @@ def modes() -> None:
     save(figure, "modes")
 
 
-ALL = (allowed_region, cost, forms, twins, atlas, simulations, design, matter, modes)
+ALL = (allowed_region, cost, forms, twins, atlas, simulations, preference, design, matter, modes)
 
 
 def main() -> None:
