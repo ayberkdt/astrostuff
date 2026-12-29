@@ -33,7 +33,8 @@ _MARGIN = 700  # unlensed multipoles beyond the last lensed one
 
 @source(
     "Planck2020",
-    where="section 2.1 and Table 1: ln(10^10 A_s), n_s, pivot scale 0.05 / Mpc (arXiv:1807.06209 pages 4, 7)",
+    where="section 2.1: a power law with the amplitude A_s at k = 0.05 / Mpc and the index n_s; Table 2 for their values "
+    "(arXiv:1807.06209 pages 4, 16)",
     status="read",
 )
 def primordial_power(

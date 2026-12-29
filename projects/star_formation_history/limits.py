@@ -172,7 +172,7 @@ def ranges(kernel, values, sigma, weights, shapes=("positive", "unimodal"), conf
             part[name] = {}
             for label, level in (("all at once", bound), ("chi-square + 4", smallest + 4.0)):
                 low, high = strict_range(data, w, level, shape)
-                part[name][label] = [max(low.value, 0.0), high.value if np.isfinite(high.value) else None]
+                part[name][label] = [max(low.value, 0.0) + 0.0, high.value if np.isfinite(high.value) else None]
         out[shape] = part
     return out
 
@@ -244,7 +244,7 @@ def main() -> None:
     data = linear_data(CENTRE, kernel, values, sigma)
     level = smallest_chi_square(data, "unimodal")[0] + 4.0
     band = []
-    for i in range(0, 110, 2):
+    for i in range(0, 118, 2):
         low, high = strict_range(data, np.eye(CENTRE.size)[i], level, "unimodal")
         band.append([float(CENTRE[i]), low.value, high.value if np.isfinite(high.value) else None])
     result["histories with one maximum, chi-square + 4"] = band

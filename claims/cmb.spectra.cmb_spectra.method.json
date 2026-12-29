@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.3",
+  "method_id": "cmb.spectra.cmb_spectra",
+  "summary": "Lensed power spectra of the microwave background",
+  "implementations": [
+    {
+      "symbol": "kozmos.cmb.spectra.cmb_spectra"
+    }
+  ],
+  "citations": [],
+  "required_claims": [
+    {
+      "claim_id": "cmb.spectra.cmb_spectra#extrema",
+      "proposition": "the first five peaks and troughs of TT and all nine of EE that Planck 2018 (I), table 5, measures have the heights of the spectra for the parameters of Planck within 1.5 of their errors",
+      "scope": {
+        "spectrum": {
+          "set": [
+            "TT",
+            "EE"
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    }
+  ]
+}

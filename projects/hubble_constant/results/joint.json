@@ -122,5 +122,65 @@
    "wa": -0.447129348720677
   },
   "start": "the fit without ladder"
+ },
+ "standard | every |w| <= 1 | without ladder": {
+  "early": "standard",
+  "late": "every |w| <= 1",
+  "ladder": false,
+  "chi2": 635.5814760103141,
+  "chi2 Planck": 579.5814442713688,
+  "chi2 late": 56.00003163968022,
+  "weak limits": 9.926505985013058e-08,
+  "last gain": -0.00022419333720336,
+  "rounds": 3,
+  "seconds": 152.02505612373352,
+  "parameters": {
+   "100 theta": 1.041470320004148,
+   "omega_b": 0.02271065390802851,
+   "omega_bc": 0.13906901530516286,
+   "lensing": 1.2126819740767458,
+   "calibration": 1.0000007876589516,
+   "ln amplitude": 2.926910058008137,
+   "tilt": 0.9737595166320409
+  },
+  "sound horizon": 147.6944795085731,
+  "z decoupling": 1089.1729848066752,
+  "z drag": 1060.443878070785,
+  "ln distance": 9.542176915372103,
+  "history": {
+   "lower_bound": 56.00003156017198,
+   "hubble_constant": 65.79816901141334
+  },
+  "start": "standard"
+ },
+ "standard | every |w| <= 1 | with ladder": {
+  "early": "standard",
+  "late": "every |w| <= 1",
+  "ladder": true,
+  "chi2": 667.4501966568992,
+  "chi2 Planck": 580.131577615682,
+  "chi2 late": 87.3186190285663,
+  "weak limits": 1.2650833708693887e-08,
+  "last gain": 0.0014266416731061327,
+  "rounds": 3,
+  "seconds": 111.4048924446106,
+  "parameters": {
+   "100 theta": 1.0415365560603749,
+   "omega_b": 0.022774068139911605,
+   "omega_bc": 0.13896208865304135,
+   "lensing": 1.2222249560147005,
+   "calibration": 1.0000002811898125,
+   "ln amplitude": 2.9268117737682853,
+   "tilt": 0.9743574890169887
+  },
+  "sound horizon": 147.66959371800922,
+  "z decoupling": 1089.080773205627,
+  "z drag": 1060.5760593274545,
+  "ln distance": 9.542086106175727,
+  "history": {
+   "lower_bound": 87.31861896910794,
+   "hubble_constant": 67.2951720657002
+  },
+  "start": "the fit without ladder"
  }
 }
