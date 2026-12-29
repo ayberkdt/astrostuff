@@ -34,7 +34,7 @@ Acceptance: four statements of the abstract of [MadauDickinson2014] from its fit
 
 ## Phase 6: Next
 
-1. The combination that Planck accepts, an earlier recombination with a dark energy that was denser in the past: add the light elements, the lensing maps of the three telescopes and the newer Planck maps, and ask again.
+1. The spectra of ACT and SPT-3G with lenses that the history makes itself; then the light elements, the lensing maps of the three telescopes and the newer Planck maps.
 2. A class for the expansion before recombination: any positive extra energy with the pressure of a scalar field. The equations for its perturbations have to be tested against an independent code first.
 3. A certificate for the joint fits. The part of the primordial spectrum is convex; that of the ionization is not.
 4. Star formation rates from the James Webb Space Telescope, and errors with their correlations from the authors of the surveys.

@@ -9,7 +9,7 @@ The minimization is a Gauss-Newton iteration for Planck with bounds (positive pr
 and a quadratic model of the late universe, from exact derivatives, that is renewed at every step; the reported numbers
 are values of the full chi-square, not of the model.
 
-    python joint.py                      # all pairs, about eight hours on two processors; continues where it stopped
+    python joint.py                      # all pairs, about half a day on two processors; continues where it stopped
     python joint.py standard LCDM        # one early and one late universe
     AGAIN=1 python joint.py              # go on from the stored fits; better ones replace them
     WORKERS=1 python joint.py "any ionization" & WORKERS=1 python joint.py "any spectrum"   # the best use of two
@@ -33,7 +33,7 @@ from functools import lru_cache
 import numpy as np
 from common import RESULTS
 from early import EarlyUniverse, clock, compare, embedded, moved
-from late import LATE, STEP, LateUniverse
+from late import LATE, LateUniverse
 from scipy.optimize import lsq_linear
 
 EARLY = {
@@ -42,24 +42,30 @@ EARLY = {
     "any ionization": EarlyUniverse(ionization=True),
     "standard, with ACT and SPT": EarlyUniverse(ground=True),
     "any ionization, with ACT and SPT": EarlyUniverse(ionization=True, ground=True),
+    "standard, own lensing": EarlyUniverse(own_lensing=True),
+    "any ionization, own lensing": EarlyUniverse(ionization=True, own_lensing=True),
 }
-# the same class with fewer data: its solution is a starting point
-SMALLER = {"any ionization, with ACT and SPT": "any ionization"}
+# the same class with fewer data or with a free strength of the lensing: its solution is a starting point
+SMALLER = {
+    "any ionization, with ACT and SPT": "any ionization",
+    "standard, own lensing": "standard",
+    "any ionization, own lensing": "any ionization",
+}
 COARSE = 0.5  # accuracy of the spectra from which derivatives are taken
 SEARCHED_BACK = "searched again from the fit with ladder"  # mark of a fit without the ladder
 
 
 @lru_cache(maxsize=2)
-def _late(name: str, calibrated: bool) -> LateUniverse:
-    return LateUniverse(name, calibrated)
+def _late(name: str, calibrated: bool, own_lensing: bool) -> LateUniverse:
+    return LateUniverse(name, calibrated, own_lensing=own_lensing)
 
 
 def _work(task):
     """One evaluation in a worker: spectra or late universe."""
     kind, *rest = task
     if kind == "slope":
-        name, calibrated, q = rest
-        return _late(name, calibrated).slope(q)
+        *which, q = rest
+        return _late(*which).slope(q)
     if kind == "moved":
         return moved(*rest)
     out = compare(*rest)
@@ -73,14 +79,18 @@ class Joint:
     def __init__(self, early: str, late: str, calibrated: bool, pool) -> None:
         self.early_name, self.late_name, self.calibrated, self.pool = early, late, calibrated, pool
         self.early = EARLY[early]
-        self.late = LateUniverse(late, calibrated)
+        self.late = LateUniverse(late, calibrated, own_lensing=self.early.own_lensing)
         self.centre, self.weight = self.early.priors
+
+    def seen(self, x, state) -> np.ndarray:
+        """What the late universe sees: distance, matter and sound horizon, and the lensing if it has to supply it."""
+        return np.append(state["numbers"][:3], x[3]) if self.early.own_lensing else state["numbers"][:3]
 
     def total(self, x, state) -> tuple[float, float, float, float]:
         """Total chi-square and its parts: Planck, late universe, weak limits."""
         planck = float(state["residuals"] @ state["residuals"])
         prior = float(np.sum((self.weight * (x - self.centre)) ** 2))
-        late = self.late(state["numbers"][:3])
+        late = self.late(self.seen(x, state))
         return planck + prior + late, planck, late, prior
 
     def solve(self, x: np.ndarray, powers, rounds: int = 14, tolerance: float = 0.03, log=print) -> dict:
@@ -93,8 +103,8 @@ class Joint:
             heavy = [i for i in range(x.size) if i not in early.light]
             tasks = [("moved", early, x, powers, COARSE, early.light)]
             tasks += [("early", early, x + early.steps * np.eye(x.size)[i], powers, COARSE) for i in heavy]
-            q = state["numbers"][:3]
-            tasks += [("slope", self.late_name, self.calibrated, q + d) for d in (np.zeros(3), *np.diag(STEP))]
+            q, which = self.seen(x, state), (self.late_name, self.calibrated, early.own_lensing)
+            tasks += [("slope", *which, q + d) for d in (np.zeros(q.size), *np.diag(self.late.step))]
             first, *done = self.pool.map(_work, tasks)
             base = first[0]
             there = dict(zip((*early.light, *heavy), (*first[1:], *done[: len(heavy)]), strict=True))
@@ -102,6 +112,8 @@ class Joint:
             rows = [there[i]["residuals"] - base["residuals"] for i in range(x.size)]
             slope = np.stack(rows, axis=1) / early.steps
             by = np.stack([(there[i]["numbers"] - base["numbers"])[:3] for i in range(x.size)], axis=1) / early.steps
+            if early.own_lensing:
+                by = np.vstack([by, np.eye(x.size)[3]])
             if not np.all(np.isfinite(slopes)):
                 raise RuntimeError("the late universe has no history here; start elsewhere")
             gradient, hessian = self.late.quadratic(slopes)
@@ -111,7 +123,7 @@ class Joint:
             matrix, target = np.vstack(blocks), np.concatenate(wanted)
             lower = early.lower_bounds - x
             if each:
-                matrix = np.hstack([matrix, np.vstack([state["matrix"], np.zeros((x.size + 3, powers.size))])])
+                matrix = np.hstack([matrix, np.vstack([state["matrix"], np.zeros((x.size + q.size, powers.size))])])
                 lower = np.concatenate([lower, -powers])
             size = np.linalg.norm(matrix, axis=0)
             size[size == 0.0] = 1.0
@@ -150,7 +162,7 @@ class Joint:
             calm = calm + 1 if gain < tolerance else 0
             if calm == 2 or (calm == 1 and gain < 0.2 * tolerance):
                 break
-        self.late(state["numbers"][:3])
+        self.late(self.seen(x, state))
         out = {
             "early": self.early_name, "late": self.late_name, "ladder": self.calibrated,
             "supernovae": self.late.fit.supernovae.count,
@@ -217,8 +229,10 @@ def run(early: str, late: str, pool) -> None:
 
     The second start with the ladder has an earlier recombination or more matter, or it is the fit to fewer data. With a
     free ionization history the fit without the ladder is then repeated from the solution with it, because a good universe
-    that was missed there would make the price too low. Stored fits are not repeated. With the environment variable AGAIN
-    the search goes on from them, and with the ladder also from the fit without it; a better fit replaces the stored one.
+    that was missed there would make the price too low. If the history has to supply the lensing, the first start is the
+    fit with a cosmological constant, whose lenses are strong enough. Stored fits are not repeated. With the environment
+    variable AGAIN the search goes on from them, and with the ladder also from the fit without it; a better fit replaces
+    the stored one.
     """
     path = RESULTS / "joint.json"
     again = "AGAIN" in os.environ
@@ -238,8 +252,12 @@ def run(early: str, late: str, pool) -> None:
             starts = {}
         else:
             starts = {"standard": (model.start, model.flat_spectrum)}
-        if calibrated:
+        simple = key(early, "LCDM", calibrated)
+        if model.own_lensing and simple in known and simple != name:
+            starts = {"the fit with a cosmological constant": _point(known[simple])}
+        elif calibrated:
             starts["the fit without ladder"] = solution
+        if calibrated:
             smaller = SMALLER.get(early, "")
             if key(smaller, late, True) in known:
                 point = _point(known[key(smaller, late, True)])

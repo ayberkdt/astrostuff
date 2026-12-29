@@ -10,9 +10,12 @@ g that increases; g is linear between eleven redshifts, and the conditions are b
 ``ground``: ACT DR6 and SPT-3G D1 are used in addition to Planck, which is then restricted to large angles, as the
 collaborations do ([Louis2025] section 6.3, [Camphuis2025] section VII.A).
 
+``own_lensing``: the late history has to bend the light as much as the spectra need.
+
 The spectra are those of ``kozmos.cmb``. The late universe enters them only through the distance to last scattering and
-through the strength of the lensing, which is a free parameter, because a class of late histories does not say how
-structure grows. Multipoles below 30 are not used.
+through the strength of the lensing. The latter is a free parameter, because a class of late histories does not say how
+structure grows, unless ``own_lensing`` demands that it is the strength that a smooth dark energy with this history has
+in general relativity (``lensing.py``). Multipoles below 30 are not used.
 """
 
 from __future__ import annotations
@@ -52,6 +55,7 @@ class EarlyUniverse:
     ionization: bool = False
     spectrum: bool = False
     ground: bool = False
+    own_lensing: bool = False
 
     @property
     def names(self) -> list[str]:

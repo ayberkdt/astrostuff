@@ -18,9 +18,12 @@ EARLY = {
     "any ionization": ("any monotone ionization history", "Ion"),
     "standard, with ACT and SPT": ("standard", "StdG"),
     "any ionization, with ACT and SPT": ("any monotone ionization history", "IonG"),
+    "standard, own lensing": ("standard", "StdO"),
+    "any ionization, own lensing": ("any monotone ionization history", "IonO"),
 }
 GROUPS = {
     "Planck 2018": ("standard", "any spectrum", "any ionization"),
+    "Planck 2018, lensing as strong as the history makes it": ("standard, own lensing", "any ionization, own lensing"),
     "Planck 2018, ACT DR6 and SPT-3G D1": ("standard, with ACT and SPT", "any ionization, with ACT and SPT"),
 }
 LATER = {
@@ -52,8 +55,9 @@ def into_readme(found: dict) -> None:
     """The same table in Markdown, between the two marks."""
     head = ("early universe", "ΛCDM", "w₀ + wₐ z/(1 + z)", "every −1 ≤ w ≤ 1", "every −3 < w < 1")
     words = {"any spectrum": "any positive primordial spectrum", "any ionization": "any monotone ionization history",
-             "standard, with ACT and SPT": "standard",
-             "any ionization, with ACT and SPT": "any monotone ionization history"}  # fmt: skip
+             "standard, with ACT and SPT": "standard", "standard, own lensing": "standard",
+             "any ionization, with ACT and SPT": "any monotone ionization history",
+             "any ionization, own lensing": "any monotone ionization history"}  # fmt: skip
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * 5]
     for title, members in GROUPS.items():
         lines.append(f"| *{title}* | | | | |")
@@ -86,7 +90,7 @@ def main() -> None:
         put(f"sky{tag}", f"{without['chi2 Planck']:.1f}")
         put(f"skyladder{tag}", f"{with_['chi2 Planck'] - without['chi2 Planck']:.1f}")
         put(f"lateladder{tag}", f"{with_['chi2 late'] - without['chi2 late']:.1f}")
-        plain = found.get(("standard, with ACT and SPT" if tag.startswith("IonG") else "standard", late))
+        plain = found.get(("standard" + early.removeprefix("any ionization").removeprefix("any spectrum"), late))
         if plain is not None and not tag.startswith("Std"):
             put(f"gain{tag}", f"{plain[0]['chi2'] - without['chi2']:.1f}")
         put(f"dragladder{tag}", f"{with_['z drag']:.0f}")
@@ -94,6 +98,7 @@ def main() -> None:
         put(f"baryonsladder{tag}", f"{with_['parameters']['omega_b']:.4f}")
         put(f"matterladder{tag}", f"{with_['parameters']['omega_bc']:.3f}")
         put(f"weak{tag}", f"{with_['weak limits'] - without['weak limits']:.1f}")
+        put(f"lenses{tag}", f"{with_['parameters']['lensing']:.2f}")
 
     ladder = read("ladder")
     whole = ladder["published ladder"]
@@ -108,9 +113,34 @@ def main() -> None:
     put("weakmost", f"{max(f['weak limits'] for f in read('joint').values() if f['early'].startswith('any ion')):.1f}")
     fit = found["any ionization", "every |w| <= 1"][1]
     place = [fit["ln distance"], fit["parameters"]["omega_bc"], fit["sound horizon"]]
-    redshift, density = LateUniverse(fit["late"], True).dark_energy(place)
-    for z, tag in ((1.0, "one"), (2.3, "two")):
-        put(f"grow{tag}", f"{np.interp(z, redshift, density):.1f}")
+    z = np.concatenate([[1.0, 2.3], np.geomspace(2.33, 1000.0, 2000)])
+    density, share = LateUniverse(fit["late"], True).dark_energy(place, z)
+    put("growone", f"{density[0]:.1f}")
+    put("growtwo", f"{density[1]:.1f}")
+    put("sharemost", f"{100.0 * share.max():.0f}")
+    put("sharewhere", f"{z[np.argmax(share)]:.1f}")
+
+    everything = [entry for name, entry in read("whole").items() if " | " in name]
+    changes = [
+        abs(
+            entry.get("with a free strength of the lensing", entry["with the lensing of the history"]) - entry["stored"]
+        )
+        for entry in everything
+    ]
+    put("wholemost", f"{max(changes):.1f}")
+    for late, tag in (("every |w| <= 1", "A"), ("every -3 < w < 1", "B")):
+        price = found["any ionization, own lensing", late][2]
+        for ladder, sign in (("with", 1.0), ("without", -1.0)):
+            entry = read("whole")[f"any ionization, own lensing | {late} | {ladder} ladder"]
+            price += sign * (entry["with the lensing of the history"] - entry["stored"])
+        put(f"explicit{tag}", f"{price:.1f}")
+        put(f"sigmaexplicit{tag}", f"{price**0.5:.1f}")
+    again = read("whole")["any ionization | every |w| <= 1 | with ladder"]
+    put("wholeshift", f"{abs(again['with a free strength of the lensing'] - again['stored']):.1f}")
+    put("wholeneeded", f"{again['strength of the lensing that is needed, over that of the history']:.2f}")
+    put(
+        "wholepenalty", f"{again['with the lensing of the history'] - again['with a free strength of the lensing']:.0f}"
+    )
 
     seen = read("where_to_look")["fitted to Planck, seen by ACT and SPT"]
     put("groundstandard", f"{seen['standard | LCDM | without ladder']['total']:.0f}")
@@ -134,6 +164,12 @@ def main() -> None:
         price = content["claimed lower bound"] - content["chi2 of a history of the class without the ladder"]
         put(f"proved{tag}", f"{np.floor(100.0 * price) / 100.0:.2f}")
         put(f"provedsigma{tag}", f"{np.floor(100.0 * price**0.5) / 100.0:.2f}")
+
+    simulated = read("simulations")
+    put("simulated", f"{simulated['data sets']}")
+    for late, tag in (("every |w| <= 1", "A"), ("every -3 < w < 1", "B")):
+        put(f"simmean{tag}", f"{simulated[late]['mean']:+.2f}")
+        put(f"simwidth{tag}", f"{simulated[late]['standard deviation']:.2f}")
 
     (PAPER / "tables").mkdir(parents=True, exist_ok=True)
     (PAPER / "numbers.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")

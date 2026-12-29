@@ -1,0 +1,55 @@
+{
+ "made with": {
+  "kozmos": "0.2.0",
+  "python": "3.13.18",
+  "numpy": "2.5.5"
+ },
+ "any ionization | every |w| <= 1 | with ladder": {
+  "stored": 576.739816919202,
+  "acoustic angle, whole universe over fit": 1.0000002077233816,
+  "with the lensing of the history": 606.0642593442312,
+  "with a free strength of the lensing": 577.8407063722943,
+  "strength of the lensing that is needed, over that of the history": 1.3233829553461167
+ },
+ "any ionization | every -3 < w < 1 | with ladder": {
+  "stored": 576.936845153218,
+  "acoustic angle, whole universe over fit": 0.9999994832967357,
+  "with the lensing of the history": 603.6863164358822,
+  "with a free strength of the lensing": 578.8115749044852,
+  "strength of the lensing that is needed, over that of the history": 1.2969536956762544
+ },
+ "any ionization | every |w| <= 1 | without ladder": {
+  "stored": 574.754656497005,
+  "acoustic angle, whole universe over fit": 1.0000000969698808,
+  "with the lensing of the history": 592.0725065577126,
+  "with a free strength of the lensing": 574.7797507106991,
+  "strength of the lensing that is needed, over that of the history": 1.228352514488827
+ },
+ "any ionization | every -3 < w < 1 | without ladder": {
+  "stored": 574.6586319689538,
+  "acoustic angle, whole universe over fit": 1.000001118775148,
+  "with the lensing of the history": 585.4679262288676,
+  "with a free strength of the lensing": 574.6465432534037,
+  "strength of the lensing that is needed, over that of the history": 1.1721600514442185
+ },
+ "any ionization, own lensing | every |w| <= 1 | with ladder": {
+  "stored": 584.612504607883,
+  "acoustic angle, whole universe over fit": 0.9999841595041095,
+  "with the lensing of the history": 586.2615061878279
+ },
+ "any ionization, own lensing | every -3 < w < 1 | with ladder": {
+  "stored": 581.7687571677801,
+  "acoustic angle, whole universe over fit": 0.9999916178834874,
+  "with the lensing of the history": 585.2811226991707
+ },
+ "any ionization, own lensing | every |w| <= 1 | without ladder": {
+  "stored": 579.0512588894595,
+  "acoustic angle, whole universe over fit": 0.9999899457337547,
+  "with the lensing of the history": 579.1290157239108
+ },
+ "any ionization, own lensing | every -3 < w < 1 | without ladder": {
+  "stored": 578.1833387095908,
+  "acoustic angle, whole universe over fit": 0.9999952724857927,
+  "with the lensing of the history": 578.9848427114345
+ }
+}

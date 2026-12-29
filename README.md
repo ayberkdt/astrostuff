@@ -15,7 +15,7 @@ At run time the library uses only NumPy and SciPy. Astropy and ERFA are used to 
 | | |
 |---|---|
 | **646** functions, **35** constants | every one with a source record; in all 729 records the equation was read from the text of the source |
-| **6293** tests | run on every push ([CI](.github/workflows/ci.yml): Linux, Windows and macOS, Python 3.12 and 3.13; once more with the oldest NumPy and SciPy allowed) |
+| **6298** tests | run on every push ([CI](.github/workflows/ci.yml): Linux, Windows and macOS, Python 3.12 and 3.13; once more with the oldest NumPy and SciPy allowed) |
 | **46** claims, **17** maps of assumptions | what the functions get right, against which published number, and which assumption each result needs; checked with [YKN](https://github.com/ayberkdt/YKN) |
 | **28** packages | from FITS files and photometry to Lagrangians, geodesics, topology, dark energy and the microwave background |
 
@@ -159,20 +159,20 @@ It is written in NumPy, so it is slower than the compiled codes (9 seconds for a
 
 ### Two values of the Hubble constant
 
-![Left: tension between the distance ladder and the rest of the data in standard deviations, for five early universes and up to four late ones; near five for most, 0.7 and 1.5 for any ionization history with a late expansion that follows no formula, and more than three when ACT and SPT-3G are added. Right: the sound horizon measured without the microwave background, 135 to 137 Mpc, against 147 from Planck](figures/hubble_constant.png)
+![Left: tension between the distance ladder and the rest of the data in standard deviations, for seven early universes and up to four late ones; near five for most, 0.7 and 1.5 for any ionization history with a late expansion that follows no formula, between two and three if that expansion has to supply the lensing, and more than three when ACT and SPT-3G are added. Right: the sound horizon measured without the microwave background, 135 to 137 Mpc, against 147 from Planck](figures/hubble_constant.png)
 
 The distance ladder of Cepheids and supernovae says 73, the microwave background says 67. If both are right, an assumption between them is wrong. Which one? Usually candidates are tried one model at a time. Here every assumption is replaced by the weakest one of its kind: *any* dark energy whose w stays between two limits, *any* positive spectrum of the first density waves, *any* history in which the electrons are captured one after the other. For each combination the program finds the best universe without and with the ladder. The rise of χ² is the price, its square root the tension.
 
 - **No dark energy helps on its own**: 5.1 to 5.7 standard deviations. For w ≥ −1 that is proved: at least 5.95, for every expansion history and all densities.
 - **No spectrum of the first waves helps**: 4.9 to 5.6.
 - **An earlier recombination is not enough**: 3.7 with a cosmological constant, 4.1 with w₀ and wₐ.
-- **For Planck the two together are enough**: an earlier recombination *and* a late expansion that follows no formula leave 0.7 standard deviations for −1 ≤ w ≤ 1 and 1.5 for −3 < w < 1. The dark energy was then twice as dense at redshift 2.3 as it is today. That it takes both was [argued before](https://arxiv.org/abs/2407.18292).
+- **The two together seem to be enough**: an earlier recombination *and* a late expansion that follows no formula leave 0.7 standard deviations for −1 ≤ w ≤ 1 and 1.5 for −3 < w < 1. That it takes both was [argued before](https://arxiv.org/abs/2407.18292). But this universe hides a lot of dark energy where no distance is measured, 32% of everything at redshift 3.9. Matter then clumps slowly, and its lenses are too weak for the spectra of Planck: they would have to be 1.32 times as strong. If the history has to supply the lensing itself, two to three standard deviations are left.
 
-Two telescopes on the ground have seen finer detail than Planck since. Their spectra were not used for this last universe, so they can test it:
+A second test comes from the ground. Two telescopes have seen finer detail than Planck since, and their spectra were not used for this last universe:
 
-![Left: free electrons against redshift, in the standard universe and in the one that reconciles Planck with the ladder, where they are captured earlier; below, the dark energy of that universe, which falls by half from redshift 2.3 until today. Right: three spectra measured by ACT and SPT-3G and the prediction of that universe, as differences from the standard one; beyond multipole 1500 the prediction leaves the measurements](figures/changed_recombination.png)
+![Left: free electrons against redshift, in the standard universe and in the one that reconciles Planck with the ladder, where they are captured earlier; below, the share of dark energy in that universe, with a second peak of 32% at redshift 3.9, beyond the last measured distance. Right: three spectra measured by ACT and SPT-3G and the prediction of that universe, as differences from the standard one; beyond multipole 1500 the prediction leaves the measurements](figures/changed_recombination.png)
 
-They prefer the standard universe, by 76 in χ². If everything is fitted together again, the ladder costs 3.2 to 3.5 standard deviations, whatever the late expansion was. What the table does not contain: more energy before recombination, a supernova luminosity that changes with distance, and errors in the data.
+They prefer the standard universe, by 76 in χ². If these spectra are fitted as well, even with lenses as strong as anyone likes, the ladder costs 3.2 to 4.0 standard deviations, whatever the late expansion was. What the table does not contain: more energy before recombination, a supernova luminosity that changes with distance, and errors in the data.
 
 The ladder itself was asked too. It assumes that brightness and period of the Cepheids follow a straight line. For *any* falling relation it gives 72.4 ± 1.1, and the tension with Planck in the standard model shrinks from 5.1 to 4.3, as [Högås and Mörtsell](https://arxiv.org/abs/2412.07840) found with a bent line. Project: [projects/hubble_constant](projects/hubble_constant/README.md). Short paper: [papers/hubble_constant](papers/hubble_constant/README.md). Who did what before: [literature](plan/active/without-formulas/LITERATURE_AND_NOVELTY.md).
 
@@ -614,7 +614,7 @@ python projects/dark_energy/wcdm_analysis.py   # about 3 minutes
 python projects/dark_energy/symmetric_analysis.py    # about 6 minutes
 python projects/dark_energy/spectra_analysis.py      # about 20 minutes; needs CAMB: pip install -e ".[oracles]"
 python projects/dark_energy/posterior.py             # about 15 minutes; after symmetric_analysis.py
-python projects/hubble_constant/joint.py             # about 8 hours on two processors; the other scripts of the folder take minutes
+python projects/hubble_constant/joint.py             # about half a day on two processors; the other scripts of the folder take minutes
 python projects/star_formation_history/limits.py     # about 3 minutes
 python projects/galaxies/web_and_spin.py             # about 5 minutes
 python projects/galaxies/percolation.py              # about 40 minutes
@@ -655,7 +655,7 @@ The figures in the repository were produced with a local figure-audit tool (`dat
 - Symmetric dark energy: the odds rest on the compressed prior for the microwave background, the fits also on its spectra; its lensing is not used. The field starts at rest. The four supernova samples share many supernovae, so their results must not be multiplied. `sound_horizon_mpc` agrees with CAMB to 2e-6; the power spectrum has no acoustic oscillations and differs from CAMB by up to 7%.
 - Limits over all histories: background only, a flat universe, a dark energy that exchanges nothing with matter, and three numbers in place of the microwave background; the fits with its spectra are not proved to be the best. For the two main classes, w ≥ −1 and −1 ≤ w ≤ 1, the bounds are proved for all densities of baryons and matter; elsewhere the proof is for given densities, and the search over them is local. The theorems have not been refereed. More in [LIMITATIONS.md](plan/active/cosmic-limits/LIMITATIONS.md).
 - Microwave background: flat universes and scalar perturbations only, so no curvature and no gravitational waves; linear lensing potential with Limber's approximation (1% low at L = 8, 10% at L = 2). The recombination follows the three-level equations with the usual corrections, not a multi-level atom. One lensed spectrum takes 9 seconds on one processor; the compiled codes are faster.
-- Hubble constant without formulas: the best fits with a free ionization history or primordial spectrum come from a local search with one or two starting points and have no proof; only the bound for w ≥ −1 has one. Extra energy before recombination is not among the classes. "Any function" means any function on a grid. The abundance of the light elements is not used; it speaks against the universe that Planck accepts. More in [LIMITATIONS.md](plan/active/without-formulas/LIMITATIONS.md).
+- Hubble constant without formulas: the best fits with a free ionization history or primordial spectrum come from a local search with one or two starting points and have no proof; only the bound for w ≥ −1 has one. Extra energy before recombination is not among the classes. "Any function" means any function on a grid. The strength of the lensing is a free number except where it says otherwise. The abundance of the light elements is not used; it speaks against an earlier recombination as well. More in [LIMITATIONS.md](plan/active/without-formulas/LIMITATIONS.md).
 - Inverse problems: the unknown function is taken as constant within the cells of a grid that the user gives; `uncovered` tests a limit against functions with finer structure. The measurement must be linear in the function and its errors Gaussian.
 - Star formation and haloes: the tables of rates and masses end in 2013. The number of haloes follows published fits to simulations, the best of them with an accuracy of 5%; the stellar mass of a halo has no scatter.
 - Cosmic web and spin: the web is made with the Zel'dovich approximation; haloes come from boxes of 42 and 60 Mpc/h without gas, three per cosmology. The published fits for disc sizes are reproduced within the 15% their authors state, except for the lowest spin and disc mass together, where two independent solutions of ours differ from the fit by up to 38%.

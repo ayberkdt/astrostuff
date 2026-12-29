@@ -21,6 +21,8 @@ EARLY = {
     "standard": "standard early universe",
     "any spectrum": "any primordial spectrum",
     "any ionization": "any ionization history",
+    "standard, own lensing": "standard, with its own lensing",
+    "any ionization, own lensing": "any ionization, with its own lensing",
     "standard, with ACT and SPT": "standard, with ACT and SPT-3G",
     "any ionization, with ACT and SPT": "any ionization, with ACT and SPT-3G",
 }
@@ -52,7 +54,7 @@ def price() -> dict[tuple[str, str], float]:
 
 
 def price_and_ruler() -> None:
-    figure, (left, right) = plt.subplots(1, 2, figsize=(10.6, 5.2), layout="constrained", width_ratios=(1.15, 1.0))
+    figure, (left, right) = plt.subplots(1, 2, figsize=(10.6, 6.2), layout="constrained", width_ratios=(1.15, 1.0))
     found = price()
     rows = [e for e in EARLY if any(k[0] == e for k in found)]
     for i, early in enumerate(rows):
@@ -123,14 +125,21 @@ def rival() -> None:
     early.set_title("Two changes that Planck and the ladder accept together")
     early.legend(loc="lower right")
     place = [fit["ln distance"], fit["parameters"]["omega_bc"], fit["sound horizon"]]
-    late.axhline(1.0, color=INK, linestyle="--", linewidth=1.4)
-    late.plot(*LateUniverse(fit["late"], True).dark_energy(place), color=BLUE, linewidth=2.0)
-    late.annotate("cosmological constant", (2.3, 1.0), xytext=(0, 4), textcoords="offset points", ha="right", va="bottom",
-                  fontsize=9.5, color=MUTED)  # fmt: skip
-    late.set_xlim(0.0, 2.35)
-    late.set_ylim(0.8, 2.6)
+    z = np.expm1(np.linspace(0.0, np.log(16.0), 1200))
+    _, share = LateUniverse(fit["late"], True).dark_energy(place, z)
+    late.plot(1.0 + z, 0.685 / (0.685 + 0.315 * (1.0 + z) ** 3), color=INK, linestyle="--", linewidth=2.0)
+    late.plot(1.0 + z, share, color=BLUE, linewidth=2.0)
+    late.set_xscale("log")
+    ticks = np.array([0, 1, 2, 3, 5, 10, 15])
+    late.set_xticks(1.0 + ticks, [str(t) for t in ticks])
+    late.minorticks_off()
+    late.set_xlim(1.0, 16.0)
+    late.set_ylim(0.0, 0.75)
+    late.annotate("no distances from here on", (3.33, 0.66), xytext=(5, 0), textcoords="offset points", fontsize=9.5,
+                  color=MUTED)  # fmt: skip
+    late.axvline(3.33, color=MUTED, linewidth=0.9)
     late.set_xlabel("redshift")
-    late.set_ylabel("dark energy / today")
+    late.set_ylabel("share of dark energy")
 
     rows = (("TT", "temperature"), ("TE", "temperature \u00d7 polarization"), ("EE", "polarization"))
     for axis, (spectrum, words) in zip(sky.subplots(3, 1, sharex=True, sharey=True), rows, strict=True):
