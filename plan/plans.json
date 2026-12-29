@@ -40,6 +40,18 @@
       }
     },
     {
+      "id": "PLAN-COSMIC-LIMITS",
+      "title": "Cosmic limits: what distances can and cannot say about dark energy, over all expansion histories",
+      "state": "active",
+      "path": "plan/active/cosmic-limits",
+      "entry": "README.md",
+      "opened": "2026-12-29",
+      "tracker": {
+        "kind": "roadmap",
+        "path": "ROADMAP.md"
+      }
+    },
+    {
       "id": "ARCH-LIBRARY-AUDIT-2026-11-26",
       "title": "Audit of the mechanics, relativity, Kerr and dark energy modules (twelve rounds)",
       "state": "archived",

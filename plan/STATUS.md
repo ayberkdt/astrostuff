@@ -2,11 +2,11 @@
 
 This file is generated from the source registry by `python bibliography/registry_report.py`; do not edit it by hand.
 
-- Public functions tied to a source: 597
-- Functions whose records were all read from the source text: 597
-- Source records: 670 (read: 670, pending: 0)
+- Public functions tied to a source: 605
+- Functions whose records were all read from the source text: 605
+- Source records: 679 (read: 679, pending: 0)
 - Constants with a source: 35 (awaiting verification: 0)
-- Test functions: 1431 (parametrized and property tests count as one)
+- Test functions: 1473 (parametrized and property tests count as one)
 - Infrastructure functions exempt from the source rule: 4
 
 `read`: the equation was read from the text of the source while the code was written. `pending`: the equation
@@ -22,6 +22,7 @@ was written as remembered and tested, but the text of the source has not been op
 - `read_des_dovekie`: [Popovic2025] files DES-Dovekie_HD.csv and covtot_inv_000.npz of the sample (read)
 - `read_des_y5`: [DES2024SN5YR] files DESY5/DES-SN5YR_HD.csv and covsys_000.txt of the sample (read)
 - `read_union3`: [Rubin2023] files Union3/lcparam_full.txt and mag_covmat.txt of the sample (read)
+- `read_union3_1`: [Hoyt2026] file mu_mat_union3.1_UNITY1.7_template_cosmo=2_0_mu.fits; its layout is described in the README of the repository rubind/union3_release (read)
 
 ### `kozmos.archives.gaia`
 
@@ -417,6 +418,25 @@ was written as remembered and tested, but the text of the source has not been op
 - `read_fits`: [FITS2018] Table 8 (BITPIX), Eq. 3 (BZERO, BSCALE), Section 5 (big-endian byte order), Fig. 1 (axis order) (read)
 - `read_table`: [FITS2018] Section 7.3.1 (mandatory keywords, Eq. 8), 7.3.2 (TTYPEn, TSCALn, TZEROn, TNULLn, TDIMn, Table 19; Eq. 7 is printed in Section 7.2.2), 7.3.3 (Table 18, data types, main table), 7.3.5 (variable-length arrays, THEAP) (read)
 - `write_fits`: [FITS2018] Section 3.3.1, 4.4.1 (mandatory keywords), Table 8, Section 5 (read)
+
+### `kozmos.limits.convex_minimum`
+
+- `minimize_convex`: [Boyd2004] algorithm 11.2, page 612 (primal-dual interior-point method), and Eq. (5.2), page 216 (lower bound from multipliers) (read)
+- `point_inside`: [Boyd2004] Section 11.4.1, Eq. (11.19) and page 580 (phase I method: a point strictly inside from a minimization) (read)
+
+### `kozmos.limits.distance_limits`
+
+- `supernova_nodes`: [DESI2025DR2] Section IV.C: supernova magnitudes with their full covariance and a free absolute magnitude (arXiv:2503.14738 page 18) (read)
+
+### `kozmos.limits.expansion_set`
+
+- `later_hubble_distances`: [Sahni2008] Eq. (2.5)-(2.8): Om(z) = (H^2 / H0^2 - 1) / ((1 + z)^3 - 1) equals the matter density for a cosmological constant and exceeds it in quintessence (arXiv:0807.3548 page 3) (read); [Lewis2025] Section II, Eq. (1)-(3): the null energy condition says that the density of a conserved dark energy does not decrease with redshift (arXiv:2412.13894 page 3) (read)
+- `ramp_history`: [Lewis2025] Section II: a dark energy that obeys the null energy condition has a density that does not decrease with redshift (arXiv:2412.13894 page 3) (read)
+
+### `kozmos.limits.information_limits`
+
+- `largest_power`: [Dette2009] Eq. (2.4) and the text below it: the distance to the closest member of the other model governs the power (arXiv:0908.1912 page 4) (read)
+- `smallest_expected_length`: [Armstrong2018] Theorem 3.2: expected length of the shortest confidence set at a given member of a convex class (arXiv:1511.06028v4 page 20) (read)
 
 ### `kozmos.mechanics.axisymmetric`
 
@@ -968,12 +988,14 @@ was written as remembered and tested, but the text of the source has not been op
 - [Aizpuru2021]: 2
 - [Alam2021]: 4
 - [Armitage2011]: 3
+- [Armstrong2018]: 1
 - [Astropy2022]: 8
 - [Babusiaux2018]: 2
 - [BanadosReyes2016]: 29
 - [Bardeen1972]: 1
 - [Bleile2022]: 1
 - [Bludman2010]: 13
+- [Boyd2004]: 2
 - [Brout2022]: 8
 - [Bullock2001]: 3
 - [CODATA2022]: 3
@@ -993,10 +1015,11 @@ was written as remembered and tested, but the text of the source has not been op
 - [CunhaBertiHerdeiro2017]: 2
 - [CunhaHerdeiro2020]: 7
 - [DES2024SN5YR]: 1
-- [DESI2025DR2]: 11
+- [DESI2025DR2]: 12
 - [DehnenRead2011]: 11
 - [Delplace2017]: 2
 - [Demianski2004]: 2
+- [Dette2009]: 1
 - [Dumas2009]: 3
 - [EHT2019]: 4
 - [ERFA2023]: 33
@@ -1021,6 +1044,7 @@ was written as remembered and tested, but the text of the source has not been op
 - [Houri2017]: 3
 - [HouriYasui2015]: 1
 - [Howell1989]: 1
+- [Hoyt2026]: 1
 - [IRAF2026]: 1
 - [IRSA2026]: 3
 - [Inayoshi2020]: 5
@@ -1041,6 +1065,7 @@ was written as remembered and tested, but the text of the source has not been op
 - [KubiznakKrtous2007]: 1
 - [Leclerc2022]: 7
 - [LeokShingel2011]: 3
+- [Lewis2025]: 2
 - [Linder2003]: 3
 - [Linder2005]: 7
 - [Liu1995]: 11
@@ -1075,6 +1100,7 @@ was written as remembered and tested, but the text of the source has not been op
 - [Rubin2023]: 1
 - [SExtractorDocs2026]: 2
 - [SIBrochure9]: 2
+- [Sahni2008]: 1
 - [Salpeter1955]: 4
 - [Sathyaprakash2009]: 7
 - [Schaefer2009]: 11
