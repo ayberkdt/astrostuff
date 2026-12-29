@@ -1,4 +1,4 @@
-"""Access to archives and data releases: TAP queries, Gaia, 2MASS, the Bright Star Catalogue, SkyView cutouts, Pantheon+, DESI."""
+"""Access to archives and data releases: TAP queries, Gaia, 2MASS, the Bright Star Catalogue, SkyView cutouts, Pantheon+, DESI, SH0ES."""
 
 from kozmos.archives import (
     cache,
@@ -8,6 +8,7 @@ from kozmos.archives import (
     heasarc,
     pantheon,
     planck_lite,
+    sh0es,
     skyview,
     tap,
     twomass,
@@ -53,6 +54,7 @@ from kozmos.archives.planck_lite import (
     load_planck_lite,
     read_planck_lite,
 )
+from kozmos.archives.sh0es import SH0ES_FILES, SH0ES_HOSTS, load_sh0es_ladder
 from kozmos.archives.skyview import (
     ATTEMPTS,
     ENDPOINT,
@@ -87,6 +89,7 @@ __all__ = [
     "load_desi_bao",
     "load_planck_lite",
     "load_sdss_growth",
+    "load_sh0es_ladder",
     "load_supernovae",
     "nearby_stars",
     "pantheon",
@@ -105,6 +108,9 @@ __all__ = [
     "read_planck_lite",
     "read_table",
     "read_union3",
+    "sh0es",
+    "SH0ES_FILES",
+    "SH0ES_HOSTS",
     "skyview",
     "SUPERNOVA_SAMPLES",
     "SURVEYS",

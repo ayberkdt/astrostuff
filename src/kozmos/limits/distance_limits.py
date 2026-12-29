@@ -10,6 +10,11 @@ For given densities of baryons and matter the problem is convex, up to the sligh
 logarithm in the magnitudes, and the inverse in theta_*. ``DistanceFit.straightened`` replaces them by their tangents at
 a history, which makes chi-square an exact quadratic function; its lower bound is then a proof without exceptions, and
 the difference between the two minima measures the bend. The two densities are varied outside.
+
+Two options cut the chain at other places. ``calibrated_supernova_nodes`` keeps the distances in megaparsec that a ladder
+of nearby galaxies gives, instead of ratios only. ``EarlyNumbers`` replaces the compressed microwave background and the
+standard calculation of the sound horizon by four given numbers, so that any theory of the early universe can be joined
+to every late history.
 """
 
 from __future__ import annotations
@@ -55,15 +60,17 @@ class SupernovaNodes:
     ----------
     redshift : ndarray (K,)
     reference : ndarray (K,)
-        Comoving distance of the reference history (flat, matter density 0.31) in units of c / H0.
+        Comoving distance of the reference history (flat, matter density 0.31) in units of c / H0; in Mpc if ``absolute``.
     difference_mag : ndarray (K,)
-        Best values of the magnitude minus that of the reference [mag], up to a common constant.
+        Best values of the magnitude minus that of the reference [mag], up to a common constant unless ``absolute``.
     precision : ndarray (K, K)
-        Inverse covariance of the differences [mag^-2]; zero for a common shift.
+        Inverse covariance of the differences [mag^-2]; zero for a common shift unless ``absolute``.
     chi2_rest : float
         Chi-square that no function of redshift with these nodes can remove.
     count : int
         Number of supernovae.
+    absolute : bool
+        Whether the luminosity of the supernovae is calibrated, so that the magnitudes give distances in Mpc.
     """
 
     redshift: Array
@@ -72,6 +79,25 @@ class SupernovaNodes:
     precision: Array
     chi2_rest: float
     count: int
+    absolute: bool = False
+
+
+def _node_design(z: Array, nodes: int) -> tuple[Array, Array]:
+    """Nodes in redshift and the matrix of linear interpolation in ln z from them to the supernovae."""
+    if len(z) < 2 * nodes:
+        node_z, position = np.unique(z, return_inverse=True)
+        design = np.zeros((len(z), node_z.size))
+        design[np.arange(len(z)), position] = 1.0
+        return node_z, design
+    x = np.log(z)
+    grid = 0.5 * (np.quantile(x, np.linspace(0.0, 1.0, nodes)) + np.linspace(x.min(), x.max(), nodes))
+    grid[0], grid[-1] = x.min(), x.max()
+    j = np.clip(np.searchsorted(grid, x) - 1, 0, nodes - 2)
+    share = (x - grid[j]) / (grid[j + 1] - grid[j])
+    design = np.zeros((len(z), nodes))
+    design[np.arange(len(z)), j] = 1.0 - share
+    design[np.arange(len(z)), j + 1] = share
+    return np.exp(grid), design
 
 
 @source(
@@ -111,19 +137,7 @@ def supernova_nodes(data: SupernovaData, nodes: int = 30) -> SupernovaNodes:
     tests/unit/test_distance_limits.py: against ``supernova_fit`` for several histories.
     """
     z, whitening = data.z, data.whitening
-    if len(z) < 2 * nodes:
-        node_z, position = np.unique(z, return_inverse=True)
-        design = np.zeros((len(z), node_z.size))
-        design[np.arange(len(z)), position] = 1.0
-    else:
-        x = np.log(z)
-        grid = 0.5 * (np.quantile(x, np.linspace(0.0, 1.0, nodes)) + np.linspace(x.min(), x.max(), nodes))
-        grid[0], grid[-1] = x.min(), x.max()
-        j = np.clip(np.searchsorted(grid, x) - 1, 0, nodes - 2)
-        share = (x - grid[j]) / (grid[j + 1] - grid[j])
-        node_z, design = np.exp(grid), np.zeros((len(z), nodes))
-        design[np.arange(len(z)), j] = 1.0 - share
-        design[np.arange(len(z)), j + 1] = share
+    node_z, design = _node_design(z, nodes)
     reference = 5.0 * np.log10(
         np.asarray(comoving_distance_hubble_units(z, _reference_expansion)) * (1.0 + data.z_heliocentric)
     )
@@ -145,10 +159,124 @@ def supernova_nodes(data: SupernovaData, nodes: int = 30) -> SupernovaNodes:
     )
 
 
+_REFERENCE_MPC = 4000.0  # length that stands for c / H0 in the reference history of calibrated supernovae
+
+
+@source(
+    "Riess2022",
+    where="Eq. (3): m_B = mu + M_B for supernovae in galaxies with Cepheids, simultaneously with those in the Hubble flow "
+    "and their common covariance (arXiv:2112.04510 page 10)",
+    status="read",
+    note="here the Hubble flow is not a formula in z but every history at the nodes",
+)
+def calibrated_supernova_nodes(
+    z: ArrayLike,
+    magnitude: ArrayLike,
+    covariance: ArrayLike,
+    known_modulus: ArrayLike,
+    *,
+    z_heliocentric: ArrayLike | None = None,
+    nodes: int = 30,
+) -> SupernovaNodes:
+    """Reduce supernovae to distances at a few redshifts, calibrated by those whose galaxies have a known distance.
+
+    m_i = mu_i + M in a galaxy with a known distance modulus, m_i = m_ref(z_i) + sum_k A_ik d_k + M elsewhere, with one
+    absolute magnitude M that is eliminated.
+
+    Parameters
+    ----------
+    z : ndarray (N,)
+        Redshifts; not used for the calibrators.
+    magnitude : ndarray (N,)
+        Standardized apparent magnitudes.
+    covariance : ndarray (N, N)
+        Covariance of the magnitudes; for the calibrators it contains the errors of the known distances too.
+    known_modulus : ndarray (N,)
+        Distance moduli of the calibrators, nan for all others.
+    z_heliocentric : ndarray (N,), optional
+        Default ``z``.
+    nodes : int
+        As in ``supernova_nodes``.
+
+    Returns
+    -------
+    SupernovaNodes
+        With ``absolute`` set.
+
+    References
+    ----------
+    [Riess2022] Eq. (3).
+
+    Validity
+    --------
+    One luminosity for nearby and distant supernovae, and distances that obey the reciprocity relation.
+
+    Verification
+    ------------
+    tests/unit/test_early_numbers.py: a sample whose luminosity and distances are known; a shift of all known distances
+    shifts all magnitudes at the nodes.
+    """
+    z, m = np.asarray(z, dtype=float), np.asarray(magnitude, dtype=float)
+    mu = np.asarray(known_modulus, dtype=float)
+    helio = z if z_heliocentric is None else np.asarray(z_heliocentric, dtype=float)
+    near = np.isfinite(mu)
+    if not near.any() or near.all():
+        raise ValueError("the sample needs supernovae with a known distance and others without")
+    node_z, part = _node_design(z[~near], nodes)
+    design = np.zeros((z.size, node_z.size + 1))
+    design[~near, :-1] = part
+    design[:, -1] = 1.0
+    reference = np.where(near, mu, 0.0)
+    distance = np.asarray(comoving_distance_hubble_units(z[~near], _reference_expansion)) * _REFERENCE_MPC
+    reference[~near] = 5.0 * np.log10(distance * (1.0 + helio[~near])) + 25.0
+    root = np.linalg.cholesky(np.asarray(covariance, dtype=float))
+    white = np.linalg.solve(root, np.column_stack([design, m - reference]))
+    best = np.linalg.lstsq(white[:, :-1], white[:, -1], rcond=1e-13)[0]
+    rest = white[:, -1] - white[:, :-1] @ best
+    normal = white[:, :-1].T @ white[:, :-1]
+    # elimination of the absolute magnitude (Schur complement)
+    precision = normal[:-1, :-1] - np.outer(normal[:-1, -1], normal[-1, :-1]) / normal[-1, -1]
+    return SupernovaNodes(
+        node_z,
+        np.asarray(comoving_distance_hubble_units(node_z, _reference_expansion)) * _REFERENCE_MPC,
+        best[:-1],
+        0.5 * (precision + precision.T),
+        float(rest @ rest),
+        z.size,
+        absolute=True,
+    )
+
+
+@dataclass(frozen=True)
+class EarlyNumbers:
+    """All that the distances of the late universe need to know about the early one.
+
+    Attributes
+    ----------
+    sound_horizon_mpc : float
+        r_d, the comoving distance that sound travelled until the baryons were released.
+    omega_bc : float
+        Baryons and cold dark matter, Omega h^2.
+    distance_mpc : float or None
+        Comoving distance to ``redshift``, which the angle of the acoustic peaks fixes; None leaves it free.
+    redshift : float
+        A redshift after the last scattering of the microwave background and before all other data.
+    tolerance : float
+        Relative error of the distance (one standard deviation).
+    """
+
+    sound_horizon_mpc: float
+    omega_bc: float
+    distance_mpc: float | None = None
+    redshift: float = 1090.0
+    tolerance: float = 2e-4
+
+
 class DistanceData(NamedTuple):
     """The numbers that are compared with a history, without their errors.
 
-    ``bao``: D / r_d; ``supernovae``: magnitude differences at the nodes [mag]; ``cmb``: theta_*, omega_b, omega_bc.
+    ``bao``: D / r_d; ``supernovae``: magnitude differences at the nodes [mag]; ``cmb``: theta_*, omega_b, omega_bc, or the
+    ratio 1 of two distances with ``EarlyNumbers``.
     """
 
     bao: Array
@@ -278,6 +406,8 @@ class DistanceFit:
     averaged : sequence of (i, z1, z2)
         Measurements of D_H / r_d (by their index in ``bao``) that see the mean of 1 / H between two redshifts instead of
         its value at one; relative to a reference history, so that a smooth history gives the same number either way.
+    early : EarlyNumbers, optional
+        In place of ``cmb``: the sound horizon, the matter and the distance to last scattering as given numbers.
     tangent : (ndarray, ndarray, float), optional
         Hubble distances and comoving distances at the nodes, and the distance to last scattering, of a history at which
         D_V, the magnitudes and theta_* are replaced by their tangents. See ``straightened``.
@@ -298,16 +428,22 @@ class DistanceFit:
         curvature_h2: float = 0.0,
         masses_ev: tuple[float, ...] = NEUTRINO_MASSES,
         averaged: Sequence[tuple[int, float, float]] = (),
+        early: EarlyNumbers | None = None,
         tangent: tuple[Array, Array, float] | None = None,
     ) -> None:
         if bao is None and supernovae is None:
             raise ValueError("give acoustic oscillations, supernovae or both")
         if bao is None and cmb is None and matter != 0.0:
             raise ValueError("a matter density in units of the sound horizon needs acoustic oscillations")
+        if early is not None and (cmb is not None or matter != 0.0):
+            raise ValueError("early numbers replace the microwave background and the matter density")
+        if supernovae is not None and supernovae.absolute and cmb is None and early is None:
+            raise ValueError("distances in Mpc need a sound horizon in Mpc: give cmb or early")
         self.options = {
             "bao": bao, "supernovae": supernovae, "cmb": cmb, "lowest_w": lowest_w, "highest_w": highest_w, "matter": matter,
             "positive": positive, "mean_w": tuple(mean_w), "extra_redshift": tuple(extra_redshift),
-            "curvature_h2": curvature_h2, "masses_ev": tuple(masses_ev), "averaged": tuple(averaged), "tangent": tangent,
+            "curvature_h2": curvature_h2, "masses_ev": tuple(masses_ev), "averaged": tuple(averaged), "early": early,
+            "tangent": tangent,
         }  # fmt: skip
         if curvature_h2 != 0.0 and (averaged or tangent is not None):
             raise ValueError("averaged measurements and tangents are available for a flat universe only")
@@ -345,6 +481,12 @@ class DistanceFit:
         if supernovae is not None:
             self._sn_at = np.array([self.node(z) for z in supernovae.redshift])
         self.cmb = None
+        self.early = early
+        self._last = cmb is not None or (early is not None and early.distance_mpc is not None)
+        if early is not None:
+            if not early.sound_horizon_mpc > 0.0 or not early.omega_bc > 0.0 or not early.tolerance > 0.0:
+                raise ValueError("the sound horizon, the matter density and the tolerance must be positive")
+            self._angle_variance = early.tolerance**2
         if cmb is not None:
             mean, covariance = np.asarray(cmb[0], dtype=float), np.asarray(cmb[1], dtype=float)
             if mean.shape != (3,) or covariance.shape != (3, 3):
@@ -356,7 +498,7 @@ class DistanceFit:
         self.data = DistanceData(
             bao.ratio if bao is not None else np.zeros(0),
             supernovae.difference_mag if supernovae is not None else np.zeros(0),
-            self.cmb[0] if self.cmb is not None else np.zeros(0),
+            self.cmb[0] if self.cmb is not None else np.ones(1) if self._last else np.zeros(0),
         )
 
     def node(self, z: float) -> int:
@@ -392,6 +534,8 @@ class DistanceFit:
             sn = vector[:, good] @ (value[good] ** -0.5 * rng.standard_normal(int(good.sum())))
         if self.cmb is not None:
             cmb = np.linalg.cholesky(self.cmb[1]) @ rng.standard_normal(3)
+        elif self._last:
+            cmb = np.zeros(1)  # a given number, not a measurement
         return DistanceData(bao, sn, cmb)
 
     # ---- histories -------------------------------------------------------------------------------------------------
@@ -399,6 +543,8 @@ class DistanceFit:
     def setting(self, standardized: ArrayLike = ()) -> _Setting:
         """The class of histories for given densities of baryons and matter."""
         z = self.redshift
+        if self.early is not None:
+            return self._given(self.early)
         if self.cmb is None:
             known = None if self.matter == 0.0 else (lambda t: self.matter * (1.0 + t) ** 3)
             region = ExpansionSet(
@@ -433,6 +579,27 @@ class DistanceFit:
         )
         angle = float(self.cmb[0][0] + self._regression @ (self._lower @ y))
         return _Setting(region, unit, r_d, r_star / r_d, angle, float(y @ y))
+
+    def _given(self, early: EarlyNumbers) -> _Setting:
+        """The class of histories after an early universe that is given by its numbers."""
+        radiation, _ = _radiation(self.masses_ev)
+        unit = (100.0 * early.sound_horizon_mpc / SPEED_OF_LIGHT_KM_S) ** 2
+
+        def known_density(t: Array) -> Array:
+            return unit * (early.omega_bc * (1.0 + t) ** 3 + radiation(t) + self.curvature_h2 * (1.0 + t) ** 2)
+
+        region = ExpansionSet(
+            self.redshift,
+            known_density,
+            self.lowest_w,
+            self.highest_w,
+            last_redshift=early.redshift if self._last else None,
+            positive=self.positive,
+            mean_w=self.mean_w,
+            longest_hubble_distance=None if self._last and self.positive else 200.0,
+        )
+        ratio = early.distance_mpc / early.sound_horizon_mpc if early.distance_mpc is not None else float("nan")
+        return _Setting(region, unit, early.sound_horizon_mpc, ratio, 1.0, 0.0)
 
     def point_of(self, setting: _Setting, dark_density: Callable[[Array], Array]) -> Array:
         """The numbers of a history given by the density of its dark energy, X(z) in units of (100 km/s/Mpc)^2."""
@@ -486,14 +653,15 @@ class DistanceFit:
             to_r[:, self._averaged], to_d[:, self._averaged] = self._means[:, self._averaged], 0.0
         return out, to_d, to_r
 
-    def _magnitudes(self, r: Array) -> tuple[Array, Array, Array]:
+    def _magnitudes(self, r: Array, sound_horizon: float = 1.0) -> tuple[Array, Array, Array]:
         """Magnitude differences at the supernova nodes and two derivatives with respect to the distance."""
         assert self.supernovae is not None
         here = r[self._sn_at]
+        reference = self.supernovae.reference / (sound_horizon if self.supernovae.absolute else 1.0)
         if self.tangent is None:
-            return _MAG * np.log(here / self.supernovae.reference), _MAG / here, -_MAG / here**2
+            return _MAG * np.log(here / reference), _MAG / here, -_MAG / here**2
         there = self.tangent[1][self._sn_at]
-        value = _MAG * (np.log(there / self.supernovae.reference) + here / there - 1.0)
+        value = _MAG * (np.log(there / reference) + here / there - 1.0)
         return value, _MAG / there, np.zeros_like(here)
 
     def _angle(self, ratio: float, far: float) -> tuple[float, float, float]:
@@ -524,7 +692,10 @@ class DistanceFit:
         if self.bao is not None:
             bao = self._bao_model(d, r, False)[0]
         if self.supernovae is not None:
-            sn = self._magnitudes(r)[0]
+            sn = self._magnitudes(r, setting.sound_horizon)[0]
+        if self.early is not None and self._last:
+            last, _, _ = self._bent(np.array([point[-1]]), curvature)
+            cmb = np.array([self._angle(setting.horizon_ratio, float(last[0]))[0]])
         if self.cmb is not None:
             densities = self.cmb[0][1:] + self._lower @ np.asarray(standardized, dtype=float)
             last, _, _ = self._bent(np.array([point[-1]]), curvature)
@@ -564,7 +735,7 @@ class DistanceFit:
                         hdr[i, i] += w / r[i] / d[i]
             if self.supernovae is not None:
                 at = self._sn_at
-                magnitude, slope, bend = self._magnitudes(r)
+                magnitude, slope, bend = self._magnitudes(r, setting.sound_horizon)
                 rest = magnitude - self.data.supernovae
                 pull = self.supernovae.precision @ rest
                 value += float(rest @ pull)
@@ -573,7 +744,7 @@ class DistanceFit:
                     hrr[np.ix_(at, at)] += 2.0 * slope[:, None] * self.supernovae.precision * slope
                     hrr[at, at] += 2.0 * pull * bend
             last = (0.0, 0.0)
-            if self.cmb is not None:
+            if self._last:
                 far, far1, far2 = (float(v[0]) for v in self._bent(np.array([x[-1]]), curvature))
                 angle, by_far, bend = self._angle(setting.horizon_ratio, far)
                 off = angle - setting.angle
@@ -598,7 +769,7 @@ class DistanceFit:
             hessian[n + 1 : 2 * n + 1, : n + 1] = tail.T
             block = np.cumsum(hrr[1:, :0:-1], axis=1)[:, ::-1]
             hessian[n + 1 : 2 * n + 1, n + 1 : 2 * n + 1] = np.cumsum(block[::-1], axis=0)[::-1]
-            if self.cmb is not None:
+            if self._last:
                 gradient[-1] += last[0]
                 hessian[-1, -1] += last[1]
             return value, gradient, hessian
@@ -610,7 +781,8 @@ class DistanceFit:
     def _start(self, setting: _Setting, extra: Rows | None) -> Array:
         region = setting.region
         slope = max([-1.0, *(w + 0.02 for _, _, w in self.mean_w)])
-        start = region.inside(0.33 * setting.unit if self.cmb is not None else 0.7 / 30.0**2, slope)
+        dark = 0.7 / 30.0**2 if self.cmb is None and self.early is None else 0.33 * setting.unit
+        start = region.inside(dark, slope)
         if extra is not None and np.min(extra[0] @ start - extra[1]) <= 0.0:
             start = point_inside(region, start, extra)
         return start
@@ -802,7 +974,7 @@ class DistanceFit:
         return quantity
 
     def expansion_rate_at(self, z: float) -> Quantity:
-        """H(z) at a node [km/s/Mpc]; needs the microwave background, which gives the sound horizon."""
+        """H(z) at a node [km/s/Mpc]; needs the sound horizon in Mpc, from ``cmb`` or ``early``."""
         i = self.node(z)
 
         def quantity(setting: _Setting, x: Array) -> tuple[float, Array]:
