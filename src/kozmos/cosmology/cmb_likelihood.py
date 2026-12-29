@@ -3,8 +3,7 @@
 Above multipole 30 the likelihood of the Planck spectra is Gaussian in the binned C_l, and the foregrounds and the
 instrument can be marginalized once and for all: what remains are 613 numbers with their covariance matrix ("plik-lite")
 and one calibration. This module holds the arithmetic; ``kozmos.archives.planck_lite`` reads the data. The theoretical
-spectra are an input: this library has no solver for them, and the distance prior of
-``early_universe.cmb_prior_chi2`` is what it offers without one.
+spectra are an input: ``kozmos.cmb.cmb_spectra`` computes them, and any other solver will do.
 
 Conventions. Spectra enter as D_l = l (l + 1) C_l / (2 pi) in microkelvin squared, as arrays whose index is the
 multipole (the first two entries, l = 0 and 1, are not used). The bandpowers are averages of C_l.

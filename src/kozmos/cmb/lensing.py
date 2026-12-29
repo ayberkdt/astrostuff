@@ -101,8 +101,8 @@ def reduced_wigner_d(l_max: int, m: int, n: int, x: ArrayLike) -> Array:
 
 def _spectrum(values: ArrayLike, name: str) -> Array:
     arr = np.asarray(values, dtype=float)
-    if arr.ndim != 1 or arr.size < 5 or not np.all(np.isfinite(arr)):
-        raise ValueError(f"{name} must be a one-dimensional array of finite numbers, indexed by the multipole")
+    if arr.ndim < 1 or arr.shape[-1] < 5 or not np.all(np.isfinite(arr)):
+        raise ValueError(f"{name} must be an array of finite numbers whose last index is the multipole")
     return arr
 
 
@@ -119,8 +119,9 @@ def lens_spectra(
 
     Parameters
     ----------
-    tt, te, ee : ndarray
-        Unlensed C_l, of equal length. They should reach a few hundred multipoles beyond ``l_max``.
+    tt, te, ee : ndarray (..., L)
+        Unlensed C_l, of equal shape. They should reach a few hundred multipoles beyond ``l_max``. Several sets behind the
+        same lenses cost little more than one: the lensed spectra are linear in the unlensed ones.
     potential : ndarray
         C_l of the lensing potential. The deflection needs it up to l of 3000 or more.
     l_max : int
@@ -130,7 +131,7 @@ def lens_spectra(
 
     Returns
     -------
-    tt, te, ee, bb : ndarray
+    tt, te, ee, bb : ndarray (..., l_max + 1)
         Lensed C_l for l = 0 to l_max; the first two entries are zero.
 
     References
@@ -148,11 +149,13 @@ def lens_spectra(
     CAMB with the same unlensed spectra, 3e-4.
     """
     t, c, e, p = _spectrum(tt, "tt"), _spectrum(te, "te"), _spectrum(ee, "ee"), _spectrum(potential, "potential")
-    if not t.size == c.size == e.size:
-        raise ValueError("tt, te and ee must have the same length")
-    if not 2 <= l_max < t.size:
+    if not t.shape == c.shape == e.shape:
+        raise ValueError("tt, te and ee must have the same shape")
+    if p.ndim != 1:
+        raise ValueError("there is one lensing potential for all spectra")
+    if not 2 <= l_max < t.shape[-1]:
         raise ValueError("l_max must be at least 2 and lie inside the unlensed spectra")
-    top = t.size - 1
+    top = t.shape[-1] - 1
     count = nodes if nodes is not None else 2 * int(0.75 * (top + 600))
     x, w = gauss_legendre(count)
     same, cross = _Wigner(1, 1, x), _Wigner(1, -1, x)
@@ -172,7 +175,7 @@ def lens_spectra(
         while d[pair].degree < 2:
             d[pair].step()
     nothing = np.zeros(count)
-    correlation = np.zeros((4, count))
+    correlation = np.zeros((4, *t.shape[:-1], count))
     lift, lift_1, lift_2, lift_3 = (np.exp(q * variance) for q in (1.0, 2.0 / 3.0, 5.0 / 3.0, 2.5))
     half = np.sqrt(lift)
     for ell in range(2, top + 1):
@@ -186,22 +189,22 @@ def lens_spectra(
         x121 = -0.5 * np.sqrt((ell + 2.0) * (ell - 1.0)) * x000 * lift_1
         x132 = -0.5 * np.sqrt((ell + 3.0) * (ell - 2.0)) * x000 * lift_2
         x242 = 0.25 * np.sqrt((ell + 4.0) * (ell + 3.0) * (ell - 2.0) * max(ell - 3.0, 0.0)) * x000 * lift_3
-        correlation[0] += (g * t[ell]) * (
+        correlation[0] += (g * t[..., ell, None]) * (
             (x000**2 - 1.0) * v[0, 0]
             + 8.0 / s * second * dx000**2 * v[1, -1]
             + square * (dx000**2 * v[0, 0] + x220**2 * v[2, -2])
         )
-        correlation[1] += (g * e[ell]) * (
+        correlation[1] += (g * e[..., ell, None]) * (
             (x022**2 - 1.0) * v[2, 2]
             + 2.0 * second * x132 * x121 * v[3, 1]
             + square * (dx022**2 * v[2, 2] + x242 * x220 * v[4, 0])
         )
-        correlation[2] += (g * e[ell]) * (
+        correlation[2] += (g * e[..., ell, None]) * (
             (x022**2 - 1.0) * v[2, -2]
             + second * (x121**2 * v[1, -1] + x132**2 * v[3, -3])
             + 0.5 * square * (2.0 * dx022**2 * v[2, -2] + x220**2 * v[0, 0] + x242**2 * v[4, -4])
         )
-        correlation[3] += (g * c[ell]) * (
+        correlation[3] += (g * c[..., ell, None]) * (
             (x022 * x000 - 1.0) * v[2, 0]
             + second * 2.0 * dx000 / np.sqrt(s) * (x121 * v[1, 1] + x132 * v[3, -1])
             + 0.5 * square * ((2.0 * dx022 * dx000 + x220**2) * v[2, 0] + x220 * x242 * v[4, -2])
@@ -210,13 +213,14 @@ def lens_spectra(
             if d[pair].degree == ell:
                 d[pair].step()
     correlation *= 2.0 * np.pi * w
-    out = np.zeros((4, l_max + 1))
+    out = np.zeros((4, *t.shape[:-1], l_max + 1))
     back = [_Wigner(0, 0, x), _Wigner(2, 2, x), _Wigner(2, -2, x), _Wigner(2, 0, x)]
     back[0].step()
     back[0].step()
     for ell in range(2, l_max + 1):
-        a, plus, minus, b = (q.now @ y for q, y in zip(back, correlation, strict=True))
-        out[:, ell] = t[ell] + a, c[ell] + b, e[ell] + 0.5 * (plus + minus), 0.5 * (plus - minus)
+        a, plus, minus, b = (y @ q.now for q, y in zip(back, correlation, strict=True))
+        out[0, ..., ell], out[1, ..., ell] = t[..., ell] + a, c[..., ell] + b
+        out[2, ..., ell], out[3, ..., ell] = e[..., ell] + 0.5 * (plus + minus), 0.5 * (plus - minus)
         for q in back:
             q.step()
     return out[0], out[1], out[2], out[3]

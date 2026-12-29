@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import numpy as np
 import pytest
 
@@ -47,6 +49,30 @@ def test_amplitude_tilt_and_custom_power(planck):
     # power in a narrow band of k appears at l = k times the distance
     band = cmb_spectra(planck.transfer, power=lambda k: np.exp(-(((k - 0.02) / 2e-4) ** 2)), lensed=False, l_max=700)
     assert band.ee.argmax() == pytest.approx(0.02 * planck.transfer.distance, rel=0.03)
+
+
+def test_finer_multipoles_for_narrow_features():
+    fine = transfer_functions(Universe(), **FAST, multipoles=np.concatenate([np.arange(2, 30), np.arange(30, 761, 10)]))
+    usual = transfer_functions(Universe(), **FAST)
+    smooth = [cmb_spectra(t, lensed=False, l_max=700).tt[30:700] for t in (fine, usual)]
+    assert smooth[0] == pytest.approx(smooth[1], rel=2e-3)
+
+    # a band of k that is 10 multipoles wide: the usual grid is too coarse for it
+    medium = replace(
+        fine,
+        multipoles=fine.multipoles[::2],
+        temperature=fine.temperature[::2],
+        polarization=fine.polarization[::2],
+    )
+
+    def band(k):
+        return np.exp(-(((k - 0.03) / 7e-4) ** 2))
+
+    sharp = [cmb_spectra(t, power=band, lensed=False, l_max=690).tt for t in (fine, medium, usual)]
+    errors = [np.max(np.abs(s - sharp[0])) / sharp[0].max() for s in sharp]
+    assert errors[1] < 0.5 * errors[2]
+    with pytest.raises(ValueError, match="multipoles"):
+        transfer_functions(Universe(), **FAST, multipoles=np.arange(2, 600))
 
 
 def test_optical_depth_hides_the_small_scales(planck):

@@ -104,11 +104,26 @@ def test_first_order_in_the_potential(toy):
     assert change == pytest.approx(2.0 * half, rel=1e-3)
 
 
+def test_several_spectra_behind_the_same_lenses(toy):
+    _, tt, te, ee, potential = toy
+    even = np.arange(901) % 2 == 0
+    parts = [np.stack([c * even, c * ~even]) for c in (tt, te, ee)]
+    together = lens_spectra(*parts, potential, 300)
+    whole = lens_spectra(tt, te, ee, potential, 300)
+    for a, b in zip(together, whole, strict=True):
+        assert a.shape == (2, 301)
+        assert a.sum(axis=0) == pytest.approx(b, rel=1e-10, abs=1e-16)
+    alone = lens_spectra(*(c[1] for c in parts), potential, 300)
+    assert together[3][1] == pytest.approx(alone[3], rel=1e-10, abs=1e-18)
+
+
 def test_guards(toy):
     _, tt, te, ee, potential = toy
-    with pytest.raises(ValueError, match="same length"):
+    with pytest.raises(ValueError, match="one lensing potential"):
+        lens_spectra(tt, te, ee, np.stack([potential, potential]), 100)
+    with pytest.raises(ValueError, match="same shape"):
         lens_spectra(tt, te[:-1], ee, potential, 100)
     with pytest.raises(ValueError, match="l_max"):
         lens_spectra(tt, te, ee, potential, 5000)
-    with pytest.raises(ValueError, match="one-dimensional"):
+    with pytest.raises(ValueError, match="finite"):
         lens_spectra(tt, te, ee, np.nan * potential, 100)

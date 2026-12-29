@@ -163,7 +163,9 @@ def _multipole_grid(l_max: int) -> NDArray[np.int64]:
     status="read",
     note="derivatives act on the Bessel functions instead of on the sources, which is Eq. (11) before partial integration",
 )
-def transfer_functions(universe: Universe, l_max: int = 2500, accuracy: float = 1.0) -> TransferFunctions:
+def transfer_functions(
+    universe: Universe, l_max: int = 2500, accuracy: float = 1.0, *, multipoles: ArrayLike | None = None
+) -> TransferFunctions:
     """Compute the transfer functions of temperature and E-mode polarization.
 
     Parameters
@@ -174,6 +176,9 @@ def transfer_functions(universe: Universe, l_max: int = 2500, accuracy: float = 
         Highest multipole.
     accuracy : float
         Factor by which all grids are refined. 1 gives 0.1 % in the spectra, 2 about 0.03 % in three times the time.
+    multipoles : ndarray of int, optional
+        The multipoles that are computed. The default, 40 apart at small scales, is enough for smooth primordial spectra;
+        a spectrum with narrow features needs a finer grid.
 
     Returns
     -------
@@ -216,7 +221,9 @@ def transfer_functions(universe: Universe, l_max: int = 2500, accuracy: float = 
     dk[1:] += 0.5 * np.diff(fine)
     dk[:-1] += 0.5 * np.diff(fine)
     s = CubicSpline(k, sources, axis=2)(fine)
-    multipoles = _multipole_grid(l_max)
+    multipoles = _multipole_grid(l_max) if multipoles is None else np.unique(np.asarray(multipoles, dtype=np.int64))
+    if multipoles[0] < 2 or multipoles[-1] < l_max or multipoles.size < 4:
+        raise ValueError("the multipoles must begin at 2 or later and reach l_max")
     dx = 0.3 / np.sqrt(accuracy)
     j_table, d_table = spherical_bessel_table(
         multipoles, np.arange(0.0, fine[-1] * universe.age_conformal + 3.0 * dx, dx)
