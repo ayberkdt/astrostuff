@@ -12,8 +12,10 @@ import numpy as np
 import kozmos
 from kozmos.archives import pantheon
 from kozmos.archives.distance_data import load_desi_bao, load_supernovae
+from kozmos.archives.ground_cmb import load_act_dr6, load_spt3g_d1
 from kozmos.archives.planck_lite import load_planck_lite
 from kozmos.archives.sh0es import load_sh0es_ladder
+from kozmos.cosmology.cmb_likelihood import Bandpowers, WindowedBandpowers, bandpowers
 from kozmos.limits import SupernovaNodes, calibrated_supernova_nodes, supernova_nodes
 
 HERE = Path(__file__).resolve().parent
@@ -45,9 +47,23 @@ def supernovae(calibrated: bool, nodes: int = 30) -> SupernovaNodes:
 
 
 @lru_cache
-def planck():
-    """The 613 bandpowers of Planck 2018 above multipole 30."""
-    return load_planck_lite(RAW / "planck_lite", low_multipoles=False)
+def planck(large_scales_only: bool = False) -> Bandpowers:
+    """The 613 bandpowers of Planck 2018 above multipole 30, or those up to l = 1000 (TT) and 600 (TE, EE)."""
+    data = load_planck_lite(RAW / "planck_lite", low_multipoles=False)
+    if not large_scales_only:
+        return data
+    names = np.array(data.spectrum)
+    keep = np.flatnonzero(data.last <= np.where(names == "TT", 1000, 600))
+    root = np.linalg.inv(data.whitening)
+    covariance = (root @ root.T)[np.ix_(keep, keep)]
+    return bandpowers(tuple(names[keep].tolist()), data.first[keep], data.last[keep], data.value[keep], covariance)
+
+
+@lru_cache
+def ground() -> tuple[WindowedBandpowers, WindowedBandpowers]:
+    """The bandpowers of ACT DR6 and SPT-3G D1 up to l = 3000, where the lensing by small structures does not matter yet."""
+    limits = dict.fromkeys(("TT", "TE", "EE"), (0.0, 3000.0))
+    return load_act_dr6(RAW / "act_dr6").select(**limits), load_spt3g_d1(RAW / "spt3g_d1").select(**limits)
 
 
 @lru_cache

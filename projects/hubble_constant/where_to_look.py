@@ -38,6 +38,7 @@ SURVEYS = {
     "limited by the sky alone": (0.0, 0.0),
 }
 OPTICAL_DEPTH = 0.0544
+BANDS = np.arange(100, TEMPERATURE_TOP + 1, 100)  # bands of 100 multipoles for the figure
 
 
 def spectra(task) -> np.ndarray:
@@ -89,7 +90,7 @@ def main() -> None:
         found = list(pool.map(spectra, tasks))
     base = found[0]
     slope = np.stack([(c - base) / s for c, s in zip(found[1 : 1 + x0.size], model.steps, strict=True)], axis=-1)
-    out = {"multipoles": np.arange(LOWEST, TOP + 1, 10)}
+    out = {"multipoles": np.arange(LOWEST, TOP + 1, 10), "bands": BANDS}
     prior = np.zeros(x0.size)
     prior[4] = 1.0 / 0.0025**2
     for name, c in zip(known, found[1 + x0.size :], strict=True):
@@ -108,12 +109,20 @@ def main() -> None:
                 entry[f"{survey} | {label}"] = values
                 if label == "all":
                     shift = np.linalg.solve(normal, pull)  # of the parameters, for the highest multipole
-                    rest = (difference - slope @ shift)[:, LOWEST::10] / base[:, LOWEST::10]
-                    entry[f"{survey} | rest"] = {"TT": rest[0], "EE": rest[2]}
+                    rest = (difference - slope @ shift) / np.where(base == 0.0, 1.0, base)
+                    entry[f"{survey} | rest"] = {"TT": rest[0, LOWEST::10], "EE": rest[2, LOWEST::10]}
+                    alone = {
+                        s: precision(base, noise, beam, top, (i,))[:, i, i] * base[i] ** 2
+                        for s, i in (("TT", 0), ("EE", 2))
+                    }
+                    entry[f"{survey} | relative error of a band"] = {
+                        s: [float(v) for v in np.add.reduceat(p[BANDS[0] : BANDS[-1]], BANDS[:-1] - BANDS[0]) ** -0.5]
+                        for s, p in alone.items()
+                    }
         out[name] = entry
         print(name)
         for key, values in entry.items():
-            if "rest" not in key:
+            if key.split(" | ")[1] in ("all", "TT", "TE", "EE"):
                 print("   ", key, {k: round(v, 1) for k, v in values.items()})
     write("where_to_look", out)
 

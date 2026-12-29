@@ -1,6 +1,6 @@
-"""Figure of this project and of its paper, from the records in ``results`` alone.
+"""Figures of this project and of its paper, from the records in ``results`` alone.
 
-python figures.py        # writes figures/hubble_constant.png at the top of the repository and a PDF for the paper
+python figures.py        # writes two PNG files in figures/ at the top of the repository and two PDF files for the paper
 """
 
 from __future__ import annotations
@@ -8,6 +8,7 @@ from __future__ import annotations
 import matplotlib.pyplot as plt
 import numpy as np
 from common import ROOT, read
+from early import REDSHIFTS, EarlyUniverse, universe
 from late import LATE
 from matplotlib import font_manager
 
@@ -49,7 +50,7 @@ def price() -> dict[tuple[str, str], float]:
     return out
 
 
-def main() -> None:
+def price_and_ruler() -> None:
     figure, (left, right) = plt.subplots(1, 2, figsize=(10.6, 4.3), layout="constrained", width_ratios=(1.15, 1.0))
     found = price()
     rows = [e for e in EARLY if any(k[0] == e for k in found)]
@@ -92,15 +93,64 @@ def main() -> None:
     right.set_xticks([130, 135, 140, 145])
     right.set_xlabel("sound horizon [Mpc]")
     right.set_title("The sound horizon, asked of the late universe alone")
-    figure.savefig(ROOT / "figures" / "hubble_constant.png", bbox_inches="tight", facecolor="white")
-    folder = ROOT / "papers" / "hubble_constant" / "figures"
-    folder.mkdir(parents=True, exist_ok=True)
-    figure.savefig(folder / "hubble_constant.pdf", bbox_inches="tight", metadata={"CreationDate": None})
-    plt.close(figure)
+    save(figure, "hubble_constant")
     for (early, late), value in found.items():
         print(f"{early:28s} {late:18s} {value:.2f}")
     print(np.round([record["late universe"][n]["r_d [Mpc]"] for n in names], 2))
 
 
+def rival() -> None:
+    """The best universe with a changed recombination, and where better maps of the sky would tell it from the standard one."""
+    name = "any ionization | LCDM | with ladder"
+    fit, forecast = read("joint")[name], read("where_to_look")
+    survey = "the goal of the Simons Observatory"
+    model = EarlyUniverse(ionization=True)
+    x = np.array(list(fit["parameters"].values()))
+    figure = plt.figure(figsize=(10.6, 4.3), layout="constrained")
+    grid = figure.add_gridspec(2, 2, width_ratios=(1.0, 1.15))
+    left = figure.add_subplot(grid[:, 0])
+    for history, color, style, label in ((np.zeros(REDSHIFTS.size), INK, "--", "standard recombination"),
+                                         (x[-REDSHIFTS.size :], BLUE, "-", "best with the ladder")):  # fmt: skip
+        u = universe(model, np.concatenate([x[: -REDSHIFTS.size], history]))
+        z = 1.0 / u.scale_factor - 1.0
+        keep = (z > 600.0) & (z < 1700.0)
+        left.plot(z[keep], u.electrons[keep], color=color, linestyle=style, linewidth=2.0, label=label)
+    left.set_yscale("log")
+    left.set_xlim(600.0, 1700.0)
+    left.set_xlabel("redshift")
+    left.set_ylabel("free electrons per hydrogen nucleus")
+    left.set_title("What has to change")
+    left.legend(loc="lower right")
+    ell, bands = np.array(forecast["multipoles"]), np.array(forecast["bands"])
+    share = None
+    for row, (spectrum, words, color) in enumerate((("TT", "temperature", BLUE), ("EE", "polarization", ORANGE))):
+        axis = figure.add_subplot(grid[row, 1], sharex=share)
+        share = axis
+        rest = 100.0 * np.array(forecast[name][f"{survey} | rest"][spectrum])
+        error = 100.0 * np.array(forecast[name][f"{survey} | relative error of a band"][spectrum])
+        axis.fill_between(bands, -np.append(error, error[-1]), np.append(error, error[-1]), step="post", color="#e2e2e2",
+                          linewidth=0, label="error of a band of 100")  # fmt: skip
+        axis.plot(ell, rest, color=color, linewidth=1.6)
+        axis.set_xlim(100.0, 3000.0)
+        axis.set_ylim(-3.5, 3.5)
+        axis.set_yticks([-2, 0, 2])
+        axis.set_ylabel(f"{words}\ndifference [%]")
+        if row == 0:
+            axis.set_title("Where better maps would see it")
+            axis.legend(loc="upper left", ncols=2)
+            axis.tick_params(labelbottom=False)
+    axis.set_xlabel("multipole")
+    save(figure, "changed_recombination")
+
+
+def save(figure, name: str) -> None:
+    figure.savefig(ROOT / "figures" / f"{name}.png", bbox_inches="tight", facecolor="white")
+    folder = ROOT / "papers" / "hubble_constant" / "figures"
+    folder.mkdir(parents=True, exist_ok=True)
+    figure.savefig(folder / f"{name}.pdf", bbox_inches="tight", metadata={"CreationDate": None})
+    plt.close(figure)
+
+
 if __name__ == "__main__":
-    main()
+    price_and_ruler()
+    rival()

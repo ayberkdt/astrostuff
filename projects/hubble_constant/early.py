@@ -7,6 +7,9 @@ g that increases; g is linear between eleven redshifts, and the conditions are b
 
 ``spectrum``: the primordial spectrum is *any positive function*, linear in k between about a hundred wavenumbers.
 
+``ground``: ACT DR6 and SPT-3G D1 are used in addition to Planck, which is then restricted to large angles, as the
+collaborations do ([Louis2025] section 6.3, [Camphuis2025] section VII.A).
+
 The spectra are those of ``kozmos.cmb``. The late universe enters them only through the distance to last scattering and
 through the strength of the lensing, which is a free parameter, because a class of late histories does not say how
 structure grows. Multipoles below 30 are not used.
@@ -17,7 +20,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import numpy as np
-from common import planck
+from common import ground, planck
 from scipy.interpolate import CubicSpline
 from scipy.optimize import brentq
 
@@ -30,15 +33,14 @@ from kozmos.cmb import (
     transfer_functions,
 )
 from kozmos.core.constants import SPEED_OF_LIGHT_KM_S
-from kozmos.cosmology.cmb_likelihood import bandpower_residuals
+from kozmos.cosmology.cmb_likelihood import bandpower_residuals, windowed_residuals
 
-L_MAX, MARGIN = 2510, 700
+L_MAX, L_MAX_GROUND, MARGIN = 2510, 3300, 700
 OPTICAL_DEPTH = 0.0544  # only its product with the amplitude matters above l = 30
 REFERENCE_REDSHIFT = 1090.0
 REDSHIFTS = np.array([600.0, 750, 850, 950, 1025, 1100, 1175, 1250, 1350, 1500, 1800])
 WAVENUMBERS = np.concatenate([np.geomspace(0.0014, 0.018, 18), np.arange(0.0209, 0.262, 0.0029)])
 AMPLITUDE = 2.1e-9
-MULTIPOLES = np.concatenate([np.arange(2, 12), np.arange(12, 30, 3), np.arange(30, L_MAX + MARGIN + 15, 14)])
 CALIBRATION_ERROR = 0.0025
 STRETCH_ERROR = 0.5  # weak limit on every step of the ionization history, for directions that no datum sees
 
@@ -49,16 +51,30 @@ class EarlyUniverse:
 
     ionization: bool = False
     spectrum: bool = False
+    ground: bool = False
 
     @property
     def names(self) -> list[str]:
         out = ["100 theta", "omega_b", "omega_bc", "lensing", "calibration"]
         out += [] if self.spectrum else ["ln amplitude", "tilt"]
+        out += ["ACT calibration", "ACT polarization", "SPT calibration", "SPT polarization"] if self.ground else []
         return out + ([f"step to z = {z:.0f}" for z in REDSHIFTS] if self.ionization else [])
+
+    @property
+    def l_max(self) -> int:
+        """Highest multipole of the lensed spectra."""
+        return L_MAX_GROUND if self.ground else L_MAX
+
+    @property
+    def calibrations(self) -> tuple[int, ...]:
+        """Parameters that change the comparison with the data but not the spectra."""
+        first = 5 if self.spectrum else 7
+        return (4, *(range(first, first + 4) if self.ground else ()))
 
     @property
     def start(self) -> np.ndarray:
         out = [1.04125, 0.02237, 0.1424, 1.0, 1.0] + ([] if self.spectrum else [3.044 - 2 * OPTICAL_DEPTH, 0.9649])
+        out += [1.0] * (4 if self.ground else 0)
         return np.array(out + [0.0] * (REDSHIFTS.size if self.ionization else 0))
 
     @property
@@ -69,12 +85,13 @@ class EarlyUniverse:
     def steps(self) -> np.ndarray:
         """Differences for derivatives."""
         out = [3e-4, 2e-4, 1.5e-3, 0.05, 2e-3] + ([] if self.spectrum else [1e-2, 4e-3])
+        out += [2e-3] * (4 if self.ground else 0)
         return np.array(out + (list(4.0 / np.diff(REDSHIFTS, prepend=0.0)) if self.ionization else []))
 
     @property
     def light(self) -> tuple[int, ...]:
-        """Parameters that do not change the transfer functions: lensing, calibration, amplitude, tilt."""
-        return (3, 4) if self.spectrum else (3, 4, 5, 6)
+        """Parameters that do not change the transfer functions: lensing, calibrations, amplitude, tilt."""
+        return tuple(sorted({3, *self.calibrations, *(() if self.spectrum else (5, 6))}))
 
     @property
     def lower_bounds(self) -> np.ndarray:
@@ -87,6 +104,10 @@ class EarlyUniverse:
         """Centre and inverse error of the weak limits."""
         centre, weight = np.zeros(len(self.names)), np.zeros(len(self.names))
         centre[4], weight[4] = 1.0, 1.0 / CALIBRATION_ERROR
+        if self.ground:  # the efficiencies of the polarization are free
+            first = self.calibrations[1]
+            for i, data in zip((first, first + 2), ground(), strict=True):
+                centre[i], weight[i] = 1.0, 1.0 / data.calibration_error
         if self.ionization:
             weight[-REDSHIFTS.size :] = 1.0 / STRETCH_ERROR
         return centre, weight
@@ -140,11 +161,11 @@ def universe(early: EarlyUniverse, x: np.ndarray) -> Universe:
     return Universe(h=brentq(distance, 0.35, 1.6, xtol=1e-11), **common)
 
 
-def _lensed(transfer: TransferFunctions, power: np.ndarray, potential: np.ndarray) -> list[np.ndarray]:
+def _lensed(transfer: TransferFunctions, power: np.ndarray, potential: np.ndarray, l_max: int) -> list[np.ndarray]:
     """Lensed D_l for several primordial spectra (columns of ``power``) behind the same lenses."""
     weight = 4.0 * np.pi * (transfer.weights / transfer.wavenumbers)[:, None] * power
     weight = weight * (1e6 * transfer.universe.temperature_k) ** 2
-    grid, ell = transfer.multipoles, np.arange(L_MAX + MARGIN + 1)
+    grid, ell = transfer.multipoles, np.arange(l_max + MARGIN + 1)
     a, b = transfer.temperature, transfer.polarization
     plain = []
     for product in (a * a, a * b, b * b):
@@ -152,8 +173,8 @@ def _lensed(transfer: TransferFunctions, power: np.ndarray, potential: np.ndarra
         curve = CubicSpline(grid, (product @ weight) * (grid * (grid + 1.0))[:, None])
         c[:, 2:] = curve(ell[2:]).T / (ell[2:] * (ell[2:] + 1.0))
         plain.append(c)
-    factor = ell[: L_MAX + 1] * (ell[: L_MAX + 1] + 1.0) / (2.0 * np.pi)
-    return [c * factor for c in lens_spectra(*plain, potential, L_MAX)[:3]]
+    factor = ell[: l_max + 1] * (ell[: l_max + 1] + 1.0) / (2.0 * np.pi)
+    return [c * factor for c in lens_spectra(*plain, potential, l_max)[:3]]
 
 
 def spectra(
@@ -168,9 +189,10 @@ def spectra(
 
     Returns the spectra and the transfer functions, which depend on the angle, the densities and the ionization only.
     """
+    top = early.l_max + MARGIN
     if transfer is None:
-        grid = MULTIPOLES if early.spectrum else None
-        transfer = transfer_functions(universe(early, x), L_MAX + MARGIN, accuracy, multipoles=grid)
+        grid = np.concatenate([np.arange(2, 12), np.arange(12, 30, 3), np.arange(30, top + 15, 14)])
+        transfer = transfer_functions(universe(early, x), top, accuracy, multipoles=grid if early.spectrum else None)
     k = transfer.wavenumbers
     if early.spectrum:
         potential = x[3] * lensing_potential(transfer)
@@ -183,7 +205,17 @@ def spectra(
 
         potential = x[3] * lensing_potential(transfer, law)
         power = law(k)[:, None]
-    return _lensed(transfer, power, potential), transfer
+    return _lensed(transfer, power, potential, early.l_max), transfer
+
+
+def residuals(early: EarlyUniverse, x: np.ndarray, tt: np.ndarray, te: np.ndarray, ee: np.ndarray) -> np.ndarray:
+    """Differences between the data and spectra D_l, in units of their errors and without correlations."""
+    out = [bandpower_residuals(planck(early.ground), tt, te, ee, calibration=x[4])]
+    if early.ground:
+        first = early.calibrations[1]
+        for i, data in enumerate(ground()):
+            out.append(windowed_residuals(data, tt, te, ee, *x[first + 2 * i : first + 2 * i + 2]))
+    return np.concatenate(out)
 
 
 def compare(
@@ -194,7 +226,7 @@ def compare(
     each: bool = False,
     transfer: TransferFunctions | None = None,
 ) -> dict:
-    """Residuals of the Planck bandpowers and the numbers that the late universe needs.
+    """Residuals of the bandpowers and the numbers that the late universe needs.
 
     ``numbers``: ln D_M(1090) / Mpc, omega_bc, r_d / Mpc, then z_*, z_drag and h of LCDM. ``matrix`` holds the change of
     the residuals with each node of the primordial spectrum.
@@ -207,34 +239,41 @@ def compare(
             u.decoupling_redshift, u.drag_redshift, u.h,
         ]
     )  # fmt: skip
-    out = {"numbers": numbers, "matrix": None, "transfer": transfer}
+    out = {"numbers": numbers, "matrix": None, "transfer": transfer, "sets": sets}
     if each:
-        zero = np.zeros(L_MAX + 1)
-        nothing = bandpower_residuals(planck(), zero, zero, zero, calibration=x[4])
-        rows = [bandpower_residuals(planck(), *(s[i] for s in sets), calibration=x[4]) for i in range(powers.size)]
+        nothing = residuals(early, x, *np.zeros((3, early.l_max + 1)))
+        rows = [residuals(early, x, *(s[i] for s in sets)) for i in range(powers.size)]
         out["matrix"] = np.stack(rows, axis=1) - nothing[:, None]
         out["residuals"] = nothing + out["matrix"] @ powers
     else:
-        out["residuals"] = bandpower_residuals(planck(), *(s[0] for s in sets), calibration=x[4])
+        out["residuals"] = residuals(early, x, *(s[0] for s in sets))
     return out
 
 
 def moved(early: EarlyUniverse, x: np.ndarray, powers, accuracy: float, which: tuple[int, ...]) -> list[dict]:
     """The comparison at x and at x with one parameter moved by its step, for parameters that keep the transfer functions."""
     first = compare(early, x, powers, accuracy)
-    transfer = first.pop("transfer")
+    transfer, sets = first.pop("transfer"), first.pop("sets")
     out = [first]
     for i in which:
         there = x + early.steps[i] * np.eye(x.size)[i]
-        out.append(compare(early, there, powers, accuracy, transfer=transfer))
-        out[-1].pop("transfer")
+        if i in early.calibrations:
+            out.append({**first, "residuals": residuals(early, there, *(s[0] for s in sets))})
+        else:
+            out.append(compare(early, there, powers, accuracy, transfer=transfer))
+            del out[-1]["transfer"], out[-1]["sets"]
     return out
 
 
 if __name__ == "__main__":
     import time
 
-    for early in (EarlyUniverse(), EarlyUniverse(ionization=True), EarlyUniverse(spectrum=True)):
+    for early in (
+        EarlyUniverse(),
+        EarlyUniverse(ground=True),
+        EarlyUniverse(ionization=True),
+        EarlyUniverse(spectrum=True),
+    ):
         x, p = early.start, early.flat_spectrum
         begin = time.time()
         full = compare(early, x, p, each=early.spectrum)

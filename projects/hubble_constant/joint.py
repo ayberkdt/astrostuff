@@ -1,6 +1,7 @@
 """Joint fits: every early universe with every late universe, without and with the distance ladder.
 
-For each pair the smallest chi-square of Planck (613 bandpowers), DESI DR2 and Pantheon+ is found, once with supernovae
+For each pair the smallest chi-square of Planck (613 bandpowers), or of Planck, ACT and SPT-3G, with DESI DR2 and
+Pantheon+ is found, once with supernovae
 whose luminosity is unknown and once with the luminosity from the Cepheids. The difference of the two is the price
 of the ladder: the square root is the tension in standard deviations, because one number has been added.
 
@@ -13,7 +14,8 @@ are values of the full chi-square, not of the model.
     AGAIN=1 python joint.py              # go on from the stored fits; better ones replace them
     WORKERS=1 python joint.py "any ionization" & WORKERS=1 python joint.py "any spectrum"   # the best use of two
 
-With both assumptions about the early universe dropped, only the narrowest and the widest late universe are fitted.
+With both assumptions about the early universe dropped, and with the spectra of ACT and SPT, only the narrowest and the
+widest late universe are fitted.
 """
 
 from __future__ import annotations
@@ -40,8 +42,10 @@ EARLY = {
     "any spectrum": EarlyUniverse(spectrum=True),
     "any ionization": EarlyUniverse(ionization=True),
     "any ionization and spectrum": EarlyUniverse(ionization=True, spectrum=True),
+    "standard, with ACT and SPT": EarlyUniverse(ground=True),
+    "any ionization, with ACT and SPT": EarlyUniverse(ionization=True, ground=True),
 }
-ENDS = ("LCDM", "every -3 < w < 1")
+ENDS = ("LCDM", "every -3 < w < 1")  # the only late universes for the last three
 COARSE = 0.5  # accuracy of the spectra from which derivatives are taken
 
 
@@ -59,7 +63,7 @@ def _work(task):
     if kind == "moved":
         return moved(*rest)
     out = compare(*rest)
-    out.pop("transfer")
+    del out["transfer"], out["sets"]
     return out
 
 
@@ -253,6 +257,6 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(int(os.environ.get("WORKERS", "2"))) as workers:
         for e in chosen_early:
             for w in chosen_late:
-                if len(sys.argv) < 3 and EARLY[e].ionization and EARLY[e].spectrum and w not in ENDS:
+                if len(sys.argv) < 3 and w not in ENDS and (EARLY[e].ground or "and spectrum" in e):
                     continue
                 run(e, w, workers)

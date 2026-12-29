@@ -14,9 +14,12 @@ from kozmos.cosmology import (
 )
 from kozmos.cosmology.cmb_likelihood import (
     Bandpowers,
+    WindowedBandpowers,
     bandpower_residuals,
     bandpowers,
     bin_spectrum,
+    windowed_bandpowers,
+    windowed_residuals,
 )
 from kozmos.cosmology.dark_energy import (
     acceleration_onset_redshift,
@@ -293,6 +296,9 @@ __all__ = [
     "top_hat_window",
     "total_eos",
     "transverse_comoving_distance_mpc",
+    "windowed_bandpowers",
+    "windowed_residuals",
+    "WindowedBandpowers",
     "with_radiation",
     "zeldovich_density",
 ]
