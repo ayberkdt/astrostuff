@@ -24,9 +24,9 @@ The $w_0w_a$ universe that fits best lies 2.55, 1.31, 1.82, 1.63 standard deviat
 
 ## F5. The spectra strengthen the case for a phantom phase, in part through an anomaly
 
-With the Planck 2018 spectra, the reconstructed lensing and six growth rates in place of three numbers, $w_0w_a$ is better than the best field by 8.5, 3.0, 6.3, 4.8 instead of 6.0, −0.2, 2.4, 1.2. For every field as the truth chance does this with a probability of at most 0.04, 0.39, 0.10, 0.19; for the two that were simulated (ΛCDM and the best field) at most 0.008, 0.078, 0.008 and 0.026. [Hauptmann2026] has 0.009 to 0.07 with the full likelihood of another release. The floors move to −1.12, −1.03, −1.07, −1.06, the twins to 2.70, 1.91, 2.43, 2.24 standard deviations.
+With the Planck 2018 spectra, the reconstructed lensing and six growth rates in place of three numbers, $w_0w_a$ is better than the best field by 8.3, 3.8, 6.2, 4.7 instead of 6.0, −0.2, 2.4, 1.2. For every field as the truth chance does this with a probability of at most 0.04, 0.28, 0.10, 0.20; for the two that were simulated (ΛCDM and the best field) at most 0.007, 0.042, 0.014 and 0.022. [Hauptmann2026] has 0.009 to 0.07 with the full likelihood of another release. The floors move to −1.12, −1.04, −1.07, −1.05, the twins to 2.71, 1.90, 2.39, 2.21 standard deviations.
 
-The peaks of the 2018 spectra are smoother than ΛCDM allows ($A_L = 1.17 \pm 0.06$ here, $1.18 \pm 0.065$ published). If the strength of the smoothing is a free parameter, the differences are 5.3, 0.9, 3.5, 2.3 with all data and 2.1, −2.9, −0.9, −1.5 with the spectra alone.
+The peaks of the 2018 spectra are smoother than ΛCDM allows ($A_L = 1.17 \pm 0.06$ here, $1.18 \pm 0.065$ published). If the strength of the smoothing is a free parameter, the differences are 5.2, 1.4, 3.4, 2.2 with all data and 2.1, −3.0, −0.9, −1.5 with the spectra alone.
 
 *Status:* explicit histories, evaluated with CAMB. A better scalar field may have been missed, so the true differences can be smaller. No proof. *New?* That the smoothing helps $w_0w_a$ is known ([Park2025], [Peng2025]), and that dark energies above −1 make it worse ([RoyChoudhury2025], for $w_0w_a$). That it holds against every scalar field was not found.
 
@@ -84,4 +84,4 @@ The third mean of the compressed microwave background in the DESI paper contains
 
 ## In one sentence
 
-What distances say about the *evolution* of dark energy without a formula is little more than its mean equation of state in three or four wide ranges, and about its *nature*, field or phantom, they say nothing reliable yet; the spectra of the microwave background say more, to a level that chance reaches in 1 to 8 % of the cases in a ΛCDM universe and in at most 4 % (no supernovae) or 10 to 39 % (with them) in any universe without a phantom phase.
+What distances say about the *evolution* of dark energy without a formula is little more than its mean equation of state in three or four wide ranges, and about its *nature*, field or phantom, they say nothing reliable yet; the spectra of the microwave background say more, to a level that chance reaches in 1 to 4 % of the cases in a ΛCDM universe and in at most 4 % (no supernovae) or 10 to 28 % (with them) in any universe without a phantom phase.

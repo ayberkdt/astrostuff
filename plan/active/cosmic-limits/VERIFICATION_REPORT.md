@@ -13,9 +13,9 @@ What was checked by which other means, how well it agreed, and what the check do
 | The same without an upper limit on $w$ | −0.71, −7.59, −7.30, −8.86 | −0.7, −7.6, −7.3, −8.9 | the same |
 | Best $w_0w_a$ | −6.65, −6.92, −9.58, −10.04 | −6.6, −6.9, −9.5, −10.0 | the same |
 
-| Strength of the smoothing of the peaks, ΛCDM, spectra alone | 1.169 ± 0.058 | 1.180 ± 0.065 | [Planck2020] |
-| Gain of $w_0w_a$ with the spectra and DESI, without reconstructed lensing | 9.5 (release of 2018) | 9.7 (newer release) | [DESI2025DR2] Table VI |
-| Chance of the phantom statistic with the full spectra | 0.008 to 0.078 (ΛCDM as the truth, simulated) | 0.009 to 0.07 | [Hauptmann2026] |
+| Strength of the smoothing of the peaks, ΛCDM, spectra alone | 1.167 ± 0.057 | 1.180 ± 0.065 | [Planck2020] |
+| Gain of $w_0w_a$ with the spectra and DESI, without reconstructed lensing | 9.3 (release of 2018) | 9.7 (newer release) | [DESI2025DR2] Table VI |
+| Chance of the phantom statistic with the full spectra | 0.007 to 0.042 (ΛCDM as the truth, simulated) | 0.009 to 0.07 | [Hauptmann2026] |
 
 The comparison with [Hauptmann2026] is between two independent programs, one of which was not known to exist when the other was planned. The published gain with the microwave background is recovered with its third mean as printed ([DATA_PROVENANCE.md](DATA_PROVENANCE.md)).
 
@@ -34,9 +34,10 @@ The comparison with [Hauptmann2026] is between two independent programs, one of 
 | Replacement of five functions by tangents | Exact values at the border of $\Delta\chi^2 = 9$ | At most 0.44 |
 | Resolution of the linear analysis | 50 to 800 steps | Errors of the first six modes to 0.4 % between the last two |
 | Objective with the spectra | Finite differences; twelve starting points | $3 \times 10^{-7}$; the same minimum to $10^{-9}$ |
-| Linearized spectra against CAMB at the final solutions, all data | Both chi-squares | 0.02 for ΛCDM and $w_0w_a$, 0.15 for the best fields |
-| Perturbations of the best field: PPF against the equations of a fluid | CAMB, no supernovae | 0.05 in chi-square |
-| Fits of $w_0w_a$ to the spectra by the older program of this repository (`projects/dark_energy`), started from the new solutions | Separate code for the likelihood, every supernova at its redshift | Gains 9.3, 8.7, 12.1 against 9.5, 8.7, 12.1 |
+| Linearized spectra against CAMB at the final solutions, all data | Both chi-squares | 0.02 for ΛCDM and $w_0w_a$, 0.16 for the best fields |
+| Perturbations of the best field: PPF against the equations of a fluid | CAMB, no supernovae | 0.06 in chi-square |
+| Fits of $w_0w_a$ to the spectra by the older program of this repository (`projects/dark_energy`), started from the new solutions | Separate code for the likelihood, every supernova at its redshift; no supernovae, Pantheon+, DES-Dovekie | Gains 9.3, 8.7, 12.1 against 9.3, 8.6, 12.0 |
+| The final solutions with all data, evaluated by the same older code with distances from CAMB; Pantheon+, DES-Dovekie | $w_0w_a$; best field with steps smoothed over 0.012 and 0.004 in $\ln(1 + z)$ | Gains 9.09, 12.41 against 9.09, 12.42; 4.28 and 4.84, 7.43 and 7.71 against 5.29, 7.75 for sharp steps |
 | Limit for the power of any test | Simulated tests in the unit tests; blind universes | As expected |
 
 ## Simulated data
