@@ -1,0 +1,73 @@
+"""Data and small tools shared by the scripts of this project."""
+
+from __future__ import annotations
+
+import json
+import platform
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+
+import kozmos
+from kozmos.archives import pantheon
+from kozmos.archives.distance_data import load_desi_bao, load_supernovae
+from kozmos.archives.planck_lite import load_planck_lite
+from kozmos.archives.sh0es import load_sh0es_ladder
+from kozmos.limits import SupernovaNodes, calibrated_supernova_nodes, supernova_nodes
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+RAW = ROOT / "data" / "raw"
+RESULTS = HERE / "results"
+
+
+@lru_cache
+def acoustic_oscillations():
+    """The 13 distances of DESI DR2."""
+    return load_desi_bao(RAW / "distance_data")
+
+
+@lru_cache
+def supernovae(calibrated: bool, nodes: int = 30) -> SupernovaNodes:
+    """Pantheon+ above z = 0.01, as ratios of distances or, with the Cepheid distances of 77 supernovae, in Mpc."""
+    if not calibrated:
+        return supernova_nodes(load_supernovae("pantheon_plus", RAW), nodes)
+    table = pantheon.load(RAW / "pantheon")
+    c = table.columns
+    near = c["IS_CALIBRATOR"] == 1
+    keep = np.flatnonzero(near | (c["zHD"] > 0.01))
+    known = np.where(near, c["CEPH_DIST"], np.nan)
+    return calibrated_supernova_nodes(
+        c["zHD"][keep], c["m_b_corr"][keep], table.covariance[np.ix_(keep, keep)], known[keep],
+        z_heliocentric=c["zHEL"][keep], nodes=nodes,
+    )  # fmt: skip
+
+
+@lru_cache
+def planck():
+    """The 613 bandpowers of Planck 2018 above multipole 30."""
+    return load_planck_lite(RAW / "planck_lite", low_multipoles=False)
+
+
+@lru_cache
+def ladder():
+    """The SH0ES distance ladder of 2022."""
+    return load_sh0es_ladder(RAW / "sh0es")
+
+
+def write(name: str, content: dict) -> None:
+    """Store a result with the versions it was made with."""
+    RESULTS.mkdir(exist_ok=True)
+    made = {"kozmos": kozmos.__version__, "python": platform.python_version(), "numpy": np.__version__}
+
+    def plain(value):
+        return value.tolist() if isinstance(value, np.ndarray) else float(value)
+
+    text = json.dumps({"made with": made, **content}, indent=1, ensure_ascii=False, default=plain) + "\n"
+    (RESULTS / f"{name}.json").write_text(text, encoding="utf-8")
+
+
+def read(name: str) -> dict:
+    """Read a stored result."""
+    return json.loads((RESULTS / f"{name}.json").read_text(encoding="utf-8"))

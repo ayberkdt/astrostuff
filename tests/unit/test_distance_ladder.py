@@ -88,6 +88,8 @@ def test_straight_relation_gives_the_direct_solution():
     assert found.best == pytest.approx(fit.hubble_constant, rel=1e-7)
     assert found.chi2 == pytest.approx(fit.chi2, rel=1e-9)
     assert 0.5 * (found.highest - found.lowest) == pytest.approx(fit.hubble_error, rel=2e-3)
+    slope = np.diff(found.luminosity)[0] / np.diff(found.log_period)[0]
+    assert slope == pytest.approx(fit.value(SLOPE)[0] - 3.285, abs=1e-6)
 
 
 def test_wider_classes_give_wider_ranges():
@@ -109,6 +111,8 @@ def test_a_bent_relation_no_longer_biases():
     assert abs(straight.hubble_constant - H0) > 0.8
     assert free.best == pytest.approx(H0, abs=0.25)  # the bend lies between two nodes
     assert free.chi2 < 0.05 * straight.chi2
+    assert free.luminosity == pytest.approx(bent(free.log_period - 1.0), abs=0.03)
+    assert np.all(np.diff(free.luminosity) <= 0.0)
 
 
 def test_a_relation_that_rises_is_not_allowed():

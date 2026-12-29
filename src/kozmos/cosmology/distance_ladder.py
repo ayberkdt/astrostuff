@@ -101,12 +101,17 @@ class LadderFit:
 
 
 class HubbleRange(NamedTuple):
-    """Every Hubble constant within a given distance of the best chi-square [km/s/Mpc]."""
+    """Every Hubble constant within a given distance of the best chi-square [km/s/Mpc], and the best relation.
+
+    ``luminosity`` is the absolute magnitude of a Cepheid with solar abundances at the periods 10^``log_period`` days.
+    """
 
     lowest: float
     best: float
     highest: float
     chi2: float
+    log_period: Array
+    luminosity: Array
 
 
 def _whitened(ladder: DistanceLadder, design: Array, data: Array) -> Array:
@@ -225,13 +230,14 @@ def hubble_constant_range(
     i_m, i_s, i_h = (part.column(name) for name in (CEPHEIDS, SLOPE, HUBBLE))
     others = [i for i in np.flatnonzero(np.any(part.design != 0.0, axis=0)) if i not in (i_m, i_s, i_h)]
     data, keep = part.data, np.ones(part.data.size, dtype=bool)
+    star = part.design[:, i_m] != 0.0
+    x = part.design[:, i_s]
     if relation == "straight":
         stars, lower = part.design[:, [i_m, i_s]], np.full(2, -np.inf)
+        grid = np.array([x[star].min(), x[star].max()])
     elif relation in ("decreasing", "any"):
         if nodes < 3:
             raise ValueError("the relation needs at least three nodes")
-        star = part.design[:, i_m] != 0.0
-        x = part.design[:, i_s]
         keep = star | (x == 0.0)  # a direct measurement of the slope has no meaning without a straight line
         data = data + np.where(star, part.removed_slope * x, 0.0)
         grid = np.linspace(x[star].min(), x[star].max(), nodes)
@@ -266,4 +272,10 @@ def hubble_constant_range(
         ends.append(
             brentq(lambda v: chi2_of(v) - smallest - increase, *sorted((best, best + direction * far)), xtol=1e-9)
         )
-    return HubbleRange(*(float(10.0 ** (v / 5.0)) for v in (ends[0], best, ends[1])), smallest)
+    first, *rest = (whole.x / size)[len(others) : -1]
+    if relation == "straight":
+        magnitude = first + (rest[0] + part.removed_slope) * grid
+    else:
+        magnitude = first - np.concatenate([[0.0], np.cumsum(rest)])
+    low, middle, high = (float(10.0 ** (v / 5.0)) for v in (ends[0], best, ends[1]))
+    return HubbleRange(low, middle, high, smallest, grid + 1.0, magnitude)

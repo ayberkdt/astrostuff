@@ -1,0 +1,126 @@
+{
+ "standard | LCDM | without ladder": {
+  "early": "standard",
+  "late": "LCDM",
+  "ladder": false,
+  "chi2": 644.1286125724583,
+  "chi2 Planck": 578.2021674132906,
+  "chi2 late": 65.92644514819753,
+  "weak limits": 1.0970257592088088e-08,
+  "last gain": -9.626198709611344e-05,
+  "rounds": 3,
+  "seconds": 170.8998990058899,
+  "parameters": {
+   "100 theta": 1.041394772052191,
+   "omega_b": 0.022630250372523007,
+   "omega_bc": 0.13997365529822917,
+   "lensing": 1.1887836901299302,
+   "calibration": 1.0000002618474937,
+   "ln amplitude": 2.9291915848556327,
+   "tilt": 0.9712020027210551
+  },
+  "sound horizon": 147.5200705479354,
+  "z decoupling": 1089.3578499015694,
+  "z drag": 1060.3313199909821,
+  "ln distance": 9.540893472838649,
+  "history": {
+   "hubble_constant": 68.5913554081434,
+   "w0": -1.0,
+   "wa": 0.0
+  },
+  "start": "standard"
+ },
+ "standard | LCDM | with ladder": {
+  "early": "standard",
+  "late": "LCDM",
+  "ladder": true,
+  "chi2": 669.1216646950095,
+  "chi2 Planck": 579.5765624092293,
+  "chi2 late": 89.5451022737705,
+  "weak limits": 1.2009730993732795e-08,
+  "last gain": 1.1287485222055693e-05,
+  "rounds": 3,
+  "seconds": 214.6785283088684,
+  "parameters": {
+   "100 theta": 1.0415237834862543,
+   "omega_b": 0.02275222731379458,
+   "omega_bc": 0.13926823233634703,
+   "lensing": 1.214713651687653,
+   "calibration": 1.0000002739722955,
+   "ln amplitude": 2.927606564319815,
+   "tilt": 0.9735209211002793
+  },
+  "sound horizon": 147.60585481560724,
+  "z decoupling": 1089.1358349786046,
+  "z drag": 1060.5499549118263,
+  "ln distance": 9.541620013419527,
+  "history": {
+   "hubble_constant": 69.03865016842074,
+   "w0": -1.0,
+   "wa": 0.0
+  },
+  "start": "the fit without ladder"
+ },
+ "standard | w0wa | without ladder": {
+  "early": "standard",
+  "late": "w0wa",
+  "ladder": false,
+  "chi2": 638.0615903148014,
+  "chi2 Planck": 577.8453947697305,
+  "chi2 late": 60.21619553463219,
+  "weak limits": 1.0438558284925057e-08,
+  "last gain": -0.00023008707171356946,
+  "rounds": 3,
+  "seconds": 105.70778369903564,
+  "parameters": {
+   "100 theta": 1.0413378846731114,
+   "omega_b": 0.022599459802965047,
+   "omega_bc": 0.14035143283923085,
+   "lensing": 1.179274269251069,
+   "calibration": 1.0000002554231573,
+   "ln amplitude": 2.9301399195589157,
+   "tilt": 0.9701187377266478
+  },
+  "sound horizon": 147.44523922454337,
+  "z decoupling": 1089.4316244615304,
+  "z drag": 1060.2903531219863,
+  "ln distance": 9.54037394179109,
+  "history": {
+   "hubble_constant": 67.58071387638581,
+   "w0": -0.8717250320458118,
+   "wa": -0.37758592889730497
+  },
+  "start": "standard"
+ },
+ "standard | w0wa | with ladder": {
+  "early": "standard",
+  "late": "w0wa",
+  "ladder": true,
+  "chi2": 664.5102504930223,
+  "chi2 Planck": 577.7594524525463,
+  "chi2 late": 86.75079306418624,
+  "weak limits": 4.976289849937406e-06,
+  "last gain": -0.0006013201486894104,
+  "rounds": 2,
+  "seconds": 113.10311198234558,
+  "parameters": {
+   "100 theta": 1.0413336135598301,
+   "omega_b": 0.022606630744384605,
+   "omega_bc": 0.14084437111170262,
+   "lensing": 1.1727509361586432,
+   "calibration": 0.9999944231001836,
+   "ln amplitude": 2.9315260129850467,
+   "tilt": 0.9689811395126873
+  },
+  "sound horizon": 147.30790350110658,
+  "z decoupling": 1089.464940649016,
+  "z drag": 1060.341655332583,
+  "ln distance": 9.539465959564192,
+  "history": {
+   "hubble_constant": 68.99059145356661,
+   "w0": -0.9073436230652406,
+   "wa": -0.447129348720677
+  },
+  "start": "the fit without ladder"
+ }
+}

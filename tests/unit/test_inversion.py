@@ -205,11 +205,27 @@ def test_guards(blurred):
         strict_range(blurred, WEIGHT[:-1], 3.0)
     with pytest.raises(ValueError, match="no function"):
         strict_range(linear_data([0.0, 1.0], np.eye(2), [-3.0, 1.0], [1.0, 1.0]), [1.0, 0.0], 4.0)
+    blind = linear_data([0.0, 1.0], [[1.0, 0.0]], [1.0], [1.0])  # nothing is known about the second cell
     with pytest.raises(ValueError, match="do not limit"):
-        strict_range(linear_data([0.0, 1.0], [[1.0, 0.0]], [1.0], [1.0]), [0.0, 1.0], 4.0)
+        confidence_limit(blind, [0.0, 1.0], [1.0, 1.0])
     with pytest.raises(ValueError, match="convex"):
         confidence_limit(blurred, WEIGHT, truth(T), shape="unimodal")
     with pytest.raises(ValueError, match="strength"):
         tikhonov(blurred, 2, strength=-1.0)
     with pytest.raises(ValueError, match="order"):
         tikhonov(blurred, 5)
+
+
+def test_what_no_datum_sees():
+    blind = linear_data([0.0, 1.0, 2.0], [[1.0, 0.0, 0.0]], [5.0], [1.0])
+    low, high = strict_range(blind, [1.0, 1.0, 0.0], 4.0)
+    assert low.value == pytest.approx(3.0, abs=1e-8)  # the first cell alone; the second may be empty
+    assert low.extreme == pytest.approx([3.0, 0.0, 0.0], abs=1e-8)
+    assert high.value == np.inf and np.all(np.isnan(high.coefficients))
+    # a function that cannot rise again is limited there too
+    low, high = strict_range(blind, [1.0, 1.0, 0.0], 4.0, "decreasing")
+    assert low.value == pytest.approx(3.0, abs=1e-8)
+    assert high.value == pytest.approx(14.0, abs=1e-6)
+    # the property may ignore what is not seen
+    low, high = strict_range(blind, [1.0, 0.0, 0.0], 4.0)
+    assert (low.value, high.value) == pytest.approx((3.0, 7.0), abs=1e-8)

@@ -1,0 +1,215 @@
+"""Joint fits: every early universe with every late universe, without and with the distance ladder.
+
+For each pair the smallest chi-square of Planck (613 bandpowers), DESI DR2 and Pantheon+ is found, once with supernovae
+whose luminosity is unknown and once with the luminosity from the Cepheids. The difference of the two is the price
+of the ladder: the square root is the tension in standard deviations, because one number has been added.
+
+The minimization is a Gauss-Newton iteration for Planck with bounds (positive primordial spectrum, monotone ionization)
+and a quadratic model of the late universe that is renewed at every step; the reported numbers are values of the full
+chi-square, not of the model.
+
+    python joint.py                      # all pairs, about four hours on two processors; continues where it stopped
+    python joint.py standard LCDM        # one early and one late universe
+
+With both assumptions about the early universe dropped, only the narrowest and the widest late universe are fitted.
+"""
+
+from __future__ import annotations
+
+import os
+
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+
+import json
+import sys
+import time
+from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache
+
+import numpy as np
+from common import RESULTS
+from early import EarlyUniverse, clock, compare, moved
+from late import LATE, LateUniverse
+from scipy.optimize import lsq_linear
+
+EARLY = {
+    "standard": EarlyUniverse(),
+    "any spectrum": EarlyUniverse(spectrum=True),
+    "any ionization": EarlyUniverse(ionization=True),
+    "any ionization and spectrum": EarlyUniverse(ionization=True, spectrum=True),
+}
+ENDS = ("LCDM", "every -3 < w < 1")
+COARSE = 0.5  # accuracy of the spectra from which derivatives are taken
+
+
+@lru_cache(maxsize=2)
+def _late(name: str, calibrated: bool) -> LateUniverse:
+    return LateUniverse(name, calibrated)
+
+
+def _work(task):
+    """One evaluation in a worker: spectra or late universe."""
+    kind, *rest = task
+    if kind == "late":
+        name, calibrated, q = rest
+        return _late(name, calibrated)(q)
+    if kind == "moved":
+        return moved(*rest)
+    out = compare(*rest)
+    out.pop("transfer")
+    return out
+
+
+class Joint:
+    """One early and one late universe, with or without the ladder."""
+
+    def __init__(self, early: str, late: str, calibrated: bool, pool) -> None:
+        self.early_name, self.late_name, self.calibrated, self.pool = early, late, calibrated, pool
+        self.early = EARLY[early]
+        self.late = LateUniverse(late, calibrated)
+        self.centre, self.weight = self.early.priors
+
+    def total(self, x, state) -> tuple[float, float, float, float]:
+        """Total chi-square and its parts: Planck, late universe, weak limits."""
+        planck = float(state["residuals"] @ state["residuals"])
+        prior = float(np.sum((self.weight * (x - self.centre)) ** 2))
+        late = self.late(state["numbers"][:3])
+        return planck + prior + late, planck, late, prior
+
+    def solve(self, x: np.ndarray, powers, rounds: int = 14, tolerance: float = 0.01, log=print) -> dict:
+        early, begin = self.early, time.time()
+        each = early.spectrum
+        state = compare(early, x, powers, 1.0, each)
+        total = self.total(x, state)
+        damping, calm, small = 1e-3, 0, 0
+        for number in range(rounds):
+            heavy = [i for i in range(x.size) if i not in early.light]
+            tasks = [("moved", early, x, powers, COARSE, early.light)]
+            tasks += [("early", early, x + early.steps * np.eye(x.size)[i], powers, COARSE) for i in heavy]
+            q = state["numbers"][:3]
+            tasks += [("late", self.late_name, self.calibrated, p) for p in self.late.points(q)]
+            first, *done = self.pool.map(_work, tasks)
+            base = first[0]
+            there = dict(zip((*early.light, *heavy), (*first[1:], *done[: len(heavy)]), strict=True))
+            late_values = done[len(heavy) :]
+            rows = [there[i]["residuals"] - base["residuals"] for i in range(x.size)]
+            slope = np.stack(rows, axis=1) / early.steps
+            by = np.stack([(there[i]["numbers"] - base["numbers"])[:3] for i in range(x.size)], axis=1) / early.steps
+            if not np.all(np.isfinite(late_values)):
+                raise RuntimeError("the late universe has no history here; start elsewhere")
+            _, gradient, hessian = self.late.quadratic(late_values)
+            root = np.linalg.cholesky(0.5 * hessian).T
+            blocks = [slope, np.diag(self.weight), root @ by]
+            wanted = [-state["residuals"], -self.weight * (x - self.centre), -0.5 * np.linalg.solve(root.T, gradient)]
+            matrix, target = np.vstack(blocks), np.concatenate(wanted)
+            lower = early.lower_bounds - x
+            if each:
+                matrix = np.hstack([matrix, np.vstack([state["matrix"], np.zeros((x.size + 3, powers.size))])])
+                lower = np.concatenate([lower, -powers])
+            size = np.linalg.norm(matrix, axis=0)
+            size[size == 0.0] = 1.0
+            triangle = np.linalg.qr(np.column_stack([matrix / size, target]), mode="r")
+            accepted = False
+            for _ in range(7):
+                held = np.diag(np.where(np.arange(size.size) < x.size, damping**0.5, 1e-5))
+                left = np.vstack([triangle[:, :-1], held])
+                right = np.concatenate([triangle[:, -1], np.zeros(size.size)])
+                found = lsq_linear(left, right, (lower * size, np.inf), method="bvls", max_iter=2000)
+                step = found.x / size
+                new_x = x + step[: x.size]
+                new_p = np.maximum(powers + step[x.size :], 0.0) if each else None
+                try:
+                    new_state = compare(early, new_x, new_p, 1.0, each)
+                    new_total = self.total(new_x, new_state)
+                except ValueError as problem:
+                    log(f"      a step was refused: {problem}", flush=True)
+                    new_total = (np.inf,)
+                if new_total[0] < total[0] + 1e-3:
+                    accepted = True
+                    break
+                damping = max(8.0 * damping, 1e-3)
+            if not accepted:
+                small += 1
+                log(f"   {number}: no better point found", flush=True)
+                break
+            gain = total[0] - new_total[0]
+            x, powers, state, total = new_x, new_p, new_state, new_total
+            damping = max(damping / 5.0, 1e-6)
+            log(
+                f"   {number}: {total[0]:.3f} (Planck {total[1]:.3f}, late {total[2]:.3f}, limits {total[3]:.3f}), "
+                f"r_d {state['numbers'][2]:.2f}, z* {state['numbers'][3]:.1f}, damping {damping:.0e}, "
+                f"{time.time() - begin:.0f} s", flush=True,
+            )  # fmt: skip
+            calm = calm + 1 if gain < tolerance else 0
+            if calm == 2 or (calm == 1 and gain < 0.2 * tolerance):
+                break
+        self.late(state["numbers"][:3])
+        out = {
+            "early": self.early_name, "late": self.late_name, "ladder": self.calibrated,
+            "chi2": total[0], "chi2 Planck": total[1], "chi2 late": total[2], "weak limits": total[3],
+            "last gain": gain if accepted else None, "rounds": number + 1, "seconds": time.time() - begin,
+            "parameters": dict(zip(early.names, x.tolist(), strict=True)),
+            "sound horizon": state["numbers"][2], "z decoupling": state["numbers"][3], "z drag": state["numbers"][4],
+            "ln distance": state["numbers"][0], "history": self.late.last,
+        }  # fmt: skip
+        if early.ionization:
+            out["clock"] = clock(x[-11:]).tolist()
+        if each:
+            out["primordial"] = powers.tolist()
+        return out
+
+
+def key(early: str, late: str, calibrated: bool) -> str:
+    return f"{early} | {late} | {'with ladder' if calibrated else 'without ladder'}"
+
+
+def store(result: dict) -> None:
+    """Add one fit to the stored ones; a better fit of the same problem replaces a worse one."""
+    path = RESULTS / "joint.json"
+    RESULTS.mkdir(exist_ok=True)
+    known = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    name = key(result["early"], result["late"], result["ladder"])
+    if name in known and known[name]["chi2"] <= result["chi2"] + 1e-3:
+        return
+    known[name] = result
+    text = json.dumps(known, indent=1, default=lambda v: v.tolist() if isinstance(v, np.ndarray) else float(v))
+    path.write_text(text + "\n", encoding="utf-8")
+
+
+def run(early: str, late: str, pool) -> None:
+    """Without the ladder from the standard start; with it from that solution and from an earlier recombination."""
+    path = RESULTS / "joint.json"
+    known = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    if all(key(early, late, c) in known for c in (False, True)) and "AGAIN" not in os.environ:
+        print(f"{early} | {late}: already stored (set AGAIN=1 to repeat it)", flush=True)
+        return
+    model = EARLY[early]
+    starts = {"standard": (model.start, model.flat_spectrum)}
+    solution = None
+    for calibrated in (False, True):
+        if calibrated:
+            starts = {"the fit without ladder": solution}
+            if model.ionization:
+                starts["earlier recombination"] = (model.shifted(0.05), model.flat_spectrum)
+        for name, (x, powers) in starts.items():
+            print(f"{key(early, late, calibrated)}, from {name}", flush=True)
+            try:
+                result = Joint(early, late, calibrated, pool).solve(np.array(x), powers)
+            except (RuntimeError, np.linalg.LinAlgError) as problem:
+                print(f"   FAILED: {problem}", flush=True)
+                continue
+            result["start"] = name
+            store(result)
+            if not calibrated:
+                solution = (np.array(list(result["parameters"].values())), np.array(result.get("primordial", [])))
+
+
+if __name__ == "__main__":
+    chosen_early = [sys.argv[1]] if len(sys.argv) > 1 else list(EARLY)
+    chosen_late = [sys.argv[2]] if len(sys.argv) > 2 else list(LATE)
+    with ProcessPoolExecutor(int(os.environ.get("WORKERS", "2"))) as workers:
+        for e in chosen_early:
+            for w in chosen_late:
+                if len(sys.argv) < 3 and EARLY[e].ionization and EARLY[e].spectrum and w not in ENDS:
+                    continue
+                run(e, w, workers)

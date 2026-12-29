@@ -173,6 +173,13 @@ def _nearest(columns: Array, target: Array) -> tuple[Array, float]:
     return x / size, float(rest)
 
 
+class _NoLimitError(ValueError):
+    """No combination of the data exceeds the weight everywhere."""
+
+    def __init__(self) -> None:
+        super().__init__("the data do not limit this property: no combination of the kernels exceeds its weight")
+
+
 def _dominate(rows: Array, weight: Array, target: Array, radius: float) -> tuple[Array, Array]:
     """Minimize target . u + radius |u| over all u with rows @ u >= weight.
 
@@ -181,7 +188,7 @@ def _dominate(rows: Array, weight: Array, target: Array, radius: float) -> tuple
     """
     first = _least_distance(rows, weight)
     if first is None:
-        raise ValueError("the data do not limit this property: no combination of the kernels exceeds its weight")
+        raise _NoLimitError
     if not np.any(target):
         return first
     high = _least_distance(rows, np.full(weight.size, float(np.max(np.abs(weight)))))
@@ -258,14 +265,19 @@ def _limit(data: LinearData, weight: Array, target: Array, radius: float, shape:
             continue  # no function with its maximum here fits the data
         w = sign * (weight @ basis)
         size = max(float(np.max(np.abs(w))), 1e-300)
-        u, x = _dominate(rows, w + 1e-11 * size, target, radius)  # the enlargement absorbs rounding errors
+        reach = np.linalg.norm(rows, axis=1)
+        seen = reach > 1e-13 * float(np.max(reach))  # what no datum sees is free: it must not add to the property
+        if np.any(w[~seen] > 1e-12 * size):
+            raise _NoLimitError
+        x = np.zeros(w.size)
+        u, x[seen] = _dominate(rows[seen], w[seen] + 1e-11 * size, target, radius)  # absorbs rounding errors
         length = float(np.linalg.norm(u))
         f = basis @ (x * (radius / length if length > 0.0 else 1.0))
         found = Limit(
             sign * (float(target @ u) + radius * length),
             float(weight @ f),
             sign * solve_triangular(data.factor, u, lower=True, trans=1),
-            float(np.min(rows @ u - w)) / size,
+            float(np.min(rows[seen] @ u - w[seen])) / size,
             f,
         )
         if best is None or sign * found.value > sign * best.value:
@@ -306,6 +318,7 @@ def strict_range(
     Returns
     -------
     low, high : Limit
+        An end that the data do not limit is infinite and has no coefficients.
 
     References
     ----------
@@ -326,7 +339,15 @@ def strict_range(
     target, radius = data.whitened(data.values), float(np.sqrt(chi2_limit))
     if smallest_chi_square(data, shape)[0] >= chi2_limit:
         raise ValueError("no function of the class reaches the bound of chi-square")
-    return _limit(data, w, target, radius, shape, -1), _limit(data, w, target, radius, shape, 1)
+
+    def end(sign: int) -> Limit:
+        try:
+            return _limit(data, w, target, radius, shape, sign)
+        except _NoLimitError:
+            nothing = np.full(data.values.size, np.nan)
+            return Limit(sign * np.inf, sign * np.inf, nothing, float("nan"), np.full(w.size, np.nan))
+
+    return end(-1), end(1)
 
 
 @source(
