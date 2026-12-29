@@ -74,7 +74,7 @@ def main() -> None:
     right.set_xlim(0.2, 1.5)
     right.set_ylim(-0.5, 4.75)
     right.set_xlabel("mass of the stars seen / mass that was formed")
-    right.set_title("Four of five surveys see fewer stars than were formed")
+    right.set_title("With infrared rates, four of five surveys miss stars")
     figure.savefig(GALLERY / "star_formation_history.png", bbox_inches="tight", facecolor="white")
     plt.close(figure)
 

@@ -3,6 +3,10 @@
 ``LateUniverse(name, calibrated)(q)`` is a function of q = (ln D_M(1090) / Mpc, omega_bc, r_d / Mpc). For the two models
 with a formula it is a least-squares fit; for the two classes it is a convex problem over every expansion history, with
 a lower bound that proves the minimum.
+
+The derivative of a minimum over histories is that of the Lagrange function at the best history, so it costs no second
+minimization. It is continuous, but the second derivative jumps where a condition of the class begins to act. That is
+why the curvature for a step of the joint fit comes from derivatives close by and not from a wide parabola.
 """
 
 from __future__ import annotations
@@ -14,7 +18,7 @@ from common import acoustic_oscillations, supernovae
 from scipy.optimize import brentq, least_squares
 
 from kozmos.core.constants import SPEED_OF_LIGHT_KM_S
-from kozmos.limits import DistanceFit, EarlyNumbers, EmptyRegionError
+from kozmos.limits import DistanceFit, EarlyNumbers, EmptyRegionError, minimize_convex
 
 REDSHIFT = 1090.0
 LATE = {
@@ -23,7 +27,7 @@ LATE = {
     "every |w| <= 1": {"lowest_w": -1.0, "highest_w": 1.0},
     "every -3 < w < 1": {"lowest_w": -3.0, "highest_w": 1.0},
 }
-STEP = np.array([4e-4, 6e-4, 0.3])  # of q, for derivatives
+STEP = np.array([2e-4, 3e-4, 0.15])  # natural size of a change of q, about a fifth of its error from Planck
 
 
 def _root(matrix: np.ndarray) -> np.ndarray:
@@ -48,9 +52,33 @@ class LateUniverse:
         self.guess = (-0.85, -0.5)
         self.last: dict = {}
 
+    def _at(self, q) -> DistanceFit:
+        return self.fit.changed(early=EarlyNumbers(float(q[2]), float(q[1]), float(np.exp(q[0])), REDSHIFT))
+
     def __call__(self, q) -> float:
-        fit = self.fit.changed(early=EarlyNumbers(float(q[2]), float(q[1]), float(np.exp(q[0])), REDSHIFT))
-        return self._model(fit) if self.options is None else self._class(fit)
+        return self._model(self._at(q)) if self.options is None else self._class(self._at(q))
+
+    def slope(self, q) -> np.ndarray:
+        """Derivatives of the smallest chi-square with respect to q; not a number where no history exists."""
+        q = np.asarray(q, dtype=float)
+        if self.options is None:
+            return np.array([(self(q + d) - self(q - d)) / (2.0 * d.sum()) for d in 0.1 * np.diag(STEP)])
+        fit = self._at(q)
+        setting = fit.setting()
+        try:
+            best = minimize_convex(fit.objective(setting), setting.region, fit._start(setting, None), gap=1e-7)
+        except EmptyRegionError:
+            return np.full(3, np.nan)
+
+        def lagrangian(p) -> float:
+            other = self._at(p)
+            there = other.setting()
+            held = there.region.values(best.point)
+            if held is None:
+                return float("nan")
+            return other.objective(there)(best.point, False)[0] - float(best.multipliers @ held)
+
+        return np.array([(lagrangian(q + d) - lagrangian(q - d)) / (2.0 * d.sum()) for d in 1e-3 * np.diag(STEP)])
 
     def _class(self, fit: DistanceFit) -> float:
         try:
@@ -107,29 +135,14 @@ class LateUniverse:
         self.last = {"hubble_constant": 100.0 * self.h, "w0": w[0], "wa": w[1]}
         return float(rest @ rest)
 
-    def points(self, q) -> list[np.ndarray]:
-        """Where the function is needed for ``quadratic``."""
-        q = np.asarray(q, dtype=float)
-        out = [q]
-        for i in range(3):
-            out += [q + STEP * np.eye(3)[i], q - STEP * np.eye(3)[i]]
-        for i, j in ((0, 1), (0, 2), (1, 2)):
-            out.append(q + STEP * (np.eye(3)[i] + np.eye(3)[j]))
-        return out
-
     @staticmethod
-    def quadratic(values) -> tuple[float, np.ndarray, np.ndarray]:
-        """Value, gradient and second derivatives from the values at ``points``; negative curvature is set to zero."""
-        v = np.asarray(values, dtype=float)
-        up, down = v[1:7:2], v[2:7:2]
-        gradient = 0.5 * (up - down)
-        hessian = np.diag(up + down - 2.0 * v[0])
-        for k, (i, j) in enumerate(((0, 1), (0, 2), (1, 2))):
-            mixed = v[7 + k] - up[i] - up[j] + v[0]
-            hessian[i, j] = hessian[j, i] = mixed
-        value, vector = np.linalg.eigh(hessian)
+    def quadratic(slopes) -> tuple[np.ndarray, np.ndarray]:
+        """Gradient and second derivatives from ``slope`` at q and at q + STEP_i e_i; no negative curvature."""
+        first, *moved = (np.asarray(v, dtype=float) for v in slopes)
+        rows = np.array([(v - first) / h for v, h in zip(moved, STEP, strict=True)]) * STEP * STEP[:, None]
+        value, vector = np.linalg.eigh(0.5 * (rows + rows.T))
         hessian = (vector * np.maximum(value, 1e-9)) @ vector.T
-        return float(v[0]), gradient / STEP, hessian / np.outer(STEP, STEP)
+        return first, hessian / np.outer(STEP, STEP)
 
 
 if __name__ == "__main__":
@@ -138,7 +151,8 @@ if __name__ == "__main__":
     for name in LATE:
         for calibrated in (False, True):
             late = LateUniverse(name, calibrated)
-            print(
-                f"{name:18s} ladder {calibrated!s:5s}  r_d = 147.1: {late(start):8.3f}   r_d = 138: {late(small):8.3f}"
-            )
+            values = f"r_d = 147.1: {late(start):8.3f}   r_d = 138: {late(small):8.3f}"
+            print(f"{name:18s} ladder {calibrated!s:5s}  {values}")
+            direct = [(late(start + 0.1 * d) - late(start - 0.1 * d)) / (0.2 * d.sum()) for d in np.diag(STEP)]
+            print("   slope times step", np.round(late.slope(start) * STEP, 4), "or", np.round(direct * STEP, 4))
     sys.exit()

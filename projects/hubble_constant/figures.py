@@ -1,6 +1,6 @@
-"""Figure of this project, from the records in ``results`` alone.
+"""Figure of this project and of its paper, from the records in ``results`` alone.
 
-python figures.py        # writes figures/hubble_constant.png at the top of the repository
+python figures.py        # writes figures/hubble_constant.png at the top of the repository and a PDF for the paper
 """
 
 from __future__ import annotations
@@ -50,7 +50,7 @@ def price() -> dict[tuple[str, str], float]:
 
 
 def main() -> None:
-    figure, (left, right) = plt.subplots(1, 2, figsize=(10.6, 4.4), layout="constrained", width_ratios=(1.15, 1.0))
+    figure, (left, right) = plt.subplots(1, 2, figsize=(10.6, 4.3), layout="constrained", width_ratios=(1.15, 1.0))
     found = price()
     rows = [e for e in EARLY if any(k[0] == e for k in found)]
     for i, early in enumerate(rows):
@@ -67,8 +67,8 @@ def main() -> None:
     left.set_xlim(0.0, 6.5)
     left.set_ylim(-0.55, len(rows) - 0.4)
     left.set_xlabel("tension with the distance ladder [standard deviations]")
-    left.set_title("Which assumption has to go?")
-    left.legend(loc="lower right", title="late universe", alignment="left")
+    left.set_title("The price of the ladder, whatever is given up")
+    figure.legend(loc="outside upper left", ncols=4, handletextpad=0.3, columnspacing=1.6)
 
     record = read("horizon")
     names = list(LATE)
@@ -82,16 +82,20 @@ def main() -> None:
     centre, error = record["Planck in LCDM"]
     right.axvspan(centre - 2 * error, centre + 2 * error, color=BAND, linewidth=0)
     right.axvline(centre, color=INK, linewidth=1.0)
-    right.annotate("Planck, with the\nstandard early universe", (centre, 0.25), xytext=(-6, 0), textcoords="offset points",
+    right.annotate("Planck, with the\nstandard early universe", (centre, 0.25), xytext=(-12, 0), textcoords="offset points",
                    ha="right", va="center", fontsize=9.5, color=MUTED)  # fmt: skip
     right.set_yticks(range(1, len(names) + 1), [LABEL[n] for n in names[::-1]])
     right.tick_params(axis="y", colors=INK, length=0)
     right.grid(axis="y", visible=False)
     right.set_ylim(-0.2, len(names) + 0.6)
     right.set_xlim(129.0, 149.0)
+    right.set_xticks([130, 135, 140, 145])
     right.set_xlabel("sound horizon [Mpc]")
-    right.set_title("Measured without the microwave background")
+    right.set_title("The sound horizon, asked of the late universe alone")
     figure.savefig(ROOT / "figures" / "hubble_constant.png", bbox_inches="tight", facecolor="white")
+    folder = ROOT / "papers" / "hubble_constant" / "figures"
+    folder.mkdir(parents=True, exist_ok=True)
+    figure.savefig(folder / "hubble_constant.pdf", bbox_inches="tight", metadata={"CreationDate": None})
     plt.close(figure)
     for (early, late), value in found.items():
         print(f"{early:28s} {late:18s} {value:.2f}")

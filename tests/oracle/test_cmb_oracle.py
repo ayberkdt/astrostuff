@@ -82,6 +82,36 @@ def test_spectra(pair):
     assert spectra.bb[ell] == pytest.approx(lensed[ell, 2], rel=5e-3)
 
 
+@pytest.mark.parametrize(("lyman_alpha", "decoupling"), [(-0.8, 1125.29), (8.0, 1068.76)])
+def test_spectra_after_an_earlier_and_a_later_recombination(lyman_alpha, decoupling):
+    # CAMB with a changed escape of the Lyman-alpha photons; its free electrons are the ionization history here
+    p = camb.set_params(H0=67.4, ombh2=0.0224, omch2=0.12, mnu=0.06, omk=0, tau=0.054, As=2.1e-9, ns=0.965, YHe=0.2454)
+    p.set_for_lmax(3800, lens_potential_accuracy=3, k_eta_fac=3)
+    p.NonLinear = camb.model.NonLinear_none
+    p.set_accuracy(AccuracyBoost=1.5, lSampleBoost=2)
+    p.Recomb.AGauss1, p.Recomb.zGauss1, p.Recomb.wGauss1 = lyman_alpha, np.log(1301.0), 0.5
+    results = camb.get_results(p)
+    z = np.linspace(20.0, 2800.0, 5601)
+    free = results.get_background_redshift_evolution(z, ["x_e"], format="array")[:, 0]
+
+    def history(q, standard):
+        return np.where((q > 20.0) & (q < 2800.0), np.interp(q, z, free), standard)
+
+    universe = Universe(h=0.674, omega_b=0.0224, omega_c=0.12, optical_depth=0.054, helium_fraction=0.2454,
+                        neutrino_masses_ev=(0.0, 0.0, 0.06), ionization=history)  # fmt: skip
+    derived = results.get_derived_params()
+    assert derived["zstar"] == pytest.approx(decoupling, abs=0.1)  # the change is large: 1089.86 without it
+    assert universe.decoupling_redshift == pytest.approx(derived["zstar"], abs=0.05)
+    assert universe.sound_horizon(universe.drag_redshift) == pytest.approx(derived["rdrag"], rel=2e-5)
+    mine = cmb_spectra(universe, np.log(21.0), 0.965)
+    lensed = results.get_cmb_power_spectra(CMB_unit="muK", spectra=("lensed_scalar",))["lensed_scalar"]
+    ell = np.arange(30, 2501)
+    for spectrum, column in ((mine.tt, 0), (mine.ee, 1)):
+        ratio = spectrum[ell] / lensed[ell, column] - 1.0
+        assert np.max(np.abs(ratio)) < 4e-3
+        assert np.sum(ratio**2 * (2 * ell + 1) / 2) < 5.0
+
+
 def test_lensing_potential(pair):
     _, theirs, _, spectra = pair
     ell = np.arange(20, 2001)

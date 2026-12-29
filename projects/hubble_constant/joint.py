@@ -5,11 +5,12 @@ whose luminosity is unknown and once with the luminosity from the Cepheids. The 
 of the ladder: the square root is the tension in standard deviations, because one number has been added.
 
 The minimization is a Gauss-Newton iteration for Planck with bounds (positive primordial spectrum, monotone ionization)
-and a quadratic model of the late universe that is renewed at every step; the reported numbers are values of the full
-chi-square, not of the model.
+and a quadratic model of the late universe, from exact derivatives, that is renewed at every step; the reported numbers
+are values of the full chi-square, not of the model.
 
     python joint.py                      # all pairs, about four hours on two processors; continues where it stopped
     python joint.py standard LCDM        # one early and one late universe
+    AGAIN=1 python joint.py              # go on from the stored fits; better ones replace them
     WORKERS=1 python joint.py "any ionization" & WORKERS=1 python joint.py "any spectrum"   # the best use of two
 
 With both assumptions about the early universe dropped, only the narrowest and the widest late universe are fitted.
@@ -31,7 +32,7 @@ from functools import lru_cache
 import numpy as np
 from common import RESULTS
 from early import EarlyUniverse, clock, compare, moved
-from late import LATE, LateUniverse
+from late import LATE, STEP, LateUniverse
 from scipy.optimize import lsq_linear
 
 EARLY = {
@@ -52,9 +53,9 @@ def _late(name: str, calibrated: bool) -> LateUniverse:
 def _work(task):
     """One evaluation in a worker: spectra or late universe."""
     kind, *rest = task
-    if kind == "late":
+    if kind == "slope":
         name, calibrated, q = rest
-        return _late(name, calibrated)(q)
+        return _late(name, calibrated).slope(q)
     if kind == "moved":
         return moved(*rest)
     out = compare(*rest)
@@ -89,17 +90,17 @@ class Joint:
             tasks = [("moved", early, x, powers, COARSE, early.light)]
             tasks += [("early", early, x + early.steps * np.eye(x.size)[i], powers, COARSE) for i in heavy]
             q = state["numbers"][:3]
-            tasks += [("late", self.late_name, self.calibrated, p) for p in self.late.points(q)]
+            tasks += [("slope", self.late_name, self.calibrated, q + d) for d in (np.zeros(3), *np.diag(STEP))]
             first, *done = self.pool.map(_work, tasks)
             base = first[0]
             there = dict(zip((*early.light, *heavy), (*first[1:], *done[: len(heavy)]), strict=True))
-            late_values = done[len(heavy) :]
+            slopes = done[len(heavy) :]
             rows = [there[i]["residuals"] - base["residuals"] for i in range(x.size)]
             slope = np.stack(rows, axis=1) / early.steps
             by = np.stack([(there[i]["numbers"] - base["numbers"])[:3] for i in range(x.size)], axis=1) / early.steps
-            if not np.all(np.isfinite(late_values)):
+            if not np.all(np.isfinite(slopes)):
                 raise RuntimeError("the late universe has no history here; start elsewhere")
-            _, gradient, hessian = self.late.quadratic(late_values)
+            gradient, hessian = self.late.quadratic(slopes)
             root = np.linalg.cholesky(0.5 * hessian).T
             blocks = [slope, np.diag(self.weight), root @ by]
             wanted = [-state["residuals"], -self.weight * (x - self.centre), -0.5 * np.linalg.solve(root.T, gradient)]
@@ -199,32 +200,51 @@ def _store(result: dict) -> None:
     path.write_text(text + "\n", encoding="utf-8")
 
 
+def _point(result: dict) -> tuple[np.ndarray, np.ndarray | None]:
+    """Parameters and primordial spectrum of a stored fit."""
+    powers = np.array(result["primordial"]) if "primordial" in result else None
+    return np.array(list(result["parameters"].values())), powers
+
+
 def run(early: str, late: str, pool) -> None:
-    """Without the ladder from the standard start; with it from that solution and from an earlier recombination."""
+    """Without the ladder from the standard start; with it from that solution and from an earlier recombination.
+
+    Stored fits are not repeated. With the environment variable AGAIN the search goes on from them, and with the ladder
+    also from the fit without it; a better fit replaces the stored one.
+    """
     path = RESULTS / "joint.json"
     known = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    if all(key(early, late, c) in known for c in (False, True)) and "AGAIN" not in os.environ:
-        print(f"{early} | {late}: already stored (set AGAIN=1 to repeat it)", flush=True)
-        return
+    again = "AGAIN" in os.environ
     model = EARLY[early]
-    starts = {"standard": (model.start, model.flat_spectrum)}
     solution = None
     for calibrated in (False, True):
+        name = key(early, late, calibrated)
+        if name in known:
+            starts = {"the stored fit": _point(known[name])}
+            if not calibrated:
+                solution = starts["the stored fit"]
+            if not again:
+                print(f"{name}: already stored", flush=True)
+                continue
+        elif calibrated:
+            starts = {}
+        else:
+            starts = {"standard": (model.start, model.flat_spectrum)}
         if calibrated:
-            starts = {"the fit without ladder": solution}
-            if model.ionization:
+            starts["the fit without ladder"] = solution
+            if model.ionization and name not in known:
                 starts["earlier recombination"] = (model.shifted(0.05), model.flat_spectrum)
-        for name, (x, powers) in starts.items():
-            print(f"{key(early, late, calibrated)}, from {name}", flush=True)
+        for start, (x, powers) in starts.items():
+            print(f"{name}, from {start}", flush=True)
             try:
                 result = Joint(early, late, calibrated, pool).solve(np.array(x), powers)
             except (RuntimeError, np.linalg.LinAlgError) as problem:
                 print(f"   FAILED: {problem}", flush=True)
                 continue
-            result["start"] = name
+            result["start"] = start
             store(result)
             if not calibrated:
-                solution = (np.array(list(result["parameters"].values())), np.array(result.get("primordial", [])))
+                solution = _point(result)
 
 
 if __name__ == "__main__":

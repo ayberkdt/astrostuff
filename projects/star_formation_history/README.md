@@ -9,19 +9,25 @@ negative**, or, as a stronger assumption, any function that rises to one maximum
 ![Rates and the gap between stars formed and stars seen](../../figures/star_formation_history.png)
 
 *Left: the measured rates and the range of all histories with one maximum. Right: mass of the stars that surveys see,
-divided by the mass that was formed according to the rates, for histories of any shape. Bars: chi-square + 4.*
+divided by the mass that was formed according to the rates, for histories of any shape on 160 cells of redshift. Bars:
+chi-square + 4.*
 
 ## Results
 
 1. **The gap between stars formed and stars seen is not an artefact of the formula.** The review finds that the
-   integrated formula predicts about 60 % more stars than many surveys see (page 52). For any positive history the infrared
-   rates give the ratio *seen / formed* 0.62 for the surveys of Pérez-González, Ilbert and Muzzin, with the ranges
-   0.49 to 0.75, 0.46 to 0.86 and 0.50 to 0.74; a ratio of 1 costs a rise of chi-square by 25.5, 12.2 and 27.6. The survey
-   of Moustakas, which sees only the last five billion years, gives less than 0.87. The survey of Arnouts is compatible with 1.
+   integrated formula predicts about 60 % more stars than many surveys see (page 52). With the infrared rates and any
+   history that is not negative, the best ratio *seen / formed* is 0.61 for the surveys of Pérez-González, Ilbert and
+   Muzzin. It lies below 0.77, 0.90 and 0.77 (chi-square + 4), and below 0.94 for the survey of Moustakas, which sees only
+   the last five billion years. If all formed stars were seen, chi-square would be higher by at least 22.6, 9.7, 25.0 and
+   7.5. These limits hold for every function, narrow bursts between the measurements included, and also if the rates have
+   missed some stars. `certificate.py` proves them with interval arithmetic. The survey of Arnouts is compatible with 1.
    So either masses or rates carry a common error of about 40 %, or the surveys disagree with each other; the shape of the
    history is no way out.
    With the ultraviolet rates the picture is the same, but one combination (Moustakas) allows a ratio of 1 for a history
-   with narrow bursts between the measurements.
+   with narrow bursts.
+   *The weak point:* these are differences of chi-square, and they take the published errors at their word. A test that
+   only asks whether chi-square is acceptable for all data together (95 %) does not exclude a ratio of 1, because the
+   points scatter much less than their errors allow (point 4).
 2. **Upper limits need an assumption about the shape.** Without one, any number of stars can hide in a redshift that no
    survey covers: a positive function has no upper limit. With one maximum, all rates together give 5.4 to 8.1 x 10^8 solar
    masses per Mpc^3 today (all properties at once, 95 %), and 6.3 to 7.2 for this property alone.
@@ -40,6 +46,11 @@ between z = 0 and 20. For a linear property of the history, `kozmos.inversion.st
 largest value among all functions of the class whose chi-square is below a bound. Each limit comes with a combination of
 the data that proves it and a function that attains it. The idea is that of [Stark1990]; nothing in this project is a new
 method. For the ratio *seen / formed* the rates and the masses are fitted together with one common factor between them.
+
+The cells are a limitation: a burst that is shorter than a cell can do a little better, and the limits on 160 cells are
+too narrow by 0.02 to 0.07. For the first result the argument was therefore repeated for functions of a continuous
+redshift. One vector of numbers, one for each measurement, proves each limit, and the condition on it is checked on 70 000
+pieces of the redshift axis with the interval arithmetic of [uncertis](https://github.com/ayberkdt/uncertis).
 
 The errors, published in log10, are applied to the value of the formula and not to the measured value, so that low points
 do not get smaller errors. With the larger or the smaller of the two published errors the first result of point 2 changes to
@@ -63,6 +74,7 @@ do not get smaller errors. With the larger or the smaller of the two published e
 |---|---|
 | `tables.py` | the measurements, with the source of every number |
 | `limits.py` | all calculations; three minutes |
+| `certificate.py export`, `check` | the first result as files, and its proof; the check needs uncertis and 15 seconds |
 | `figures.py` | the figure |
 | `results/limits.json` | every number of this text |
 

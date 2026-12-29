@@ -6,7 +6,8 @@ computes both spectra up to l = 4000, lets the standard model adjust all of its 
 spectra, and says in how many standard deviations a survey would then still tell them apart.
 
 The surveys are ideal: noise and beam as given, 40 per cent of the sky, foregrounds removed, temperature used up to
-l = 3000 only, because the foregrounds win beyond.
+l = 3000 only, because the foregrounds win beyond. The survey from the ground has the noise and the sky that are the goal
+of the Simons Observatory ([SimonsObservatory2019], abstract).
 
     python where_to_look.py
 """
@@ -31,7 +32,11 @@ RIVALS = ("any ionization | LCDM | with ladder", "any ionization | every -3 < w 
 STANDARD = "standard | LCDM | without ladder"
 SKY = 0.4
 # noise of the temperature [microkelvin arcmin]; that of the polarization is sqrt(2) larger; beam [arcmin]
-SURVEYS = {"Planck": (33.0, 7.0), "a survey from the ground": (6.0, 1.4), "limited by the sky alone": (0.0, 0.0)}
+SURVEYS = {
+    "Planck": (33.0, 7.0),
+    "the goal of the Simons Observatory": (6.0, 1.4),
+    "limited by the sky alone": (0.0, 0.0),
+}
 OPTICAL_DEPTH = 0.0544
 
 
@@ -103,10 +108,8 @@ def main() -> None:
                 entry[f"{survey} | {label}"] = values
                 if label == "all":
                     shift = np.linalg.solve(normal, pull)  # of the parameters, for the highest multipole
-                    rest = difference - slope @ shift
-                    entry[f"{survey} | rest"] = {
-                        s: (rest[i] / base[2 * (i // 2)])[LOWEST::10] for i, s in ((0, "TT"), (2, "EE"))
-                    }
+                    rest = (difference - slope @ shift)[:, LOWEST::10] / base[:, LOWEST::10]
+                    entry[f"{survey} | rest"] = {"TT": rest[0], "EE": rest[2]}
         out[name] = entry
         print(name)
         for key, values in entry.items():
