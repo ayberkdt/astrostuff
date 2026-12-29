@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from common import ROOT, read
 from early import REDSHIFTS, EarlyUniverse, universe
-from late import LATE
+from late import LATE, LateUniverse
 from matplotlib import font_manager
 
 BLUE, ORANGE, TEAL, AMBER = "#257de0", "#f47230", "#00b894", "#f2a600"
@@ -21,7 +21,6 @@ EARLY = {
     "standard": "standard early universe",
     "any spectrum": "any primordial spectrum",
     "any ionization": "any ionization history",
-    "any ionization and spectrum": "both",
     "standard, with ACT and SPT": "standard, with ACT and SPT-3G",
     "any ionization, with ACT and SPT": "any ionization, with ACT and SPT-3G",
 }
@@ -103,43 +102,52 @@ def price_and_ruler() -> None:
 
 def rival() -> None:
     """The universe that reconciles Planck with the ladder, and where the maps from the ground tell it from the standard one."""
-    name = "any ionization | every -3 < w < 1 | with ladder"
+    name = "any ionization | every |w| <= 1 | with ladder"
     fit, record = read("joint")[name], read("where_to_look")
     model = EarlyUniverse(ionization=True)
     x = np.array(list(fit["parameters"].values()))
-    figure = plt.figure(figsize=(10.6, 4.3), layout="constrained")
-    grid = figure.add_gridspec(2, 2, width_ratios=(1.0, 1.15))
-    left = figure.add_subplot(grid[:, 0])
+    figure = plt.figure(figsize=(10.6, 5.6), layout="constrained")
+    changes, sky = figure.subfigures(1, 2, width_ratios=(1.0, 1.12), wspace=0.03)
+
+    early, late = changes.subplots(2, 1, height_ratios=(1.2, 1.0))
     for history, color, style, label in ((np.zeros(REDSHIFTS.size), INK, "--", "standard recombination"),
                                          (x[-REDSHIFTS.size :], BLUE, "-", "best with the ladder")):  # fmt: skip
         u = universe(model, np.concatenate([x[: -REDSHIFTS.size], history]))
         z = 1.0 / u.scale_factor - 1.0
         keep = (z > 600.0) & (z < 1700.0)
-        left.plot(z[keep], u.electrons[keep], color=color, linestyle=style, linewidth=2.0, label=label)
-    left.set_yscale("log")
-    left.set_xlim(600.0, 1700.0)
-    left.set_xlabel("redshift")
-    left.set_ylabel("free electrons per hydrogen nucleus")
-    left.set_title("A recombination that Planck would accept")
-    left.legend(loc="lower right")
-    share = None
-    for row, (spectrum, words) in enumerate((("TE", "temperature x polarization"), ("EE", "polarization"))):
-        axis = figure.add_subplot(grid[row, 1], sharex=share)
-        share = axis
+        early.plot(z[keep], u.electrons[keep], color=color, linestyle=style, linewidth=2.0, label=label)
+    early.set_yscale("log")
+    early.set_xlim(600.0, 1700.0)
+    early.set_xlabel("redshift")
+    early.set_ylabel("electrons per hydrogen")
+    early.set_title("Two changes that Planck and the ladder accept together")
+    early.legend(loc="lower right")
+    place = [fit["ln distance"], fit["parameters"]["omega_bc"], fit["sound horizon"]]
+    late.axhline(1.0, color=INK, linestyle="--", linewidth=1.4)
+    late.plot(*LateUniverse(fit["late"], True).dark_energy(place), color=BLUE, linewidth=2.0)
+    late.annotate("cosmological constant", (2.3, 1.0), xytext=(0, 4), textcoords="offset points", ha="right", va="bottom",
+                  fontsize=9.5, color=MUTED)  # fmt: skip
+    late.set_xlim(0.0, 2.35)
+    late.set_ylim(0.8, 2.6)
+    late.set_xlabel("redshift")
+    late.set_ylabel("dark energy / today")
+
+    rows = (("TT", "temperature"), ("TE", "temperature \u00d7 polarization"), ("EE", "polarization"))
+    for axis, (spectrum, words) in zip(sky.subplots(3, 1, sharex=True, sharey=True), rows, strict=True):
         band = {k: np.array(v) for k, v in record[name]["bands of ACT and SPT"][spectrum].items()}
         axis.axhline(0.0, color=INK, linestyle="--", linewidth=1.4)
         axis.errorbar(band["multipole"], band["data"] / band["error"], np.ones(band["error"].size), fmt="o",
-                      color="#8a8a8a", markersize=4, elinewidth=1.2, label="ACT and SPT-3G")  # fmt: skip
+                      color="#8a8a8a", markersize=4, elinewidth=1.2, label="measured by ACT and SPT-3G")  # fmt: skip
         axis.plot(band["multipole"], band["rival"] / band["error"], color=BLUE, linewidth=2.0)
         axis.set_xlim(400.0, 3000.0)
-        axis.set_ylim(-4.2, 4.2)
+        axis.set_ylim(-4.6, 4.6)
         axis.set_yticks([-3, 0, 3])
-        axis.set_ylabel("difference / error")
-        axis.text(420.0, 3.9, words, va="top", color=MUTED, fontsize=9.5)
-        if row == 0:
-            axis.set_title("What the telescopes on the ground say, measured from the standard one")
-            axis.legend(loc="lower right")
-            axis.tick_params(labelbottom=False)
+        axis.text(430.0, 4.3, words, va="top", color=MUTED, fontsize=9.5)
+        if spectrum == "TT":
+            axis.set_title("The same universe at small angles, minus the standard one")
+            axis.legend(loc="lower left", borderaxespad=0.1)
+        elif spectrum == "TE":
+            axis.set_ylabel("difference / error")
     axis.set_xlabel("multipole")
     save(figure, "changed_recombination")
 

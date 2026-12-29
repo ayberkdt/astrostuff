@@ -120,6 +120,13 @@ class EarlyUniverse:
             x[2] *= (1.0 + share) ** 2
         return x
 
+    @property
+    def denser(self) -> np.ndarray:
+        """A start with a shorter sound horizon, 142 in place of 147 Mpc, from more matter and more baryons."""
+        x = self.start
+        x[1], x[2] = 0.0235, 0.160
+        return x
+
 
 def embedded(
     early: EarlyUniverse, smaller: EarlyUniverse, x: np.ndarray, powers: np.ndarray | None

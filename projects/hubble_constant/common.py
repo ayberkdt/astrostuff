@@ -11,12 +11,12 @@ import numpy as np
 
 import kozmos
 from kozmos.archives import pantheon
-from kozmos.archives.distance_data import load_desi_bao, load_supernovae
+from kozmos.archives.distance_data import load_desi_bao
 from kozmos.archives.ground_cmb import load_act_dr6, load_spt3g_d1
 from kozmos.archives.planck_lite import load_planck_lite
 from kozmos.archives.sh0es import load_sh0es_ladder
 from kozmos.cosmology.cmb_likelihood import Bandpowers, WindowedBandpowers, bandpowers
-from kozmos.limits import SupernovaNodes, calibrated_supernova_nodes, supernova_nodes
+from kozmos.limits import SupernovaNodes, calibrated_supernova_nodes
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -32,9 +32,14 @@ def acoustic_oscillations():
 
 @lru_cache
 def supernovae(calibrated: bool, nodes: int = 30) -> SupernovaNodes:
-    """Pantheon+ above z = 0.01, as ratios of distances or, with the Cepheid distances of 77 supernovae, in Mpc."""
+    """Pantheon+ above z = 0.01 with the 77 supernovae in galaxies with Cepheids, as distances in Mpc.
+
+    Without the ladder the same supernovae give ratios of distances, because all Cepheid distances may then be wrong by
+    one common factor. So the two versions differ by one measured number and by nothing else. The 77 must not be left out:
+    they share errors with the others, and chi-square would change by 1.2 for that reason alone.
+    """
     if not calibrated:
-        return supernova_nodes(load_supernovae("pantheon_plus", RAW), nodes)
+        return supernovae(True, nodes).with_unknown_luminosity()
     table = pantheon.load(RAW / "pantheon")
     c = table.columns
     near = c["IS_CALIBRATOR"] == 1

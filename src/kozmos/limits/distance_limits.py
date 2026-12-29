@@ -81,6 +81,26 @@ class SupernovaNodes:
     count: int
     absolute: bool = False
 
+    def with_unknown_luminosity(self) -> SupernovaNodes:
+        """The same calibrated supernovae if all known distances may be wrong by one common factor.
+
+        Only ratios of distances are left, as in ``supernova_nodes``. The calibrating supernovae still count, because they
+        share errors with the others. A fit with ``self`` and one with the result therefore differ by one measured
+        number, the luminosity, and by nothing else.
+        """
+        if not self.absolute:
+            return self
+        sums = self.precision.sum(axis=0)
+        precision = self.precision - np.outer(sums, sums) / sums.sum()
+        return SupernovaNodes(
+            self.redshift,
+            self.reference / _REFERENCE_MPC,
+            self.difference_mag,
+            0.5 * (precision + precision.T),
+            self.chi2_rest,
+            self.count,
+        )
+
 
 def _node_design(z: Array, nodes: int) -> tuple[Array, Array]:
     """Nodes in redshift and the matrix of linear interpolation in ln z from them to the supernovae."""
@@ -201,7 +221,8 @@ def calibrated_supernova_nodes(
     Returns
     -------
     SupernovaNodes
-        With ``absolute`` set.
+        With ``absolute`` set. Its method ``with_unknown_luminosity`` gives the same supernovae for a fit without the
+        known distances.
 
     References
     ----------
@@ -214,7 +235,7 @@ def calibrated_supernova_nodes(
     Verification
     ------------
     tests/unit/test_early_numbers.py: a sample whose luminosity and distances are known; a shift of all known distances
-    shifts all magnitudes at the nodes.
+    shifts all magnitudes at the nodes; without the known distances chi-square is the smallest one over all common shifts.
     """
     z, m = np.asarray(z, dtype=float), np.asarray(magnitude, dtype=float)
     mu = np.asarray(known_modulus_mag, dtype=float)

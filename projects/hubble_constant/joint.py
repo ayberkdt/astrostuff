@@ -1,21 +1,20 @@
 """Joint fits: every early universe with every late universe, without and with the distance ladder.
 
 For each pair the smallest chi-square of Planck (613 bandpowers), or of Planck, ACT and SPT-3G, with DESI DR2 and
-Pantheon+ is found, once with supernovae
-whose luminosity is unknown and once with the luminosity from the Cepheids. The difference of the two is the price
-of the ladder: the square root is the tension in standard deviations, because one number has been added.
+Pantheon+ is found, once with the luminosity of the supernovae from the Cepheids and once with an unknown luminosity.
+The difference of the two is the price of the ladder: the square root is the tension in standard deviations, because
+one number has been added.
 
 The minimization is a Gauss-Newton iteration for Planck with bounds (positive primordial spectrum, monotone ionization)
 and a quadratic model of the late universe, from exact derivatives, that is renewed at every step; the reported numbers
 are values of the full chi-square, not of the model.
 
-    python joint.py                      # all pairs, about four hours on two processors; continues where it stopped
+    python joint.py                      # all pairs, about eight hours on two processors; continues where it stopped
     python joint.py standard LCDM        # one early and one late universe
     AGAIN=1 python joint.py              # go on from the stored fits; better ones replace them
     WORKERS=1 python joint.py "any ionization" & WORKERS=1 python joint.py "any spectrum"   # the best use of two
 
-With both assumptions about the early universe dropped, and with the spectra of ACT and SPT, only the narrowest and the
-widest late universe are fitted.
+The two assumptions about the early universe are dropped one at a time.
 """
 
 from __future__ import annotations
@@ -41,14 +40,13 @@ EARLY = {
     "standard": EarlyUniverse(),
     "any spectrum": EarlyUniverse(spectrum=True),
     "any ionization": EarlyUniverse(ionization=True),
-    "any ionization and spectrum": EarlyUniverse(ionization=True, spectrum=True),
     "standard, with ACT and SPT": EarlyUniverse(ground=True),
     "any ionization, with ACT and SPT": EarlyUniverse(ionization=True, ground=True),
 }
-ENDS = ("LCDM", "every -3 < w < 1")  # the only late universes for the last three
-# classes that are contained in another one, or its fits to fewer data: their solutions are starting points
-SMALLER = {"any ionization and spectrum": "any ionization", "any ionization, with ACT and SPT": "any ionization"}
+# the same class with fewer data: its solution is a starting point
+SMALLER = {"any ionization, with ACT and SPT": "any ionization"}
 COARSE = 0.5  # accuracy of the spectra from which derivatives are taken
+SEARCHED_BACK = "searched again from the fit with ladder"  # mark of a fit without the ladder
 
 
 @lru_cache(maxsize=2)
@@ -155,6 +153,7 @@ class Joint:
         self.late(state["numbers"][:3])
         out = {
             "early": self.early_name, "late": self.late_name, "ladder": self.calibrated,
+            "supernovae": self.late.fit.supernovae.count,
             "chi2": total[0], "chi2 Planck": total[1], "chi2 late": total[2], "weak limits": total[3],
             "last gain": gain if accepted else None, "rounds": number + 1, "seconds": time.time() - begin,
             "parameters": dict(zip(early.names, x.tolist(), strict=True)),
@@ -200,7 +199,8 @@ def _store(result: dict) -> None:
     known = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     name = key(result["early"], result["late"], result["ladder"])
     if name in known and known[name]["chi2"] <= result["chi2"] + 1e-3:
-        return
+        if SEARCHED_BACK not in result or SEARCHED_BACK in known[name]:
+            return
     known[name] = result
     text = json.dumps(known, indent=1, default=lambda v: v.tolist() if isinstance(v, np.ndarray) else float(v))
     path.write_text(text + "\n", encoding="utf-8")
@@ -213,11 +213,12 @@ def _point(result: dict) -> tuple[np.ndarray, np.ndarray | None]:
 
 
 def run(early: str, late: str, pool) -> None:
-    """Without the ladder from the standard start; with it from that solution and from one with an earlier recombination.
+    """Without the ladder from the standard start; with it from that solution and from one with a shorter sound horizon.
 
-    The second start with the ladder is the solution of a smaller class if there is one. Stored fits are not repeated.
-    With the environment variable AGAIN the search goes on from them, and with the ladder also from the fit without it;
-    a better fit replaces the stored one.
+    The second start with the ladder has an earlier recombination or more matter, or it is the fit to fewer data. With a
+    free ionization history the fit without the ladder is then repeated from the solution with it, because a good universe
+    that was missed there would make the price too low. Stored fits are not repeated. With the environment variable AGAIN
+    the search goes on from them, and with the ladder also from the fit without it; a better fit replaces the stored one.
     """
     path = RESULTS / "joint.json"
     again = "AGAIN" in os.environ
@@ -245,6 +246,8 @@ def run(early: str, late: str, pool) -> None:
                 starts[f"the fit for {smaller}"] = embedded(model, EARLY[smaller], *point)
             elif model.ionization and name not in known:
                 starts["earlier recombination"] = (model.shifted(0.05), model.flat_spectrum)
+            elif model.spectrum:
+                starts["a denser universe"] = (model.denser, model.flat_spectrum)
         for start, (x, powers) in starts.items():
             print(f"{name}, from {start}", flush=True)
             try:
@@ -256,6 +259,15 @@ def run(early: str, late: str, pool) -> None:
             store(result)
             if not calibrated:
                 solution = _point(result)
+    if model.ionization:
+        known = json.loads(path.read_text(encoding="utf-8"))
+        free = known[key(early, late, False)]
+        if SEARCHED_BACK not in free:
+            print(f"{key(early, late, False)}, from the fit with ladder", flush=True)
+            result = Joint(early, late, False, pool).solve(*_point(known[key(early, late, True)]))
+            result["start"] = "the fit with ladder"
+            best = min((free, result), key=lambda r: r["chi2"])
+            store({**best, SEARCHED_BACK: True})
 
 
 if __name__ == "__main__":
@@ -264,6 +276,4 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(int(os.environ.get("WORKERS", "2"))) as workers:
         for e in chosen_early:
             for w in chosen_late:
-                if len(sys.argv) < 3 and w not in ENDS and (EARLY[e].ground or "and spectrum" in e):
-                    continue
                 run(e, w, workers)

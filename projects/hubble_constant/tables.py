@@ -9,19 +9,18 @@ import json
 
 import numpy as np
 from common import HERE, RESULTS, ROOT, read
-from late import LATE
+from late import LATE, LateUniverse
 
 PAPER = ROOT / "papers" / "hubble_constant"
 EARLY = {
     "standard": ("standard", "Std"),
     "any spectrum": ("any positive primordial spectrum", "Spec"),
     "any ionization": ("any monotone ionization history", "Ion"),
-    "any ionization and spectrum": ("both", "Both"),
     "standard, with ACT and SPT": ("standard", "StdG"),
     "any ionization, with ACT and SPT": ("any monotone ionization history", "IonG"),
 }
 GROUPS = {
-    "Planck 2018": ("standard", "any spectrum", "any ionization", "any ionization and spectrum"),
+    "Planck 2018": ("standard", "any spectrum", "any ionization"),
     "Planck 2018, ACT DR6 and SPT-3G D1": ("standard, with ACT and SPT", "any ionization, with ACT and SPT"),
 }
 LATER = {
@@ -30,6 +29,12 @@ LATER = {
     "every |w| <= 1": ("every $-1\\le w\\le1$", "A"),
     "every -3 < w < 1": ("every $-3<w<1$", "B"),
 }
+
+
+def interval(low: float, best: float, high: float) -> str:
+    """A value with its two errors, or with one if they are the same after rounding."""
+    up, down = f"{high - best:.1f}", f"{best - low:.1f}"
+    return f"{best:.1f}\\pm{up}" if up == down else f"{best:.1f}^{{+{up}}}_{{-{down}}}"
 
 
 def fits() -> dict:
@@ -47,7 +52,7 @@ def into_readme(found: dict) -> None:
     """The same table in Markdown, between the two marks."""
     head = ("early universe", "ΛCDM", "w₀ + wₐ z/(1 + z)", "every −1 ≤ w ≤ 1", "every −3 < w < 1")
     words = {"any spectrum": "any positive primordial spectrum", "any ionization": "any monotone ionization history",
-             "any ionization and spectrum": "both", "standard, with ACT and SPT": "standard",
+             "standard, with ACT and SPT": "standard",
              "any ionization, with ACT and SPT": "any monotone ionization history"}  # fmt: skip
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * 5]
     for title, members in GROUPS.items():
@@ -79,8 +84,8 @@ def main() -> None:
         put(f"horizonladder{tag}", f"{with_['sound horizon']:.1f}")
         put(f"hubbleladder{tag}", f"{with_['history']['hubble_constant']:.1f}")
         put(f"sky{tag}", f"{without['chi2 Planck']:.1f}")
-        put(f"skyladder{tag}", f"{with_['chi2 Planck'] - without['chi2 Planck']:+.1f}")
-        put(f"lateladder{tag}", f"{with_['chi2 late'] - without['chi2 late']:+.1f}")
+        put(f"skyladder{tag}", f"{with_['chi2 Planck'] - without['chi2 Planck']:.1f}")
+        put(f"lateladder{tag}", f"{with_['chi2 late'] - without['chi2 late']:.1f}")
         plain = found.get(("standard, with ACT and SPT" if tag.startswith("IonG") else "standard", late))
         if plain is not None and not tag.startswith("Std"):
             put(f"gain{tag}", f"{plain[0]['chi2'] - without['chi2']:.1f}")
@@ -94,16 +99,23 @@ def main() -> None:
     whole = ladder["published ladder"]
     put("hubbleline", f"{whole['H0']:.2f}\\pm{whole['error']:.2f}")
     free = ladder["relation of the Cepheids"]["decreasing, 25 numbers"]
-    low, best, high = free["H0"]
-    put("hubblefree", f"{best:.1f}^{{+{high - best:.1f}}}_{{-{best - low:.1f}}}")
+    put("hubblefree", interval(*free["H0"]))
     put("gainfree", f"{free['gain over the straight line']:.0f}")
     put("chancefree", f"{free['probability of such a gain by chance']:.3f}")
     for name, tag in (("straight", "line"), ("decreasing", "free")):
         put(f"planck{tag}", f"{ladder['against Planck in LCDM'][name]['sigma']:.1f}")
 
+    put("weakmost", f"{max(f['weak limits'] for f in read('joint').values() if f['early'].startswith('any ion')):.1f}")
+    fit = found["any ionization", "every |w| <= 1"][1]
+    place = [fit["ln distance"], fit["parameters"]["omega_bc"], fit["sound horizon"]]
+    redshift, density = LateUniverse(fit["late"], True).dark_energy(place)
+    for z, tag in ((1.0, "one"), (2.3, "two")):
+        put(f"grow{tag}", f"{np.interp(z, redshift, density):.1f}")
+
     seen = read("where_to_look")["fitted to Planck, seen by ACT and SPT"]
     put("groundstandard", f"{seen['standard | LCDM | without ladder']['total']:.0f}")
     put("groundrival", f"{seen['any ionization | LCDM | with ladder']['total']:.0f}")
+    put("groundrivalA", f"{seen['any ionization | every |w| <= 1 | with ladder']['total']:.0f}")
     put("groundrivalB", f"{seen['any ionization | every -3 < w < 1 | with ladder']['total']:.0f}")
     forecast = read("where_to_look")["any ionization | LCDM | with ladder"]
     put("forecast", f"{forecast['the goal of the Simons Observatory | all']['3000']:.0f}")
@@ -112,7 +124,7 @@ def main() -> None:
     for late, entry in horizon["late universe"].items():
         low, high = entry["chi2 + 1"]
         value, tag = entry["r_d [Mpc]"], LATER[late][1]
-        put(f"ruler{tag}", f"{value:.1f}^{{+{high - value:.1f}}}_{{-{value - low:.1f}}}")
+        put(f"ruler{tag}", interval(low, value, high))
         put(f"rulercost{tag}", f"{entry['rise of chi-square with the horizon of Planck']:.1f}")
         put(f"rulersigma{tag}", f"{entry['rise of chi-square with the horizon of Planck'] ** 0.5:.1f}")
     put("rulerplanck", f"{horizon['Planck in LCDM'][0]:.2f}\\pm{horizon['Planck in LCDM'][1]:.2f}")

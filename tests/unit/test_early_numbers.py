@@ -65,6 +65,26 @@ def test_a_shift_of_the_ladder_shifts_all_distances():
             calibrated_supernova_nodes(z, m, covariance, wrong)
 
 
+def test_unknown_luminosity_removes_one_number_and_nothing_else():
+    rng = np.random.default_rng(2)
+    z, m, covariance, mu = _ladder()
+    # errors that the calibrators share with some of the others
+    shared = rng.normal(size=(z.size, 3)) * 0.05
+    nodes = calibrated_supernova_nodes(z, m, covariance + shared @ shared.T, mu, nodes=12)
+    free = nodes.with_unknown_luminosity()
+    assert not free.absolute
+    assert free.count == nodes.count
+    assert free.with_unknown_luminosity() is free
+    one = np.ones(12)
+    for _ in range(5):
+        d = 0.03 * rng.standard_normal(12)
+        r = d - free.difference_mag
+        best = r - one * (one @ nodes.precision @ r) / (one @ nodes.precision @ one)
+        assert r @ free.precision @ r == pytest.approx(best @ nodes.precision @ best, rel=1e-6)
+        assert (r + 0.3) @ free.precision @ (r + 0.3) == pytest.approx(r @ free.precision @ r, rel=1e-6)
+    assert free.reference * 4000.0 == pytest.approx(nodes.reference)
+
+
 def test_early_numbers_agree_with_the_microwave_background():
     # the same class after the same early universe, given once by the prior and once by its numbers
     usual = DistanceFit(bao=_bao(), supernovae=supernova_nodes(_plain()), cmb=CMB)

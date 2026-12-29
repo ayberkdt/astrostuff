@@ -35,6 +35,7 @@ TOP, TEMPERATURE_TOP, LOWEST = 4000, 3000, 30
 STANDARD = "standard | LCDM | without ladder"
 RIVALS = (
     "any ionization | LCDM | with ladder",
+    "any ionization | every |w| <= 1 | with ladder",
     "any ionization | every -3 < w < 1 | with ladder",
     "any ionization | LCDM | without ladder",
 )

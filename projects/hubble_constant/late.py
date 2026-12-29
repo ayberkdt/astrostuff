@@ -80,6 +80,13 @@ class LateUniverse:
 
         return np.array([(lagrangian(q + d) - lagrangian(q - d)) / (2.0 * d.sum()) for d in 1e-3 * np.diag(STEP)])
 
+    def dark_energy(self, q) -> tuple[np.ndarray, np.ndarray]:
+        """Redshifts, and the density of the dark energy there over that of today, in the best history of a class."""
+        fit = self._at(q)
+        region = fit.setting().region
+        density = region.dark_density(np.asarray(fit.best(gap=1e-6).point))
+        return region.redshift, density / density[0]
+
     def _class(self, fit: DistanceFit) -> float:
         try:
             best = fit.best(gap=1e-6)
