@@ -1,0 +1,318 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,graphicx,microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\input{numbers}
+\newcommand{\lcdm}{\ensuremath{\Lambda}CDM}
+\newcommand{\form}{\ensuremath{w_0w_a}}
+\newcommand{\dd}{\mathrm{d}}
+\graphicspath{{figures/}}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.85}
+
+\title{What distances can and cannot say about dark energy:\\ limits with proofs over all expansion histories}
+\author{Ayberk Demirkanat\\[2pt]
+\small Department of Astronautical Engineering, Istanbul Technical University}
+\date{Draft of 29 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Acoustic oscillations, supernovae and the microwave background prefer a dark energy that evolves; if its equation of state is written as $w_0+w_az/(1+z)$, it was phantom ($w<-1$) in the past. We ask what the same distances say if nothing is assumed about $w(z)$ except a lower and an upper limit. In the Hubble distance, jointly with $\omega^{-1/2}$ for the densities $\omega$ of matter and radiation, the set of these expansion histories is convex if and only if these components keep to the limits themselves, and for finitely many data it reduces to finitely many numbers without loss. The best of all histories is then found together with a proof that none is better. With DESI DR2 and three numbers from the microwave background, no canonical scalar field with a potential that is nowhere negative gains more than \sizefieldNone\ in $\chi^2$ over a cosmological constant; with Pantheon+, Union3.1 or DES-Dovekie added the limits are \sizefieldPan, \sizefieldUni\ and \sizefieldDov, in agreement with a recent numerical bound. A dark energy that never falls below $w=-1.03$ does as well as the best $w_0w_a$ once supernovae are included. The $w_0w_a$ universe that the data prefer then lies only \twinPan\ to \twinUni\ standard deviations from the closest scalar field, so that no analysis of these data could establish its phantom phase reliably. Without a form, no method can know the mean of $w$ in a range between DESI redshifts to better than \anylowTwo\ to \anyhighFour; the errors within $w_0w_a$ are \ratiolow\ to \ratiohigh\ times smaller, and the difference is the form. The preference for a phantom phase rests on the matter density, on the galaxies at redshift 0.71 and on a flat space, that for evolution on supernovae below redshift 0.1. Twice as precise supernovae hardly separate the two universes; an expansion rate near redshift 1.7 does so best.
+\end{abstract}
+
+\section{Introduction}
+
+Distances from acoustic oscillations and supernovae, together with the microwave background, prefer a dark energy whose density changes with time \citep{DESI2025}. In the usual form \citep{ChevallierPolarski2001,Linder2003}
+\begin{equation}
+w(z)=w_0+w_a\,\frac{z}{1+z}
+\label{eq:form}
+\end{equation}
+the preferred equation of state, pressure over density, lies above $-1$ today and below $-1$ (``phantom'') at redshifts beyond about 0.4. A canonical scalar field cannot do that. Whether the data demand it or the form does has been asked in several ways. Fields that are never phantom are assigned a phantom past when they are fitted with Eq.~(\ref{eq:form}) \citep{Shlivko2024,WolfFerreira2023}, chance can do the same \citep{Keeley2025}, and fixing the higher terms of an expansion of $w$ to zero adds information that is not in the data \citep{Nesseris2026}. The collaboration's own fits with bins, Gaussian processes and classes of models find that models without a phantom phase are disfavored but not excluded \citep{Lodha2025}. The preference for the crossing comes from the oscillations and the microwave background rather than from the supernovae \citep{Shlivko2026}. What an effective phantom phase would mean is a separate question \citep{Mishra2026,Sapone2026}.
+
+There are two ways to do without a form. One is to expand $w(z)$ in more and more functions: bins, principal components \citep{Huterer2003,Crittenden2009}, Gaussian processes \citep{Holsclaw2010,Seikel2012}. The answer then depends on their number and on the prior that keeps the errors finite. The other is to state a physical condition and to search over everything that satisfies it. For distances this was begun by \citet{Genovese2009}, who derived confidence bands from the shape that conditions on $w$ impose on the distance. \citet{Lewis2025} worked out what the null energy condition, $w\ge-1$, implies for the quantities that acoustic oscillations measure. \citet{Hauptmann2026} tested this condition with an order-restricted likelihood ratio on six redshifts and found the evidence against it weak. He also searched for the best dark energy with $-1\le w\le1$ on grids of growing resolution and concluded that none improves on a constant by more than 7 to 9 in $\chi^2$.
+
+Here we follow the second way and ask for proofs and for limits. The first step is mathematical (section~\ref{sec:set}): the expansion histories with limits on $w$ form a convex set, in the right variables and under a condition that matter and radiation fulfil. A search over all functions then becomes a convex program with a certificate. To our knowledge this has not been noted. The second step uses the certificate for questions that a best fit cannot answer (section~\ref{sec:results}): how deep below $-1$ the equation of state has to go, how far a universe with a phantom phase is from the closest one without, what the best possible analysis of these data could find out, and which measurement would help. We do not claim the test of the null energy condition nor the size of the bound for scalar fields, which are in \citep{Hauptmann2026}; we confirm the latter independently and add the proof.
+
+\section{The set of expansion histories}
+\label{sec:set}
+
+\subsection{Definition}
+
+The universe is flat and obeys general relativity. Let $u(z)=1/H(z)$ be the Hubble distance ($c=1$). The known components have constant equations of state $w_j$ and contribute $\omega_j(1+z)^{3(1+w_j)}$ to $H^2$; $k(z)$ is their sum. The dark energy is the rest,
+\begin{equation}
+X(z)=u(z)^{-2}-k(z)>0 ,
+\label{eq:rest}
+\end{equation}
+and is conserved by itself, $\dd\ln X/\dd\ln(1+z)=3(1+w)$. Limits $w_-\le w(z)\le w_+$ at all times are the same as
+\begin{equation}
+R_-\,X(z_1)\le X(z_2)\le R_+\,X(z_1),\qquad R_\pm=\left(\frac{1+z_2}{1+z_1}\right)^{3(1+w_\pm)},
+\label{eq:pairs}
+\end{equation}
+for all $z_1<z_2$. For $w_-=-1$ and without upper limit this says that the density of the dark energy never falls with redshift, which is the condition behind the $Om$ diagnostic \citep{Sahni2008}.
+
+\subsection{Convexity}
+
+\begin{theorem}
+\label{th:convex}
+Let $s_j=\omega_j^{-1/2}$. If $w_-\le w_j\le w_+$ for every known component, the set of all $(u(\cdot),s_1,s_2,\dots)$ that satisfy Eqs.~(\ref{eq:rest}) and (\ref{eq:pairs}) is a convex cone. If a component of adjustable density violates one of the limits, the set is not convex.
+\end{theorem}
+
+\begin{proof}
+For $a_i\ge0$ the function $M(x)=(\sum_ia_ix_i^{-2})^{-1/2}$ is concave and homogeneous of degree one, a power mean \citep{Boyd2004}. The left half of Eq.~(\ref{eq:pairs}) can be written as
+\begin{equation}
+u(z_2)\le\Big(R_-u(z_1)^{-2}+\sum_je_js_j^{-2}\Big)^{-1/2},\qquad e_j=(1+z_2)^{3(1+w_j)}-R_-(1+z_1)^{3(1+w_j)},
+\end{equation}
+and $e_j\ge0$ if and only if $w_j\ge w_-$. The right half, solved for $u(z_1)$, has the coefficients $(1+z_1)^{3(1+w_j)}-R_+^{-1}(1+z_2)^{3(1+w_j)}$, which are not negative if and only if $w_j\le w_+$. Each condition then says that one coordinate is at most a concave function of others, and an intersection of such sets is convex; so is $X>0$, which is of the same kind. If some $e_j<0$, the largest $u(z_2)$ is a strictly convex function of $s_j$, and the average of two histories on this border leaves the set. The case $w_j>w_+$ is the same with $z_1$ and $z_2$ exchanged.
+\end{proof}
+
+The components must obey the limits that are imposed on the dark energy. Matter and radiation do so for all $w_-\le0$ and $w_+\ge1/3$. The class $w\ge-1$ is convex, and so is $-1\le w\le1$; the class $w\le-1$ is not (figure~\ref{fig:region}). The variable matters. In the density $X$ the conditions of Eq.~(\ref{eq:pairs}) are linear, but distances are not. In $u$ comoving distances $\int u\,\dd z$ are linear, and the theorem says that the conditions stay convex.
+
+\begin{figure}[tb]
+\centering\includegraphics[width=0.82\textwidth]{allowed_region}
+\caption{Hubble distances at redshifts 0 and 1 that a dark energy with limits on $w$ can have, for a matter density of 0.3 and neglecting radiation. Left: the average of two allowed histories is allowed. Right: it is not, because matter violates the limit.}
+\label{fig:region}
+\end{figure}
+
+\subsection{Finitely many data}
+
+\begin{theorem}
+\label{th:reduction}
+Let $0=z_0<\dots<z_n$ and fix the densities of the known components. The values $u_i=u(z_i)$ and $I_i=\int_{z_{i-1}}^{z_i}u\,\dd z$ of all histories of the class are exactly the numbers that satisfy Eq.~(\ref{eq:pairs}) for neighbouring redshifts, $X_0>0$, and
+\begin{equation}
+\int_{z_{i-1}}^{z_i}(k+X_{\max})^{-1/2}\,\dd z\le I_i\le\int_{z_{i-1}}^{z_i}(k+X_{\min})^{-1/2}\,\dd z ,
+\label{eq:integrals}
+\end{equation}
+where $X_{\min}(z)$ and $X_{\max}(z)$ are the smallest and the largest density that Eq.~(\ref{eq:pairs}) allows between $X_{i-1}$ and $X_i$.
+\end{theorem}
+
+The proof (appendix~\ref{app:proofs}) joins the values at two redshifts by a history that falls as slowly as allowed, rises as steeply as allowed for a while and falls slowly again. The position of the ramp tunes the integral between its limits. Data at $n$ redshifts thus lead to a convex problem with $2n+1$ unknowns that contains every history of the class, without bins and without a grid that would have to be refined.
+
+\subsection{Scalar fields, and what stays unknown}
+
+Every smooth history with $-1<w<1$ is the exact solution for a canonical scalar field with a positive potential, $\dot\phi^2=(1+w)\rho$ and $V=(1-w)\rho/2$; conversely such fields with $V\ge0$ have $-1\le w\le1$. The data that they produce are dense in the set of theorem~\ref{th:reduction} (appendix~\ref{app:proofs}). The smallest $\chi^2$ over the set is therefore the infimum over all canonical scalar fields with a potential that is not negative.
+
+The equation of state \emph{at} a redshift cannot be known from distances. A history of the class can be given any allowed value of $w$ in a short interval at the price of a change in $u$ that is proportional to its length, so any confidence set for $w(z)$ that is right for the whole class contains every allowed value, however precise the data are. That distances smear out $w$ is known \citep{Maor2001}; the statement here holds for every estimator. What can be known is the mean over an interval,
+\begin{equation}
+\bar w(z_1,z_2)=\frac{\ln[X(z_2)/X(z_1)]}{3\ln[(1+z_2)/(1+z_1)]}-1 .
+\label{eq:mean}
+\end{equation}
+
+Distances alone never demand matter: if a history belongs to the class for a matter density $\omega$ and $w_-\le0\le w_+$, it belongs to the class for every smaller density, because the matter that is taken away can be counted as dark energy without violating Eq.~(\ref{eq:pairs}). This is the dark degeneracy \citep{Kunz2009} for a whole class. Without the matter density from the early universe, distances show a phantom phase only if $H$ falls with redshift.
+
+\subsection{Limits for every analysis}
+
+Because the class is convex, distances to it can be computed and not only estimated. Let the data be Gaussian with known covariance and $\delta$ the distance, in standard deviations, between the data that a universe $g$ predicts and the closest prediction of the class. By the lemma of Neyman and Pearson, no test that rejects members of the class with a probability of at most $\alpha$ rejects it in the universe $g$ with a probability above
+\begin{equation}
+\Phi(\delta-z_{1-\alpha}),
+\label{eq:power}
+\end{equation}
+where $\Phi$ is the normal distribution and $z_{1-\alpha}$ its quantile. For a property such as $\bar w$, let $W(t)$ be its range among the members within the distance $t$ of $g$. Any confidence set that is right with probability $1-\alpha$ for every member has an expected length of at least $\int_0^\infty\varphi(z_{1-\alpha}-t)\,W(t)\,\dd t$ \citep{Armstrong2018}. We quote this length divided by the value that it has for a number measured directly with an error of one (3.33 for $\alpha=0.05$), and call the result the smallest error that any method can have.
+
+\section{Data and calculation}
+\label{sec:data}
+
+We use the 13 distances of DESI DR2 \citep{DESI2025} in units of the sound horizon $r_d$ with their covariance; one supernova sample at a time out of Pantheon+ \citep{Scolnic2022,Brout2022}, Union3.1 \citep{Hoyt2026} and DES-Dovekie \citep{Popovic2026}, with full covariances and a free absolute magnitude; and three numbers from the microwave background, the angle $\theta_*$ and the densities $\omega_b$ and $\omega_{bc}$ of baryons and of baryons plus dark matter, in the form given by DESI after \citet{Lemos2023}. The samples share supernovae and are never combined. Union3 \citep{Rubin2023} and DES-SN5YR \citep{DES2024}, which their authors have replaced, appear in the supplement.
+
+The third mean is printed as $\omega_{bc}=0.14208$. As \citet{Hauptmann2026} noticed, this is the matter density with neutrinos: the source has $0.02223+0.1192=0.1414$. We use 0.14144. The published improvement of \form\ without supernovae, 8.0, is recovered with the printed value (\printedgain) and becomes \sizeformNone\ with the corrected one.
+
+For given $\omega_b$ and $\omega_{bc}$, which fix $r_d$ and radiation, $\chi^2$ is a convex function on the convex set of theorem~\ref{th:reduction}, apart from the slight bend of three functions: $D_V$, the logarithm in the magnitudes, and $\theta_*\propto1/D_M(z_*)$. We find its minimum with a primal--dual method that returns a point $y$ and multipliers $l_j\ge0$ of the conditions $c_j\ge0$. Then
+\begin{equation}
+\chi^2(x)\ge\chi^2(y)-\sum_jl_jc_j(y)-\sum_i|r_i|\,(|x_i|_{\max}+|y_i|),\qquad r=\nabla\chi^2(y)-\sum_jl_j\nabla c_j(y),
+\label{eq:certificate}
+\end{equation}
+for every $x$ in the set, whatever led to $y$ and $l$.
+
+The densities can be included in the proof. In units of $r_d$ the known density is $(1+z)^3s_m^{-2}+g(z)s_r^{-2}$ with $s_m=(r_d^2\omega_{bc})^{-1/2}$, $s_r\propto1/r_d$ and the radiation $g$. By theorem~\ref{th:convex} the class is a convex cone in the histories and these two numbers together, and so are the conditions of theorem~\ref{th:reduction}. If the functions that are slightly bent, now with $\omega_b$ and $\omega_{bc}$ as functions of $s_m$ and $s_r$, are replaced by their tangents at the best history, $\chi^2$ is exactly quadratic, and Eq.~(\ref{eq:certificate}) bounds it for every history and all densities at once. This is what ``proved'' means for the bounds of the two main classes, $-1\le w\le1$ and $w\ge-1$. They were confirmed, with a margin of 0.001, by a separate program in interval arithmetic. The tangents do not change the minimum, and they change $\chi^2$ by at most 0.44 for histories that lie 9 above it. The other minima below are proved for given densities, which are then varied by a local search.
+
+Our implementation recovers the published posterior means of $\Omega_m$, $w_0$ and $w_a$ for four combinations of data to 0.13 of their errors, and the published improvements to 0.1. The certified minima agree to 0.005 with a conic solver that treats the history on a grid of 600 steps. Distances of the best fields agree with CAMB to $2\times10^{-4}$, their expansion rates to $4\times10^{-4}$. Details are in the supplement.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{The best of all scalar fields}
+
+\begin{table}[tb]
+\centering\small
+\input{tables/cost}
+\caption{$\chi^2$ of the best history of a class minus that of \lcdm. The numbers for classes of histories are proved minima; for the first two classes the proof covers all densities of baryons and matter, see section~\ref{sec:data}. The last column is the limit $w_-$ at which the class $w_-\le w\le1$ does as well as the best \form. The last two samples have been replaced by their authors.}
+\label{tab:cost}
+\end{table}
+
+Table~\ref{tab:cost} has the best improvement over \lcdm\ within each class. No scalar field gains more than \sizefieldNone\ without supernovae and \sizefieldPan\ to \sizefieldDov\ with them. These bounds agree with the numerical ones of \citet{Hauptmann2026}, 0.7, 7.2, 7.2 and 8.9. With Pantheon+ the best field does better than the best \form. Lifting the upper limit on $w$ changes little.
+
+Figure~\ref{fig:floor} shows what is gained by allowing $w$ to go below $-1$. The curves are steepest at $-1$: the first few hundredths buy the most. With supernovae, $w_-=\floorUni$ is enough to do as well as the best \form, and with Pantheon+ no phantom phase is needed at all. The large negative values that \form\ reaches at high redshift, down to $w_0+w_a\approx-1.5$, are not needed for its $\chi^2$. Without supernovae the floor is \floorNone.
+
+\begin{figure}[tb]
+\centering\includegraphics[width=0.74\textwidth]{cost_of_the_floor}
+\caption{Improvement of the best history with $w_-\le w\le1$ over \lcdm\ against $w_-$. Every point is a proved minimum. Stars: where the best \form\ is reached.}
+\label{fig:floor}
+\end{figure}
+
+\subsection{How many parameters would a form need?}
+
+\begin{figure}[tb]
+\centering\includegraphics[width=0.86\textwidth]{forms}
+\caption{The best scalar field within four families of functions with a growing number of parameters. Black: the proved minimum over all functions.}
+\label{fig:forms}
+\end{figure}
+
+A form can only do worse than the class that contains it. Figure~\ref{fig:forms} shows how much. With six parameters, more than are usually fitted, the best field gains \sixlow\ to \sixhigh\ with Pantheon+ where the class allows \sizefieldPan. With 32 parameters it is still short by about one. Part of the remainder is noise that sharp features at low redshift can follow, and nobody would call it evidence. But a conclusion such as ``scalar fields fail by this much'' has to hold for every field, and there a form with six parameters misleads by 1.6 to 3.3 units of $\chi^2$, as much as the differences that are discussed.
+
+\subsection{Two universes that these data cannot tell apart}
+
+\begin{table}[tb]
+\centering\small
+\input{tables/twins}
+\caption{Distances in standard deviations of all data together between a universe with \form\ and the closest member of two classes. ``Preferred'': the best fit to the data used here. ``Published'': posterior means with the full microwave background \citep{DESI2025,Hoyt2026,Hauptmann2026}. Power: the largest probability with which any test can find that no scalar field is the truth, if it raises a false alarm in at most 5\,\% of the cases for every field. Last column: the factor by which all errors must shrink for a distance of five.}
+\label{tab:twins}
+\end{table}
+
+Suppose the \form\ universe that the data prefer is the true one. How well could its phantom phase be seen? Table~\ref{tab:twins} gives its distance from the closest scalar field: \twinNone\ standard deviations without supernovae and \twinPan\ to \twinUni\ with them. By Eq.~(\ref{eq:power}) no test, parametric or not, frequentist or Bayesian with a guaranteed rate of false alarms, can find the phantom phase with a probability above \powerPan\ to \powerUni\,\% (\powerNone\,\% without supernovae). At the level of false alarms that belongs to ``three sigma'' the probability is at most \strictPan\ to \strictUni\,\%. The published best fits to the full microwave background give somewhat larger distances, \publishedPan\ to \publishedUni.
+
+Adding supernovae brings the twins \emph{closer}. The reason is not that information is lost, but that the preferred universe moves: supernovae pull it toward weaker evolution.
+
+Figure~\ref{fig:twins} shows such a pair. Beyond redshift 0.4 one density of dark energy falls, to 71\,\% of the other at redshift 2.3, while the other is constant. The distances differ by at most \twindm\,\% and the expansion rates by at most \twindh\,\%. Such histories are possible universes: the best fields of table~\ref{tab:cost}, smoothed over $\Delta\ln(1+z)=0.012$, correspond to scalar fields that move by 0.04 to 0.11 reduced Planck masses, and integrating the equation of motion in the reconstructed potential returns $H(z)$ to $4\times10^{-4}$.
+
+\begin{figure}[tb]
+\centering\includegraphics[width=0.94\textwidth]{twins}
+\caption{Left: density of the dark energy in the \form\ universe preferred with DES-Dovekie, and in its closest scalar-field universe. Right: the difference between what the two predict, with the errors of DESI DR2.}
+\label{fig:twins}
+\end{figure}
+
+\subsection{The mean equation of state}
+
+\begin{table}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\input{tables/atlas}
+\caption{The mean of $w$ between redshifts, Eq.~(\ref{eq:mean}). ``Within \form'': mean and error of the form. ``$\Delta\chi^2$'': the range among all histories with $-3\le w\le1$ whose $\chi^2$ exceeds the minimum by at most 1 or 4. ``Any'': the smallest error that any method can have which is right for the whole class. Last two columns: the same for $-1\le w\le1$.}
+\label{tab:atlas}
+\end{table}
+
+\begin{figure}[tb]
+\centering\includegraphics[width=0.94\textwidth]{atlas}
+\caption{Mean equation of state in four ranges of redshift. Blue: histories with $-3\le w\le1$ whose $\chi^2$ is within 1 (thick) or 4 (thin) of the minimum. Green: the smallest error that any method valid for all of them can have, drawn around the mean of the form. Orange: one standard deviation within \form.}
+\label{fig:atlas}
+\end{figure}
+
+Table~\ref{tab:atlas} and figure~\ref{fig:atlas} compare what \form\ says about $\bar w$ with what remains without it. Between redshifts 0.1 and 0.5 the form quotes errors of \formlowOne\ to \formhighOne; no method that is right for all histories with $-3\le w\le1$ can do better than \anylowOne\ to \anyhighOne. Between 1.3 and 2.3 the errors are \formlowFour\ to \formhighFour\ against \anylowFour\ to \anyhighFour. The ratio lies between \ratiolow\ and \ratiohigh\ everywhere. In terms of information, which goes with the inverse square of the error, \shareWide\,\% or more of what \form\ claims to know about the mean of $w$ in these ranges is supplied by the form. The width of the class matters less than one might expect: for $-1.2\le w\le1$, with \lcdm\ as the truth, the limits are \anyNarrowlow\ to \anyNarrowhigh\ and the share is still at least \shareNarrow\,\%.
+
+In 200 simulated data sets the ranges at $\Delta\chi^2=1$ contain the true mean in 70 to 92\,\% of the cases and those at 3.84 in 93 to 100\,\%, where 68 and 95\,\% would be nominal.
+
+If one is prepared to assume a scalar field, the limits shrink to 0.03 to 0.12 (last column), as small as those of the form. That accuracy comes from the assumption $w\ge-1$, which cuts off one side, not from the data. In the same class the Hubble constant is at most \hubblehigh\,km\,s$^{-1}$\,Mpc$^{-1}$ at $\Delta\chi^2=4$ for all samples.
+
+\section{Attempts to break the results}
+\label{sec:attempts}
+
+\subsection{Chance}
+
+\begin{figure}[tb]
+\centering\includegraphics[width=0.98\textwidth]{simulations}
+\caption{How often chance makes \form\ better than every scalar field. Colors: simulated data for four universes without a phantom phase. Dashed: the $\chi^2$ law with three degrees of freedom that bounds them in the linear approximation. Vertical line: the data. The class is $w\ge-1$ without an upper limit.}
+\label{fig:simulations}
+\end{figure}
+
+The difference $\chi^2(\text{best field})-\chi^2(\text{best }\form)$ compares the form with \emph{every} field and not with one of them. In the linear approximation its probability is bounded, for every field as the truth, by a $\chi^2$ law with three degrees of freedom: two for the parameters of the form and one for the direction from the truth to the form. We simulated data for \lcdm, for the best field and for fields that leave $w=-1$ late and early (figure~\ref{fig:simulations}). The largest 95\,\% point is \worstquantile, against 7.8 for the bound. The observed difference is \seenNone\ without supernovae, which chance reaches with a probability of at most \phantomNone\ for these truths, and at most \boundNone\ by the bound. With supernovae it is \seenPan, \seenUni\ and \seenDov, with probabilities of up to \phantomPan, \phantomUni\ and \phantomDov. The preference for \emph{evolution} within scalar fields, against \lcdm, has probabilities of \evolutionPan, \evolutionUni\ and \evolutionDov, and \evolutionNone\ without supernovae. In simulated \form\ universes, the preferred ones of table~\ref{tab:twins}, the statistic detects the phantom phase at the 5\,\% level in \reachedPan, \reachedUni\ and \reachedDov\,\% of the cases and in \reachedNone\,\% without supernovae, below the limits of the table, as it must.
+
+One can also ask whether \lcdm\ itself is rejected if no form is assumed. The nearly free class $-3\le w\le1$ gains \sizewideNone\ over it without supernovae and \sizewidePan\ to \sizewideUni\ with them. In data simulated with \lcdm\ such a class gains \widelow\ to \widehigh\ in the median by following the noise, and at least as much as in the real data with probabilities of \wideshareNone, \widesharePan, \wideshareUni\ and \wideshareDov. A test against everything is weaker than one against a form with two parameters, so this does not contradict the published significance of the latter. It shows how much of that significance comes from the choice of the form.
+
+\subsection{Other data and other physics}
+
+\begin{table}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tables/robustness}
+\caption{Improvement over \lcdm\ of the best scalar field (left number) and of the best \form\ (right number) for changed data or assumptions. ``Magnitudes drift'': an unknown drift linear in $\ln(1+z)$ with this standard deviation in magnitudes. Union3.1 is published as a curve through nodes, from which nearby supernovae cannot be removed.}
+\label{tab:robustness}
+\end{table}
+
+Table~\ref{tab:robustness} repeats the comparison with changed data and assumptions. The bound for scalar fields is stable: averages of $1/H$ over the redshift bins in place of its value at one redshift, neutrinos of twice the mass, the printed prior, or the removal of any tracer change it by at most 1.7. (Without the first luminous red galaxy sample or the second, nothing is left of the small improvement without supernovae.)
+
+The preference of \form\ over scalar fields is less stable. It rests on three things.
+\begin{itemize}
+\item \emph{The matter density.} If the prior on $\omega_{bc}$ is replaced by a vague one with an error of 0.01, the best scalar field does as well as \form\ within 0.7 without supernovae, and better by 3 to 5 with them. Figure~\ref{fig:matter} shows why. For scalar fields the smallest $\chi^2$ rises with the matter density over the whole range, as it must for data that depend on distances alone, and steeply above 0.139. The microwave background has $0.1414\pm0.0012$.
+\item \emph{The galaxies at redshift 0.71.} Without them the improvement of \form\ without supernovae falls from 6.7 to 2.9.
+\item \emph{Flatness.} In an open universe with $\Omega_kh^2=0.001$ it falls to 2.5, and with supernovae the best field does better than \form. This curvature, $\Omega_k\approx0.002$, is the value that DESI and the microwave background prefer within \lcdm, $(2.3\pm1.1)\times10^{-3}$ \citep{DESI2025}. A closed universe with the opposite value strengthens the preference.
+\end{itemize}
+
+The preference for evolution \emph{within} scalar fields rests on the supernovae below redshift 0.1. Without them the best field gains 0.5 instead of 8.8 with DES-Dovekie, and 3.0 instead of 7.1 with Pantheon+. If the nearby supernovae of these samples were brighter by 0.03\,mag as a group, the gains would be 0.8 and 1.8. An offset of 0.04\,mag between low and high redshifts was found between supernovae common to the predecessor of DES-Dovekie and Pantheon+ \citep{Efstathiou2025}, and one of more than 0.03\,mag at low redshift between Union3 and Pantheon+ was traced to host masses and corrected in 2026 \citep{Hoyt2026}. The published covariances include such errors with their estimated size; an unknown drift of the magnitudes with $\ln(1+z)$, of 0.05\,mag per unit, on top of them reduces the gain of the best field to 5.2 to 5.9.
+
+\begin{figure}[tb]
+\centering\includegraphics[width=0.98\textwidth]{matter_density}
+\caption{Smallest $\chi^2$ of scalar fields and of \lcdm\ for a given density of baryons and dark matter, without the prior on it. Gray: the value from the microwave background.}
+\label{fig:matter}
+\end{figure}
+
+\subsection{Universes that the analysis had not seen}
+
+\begin{table}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tables/blind}
+\caption{Blind test with the errors of DESI, the microwave background and DES-Dovekie. The truths were sealed with a checksum before the analysis. ``Claimed'': a phantom phase was claimed; ``fit crosses'': the best \form\ crosses $-1$; ``evolution'': \lcdm\ was rejected in favor of scalar fields. ``Class'' and ``form'': how many of the ranges for $\bar w$ in three intervals contain the truth, for the class $-3\le w\le1$ at $\Delta\chi^2=3.84$ and for 95\,\% intervals of \form.}
+\label{tab:blind}
+\end{table}
+
+We drew 48 universes from eight families, sealed the truths, applied rules that had been fixed before, and opened the seal (table~\ref{tab:blind}). A phantom phase is claimed when \form\ beats every field by 7.8, the 5\,\% point of the bound. In the 24 universes without a phantom phase that obey the assumptions, it was claimed in none, although the fitted \form\ crossed $-1$ in 16 of them. It was found in four of the twelve universes that have one. These are the four that lie 3.4 to 4.6 standard deviations from the closest scalar field; the other eight, among them all six in which $w$ oscillates around $-1$, lie at 0.6 to 2.4. This is what Eq.~(\ref{eq:power}) lets one expect. Where an assumption was broken on purpose, by a step in the magnitudes of the nearby supernovae or by a matter density two standard deviations away from the prior, it was claimed wrongly in three of twelve. The ranges of the class contained the true mean of $w$ in 138 of 144 cases, those of the form in 114.
+
+\section{What would decide it}
+
+\begin{figure}[tb]
+\centering\includegraphics[width=0.86\textwidth]{design}
+\caption{Distance between the preferred \form\ universe and the closest scalar field after one more measurement with an error of 0.5\,\%, against its redshift. Dashed: today.}
+\label{fig:design}
+\end{figure}
+
+A design that separates a universe from its best refitted rival is known as T-optimal \citep{Dette2009}. Here the rival may be any scalar field. Halving the errors of \emph{all} supernovae raises the distance from \twinexactUni\ to \designsnUni\ with Union3.1 and from \twinexactDov\ to \designsnDov\ with DES-Dovekie. Halving the error of the matter density from the microwave background gives \designmatterUni\ and \designmatterDov. The best single new measurement is the expansion rate at redshift 1.7: with an error of 0.5\,\% it gives \designhubbleUni\ and \designhubbleDov\ (figure~\ref{fig:design}). This is a demanding goal. DESI DR2 has 1.6\,\% at redshift 1.3. With 1\,\% the distance would be \hubbleOnelow\ to \hubbleOnehigh\ for the three samples, hardly more than today, and it takes 0.25\,\% to reach \hubbleQuarterlow\ to \hubbleQuarterhigh. A distance of the same accuracy helps much less at any redshift. \citet{ChevallierPolarski2001} drew the same conclusion from a model with one parameter in the paper that introduced Eq.~(\ref{eq:form}): to resolve a variable $w$ one needs accurate measurements at $1<z<2$ and an independent knowledge of $\Omega_m$.
+
+\section{Discussion}
+
+\paragraph{What the class means.} The dark energy is conserved by itself, general relativity holds and space is flat. If dark energy exchanges energy with dark matter, $w$ is an effective quantity and values below $-1$ need no exotic matter \citep{Mishra2026,Sapone2026}. The class says nothing about perturbations, so the growth of structure and the full spectra of the microwave background are not used. They constrain models that specify them.
+
+\paragraph{What the limits mean.} They hold for analyses that must be right for \emph{every} member of the class, including members with sudden changes of $w$. Whoever is willing to assume that $w$ changes slowly can have smaller errors; the difference between those errors and ours is the information in that assumption. The class with $w\ge-3$ is itself an assumption. Without any lower limit the mean of $w$ over a range is unbounded where the expansion rate is not measured.
+
+\paragraph{The power depends on the truth.} The numbers in table~\ref{tab:twins} refer to the \form\ universes named there. In a universe with a deeper phantom phase it would be easier to find. The best histories of wider classes are such universes (the column $-3\le w\le1$ of table~\ref{tab:cost}), but gains of this size are common by chance (section~\ref{sec:attempts}).
+
+\paragraph{Symmetries.} The potential $V_L+V_1e^{-\sqrt{3/2}\,\phi}$ has more Noether symmetries than any other of its kind \citep{Rubano2002,Tsamparlis2018}. This family with one parameter reaches \sharelow\ to \sharehigh\,\% of the largest improvement that is possible for scalar fields. Potentials of the same shape with other slopes, which lack the symmetries, lie within \symmetryfar\ standard deviations of it. Distances cannot see the symmetry.
+
+\section{Conclusions}
+
+\begin{enumerate}
+\item The expansion histories with limits on the equation of state of dark energy form a convex set exactly if matter and radiation keep to the limits, and for finitely many data the set reduces to finitely many numbers. Searches over all histories have certificates.
+\item No canonical scalar field with $V\ge0$ improves on a cosmological constant by more than \sizefieldNone, \sizefieldPan, \sizefieldUni\ and \sizefieldDov\ in $\chi^2$ with DESI DR2 and three numbers from the microwave background, alone and with three supernova samples.
+\item With supernovae, $w\ge-1.03$ is all that is needed to do as well as $w_0+w_az/(1+z)$.
+\item If the universe is the one that this form describes best, present distances cannot show its phantom phase reliably, whatever the analysis. Its twin without a phantom phase is \twinPan\ to \twinUni\ standard deviations away.
+\item About nine tenths of the information on the mean of $w$ that this form quotes in a range between two DESI redshifts comes from the form.
+\item The preference for a phantom phase depends on the matter density from the microwave background, on one of the seven tracers of DESI, and on flatness: with the curvature that DESI prefers within \lcdm\ it is gone once supernovae are included. The preference for evolution within scalar fields depends on supernovae below redshift 0.1.
+\item Twice as precise supernovae hardly separate the twins. A matter density with half the present error does so better, and an expansion rate near redshift 1.7 best, if it is known to 0.5\,\% or less.
+\end{enumerate}
+
+\paragraph{Data and code.} The library (package \texttt{kozmos.limits}), the scripts, all records and the certificates (folder \texttt{projects/cosmic\_limits}) are in the repository \url{https://github.com/ayberkdt/astrostuff}. The data are public and are downloaded from their authors' or maintainers' repositories at fixed versions.
+
+\appendix
+
+\section{Proofs}
+\label{app:proofs}
+
+\paragraph{Theorem~\ref{th:reduction}.} The conditions are necessary: Eq.~(\ref{eq:pairs}) for the pairs $(z_{i-1},z)$ and $(z,z_i)$ gives $X_{\min}\le X\le X_{\max}$ in between. They are sufficient: with $x=\ln(1+z)$, join the points $(x_{i-1},\ln X_{i-1})$ and $(x_i,\ln X_i)$ by a line of slope $3(1+w_-)$ up to $x_{i-1}+\tau$, a line of slope $3(1+w_+)$ over a length that supplies the missing rise, and a line of slope $3(1+w_-)$. The length fits into the interval because of Eq.~(\ref{eq:pairs}). For $\tau=0$ this is $X_{\max}$, for the largest $\tau$ it is $X_{\min}$, and $\int(k+X)^{-1/2}\dd z$ grows continuously with $\tau$ from the left side of Eq.~(\ref{eq:integrals}) to its right side. All slopes lie within the limits, so Eq.~(\ref{eq:pairs}) holds for every pair of redshifts. Without an upper limit the ramp is a step. The set of the numbers $(u_i,I_i)$ is convex as the linear image of a convex set. A comoving distance to a redshift beyond the last node adds one number with two inequalities of the same kind. \qed
+
+\paragraph{Scalar fields.} With $8\pi G=1$ and $\rho=3X$ let $\dot\phi=[(1+w)\rho]^{1/2}>0$ and $V=(1-w)\rho/2>0$. The field grows monotonically in time, so $V$ is a function of $\phi$. The Friedmann equation holds by construction, and $\dot\rho=-3H\dot\phi^2$ divided by $\dot\phi$ is the equation of motion. For the density, smooth $\ln X$ of a history of theorem~\ref{th:reduction} over a length $\varepsilon$ in $x$ and mix it with $3x$ in the proportion $1-\varepsilon$ to $\varepsilon$: all slopes then lie strictly between 0 and 6, and the data converge as $\varepsilon\to0$. \qed
+
+\paragraph{The equation of state at a redshift.} Replace the slope of $\ln X$ by $3(1+W)$ over a length $\varepsilon$ around the redshift, with any $W$ in $[w_-,w_+]$. Then $\ln X$ changes by at most $3(w_+-w_-)\varepsilon$ everywhere, and the total variation distance between the two distributions of the data vanishes with $\varepsilon$. A confidence set that contains $W$ with probability $1-\alpha$ when it is true contains it with nearly the same probability when it is not. \qed
+
+\paragraph{Smallest length of a confidence set.} For a value $\ell$ of the property let $d(\ell)$ be the distance of $g$ from the closest member with this value. ``Reject if $\ell$ is not in the set'' is a test of that member with false alarms of at most $\alpha$, so $\ell$ is in the set with probability at least $\Phi(z_{1-\alpha}-d(\ell))$ in the universe $g$. Integrate over $\ell$ and use $\Phi(z-d)=\int_d^\infty\varphi(z-t)\,\dd t$. For a convex class and a linear property the bound can be attained \citep{Armstrong2018}. \qed
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

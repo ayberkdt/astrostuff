@@ -1,0 +1,181 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,graphicx,microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\input{numbers}
+\newcommand{\lcdm}{\ensuremath{\Lambda}CDM}
+\newcommand{\form}{\ensuremath{w_0w_a}}
+\newcommand{\dd}{\mathrm{d}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\graphicspath{{figures/}}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.04}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{4}
+\setcounter{totalnumber}{6}
+\raggedbottom
+\title{Technical supplement to\\ ``What distances can and cannot say about dark energy:\\ limits with proofs over all expansion histories''}
+\author{}
+\date{Draft of 29 December 2026}
+
+\begin{document}
+\maketitle
+\noindent Scripts and records are in the folder \texttt{projects/cosmic\_limits} of the repository. All tables are written by \texttt{tables.py} from the records in \texttt{results}. Equation and table numbers without an S refer to the paper.
+
+\section{Likelihood}
+
+For given densities $\omega_b$ and $\omega_{bc}$ the redshifts $z_d$ and $z_*$, the horizons $r_d$ and $r_s(z_*)$ and the radiation, with one neutrino of 0.06\,eV, are those of the library (\texttt{cosmology.early\_universe}). The unknowns of theorem 2 are kept in units of $r_d$. With $r_i=\sum_{j\le i}I_j$,
+\begin{equation}
+\frac{D_M}{r_d}=r_i,\quad \frac{D_H}{r_d}=u_i,\quad \frac{D_V}{r_d}=(z\,r_i^2u_i)^{1/3},\quad m=5\log_{10}r_i+\text{const},\quad \theta_*=\frac{r_s(z_*)/r_d}{r(z_*)} .
+\end{equation}
+The absolute magnitude is projected out of the covariance. Pantheon+ and DES-Dovekie are reduced to 30 nodes: the difference in magnitude from a reference history is taken as piecewise linear in $\ln z$. Doubling the number of nodes changes the improvement of the best field from $-7.14$ to $-7.21$ and from $-8.82$ to $-8.83$; with every supernova at its own redshift and without an upper limit on $w$ it changes by less than 0.1, see section~\ref{sec:verification}.
+
+\section{Solver and certificate}
+
+The minimum of a convex $f$ under concave conditions $c_j\ge0$ is found by a primal--dual interior-point method: Newton steps for the conditions of Karush, Kuhn and Tucker with the products $l_jc_j$ driven to zero, a predictor and a corrector step, and a line search that keeps $c_j>0$ and $l_j>0$. It takes 18 to 26 steps for the problems of the paper, about 0.05\,s. The lower bound of Eq.~(8) is evaluated at every step and does not depend on the method having converged.
+
+The densities are varied outside with the derivative of the minimum, which is that of the Lagrangian at the point found. For the range of a property the condition $\chi^2\le\chi^2_{\min}+\Delta$ is added to the convex program and the property, linearized at the last point, is maximized; two or three repetitions suffice.
+
+\paragraph{All densities at once, in interval arithmetic.} The unknowns are $x=(u_i,I_i,D_M(z_*),s_m,s_r)$ in units of $r_d$. Every condition has the form
+\begin{equation}
+x_k\le\sum_qg_q\left(\frac{A_q}{u_j^2}+\frac{B_q}{s_m^2}+\frac{C_q}{s_r^2}\right)^{-1/2}\quad(A_q,B_q,C_q\ge0)
+\qquad\text{or}\qquad
+x_k\ge\text{the same with }B_q,C_q\le0 ,
+\end{equation}
+or is a sum of two such terms for neighbouring nodes $j$; the first kind has a concave and the second a convex right side. For $w_+=1$ the extreme histories change their slope inside an interval. The place of the change is held fixed at that of the best history. This makes the condition weaker, so that it still holds for every history of the class, and it stays exact at the best one. The densities enter $\chi^2$ through $\omega_{bc}=(s_r/s_m)^2$ and $r_d(\omega_b,\omega_{bc})\propto1/s_r$, replaced by tangents.
+
+For four data combinations and the two classes the files \texttt{results/certificates/*.json} hold the point, the multipliers, the matrix of the quadratic $\chi^2$, the redshifts of the nodes and abscissae, the weights and the radiation, as exact binary numbers. A separate short program (\texttt{certificate.py check}) rebuilds the conditions from the redshifts, verifies the signs of all coefficients, and evaluates the right side of Eq.~(8) with the intervals of the library uncertis, so that rounding is part of the proof. It confirms in all eight cases that $\chi^2$ is nowhere more than 0.001 below the value found, for every history of the class and all densities for which $s_m$ and $s_r$ lie within 20\,\% of the point. The errors of the data are below 1\,\% for both.
+
+What remains outside the proof are the Gauss sums with eight points that stand for the integrals, and the tangents. For histories at the border of $\Delta\chi^2=9$, in the direction of twelve extreme properties, $\chi^2$ with tangents differs from the exact one by at most 0.44.
+
+\section{Verification}
+\label{sec:verification}
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tables/baseline}
+\caption{Posterior means and half widths of the 68\,\% intervals against table V of \citep{DESI2025}. The last line has the third mean of the compressed microwave background corrected, see the paper.}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\input{tables/verification}
+\caption{Smallest $\chi^2$ of the class $-1\le w\le1$ with tangents, certified and from a conic solver (Clarabel) on a grid with 600 steps; number of local minima in a scan of $17\times17$ values of $(\omega_b,\omega_{bc})$ within four standard deviations; largest relative difference to CAMB in units of $10^{-4}$, for the smoothed best field, given to CAMB as a table of $w(a)$.}
+\end{table}
+
+With a node for every redshift at which there is a supernova, 1412 for Pantheon+ and 1786 for DES-Dovekie, the certified improvement of the class $w\ge-1$ over \lcdm\ becomes 7.64 instead of 7.59 and 8.93 instead of 8.86. The reduction to 30 nodes costs less than 0.1.
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tables/forms}
+\caption{Improvement over \lcdm\ of the best scalar field within families of functions of $\ln(1+z)$ with the given number of parameters: steps, straight lines, and cubic splines with coefficients between $-1$ and 1; behind redshift 2.33 $w$ keeps its last value. ``All'': the certified minimum over every function. Without supernovae the families end at $-0.675$; the last 0.025 come from changes behind redshift 2.33.}
+\end{table}
+
+\section{Linear analysis}
+
+With $x=\ln(1+z)$ and $f=\ln X$, a change $\delta w$ gives
+\begin{equation}
+\delta f(x)=a+3\int_0^x\delta w\,\dd x',\qquad \delta u=-\tfrac12u^3X\,\delta f,\qquad \delta D_M=\int_0^z\delta u\,\dd z' .
+\end{equation}
+These derivatives agree with finite differences of the full calculation to $4\times10^{-11}$. Singular values are taken with the norm $\int\delta w^2\,\dd x$ over $0<z<2.33$, after projecting out $a$, the two densities and the magnitude. They converge: the errors of the first six modes change by at most 0.4\,\% between 400 and 800 steps. In the norm $\int\delta f^2\,\dd x$ they would not, because a measurement of $D_H$ is the value of $f$ at a point. The method is that of \citet{Huterer2003}.
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tables/modes}
+\caption{Error of the first six modes of $w$, normalized to a root mean square of one between redshifts 0 and 2.33, and in brackets how many standard deviations the data lie from \lcdm\ along each.}
+\end{table}
+
+\begin{figure}[h]
+\centering\includegraphics[width=\textwidth]{modes}
+\caption{Left: the four combinations of $w(z)$ that are measured best. Right: gain in $\chi^2$ when the first $k$ of them are free.}
+\end{figure}
+
+The best three modes are nearly the same for the three supernova samples (cosines of the principal angles between 0.82 and 1). The preference for evolution sits in two of them: the best one, which is $w$ at low redshift, and the fourth, which without supernovae is the second and depends on the matter density.
+
+\section{More results}
+
+Table~\ref{tab:floors} lists the points of figure 2 of the paper. Table~\ref{tab:properties} has the ranges of properties other than the mean of $w$, and table~\ref{tab:pairs} pairs of histories that the data can hardly tell apart. Tables~\ref{tab:chance} and~\ref{tab:coverage} belong to the simulations, tables~\ref{tab:design} and~\ref{tab:precision} to the design of new measurements, and table~\ref{tab:symmetry} to the Noether-symmetric potential.
+
+\begin{table}[htbp]
+\centering\small
+\input{tables/floors}
+\caption{Improvement over \lcdm\ of the best history with $w_-\le w\le1$ (figure 2 of the paper).}
+\label{tab:floors}
+\end{table}
+
+\begin{table}[htbp]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\input{tables/properties}
+\caption{Ranges of other properties among histories within $\Delta\chi^2=1$ and 4 of the minimum, for scalar fields and for $-3\le w\le1$. Expansion rates in km\,s$^{-1}$\,Mpc$^{-1}$; $\Omega_X$ is the share of the dark energy; the last two properties of each sample compare the speed of expansion at redshift 0.05 with an earlier one, positive values mean acceleration.}
+\label{tab:properties}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\input{tables/pairs}
+\caption{Pairs of histories with DES-Dovekie, both compatible with the data, that lie about two standard deviations apart and differ as much as possible in the mean of $w$. The histories themselves are in \texttt{twins.json}.}
+\label{tab:pairs}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\input{tables/chance}
+\caption{Simulations. $p$: share of the simulated data in which the statistic is at least as large as in the real data, for evolution, $\chi^2(\text{\lcdm})-\chi^2(\text{best field})$, and for the phantom statistic, $\chi^2(\text{best field})-\chi^2(\text{best }\form)$, for the class $w\ge-1$; and the 95\,\% points.}
+\label{tab:chance}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\input{tables/coverage}
+\caption{How often the range of $\bar w$ among histories with $-3\le w\le1$ and $\chi^2\le\chi^2_{\min}+\Delta\chi^2$ contains the true value, with the errors of DES-Dovekie.}
+\label{tab:coverage}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\input{tables/design}
+\caption{Distance between the preferred \form\ universe and the closest scalar field, now; with one more measurement of 0.5\,\% at the best redshift; with half the errors of all supernovae, of the matter density from the microwave background, and of all acoustic oscillations.}
+\label{tab:design}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\input{tables/precision}
+\caption{Distance between the same two universes after a measurement of the expansion rate at redshift 1.7, for four precisions, alone and together with half the error of the matter density.}
+\label{tab:precision}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\input{tables/symmetry}
+\caption{The family $V_L+V_1e^{-\sqrt{3/2}\,\phi}$, which has the most Noether symmetries, against the best of all scalar fields.}
+\label{tab:symmetry}
+\end{table}
+
+\section{How to repeat the calculation}
+
+\begin{verbatim}
+git clone https://github.com/ayberkdt/astrostuff
+cd astrostuff
+python -m pip install -e ".[dev]"
+python projects/cosmic_limits/baseline.py   # the others: see README
+python projects/cosmic_limits/figures.py
+python projects/cosmic_limits/tables.py
+\end{verbatim}
+The library needs Python 3.12 or later, NumPy and SciPy. The checks against other programs need CAMB, CVXPY with Clarabel, and uncertis. The records name the versions and the checksums of the modules that produced them. All data are downloaded at fixed versions. The whole set of scripts takes about two hours on two cores.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}
