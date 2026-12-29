@@ -1,4 +1,5 @@
-"""The lower bounds of ``projects/cosmic_limits`` proved again from their files, with the interval arithmetic of uncertis."""
+"""Lower bounds of ``projects/cosmic_limits`` and ``projects/hubble_constant`` proved again from their files, with the
+interval arithmetic of uncertis."""
 
 from __future__ import annotations
 
@@ -45,3 +46,13 @@ def test_changed_files_do_not_pass():
     light = list(reversed(content["radiation at the nodes"]))
     with pytest.raises(ValueError, match="convex"):
         certificate.proved_bound({**content, "radiation at the nodes": light})
+
+
+@pytest.mark.parametrize("kind", ["field", "nec"])
+def test_the_price_of_the_distance_ladder(kind):
+    folder = SCRIPT.parents[1] / "hubble_constant" / "results" / "certificates"
+    content = json.loads((folder / f"ladder_{kind}.json").read_text(encoding="utf-8"))
+    bound = certificate.proved_bound(content)
+    assert content["claimed lower bound"] <= bound.lo <= content["value at the point"]
+    # five standard deviations and more for every dark energy of the class
+    assert bound.lo - content["chi2 of a history of the class without the ladder"] > 34.0
