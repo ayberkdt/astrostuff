@@ -121,6 +121,17 @@ class EarlyUniverse:
         return x
 
 
+def embedded(
+    early: EarlyUniverse, smaller: EarlyUniverse, x: np.ndarray, powers: np.ndarray | None
+) -> tuple[np.ndarray, np.ndarray | None]:
+    """A universe of a smaller class, or one that was compared with fewer data, as a point of a larger class."""
+    values = dict(zip(smaller.names, x, strict=True))
+    out = np.array([values.get(name, default) for name, default in zip(early.names, early.start, strict=True)])
+    if early.spectrum and powers is None:
+        powers = primordial_power(WAVENUMBERS, values["ln amplitude"] + 2.0 * OPTICAL_DEPTH, values["tilt"]) / AMPLITUDE
+    return out, powers if early.spectrum else None
+
+
 def clock(steps: np.ndarray) -> np.ndarray:
     """g at the redshifts of the nodes, from the relative steps between them."""
     return np.cumsum(np.diff(REDSHIFTS, prepend=0.0) * (1.0 + np.asarray(steps)))

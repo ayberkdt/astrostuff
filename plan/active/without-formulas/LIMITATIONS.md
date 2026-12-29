@@ -4,10 +4,12 @@
 
 * **"Any ionization history" means any monotone one between the usual limits, linear in the stretched redshift between eleven nodes.** Histories with several clumps along the line of sight, or a different ionization at different places, are outside. So is a different matter temperature: it follows the standard calculation.
 * **Extra energy before recombination is not among the classes.** Early dark energy, dark radiation, other neutrinos and a changed expansion before last scattering are the third way out, and the literature on them is large. `kozmos.cmb` can compute a universe with a dark energy that matters early (`dark_energy(z)`), but its equations for the perturbations were tested only for late ones.
-* **The minimum is not certified for the early universe.** The late part has a lower bound for given early numbers; the spectra are not convex in the parameters of the ionization, so the joint minimum is the best that a local search from one or two starting points finds.
+* **The minimum is not certified for the early universe.** The late part has a lower bound for given early numbers; the spectra are not convex in the parameters of the ionization, so the joint minimum is the best that a local search from one or two starting points finds. Where two were used they agree within 0.14 in chi-square, or the better one counts.
+* **The widest late class follows the scatter of the data.** Its best histories jump between w = −3 and 1. A price that is small in this class says that no contradiction is left, not that such a dark energy exists.
+* The weak limit on the steps of the ionization history (50 % each) is part of chi-square, up to 2.5.
 * The late universe enters the spectra through the distance to last scattering alone. The late integrated Sachs-Wolfe effect at multipoles above 30 is that of a cosmological constant; the lensing has a free strength but a fixed shape.
 * The tension is the square root of a difference in chi-square. That is exact for one more Gaussian measurement if the model is linear, and nobody simulated how good it is here.
-* The multipoles below 30, the lensing reconstruction, the newer Planck maps and the measurements of ACT and SPT are not used.
+* The multipoles below 30, the lensing reconstruction, the newer Planck maps and the abundance of the light elements are not used. ACT and SPT-3G are used up to multipole 3000, with the standard and the free ionization history in two late universes only.
 * The calibrated supernovae contain the published Cepheid distances, which use the straight period-luminosity relation. With a free relation the ladder gives 72.4 in place of 73.0.
 
 ## Star formation
@@ -30,5 +32,8 @@ See `projects/star_formation_history/README.md`: the tables end in 2013, and cor
 | Derivatives of the late chi-square inside the step of the fit by a general minimizer | 40 seconds for each step | A quadratic model from ten values, renewed at each step |
 | The lower limit of an integral for a function that no datum sees everywhere | The search for a proof failed because a rounding margin was asked where nothing can be proved | Such cells are left out; an end without a limit is returned as infinite |
 | Wigner functions with exchanged orders | A wrong sign for odd differences of the orders, found by a test with rotations | Corrected before the first use |
+| The curvature of the late chi-square from a wide parabola through ten values | For histories with −1 ≤ w ≤ 1 the second derivative jumps, the step was wrong and a search stopped at its start | The exact derivative of the minimum from its Lagrange function |
+| The public repository of the ACT likelihood as a source of data | Its file fitted the standard model but not the reference value in the tests of the same repository; the README calls it a simulated test set | The bandpowers in the repository of candl, whose reference value is reproduced to ten digits |
+| Limits for star formation histories on 160 cells taken for limits of every history | Short bursts between the cells do a little better: the price of "all stars are seen" fell from 27.7 − 2.2 to 24.7 − 1.8 | A proof for functions of a continuous redshift |
 | Drag redshift by a cumulative sum from early times | Cancellation of large numbers | Summed from today |
 | Matter power with 8 multipoles for the massive neutrinos | 1 to 4 % too high beyond 0.1 / Mpc | 24 multipoles |

@@ -22,6 +22,8 @@ EARLY = {
     "any spectrum": "any primordial spectrum",
     "any ionization": "any ionization history",
     "any ionization and spectrum": "both",
+    "standard, with ACT and SPT": "standard, with ACT and SPT-3G",
+    "any ionization, with ACT and SPT": "any ionization, with ACT and SPT-3G",
 }
 
 installed = {f.name for f in font_manager.fontManager.ttflist}
@@ -51,22 +53,22 @@ def price() -> dict[tuple[str, str], float]:
 
 
 def price_and_ruler() -> None:
-    figure, (left, right) = plt.subplots(1, 2, figsize=(10.6, 4.3), layout="constrained", width_ratios=(1.15, 1.0))
+    figure, (left, right) = plt.subplots(1, 2, figsize=(10.6, 5.2), layout="constrained", width_ratios=(1.15, 1.0))
     found = price()
     rows = [e for e in EARLY if any(k[0] == e for k in found)]
     for i, early in enumerate(rows):
-        for j, late in enumerate(LATE):
-            if (early, late) in found:
-                color, marker = STYLE[late]
-                y = len(rows) - 1 - i + 0.24 - 0.16 * j
-                left.plot([0.0, found[early, late]], [y, y], color=color, linewidth=1.6)
-                left.plot(found[early, late], y, marker, color=color, markersize=7, markeredgecolor="white",
-                          label=LABEL[late] if i == 0 else None)  # fmt: skip
+        known = [late for late in LATE if (early, late) in found]
+        for j, late in enumerate(known):
+            color, marker = STYLE[late]
+            y = len(rows) - 1 - i + 0.18 * (0.5 * (len(known) - 1) - j)
+            left.plot([0.0, found[early, late]], [y, y], color=color, linewidth=1.6)
+            left.plot(found[early, late], y, marker, color=color, markersize=7, markeredgecolor="white",
+                      label=LABEL[late] if i == 0 else None)  # fmt: skip
     left.set_yticks(range(len(rows)), [EARLY[e] for e in rows[::-1]])
     left.tick_params(axis="y", colors=INK, length=0)
     left.grid(axis="y", visible=False)
     left.set_xlim(0.0, 6.5)
-    left.set_ylim(-0.55, len(rows) - 0.4)
+    left.set_ylim(-0.6, len(rows) - 0.4)
     left.set_xlabel("tension with the distance ladder [standard deviations]")
     left.set_title("The price of the ladder, whatever is given up")
     figure.legend(loc="outside upper left", ncols=4, handletextpad=0.3, columnspacing=1.6)
@@ -100,10 +102,9 @@ def price_and_ruler() -> None:
 
 
 def rival() -> None:
-    """The best universe with a changed recombination, and where better maps of the sky would tell it from the standard one."""
-    name = "any ionization | LCDM | with ladder"
-    fit, forecast = read("joint")[name], read("where_to_look")
-    survey = "the goal of the Simons Observatory"
+    """The universe that reconciles Planck with the ladder, and where the maps from the ground tell it from the standard one."""
+    name = "any ionization | every -3 < w < 1 | with ladder"
+    fit, record = read("joint")[name], read("where_to_look")
     model = EarlyUniverse(ionization=True)
     x = np.array(list(fit["parameters"].values()))
     figure = plt.figure(figsize=(10.6, 4.3), layout="constrained")
@@ -119,25 +120,25 @@ def rival() -> None:
     left.set_xlim(600.0, 1700.0)
     left.set_xlabel("redshift")
     left.set_ylabel("free electrons per hydrogen nucleus")
-    left.set_title("What has to change")
+    left.set_title("A recombination that Planck would accept")
     left.legend(loc="lower right")
-    ell, bands = np.array(forecast["multipoles"]), np.array(forecast["bands"])
     share = None
-    for row, (spectrum, words, color) in enumerate((("TT", "temperature", BLUE), ("EE", "polarization", ORANGE))):
+    for row, (spectrum, words) in enumerate((("TE", "temperature x polarization"), ("EE", "polarization"))):
         axis = figure.add_subplot(grid[row, 1], sharex=share)
         share = axis
-        rest = 100.0 * np.array(forecast[name][f"{survey} | rest"][spectrum])
-        error = 100.0 * np.array(forecast[name][f"{survey} | relative error of a band"][spectrum])
-        axis.fill_between(bands, -np.append(error, error[-1]), np.append(error, error[-1]), step="post", color="#e2e2e2",
-                          linewidth=0, label="error of a band of 100")  # fmt: skip
-        axis.plot(ell, rest, color=color, linewidth=1.6)
-        axis.set_xlim(100.0, 3000.0)
-        axis.set_ylim(-3.5, 3.5)
-        axis.set_yticks([-2, 0, 2])
-        axis.set_ylabel(f"{words}\ndifference [%]")
+        band = {k: np.array(v) for k, v in record[name]["bands of ACT and SPT"][spectrum].items()}
+        axis.axhline(0.0, color=INK, linestyle="--", linewidth=1.4)
+        axis.errorbar(band["multipole"], band["data"] / band["error"], np.ones(band["error"].size), fmt="o",
+                      color="#8a8a8a", markersize=4, elinewidth=1.2, label="ACT and SPT-3G")  # fmt: skip
+        axis.plot(band["multipole"], band["rival"] / band["error"], color=BLUE, linewidth=2.0)
+        axis.set_xlim(400.0, 3000.0)
+        axis.set_ylim(-4.2, 4.2)
+        axis.set_yticks([-3, 0, 3])
+        axis.set_ylabel("difference / error")
+        axis.text(420.0, 3.9, words, va="top", color=MUTED, fontsize=9.5)
         if row == 0:
-            axis.set_title("Where better maps would see it")
-            axis.legend(loc="upper left", ncols=2)
+            axis.set_title("What the telescopes on the ground say, measured from the standard one")
+            axis.legend(loc="lower right")
             axis.tick_params(labelbottom=False)
     axis.set_xlabel("multipole")
     save(figure, "changed_recombination")

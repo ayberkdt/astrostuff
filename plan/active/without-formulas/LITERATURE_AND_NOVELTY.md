@@ -19,7 +19,9 @@ State of 29 December 2026. Searched: the web and the interface of arXiv, with qu
 | [Zhou2026] (abstract) | Rescales the sound horizon and deforms w(z) | The matter densities preferred by oscillations and supernovae stay apart; H₀ = 70.3 ± 0.3 | The early universe is computed, not rescaled |
 | [Lee2023] (abstract) | Smallest change of recombination that removes the tension, with a linear expansion | Possible for Planck alone, not with oscillations and supernovae | Every monotone ionization history between eleven nodes, full spectra at every step, every late history |
 | [Lynch2024], [Lynch2024b] (abstracts) | A flexible ionization history with the microwave background, oscillations and supernovae calibrated by Cepheids | H₀ < 80 from the microwave background alone, < 70.7 with oscillations (95 %); the ladder pulls recombination to earlier times | **The closest work for this column of the table**, with ΛCDM after recombination. Here the late universe has no formula either, and the result is one number, the price that is left |
-| [Calabrese2025] (abstract) | The spectra of the Atacama Cosmology Telescope | No evidence for a modified recombination or early dark energy | These data are not used here; `where_to_look.py` says why they decide |
+| [Poulin2024] (abstract), [Vagnozzi2023] (abstract) | Consider early and late changes together | Changes that affect only recombination need further changes at late times to succeed | **The synergy is their result.** Here it appears as one cell of a table of classes, and the new spectra from the ground are applied to it |
+| [Camphuis2025] (pages 2, 6, 26, 28, 36, 51) | SPT-3G with ACT and Planck; a recombination with seven free numbers | H₀ = 69.55 ± 0.65 with DESI, still more than 3 σ from the ladder; the preference for a changed recombination is 2 σ | The ladder and the supernovae are fitted together with the spectra, and the late universe has no formula |
+| [Calabrese2025] (abstract) | The spectra of the Atacama Cosmology Telescope | No evidence for a modified recombination or early dark energy | The same data, together with the ladder |
 | [Reeves2026] (abstract) | Seven numbers for the free electrons and w₀, wₐ | The hint of an early recombination goes away with a changing dark energy | The ladder is added; every history with limits on w in place of w₀, wₐ |
 | [Hazra2022] (abstract), [Lee2025] (abstract) | Primordial spectra found by deconvolution or a linear expansion | Planck alone can be brought to a high H₀; with oscillations and supernovae such solutions overfit | Every positive spectrum (102 numbers), the same conclusion |
 
@@ -37,8 +39,9 @@ The equations of `kozmos.cmb` are those of [MaBertschinger1995], [SeljakZaldarri
 
 ## What may be new
 
-1. The table of the project `hubble_constant`: the price of the distance ladder for three kinds of early universe that are each *a class of functions* (standard, any monotone ionization, any positive primordial spectrum) times late universes that are classes of functions too.
+1. The table of the project `hubble_constant`: the price of the distance ladder for three kinds of early universe that are each *a class of functions* (standard, any monotone ionization, any positive primordial spectrum) times late universes that are classes of functions too. In it one cell is free of tension for Planck, and the test of that cell with ACT DR6 and SPT-3G D1 was not found elsewhere.
 2. The proved lower bound for that price over every expansion history with w ≥ −1 and all densities, with the standard early universe.
 3. The sound horizon from oscillations and calibrated supernovae for every late history with limits on w.
+4. The proof that no history of star formation, however irregular, closes the gap between the stars formed and the stars seen for four surveys.
 
-All three combine known parts. The physical conclusions agree with the papers in the table above.
+All four combine known parts. The physical conclusions agree with the papers in the table above.

@@ -33,7 +33,7 @@ from functools import lru_cache
 
 import numpy as np
 from common import RESULTS
-from early import EarlyUniverse, clock, compare, moved
+from early import EarlyUniverse, clock, compare, embedded, moved
 from late import LATE, STEP, LateUniverse
 from scipy.optimize import lsq_linear
 
@@ -46,6 +46,8 @@ EARLY = {
     "any ionization, with ACT and SPT": EarlyUniverse(ionization=True, ground=True),
 }
 ENDS = ("LCDM", "every -3 < w < 1")  # the only late universes for the last three
+# classes that are contained in another one, or its fits to fewer data: their solutions are starting points
+SMALLER = {"any ionization and spectrum": "any ionization", "any ionization, with ACT and SPT": "any ionization"}
 COARSE = 0.5  # accuracy of the spectra from which derivatives are taken
 
 
@@ -211,17 +213,18 @@ def _point(result: dict) -> tuple[np.ndarray, np.ndarray | None]:
 
 
 def run(early: str, late: str, pool) -> None:
-    """Without the ladder from the standard start; with it from that solution and from an earlier recombination.
+    """Without the ladder from the standard start; with it from that solution and from one with an earlier recombination.
 
-    Stored fits are not repeated. With the environment variable AGAIN the search goes on from them, and with the ladder
-    also from the fit without it; a better fit replaces the stored one.
+    The second start with the ladder is the solution of a smaller class if there is one. Stored fits are not repeated.
+    With the environment variable AGAIN the search goes on from them, and with the ladder also from the fit without it;
+    a better fit replaces the stored one.
     """
     path = RESULTS / "joint.json"
-    known = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     again = "AGAIN" in os.environ
     model = EARLY[early]
     solution = None
     for calibrated in (False, True):
+        known = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
         name = key(early, late, calibrated)
         if name in known:
             starts = {"the stored fit": _point(known[name])}
@@ -236,7 +239,11 @@ def run(early: str, late: str, pool) -> None:
             starts = {"standard": (model.start, model.flat_spectrum)}
         if calibrated:
             starts["the fit without ladder"] = solution
-            if model.ionization and name not in known:
+            smaller = SMALLER.get(early, "")
+            if key(smaller, late, True) in known:
+                point = _point(known[key(smaller, late, True)])
+                starts[f"the fit for {smaller}"] = embedded(model, EARLY[smaller], *point)
+            elif model.ionization and name not in known:
                 starts["earlier recombination"] = (model.shifted(0.05), model.flat_spectrum)
         for start, (x, powers) in starts.items():
             print(f"{name}, from {start}", flush=True)
