@@ -614,7 +614,7 @@ python projects/dark_energy/wcdm_analysis.py   # about 3 minutes
 python projects/dark_energy/symmetric_analysis.py    # about 6 minutes
 python projects/dark_energy/spectra_analysis.py      # about 20 minutes; needs CAMB: pip install -e ".[oracles]"
 python projects/dark_energy/posterior.py             # about 15 minutes; after symmetric_analysis.py
-python projects/hubble_constant/joint.py             # about half a day on two processors; the other scripts of the folder take minutes
+python projects/hubble_constant/joint.py             # about half a day on two processors; the other scripts take minutes, simulate.py half an hour
 python projects/star_formation_history/limits.py     # about 3 minutes
 python projects/galaxies/web_and_spin.py             # about 5 minutes
 python projects/galaxies/percolation.py              # about 40 minutes
