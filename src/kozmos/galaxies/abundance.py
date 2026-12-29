@@ -370,7 +370,7 @@ def match_abundance(
     Parameters
     ----------
     halo_mass_msun : float or ndarray
-        Masses of haloes [solar masses].
+        Masses of haloes [Msun].
     halo_number, galaxy_number : callable
         dn / d ln M of haloes and dn / d ln m of galaxies [1 / Mpc^3].
     log10_range : (float, float)

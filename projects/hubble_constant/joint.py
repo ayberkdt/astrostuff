@@ -10,6 +10,7 @@ chi-square, not of the model.
 
     python joint.py                      # all pairs, about four hours on two processors; continues where it stopped
     python joint.py standard LCDM        # one early and one late universe
+    WORKERS=1 python joint.py "any ionization" & WORKERS=1 python joint.py "any spectrum"   # the best use of two
 
 With both assumptions about the early universe dropped, only the narrowest and the widest late universe are fitted.
 """
@@ -24,6 +25,7 @@ import json
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
+from contextlib import contextmanager
 from functools import lru_cache
 
 import numpy as np
@@ -76,7 +78,7 @@ class Joint:
         late = self.late(state["numbers"][:3])
         return planck + prior + late, planck, late, prior
 
-    def solve(self, x: np.ndarray, powers, rounds: int = 14, tolerance: float = 0.01, log=print) -> dict:
+    def solve(self, x: np.ndarray, powers, rounds: int = 14, tolerance: float = 0.03, log=print) -> dict:
         early, begin = self.early, time.time()
         each = early.spectrum
         state = compare(early, x, powers, 1.0, each)
@@ -163,10 +165,31 @@ def key(early: str, late: str, calibrated: bool) -> str:
     return f"{early} | {late} | {'with ladder' if calibrated else 'without ladder'}"
 
 
+@contextmanager
+def alone():
+    """Only one process at a time changes the file of results, so that several can run."""
+    RESULTS.mkdir(exist_ok=True)
+    lock = RESULTS / "joint.lock"
+    while True:
+        try:
+            os.close(os.open(lock, os.O_CREAT | os.O_EXCL))
+            break
+        except FileExistsError:
+            time.sleep(0.5)
+    try:
+        yield
+    finally:
+        lock.unlink()
+
+
 def store(result: dict) -> None:
     """Add one fit to the stored ones; a better fit of the same problem replaces a worse one."""
+    with alone():
+        _store(result)
+
+
+def _store(result: dict) -> None:
     path = RESULTS / "joint.json"
-    RESULTS.mkdir(exist_ok=True)
     known = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     name = key(result["early"], result["late"], result["ladder"])
     if name in known and known[name]["chi2"] <= result["chi2"] + 1e-3:

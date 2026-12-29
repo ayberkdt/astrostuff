@@ -21,6 +21,31 @@ At run time the library uses only NumPy and SciPy. Astropy and ERFA are used to 
 
 Current numbers, generated from the code: [plan/STATUS.md](plan/STATUS.md).
 
+## Try it on a real question
+
+```
+pip install -e .
+python examples/start_here.py            # 20 seconds, no data: spectra, haloes, stars, an inverse problem
+python examples/planck_parameters.py     # one minute: from the Planck data to the parameters of the universe
+python examples/start_here.py --ladder   # the Hubble constant from the 3492 equations of the distance ladder
+```
+
+There is nothing to compile. The second script returns H₀ = 67.10 ± 0.62 km/s/Mpc from the measured spectra of the microwave background (the Planck collaboration: 67.27 ± 0.60), the third one 73.04 ± 1.01 from Cepheids and supernovae (the SH0ES team: 73.04 ± 1.01). Why the two numbers differ is [one of the questions below](#two-values-of-the-hubble-constant).
+
+A new idea is a Python function: a dark energy, an ionization history, a primordial spectrum, a spacetime, a Lagrangian. For example, six numbers and the oldest light of the universe:
+
+```python
+from kozmos.cmb import Universe, cmb_spectra
+
+universe = Universe(h=0.6736, omega_b=0.02237, omega_c=0.1200, optical_depth=0.0544)
+sky = cmb_spectra(universe)
+sky.tt.argmax()  # 220: the first acoustic peak
+universe.sound_horizon(universe.drag_redshift)  # 147.1 Mpc
+universe.age_gyr()  # 13.80
+
+wilder = Universe(dark_energy=lambda z: 1.0 + 0.1 * z / (1.0 + z))  # any density, also one that crosses w = -1
+```
+
 ## A first look
 
 ```python

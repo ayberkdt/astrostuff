@@ -151,8 +151,8 @@ def stellar_mass_density(
     status="read",
 )
 def core_collapse_efficiency(
-    lowest_mass: float = 8.0,
-    highest_mass: float = 40.0,
+    lowest_mass_msun: float = 8.0,
+    highest_mass_msun: float = 40.0,
     slope: float = 2.35,
     range_msun: tuple[float, float] = (0.1, 100.0),
 ) -> float:
@@ -160,8 +160,8 @@ def core_collapse_efficiency(
 
     Parameters
     ----------
-    lowest_mass, highest_mass : float
-        Initial masses of the stars that explode [solar masses].
+    lowest_mass_msun, highest_mass_msun : float
+        Initial masses of the stars that explode [Msun].
     slope : float
         alpha of a power-law initial mass function dN/dm ~ m^-alpha.
     range_msun : (float, float)
@@ -185,11 +185,11 @@ def core_collapse_efficiency(
     tests/unit/test_cosmic_history.py: 0.0068 as in the source, 0.0070 for 8 to 50 solar masses [Horiuchi2009].
     """
     a, b = range_msun
-    if not 0.0 < a <= lowest_mass < highest_mass <= b:
+    if not 0.0 < a <= lowest_mass_msun < highest_mass_msun <= b:
         raise ValueError("the masses must be ordered: range, lowest and highest exploding mass, range")
     if slope in (1.0, 2.0):
         slope += 1e-9
-    number = (lowest_mass ** (1.0 - slope) - highest_mass ** (1.0 - slope)) / (slope - 1.0)
+    number = (lowest_mass_msun ** (1.0 - slope) - highest_mass_msun ** (1.0 - slope)) / (slope - 1.0)
     mass = (a ** (2.0 - slope) - b ** (2.0 - slope)) / (slope - 2.0)
     return float(number / mass)
 

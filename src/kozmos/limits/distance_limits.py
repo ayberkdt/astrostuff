@@ -173,7 +173,7 @@ def calibrated_supernova_nodes(
     z: ArrayLike,
     magnitude: ArrayLike,
     covariance: ArrayLike,
-    known_modulus: ArrayLike,
+    known_modulus_mag: ArrayLike,
     *,
     z_heliocentric: ArrayLike | None = None,
     nodes: int = 30,
@@ -191,7 +191,7 @@ def calibrated_supernova_nodes(
         Standardized apparent magnitudes.
     covariance : ndarray (N, N)
         Covariance of the magnitudes; for the calibrators it contains the errors of the known distances too.
-    known_modulus : ndarray (N,)
+    known_modulus_mag : ndarray (N,)
         Distance moduli of the calibrators, nan for all others.
     z_heliocentric : ndarray (N,), optional
         Default ``z``.
@@ -217,7 +217,7 @@ def calibrated_supernova_nodes(
     shifts all magnitudes at the nodes.
     """
     z, m = np.asarray(z, dtype=float), np.asarray(magnitude, dtype=float)
-    mu = np.asarray(known_modulus, dtype=float)
+    mu = np.asarray(known_modulus_mag, dtype=float)
     helio = z if z_heliocentric is None else np.asarray(z_heliocentric, dtype=float)
     near = np.isfinite(mu)
     if not near.any() or near.all():

@@ -6,6 +6,7 @@ Each file here writes down one piece of physics of this library as assumptions a
 
 | File | Statement | What the map adds |
 |---|---|---|
+| [hubble_constant](hubble_constant.theory.toml) | Oscillations and calibrated supernovae at the same redshift measure the sound horizon: r = a d_L / (1 + z). | The late history of the expansion drops out, so no dark energy can change this number. It does need the reciprocity of the two distances: if a share q of the light arrives, r = a √q d_L / (1 + z). |
 | [symmetric_dark_energy](symmetric_dark_energy.theory.toml) | For the potential with slope √(3/2), w = a^(3/2) exp(−√(3/8) φ) grows evenly in time. | For any other slope s the rate of change is exactly w″ = (3/4 − √(3/8) s) V w. The result does not need the value of the matter density, but it does need matter without pressure. |
 | [phantom_phase](phantom_phase.theory.toml) | The density of a dark energy that is a canonical field never rises while the universe expands: ρ′ = −3 H φ′². | If the matter gives it the energy Q per time, it becomes ρ′ = −3 H φ′² + Q: an effective phantom phase does not need a phantom. The limits of `kozmos.limits` assume Q = 0. |
 | [galaxy_spin](galaxy_spin.theory.toml) | A force that is the same in all directions keeps the angular momentum. | With a tide diag(T1, T2, T3) it becomes l.x′ = r.y r.z (T2 − T3), and so on: only differences between the axes of the tide make a galaxy spin. |
