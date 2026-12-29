@@ -1,0 +1,203 @@
+{
+ "made with": {
+  "kozmos": "0.2.0",
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "sha256 of the library modules": {
+   "__init__.py": "5ddad8aa9294943d",
+   "convex_minimum.py": "abd6756313411e05",
+   "distance_limits.py": "789af6ba9a0166d9",
+   "expansion_set.py": "a416668bbac8065c",
+   "information_limits.py": "49ab2c0a3056fc74"
+  }
+ },
+ "slope of the symmetric potential": 1.224744871391589,
+ "samples": {
+  "none": {
+   "improvement of the best field of all": -0.7002910892697791,
+   "improvement of the symmetric family": -0.015411691010660533,
+   "share": 0.022007549784377387,
+   "improvement of the pure exponential": 8.069210328216194,
+   "share f of the exponential": 0.21290368971353216,
+   "omega_m": 0.30107441860467216,
+   "w today": -0.9905753973554453
+  },
+  "Pantheon+": {
+   "improvement of the best field of all": -7.1399227767503675,
+   "improvement of the symmetric family": -2.8642573666634092,
+   "share": 0.4011608327180024,
+   "improvement of the pure exponential": 18.47092175819705,
+   "share f of the exponential": 0.5479871580005309,
+   "omega_m": 0.30796803483553986,
+   "w today": -0.9411063368211191
+  },
+  "Union3.1": {
+   "improvement of the best field of all": -7.210630374574379,
+   "improvement of the symmetric family": -2.59018432070971,
+   "share": 0.35921745896767043,
+   "improvement of the pure exponential": 6.835194459257636,
+   "share f of the exponential": 0.6182635049747119,
+   "omega_m": 0.31023895590676465,
+   "w today": -0.924873538140975
+  },
+  "DES-Dovekie": {
+   "improvement of the best field of all": -8.81873980784534,
+   "improvement of the symmetric family": -4.24684890619244,
+   "share": 0.481570949900841,
+   "improvement of the pure exponential": 18.227655862515277,
+   "share f of the exponential": 0.5828924103736598,
+   "omega_m": 0.30896850957207134,
+   "w today": -0.9333283254504248
+  },
+  "Union3": {
+   "improvement of the best field of all": -10.55084626202569,
+   "improvement of the symmetric family": -3.9989130635307433,
+   "share": 0.3790134899343116,
+   "improvement of the pure exponential": 2.702661508016277,
+   "share f of the exponential": 0.6928027586396528,
+   "omega_m": 0.31308265143242037,
+   "w today": -0.9048990520583329
+  },
+  "DES-SN5YR": {
+   "improvement of the best field of all": -15.92937996365459,
+   "improvement of the symmetric family": -9.420709061881311,
+   "share": 0.5914046298962141,
+   "improvement of the pure exponential": 2.7676214388084333,
+   "share f of the exponential": 0.7178411412495295,
+   "omega_m": 0.31412961253443855,
+   "w today": -0.8974715089624721
+  }
+ },
+ "other slopes": {
+  "DES-Dovekie": [
+   {
+    "slope": 0.3,
+    "share of the exponential in the best fit": 0.9999999999889165,
+    "chi2 of the best fit relative to LCDM": -1.511107512339123,
+    "distance of the closest symmetric universe": 0.004820083681191057,
+    "its share f": 0.25412902301419393,
+    "distance of the closest LCDM universe": 0.39297774403164304,
+    "largest power at 5 per cent false alarms": 0.050499096374900194
+   },
+   {
+    "slope": 0.6,
+    "share of the exponential in the best fit": 0.9999999998459485,
+    "chi2 of the best fit relative to LCDM": -4.149138703390186,
+    "distance of the closest symmetric universe": 0.02712674243177771,
+    "its share f": 0.5149072905959674,
+    "distance of the closest LCDM universe": 1.5816460350042911,
+    "largest power at 5 per cent false alarms": 0.05286073473585395
+   },
+   {
+    "slope": 1.0,
+    "share of the exponential in the best fit": 0.7030763644105603,
+    "chi2 of the best fit relative to LCDM": -4.307354460003836,
+    "distance of the closest symmetric universe": 0.01480955609041782,
+    "its share f": 0.5860236128853258,
+    "distance of the closest LCDM universe": 2.055764684932448,
+    "largest power at 5 per cent false alarms": 0.051546091476574976
+   },
+   {
+    "slope": 1.224744871391589,
+    "share of the exponential in the best fit": 0.5828934970184134,
+    "chi2 of the best fit relative to LCDM": -4.246849736902057,
+    "distance of the closest symmetric universe": 2.0510669522454935e-07,
+    "its share f": 0.5828935338633536,
+    "distance of the closest LCDM universe": 2.033075600161256,
+    "largest power at 5 per cent false alarms": 0.05000002115381389
+   },
+   {
+    "slope": 1.5,
+    "share of the exponential in the best fit": 0.48485731021387646,
+    "chi2 of the best fit relative to LCDM": -4.1716649664479135,
+    "distance of the closest symmetric universe": 0.017839366892745723,
+    "its share f": 0.578887509129438,
+    "distance of the closest LCDM universe": 2.0044141598481886,
+    "largest power at 5 per cent false alarms": 0.05186703460339271
+   },
+   {
+    "slope": 2.0,
+    "share of the exponential in the best fit": 0.37595619417330123,
+    "chi2 of the best fit relative to LCDM": -4.03222362589208,
+    "distance of the closest symmetric universe": 0.04924180980399413,
+    "its share f": 0.571111260719903,
+    "distance of the closest LCDM universe": 1.9498892694419214,
+    "largest power at 5 per cent false alarms": 0.05528774376646031
+   },
+   {
+    "slope": 3.0,
+    "share of the exponential in the best fit": 0.26718370366978716,
+    "chi2 of the best fit relative to LCDM": -3.743859747022732,
+    "distance of the closest symmetric universe": 0.106997609241346,
+    "its share f": 0.5535516881226252,
+    "distance of the closest LCDM universe": 1.8314785053932607,
+    "largest power at 5 per cent false alarms": 0.062041911644012286
+   }
+  ],
+  "DES-SN5YR": [
+   {
+    "slope": 0.3,
+    "share of the exponential in the best fit": 0.9999999999966225,
+    "chi2 of the best fit relative to LCDM": -2.252565406595437,
+    "distance of the closest symmetric universe": 0.004803303982116063,
+    "its share f": 0.25415904259022254,
+    "distance of the closest LCDM universe": 0.3795666562959839,
+    "largest power at 5 per cent false alarms": 0.050497352058967826
+   },
+   {
+    "slope": 0.6,
+    "share of the exponential in the best fit": 0.9999999999999863,
+    "chi2 of the best fit relative to LCDM": -7.247443872743432,
+    "distance of the closest symmetric universe": 0.027043068174262122,
+    "its share f": 0.5149763958240222,
+    "distance of the closest LCDM universe": 1.527247546318472,
+    "largest power at 5 per cent false alarms": 0.05285171509043718
+   },
+   {
+    "slope": 1.0,
+    "share of the exponential in the best fit": 0.8618603707476399,
+    "chi2 of the best fit relative to LCDM": -9.563805905985113,
+    "distance of the closest symmetric universe": 0.028821522221078463,
+    "its share f": 0.7217676624171486,
+    "distance of the closest LCDM universe": 3.066778911212676,
+    "largest power at 5 per cent false alarms": 0.053043686055296836
+   },
+   {
+    "slope": 1.224744871391589,
+    "share of the exponential in the best fit": 0.7178415860894435,
+    "chi2 of the best fit relative to LCDM": -9.420709687786548,
+    "distance of the closest symmetric universe": 1.190394818047879e-07,
+    "its share f": 0.7178416047676005,
+    "distance of the closest LCDM universe": 3.0304893188636264,
+    "largest power at 5 per cent false alarms": 0.05000001227721435
+   },
+   {
+    "slope": 1.5,
+    "share of the exponential in the best fit": 0.6005168734470847,
+    "chi2 of the best fit relative to LCDM": -9.241109818082748,
+    "distance of the closest symmetric universe": 0.03483997134257581,
+    "its share f": 0.7127186250813714,
+    "distance of the closest LCDM universe": 2.9839848360693093,
+    "largest power at 5 per cent false alarms": 0.053697437589712814
+   },
+   {
+    "slope": 2.0,
+    "share of the exponential in the best fit": 0.4704888103068701,
+    "chi2 of the best fit relative to LCDM": -8.903145130194012,
+    "distance of the closest symmetric universe": 0.09633642579233885,
+    "its share f": 0.7024876206761598,
+    "distance of the closest LCDM universe": 2.8936529915133082,
+    "largest power at 5 per cent false alarms": 0.06074891179435007
+   },
+   {
+    "slope": 3.0,
+    "share of the exponential in the best fit": 0.3411716202306022,
+    "chi2 of the best fit relative to LCDM": -8.18743419066412,
+    "distance of the closest symmetric universe": 0.20872974923091783,
+    "its share f": 0.6782470494179421,
+    "distance of the closest LCDM universe": 2.690703718257789,
+    "largest power at 5 per cent false alarms": 0.07548354737451608
+   }
+  ]
+ }
+}

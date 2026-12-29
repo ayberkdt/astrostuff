@@ -1,0 +1,852 @@
+{
+ "made with": {
+  "kozmos": "0.2.0",
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "sha256 of the library modules": {
+   "__init__.py": "5ddad8aa9294943d",
+   "convex_minimum.py": "abd6756313411e05",
+   "distance_limits.py": "789af6ba9a0166d9",
+   "expansion_set.py": "a416668bbac8065c",
+   "information_limits.py": "49ab2c0a3056fc74"
+  }
+ },
+ "summary": {
+  "constant density": {
+   "universes": 6,
+   "distance from the closest field": [],
+   "really phantom": 0,
+   "phantom claimed": 0,
+   "w0wa fit crosses -1": 4,
+   "really evolving": 0,
+   "evolution claimed": 0,
+   "ranges of the class that contain the truth": [
+    18,
+    18
+   ],
+   "ranges of the form that contain the truth": [
+    18,
+    18
+   ]
+  },
+  "thawing field": {
+   "universes": 6,
+   "distance from the closest field": [],
+   "really phantom": 0,
+   "phantom claimed": 0,
+   "w0wa fit crosses -1": 5,
+   "really evolving": 6,
+   "evolution claimed": 5,
+   "ranges of the class that contain the truth": [
+    17,
+    18
+   ],
+   "ranges of the form that contain the truth": [
+    16,
+    18
+   ]
+  },
+  "constant w above -1": {
+   "universes": 6,
+   "distance from the closest field": [],
+   "really phantom": 0,
+   "phantom claimed": 0,
+   "w0wa fit crosses -1": 2,
+   "really evolving": 6,
+   "evolution claimed": 3,
+   "ranges of the class that contain the truth": [
+    15,
+    18
+   ],
+   "ranges of the form that contain the truth": [
+    16,
+    18
+   ]
+  },
+  "w0wa across -1": {
+   "universes": 6,
+   "distance from the closest field": [
+    4.606849557485513,
+    2.3794027073790716,
+    3.3710830544909522,
+    3.592639533273419,
+    1.5575315281853293,
+    3.8958077913417304
+   ],
+   "really phantom": 6,
+   "phantom claimed": 4,
+   "w0wa fit crosses -1": 6,
+   "really evolving": 6,
+   "evolution claimed": 3,
+   "ranges of the class that contain the truth": [
+    16,
+    18
+   ],
+   "ranges of the form that contain the truth": [
+    15,
+    18
+   ]
+  },
+  "drop of the density at low redshift": {
+   "universes": 6,
+   "distance from the closest field": [],
+   "really phantom": 0,
+   "phantom claimed": 0,
+   "w0wa fit crosses -1": 5,
+   "really evolving": 6,
+   "evolution claimed": 4,
+   "ranges of the class that contain the truth": [
+    18,
+    18
+   ],
+   "ranges of the form that contain the truth": [
+    17,
+    18
+   ]
+  },
+  "oscillating w": {
+   "universes": 6,
+   "distance from the closest field": [
+    0.5769102945774963,
+    1.5801205981594761,
+    0.8859051906751414,
+    1.1337004930696284,
+    0.8482465576230999,
+    1.531875453259761
+   ],
+   "really phantom": 6,
+   "phantom claimed": 0,
+   "w0wa fit crosses -1": 5,
+   "really evolving": 6,
+   "evolution claimed": 3,
+   "ranges of the class that contain the truth": [
+    18,
+    18
+   ],
+   "ranges of the form that contain the truth": [
+    12,
+    18
+   ]
+  },
+  "supernova magnitudes with a step": {
+   "universes": 6,
+   "distance from the closest field": [],
+   "really phantom": 0,
+   "phantom claimed": 2,
+   "w0wa fit crosses -1": 1,
+   "really evolving": 0,
+   "evolution claimed": 1,
+   "ranges of the class that contain the truth": [
+    18,
+    18
+   ],
+   "ranges of the form that contain the truth": [
+    11,
+    18
+   ]
+  },
+  "matter density off by two standard deviations": {
+   "universes": 6,
+   "distance from the closest field": [],
+   "really phantom": 0,
+   "phantom claimed": 1,
+   "w0wa fit crosses -1": 2,
+   "really evolving": 0,
+   "evolution claimed": 2,
+   "ranges of the class that contain the truth": [
+    18,
+    18
+   ],
+   "ranges of the form that contain the truth": [
+    9,
+    18
+   ]
+  }
+ },
+ "truths": [
+  {
+   "family": "supernova magnitudes with a step",
+   "parameters": {
+    "step [mag]": -0.051470837752875864
+   },
+   "h": 0.6739927019784357,
+   "mean w": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "phantom": false,
+   "evolving": false
+  },
+  {
+   "family": "matter density off by two standard deviations",
+   "parameters": {
+    "offset": 2.0
+   },
+   "h": 0.6821081593713242,
+   "mean w": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "phantom": false,
+   "evolving": false
+  },
+  {
+   "family": "thawing field",
+   "parameters": {
+    "w0": -0.8306059216171799,
+    "p": 4.3800514824893195
+   },
+   "h": 0.6684793183160505,
+   "mean w": [
+    -0.9396631978375508,
+    -0.982992316588955,
+    -0.9922092845630163
+   ],
+   "phantom": false,
+   "evolving": true
+  },
+  {
+   "family": "drop of the density at low redshift",
+   "parameters": {
+    "size": 0.07696371404472935,
+    "redshift": 0.18863277920059424
+   },
+   "h": 0.6783383428201012,
+   "mean w": [
+    -0.9222038750029801,
+    -0.9999999999522595,
+    -0.9999999999850608
+   ],
+   "phantom": false,
+   "evolving": true
+  },
+  {
+   "family": "matter density off by two standard deviations",
+   "parameters": {
+    "offset": -2.0
+   },
+   "h": 0.672488773612895,
+   "mean w": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "phantom": false,
+   "evolving": false
+  },
+  {
+   "family": "constant w above -1",
+   "parameters": {
+    "w": -0.9215796736692432
+   },
+   "h": 0.6801487379362621,
+   "mean w": [
+    -0.9215796736692432,
+    -0.9215796736692433,
+    -0.9215796736692432
+   ],
+   "phantom": false,
+   "evolving": true
+  },
+  {
+   "family": "constant w above -1",
+   "parameters": {
+    "w": -0.9501150516022373
+   },
+   "h": 0.6750764894711849,
+   "mean w": [
+    -0.9501150516022373,
+    -0.9501150516022374,
+    -0.9501150516022372
+   ],
+   "phantom": false,
+   "evolving": true
+  },
+  {
+   "family": "drop of the density at low redshift",
+   "parameters": {
+    "size": 0.07148572123868313,
+    "redshift": 0.1745489752919271
+   },
+   "h": 0.6725986868375926,
+   "mean w": [
+    -0.9278687933656536,
+    -0.9999999999825712,
+    -0.9999999999945461
+   ],
+   "phantom": false,
+   "evolving": true
+  },
+  {
+   "family": "oscillating w",
+   "parameters": {
+    "amplitude": 0.10651510950510257,
+    "waves per e-fold": 2.332333338807649
+   },
+   "h": 0.6688268040438838,
+   "mean w": [
+    -1.0182903871804903,
+    -0.9429801279212406,
+    -0.9942345002758258
+   ],
+   "phantom": true,
+   "evolving": true
+  },
+  {
+   "family": "constant w above -1",
+   "parameters": {
+    "w": -0.9514248234504644
+   },
+   "h": 0.6846777529271172,
+   "mean w": [
+    -0.9514248234504645,
+    -0.9514248234504644,
+    -0.9514248234504644
+   ],
+   "phantom": false,
+   "evolving": true
+  },
+  {
+   "family": "constant w above -1",
+   "parameters": {
+    "w": -0.9316376849586672
+   },
+   "h": 0.6748258283066847,
+   "mean w": [
+    -0.9316376849586672,
+    -0.9316376849586671,
+    -0.9316376849586672
+   ],
+   "phantom": false,
+   "evolving": true
+  },
+  {
+   "family": "constant w above -1",
+   "parameters": {
+    "w": -0.9211987199602677
+   },
+   "h": 0.6799996324148067,
+   "mean w": [
+    -0.9211987199602676,
+    -0.9211987199602678,
+    -0.9211987199602677
+   ],
+   "phantom": false,
+   "evolving": true
+  },
+  {
+   "family": "constant density",
+   "parameters": {},
+   "h": 0.6732069240475653,
+   "mean w": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "phantom": false,
+   "evolving": false
+  },
+  {
+   "family": "matter density off by two standard deviations",
+   "parameters": {
+    "offset": 2.0
+   },
+   "h": 0.6818885473812674,
+   "mean w": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "phantom": false,
+   "evolving": false
+  },
+  {
+   "family": "constant density",
+   "parameters": {},
+   "h": 0.6738387566012767,
+   "mean w": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "phantom": false,
+   "evolving": false
+  },
+  {
+   "family": "matter density off by two standard deviations",
+   "parameters": {
+    "offset": -2.0
+   },
+   "h": 0.6790701952811271,
+   "mean w": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "phantom": false,
+   "evolving": false
+  },
+  {
+   "family": "supernova magnitudes with a step",
+   "parameters": {
+    "step [mag]": -0.05133873952620418
+   },
+   "h": 0.6770144919858291,
+   "mean w": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "phantom": false,
+   "evolving": false
+  },
+  {
+   "family": "thawing field",
+   "parameters": {
+    "w0": -0.7514383034375316,
+    "p": 4.982456755481569
+   },
+   "h": 0.6730231502692989,
+   "mean w": [
+    -0.9222631176005852,
+    -0.9816723761120636,
+    -0.9920636828608232
+   ],
+   "phantom": false,
+   "evolving": true
+  },
+  {
+   "family": "drop of the density at low redshift",
+   "parameters": {
+    "size": 0.11404351909623009,
+    "redshift": 0.16459006330221754
+   },
+   "h": 0.6781129821011569,
+   "mean w": [
+    -0.8879631092900855,
+    -0.9999999999862321,
+    -0.9999999999956917
+   ],
+   "phantom": false,
+   "evolving": true
+  },
+  {
+   "family": "constant w above -1",
+   "parameters": {
+    "w": -0.9270481556068123
+   },
+   "h": 0.6745028228941832,
+   "mean w": [
+    -0.9270481556068124,
+    -0.9270481556068124,
+    -0.9270481556068124
+   ],
+   "phantom": false,
+   "evolving": true
+  },
+  {
+   "family": "thawing field",
+   "parameters": {
+    "w0": -0.8639780310157926,
+    "p": 1.5604277587527533
+   },
+   "h": 0.6671852148331742,
+   "mean w": [
+    -0.9075117103597515,
+    -0.940684700342095,
+    -0.9589259129767932
+   ],
+   "phantom": false,
+   "evolving": true
+  },
+  {
+   "family": "drop of the density at low redshift",
+   "parameters": {
+    "size": 0.057070461945558024,
+    "redshift": 0.15654042122492717
+   },
+   "h": 0.6869188795868607,
+   "mean w": [
+    -0.9429550363285507,
+    -0.9999999999957544,
+    -0.9999999999986714
+   ],
+   "phantom": false,
+   "evolving": true
+  },
+  {
+   "family": "supernova magnitudes with a step",
+   "parameters": {
+    "step [mag]": 0.05045691361372732
+   },
+   "h": 0.6898426601568399,
+   "mean w": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "phantom": false,
+   "evolving": false
+  },
+  {
+   "family": "oscillating w",
+   "parameters": {
+    "amplitude": 0.23305667024115923,
+    "waves per e-fold": 1.375360597343617
+   },
+   "h": 0.6650837530418305,
+   "mean w": [
+    -0.8644086502150055,
+    -1.1904748256342994,
+    -1.0118886977180295
+   ],
+   "phantom": true,
+   "evolving": true
+  },
+  {
+   "family": "oscillating w",
+   "parameters": {
+    "amplitude": 0.1566028258507522,
+    "waves per e-fold": 2.2985330562321575
+   },
+   "h": 0.6831167791229735,
+   "mean w": [
+    -1.0257558865669296,
+    -0.9149776208025303,
+    -0.9883317749703593
+   ],
+   "phantom": true,
+   "evolving": true
+  },
+  {
+   "family": "oscillating w",
+   "parameters": {
+    "amplitude": 0.21794065490752018,
+    "waves per e-fold": 2.4453392014479345
+   },
+   "h": 0.6680153152979393,
+   "mean w": [
+    -1.039966753345264,
+    -0.899266926274209,
+    -0.9988303172870129
+   ],
+   "phantom": true,
+   "evolving": true
+  },
+  {
+   "family": "w0wa across -1",
+   "parameters": {
+    "w0": -0.8084748262037088,
+    "wa": -1.071040564132141
+   },
+   "h": 0.6886845887170747,
+   "mean w": [
+    -1.0449974145818202,
+    -1.2511721575149246,
+    -1.3893359865567991
+   ],
+   "phantom": true,
+   "evolving": true
+  },
+  {
+   "family": "oscillating w",
+   "parameters": {
+    "amplitude": 0.14926906610817553,
+    "waves per e-fold": 2.0688732761751565
+   },
+   "h": 0.6869904349062288,
+   "mean w": [
+    -1.0099731588399026,
+    -0.9415177673900549,
+    -0.976790988507056
+   ],
+   "phantom": true,
+   "evolving": true
+  },
+  {
+   "family": "supernova magnitudes with a step",
+   "parameters": {
+    "step [mag]": -0.03945775101639952
+   },
+   "h": 0.687560222875591,
+   "mean w": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "phantom": false,
+   "evolving": false
+  },
+  {
+   "family": "thawing field",
+   "parameters": {
+    "w0": -0.9260312790966831,
+    "p": 1.2406773934026134
+   },
+   "h": 0.6749956197628804,
+   "mean w": [
+    -0.9456579260090474,
+    -0.961803251950999,
+    -0.9717373079206074
+   ],
+   "phantom": false,
+   "evolving": true
+  },
+  {
+   "family": "drop of the density at low redshift",
+   "parameters": {
+    "size": 0.07432804921238578,
+    "redshift": 0.21845823598216724
+   },
+   "h": 0.682885315560727,
+   "mean w": [
+    -0.9245918642323326,
+    -0.9999999996624376,
+    -0.9999999998943683
+   ],
+   "phantom": false,
+   "evolving": true
+  },
+  {
+   "family": "drop of the density at low redshift",
+   "parameters": {
+    "size": 0.07886682422729424,
+    "redshift": 0.2701501418920414
+   },
+   "h": 0.6894556662880651,
+   "mean w": [
+    -0.9201279066636393,
+    -0.9999999888082207,
+    -0.9999999964978118
+   ],
+   "phantom": false,
+   "evolving": true
+  },
+  {
+   "family": "supernova magnitudes with a step",
+   "parameters": {
+    "step [mag]": -0.03962289378339387
+   },
+   "h": 0.6889757469203929,
+   "mean w": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "phantom": false,
+   "evolving": false
+  },
+  {
+   "family": "thawing field",
+   "parameters": {
+    "w0": -0.7641988058854091,
+    "p": 2.5729447143722797
+   },
+   "h": 0.6766988609547276,
+   "mean w": [
+    -0.873816255484009,
+    -0.9395924649887136,
+    -0.9651111981253259
+   ],
+   "phantom": false,
+   "evolving": true
+  },
+  {
+   "family": "w0wa across -1",
+   "parameters": {
+    "w0": -0.762024425192416,
+    "wa": -0.8267209223194483
+   },
+   "h": 0.6899058901737674,
+   "mean w": [
+    -0.9445928347948847,
+    -1.103736175714698,
+    -1.210382863059579
+   ],
+   "phantom": true,
+   "evolving": true
+  },
+  {
+   "family": "matter density off by two standard deviations",
+   "parameters": {
+    "offset": -2.0
+   },
+   "h": 0.6651002532928791,
+   "mean w": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "phantom": false,
+   "evolving": false
+  },
+  {
+   "family": "w0wa across -1",
+   "parameters": {
+    "w0": -0.7126989239731873,
+    "wa": -1.0941820972416543
+   },
+   "h": 0.6892050516821138,
+   "mean w": [
+    -0.9543319586718217,
+    -1.164961434506474,
+    -1.3061105125962222
+   ],
+   "phantom": true,
+   "evolving": true
+  },
+  {
+   "family": "w0wa across -1",
+   "parameters": {
+    "w0": -0.8366925273898587,
+    "wa": -0.8550717868972149
+   },
+   "h": 0.6845008866460011,
+   "mean w": [
+    -1.0255217828437857,
+    -1.1901226502215156,
+    -1.3004265884100052
+   ],
+   "phantom": true,
+   "evolving": true
+  },
+  {
+   "family": "matter density off by two standard deviations",
+   "parameters": {
+    "offset": -2.0
+   },
+   "h": 0.6698700855422333,
+   "mean w": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "phantom": false,
+   "evolving": false
+  },
+  {
+   "family": "constant density",
+   "parameters": {},
+   "h": 0.6676734140612228,
+   "mean w": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "phantom": false,
+   "evolving": false
+  },
+  {
+   "family": "constant density",
+   "parameters": {},
+   "h": 0.6751846777984802,
+   "mean w": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "phantom": false,
+   "evolving": false
+  },
+  {
+   "family": "supernova magnitudes with a step",
+   "parameters": {
+    "step [mag]": -0.03687155554634936
+   },
+   "h": 0.6801840652819342,
+   "mean w": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "phantom": false,
+   "evolving": false
+  },
+  {
+   "family": "oscillating w",
+   "parameters": {
+    "amplitude": 0.22609546696560637,
+    "waves per e-fold": 1.3861043224060823
+   },
+   "h": 0.6651057185704088,
+   "mean w": [
+    -0.8708239831156189,
+    -1.1846118130584349,
+    -1.0133193716131452
+   ],
+   "phantom": true,
+   "evolving": true
+  },
+  {
+   "family": "constant density",
+   "parameters": {},
+   "h": 0.6676740432468057,
+   "mean w": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "phantom": false,
+   "evolving": false
+  },
+  {
+   "family": "w0wa across -1",
+   "parameters": {
+    "w0": -0.7101405982913681,
+    "wa": -0.7944733814496476
+   },
+   "h": 0.6799007669348817,
+   "mean w": [
+    -0.8855876419150096,
+    -1.0385233482486924,
+    -1.1410101149771525
+   ],
+   "phantom": true,
+   "evolving": true
+  },
+  {
+   "family": "thawing field",
+   "parameters": {
+    "w0": -0.7886188370298431,
+    "p": 4.609292187811478
+   },
+   "h": 0.6877110826013215,
+   "mean w": [
+    -0.928366977636981,
+    -0.9811329851352952,
+    -0.9915494992972071
+   ],
+   "phantom": false,
+   "evolving": true
+  },
+  {
+   "family": "w0wa across -1",
+   "parameters": {
+    "w0": -0.8283335218446034,
+    "wa": -0.9400257653403966
+   },
+   "h": 0.6744223086346729,
+   "mean w": [
+    -1.0359235372055855,
+    -1.2168780005657978,
+    -1.338140969949863
+   ],
+   "phantom": true,
+   "evolving": true
+  },
+  {
+   "family": "constant density",
+   "parameters": {},
+   "h": 0.6661494868509114,
+   "mean w": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "phantom": false,
+   "evolving": false
+  }
+ ]
+}

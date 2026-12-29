@@ -1,0 +1,471 @@
+{
+ "made with": {
+  "kozmos": "0.2.0",
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "sha256 of the library modules": {
+   "__init__.py": "5ddad8aa9294943d",
+   "convex_minimum.py": "abd6756313411e05",
+   "distance_limits.py": "789af6ba9a0166d9",
+   "expansion_set.py": "a416668bbac8065c",
+   "information_limits.py": "49ab2c0a3056fc74"
+  }
+ },
+ "posterior": {
+  "BAO and Pantheon+": {
+   "omega_m": {
+    "mean": 0.29812709305306323,
+    "half of the 68 per cent interval": 0.018778721905552825,
+    "published mean": 0.298,
+    "published half interval": 0.018,
+    "difference in published sigma": 0.007060725170180169,
+    "ratio of the intervals": 1.043262328086268
+   },
+   "w0": {
+    "mean": -0.8900971381367566,
+    "half of the 68 per cent interval": 0.05738221078157402,
+    "published mean": -0.888,
+    "published half interval": 0.06,
+    "difference in published sigma": -0.034952302279276745,
+    "ratio of the intervals": 0.9563701796929003
+   },
+   "wa": {
+    "mean": -0.14812909644990058,
+    "half of the 68 per cent interval": 0.44646132095711255,
+    "published mean": -0.17,
+    "published half interval": 0.46,
+    "difference in published sigma": 0.04754544250021616,
+    "ratio of the intervals": 0.9705680890372012
+   },
+   "delta_chi2": -4.860558940359056,
+   "published delta_chi2": -4.9
+  },
+  "BAO and Union3": {
+   "omega_m": {
+    "mean": 0.32866374097816325,
+    "half of the 68 per cent interval": 0.017036266953444568,
+    "published mean": 0.328,
+    "published half interval": 0.017,
+    "difference in published sigma": 0.03904358695077887,
+    "ratio of the intervals": 1.0021333502026215
+   },
+   "w0": {
+    "mean": -0.6924494173238355,
+    "half of the 68 per cent interval": 0.11297235865254979,
+    "published mean": -0.7,
+    "published half interval": 0.11,
+    "difference in published sigma": 0.06864166069240442,
+    "ratio of the intervals": 1.0270214422959072
+   },
+   "wa": {
+    "mean": -1.000659226583109,
+    "half of the 68 per cent interval": 0.5577670686954315,
+    "published mean": -0.99,
+    "published half interval": 0.57,
+    "difference in published sigma": -0.01870039751422617,
+    "ratio of the intervals": 0.978538717009529
+   },
+   "delta_chi2": -10.030641994619895,
+   "published delta_chi2": -10.1
+  },
+  "BAO and DES-SN5YR": {
+   "omega_m": {
+    "mean": 0.32085495747280585,
+    "half of the 68 per cent interval": 0.013936048877263296,
+    "published mean": 0.319,
+    "published half interval": 0.014,
+    "difference in published sigma": 0.13249696234327432,
+    "ratio of the intervals": 0.995432062661664
+   },
+   "w0": {
+    "mean": -0.7777987496818812,
+    "half of the 68 per cent interval": 0.0713804015606545,
+    "published mean": -0.781,
+    "published half interval": 0.072,
+    "difference in published sigma": 0.044461809973872196,
+    "ratio of the intervals": 0.9913944661202015
+   },
+   "wa": {
+    "mean": -0.740978723858747,
+    "half of the 68 per cent interval": 0.4505955830635159,
+    "published mean": -0.72,
+    "published half interval": 0.47,
+    "difference in published sigma": -0.0446355826781851,
+    "ratio of the intervals": 0.958714006518119
+   },
+   "delta_chi2": -13.54498886123816,
+   "published delta_chi2": -13.6
+  },
+  "BAO and microwave background, as printed": {
+   "omega_m": {
+    "mean": 0.35138065368743376,
+    "half of the 68 per cent interval": 0.022685650821578363,
+    "published mean": 0.353,
+    "published half interval": 0.022,
+    "difference in published sigma": -0.07360665057119167,
+    "ratio of the intervals": 1.0311659464353802
+   },
+   "w0": {
+    "mean": -0.43778063621994695,
+    "half of the 68 per cent interval": 0.22911524021999588,
+    "published mean": -0.43,
+    "published half interval": 0.22,
+    "difference in published sigma": -0.03536652827248617,
+    "ratio of the intervals": 1.0414329100908903
+   },
+   "wa": {
+    "mean": -1.6847395420997144,
+    "half of the 68 per cent interval": 0.6753568956362348,
+    "published mean": -1.72,
+    "published half interval": 0.64,
+    "difference in published sigma": 0.05509446546919615,
+    "ratio of the intervals": 1.0552451494316168
+   }
+  },
+  "BAO and microwave background, corrected": {
+   "omega_m": {
+    "mean": 0.348640010172502,
+    "half of the 68 per cent interval": 0.022833049228498103,
+    "published mean": 0.353,
+    "published half interval": 0.022,
+    "difference in published sigma": -0.19818135579536217,
+    "ratio of the intervals": 1.0378658740226412
+   },
+   "w0": {
+    "mean": -0.46623812048999436,
+    "half of the 68 per cent interval": 0.22644400663933678,
+    "published mean": -0.43,
+    "published half interval": 0.22,
+    "difference in published sigma": -0.16471872949997438,
+    "ratio of the intervals": 1.0292909392697127
+   },
+   "wa": {
+    "mean": -1.5831879973026768,
+    "half of the 68 per cent interval": 0.6584791000814031,
+    "published mean": -1.72,
+    "published half interval": 0.64,
+    "difference in published sigma": 0.21376875421456748,
+    "ratio of the intervals": 1.0288735938771922
+   }
+  }
+ },
+ "best points": {
+  "as printed": {
+   "none": {
+    "chi2 of LCDM": 15.23330572380625,
+    "chi2 that no history can remove": 0.0,
+    "H0 of LCDM": 68.34922936571974,
+    "constant w": {
+     "delta_chi2": -0.5160307380094515,
+     "w": -1.0277822106294057
+    },
+    "w0wa": {
+     "delta_chi2": -8.085518016106734,
+     "w0": -0.4430253698819784,
+     "wa": -1.6521528372321648,
+     "H0": 63.69421288143248,
+     "sigma w0": 0.2394751697876807,
+     "sigma wa": 0.698642552379796,
+     "correlation": -0.9820611064305605,
+     "parameters": [
+      0.12242240876811311,
+      -0.19470442352606393,
+      0.6369421288143248,
+      -0.4430253698819784,
+      -1.6521528372321648
+     ]
+    },
+    "current sample": true
+   },
+   "Pantheon+": {
+    "chi2 of LCDM": 69.6948552922522,
+    "chi2 that no history can remove": 1351.3314343072834,
+    "H0 of LCDM": 68.243004856476,
+    "constant w": {
+     "delta_chi2": -0.8149831853992282,
+     "w": -0.9782864093896886
+    },
+    "w0wa": {
+     "delta_chi2": -7.608070431971107,
+     "w0": -0.8526406674289223,
+     "wa": -0.5245760362482633,
+     "H0": 67.48847698321737,
+     "sigma w0": 0.056740750658729286,
+     "sigma wa": 0.22795150678242973,
+     "correlation": -0.8895780536474049,
+     "parameters": [
+      0.5693038175715238,
+      -0.7116087532198706,
+      0.6748847698321736,
+      -0.8526406674289223,
+      -0.5245760362482633
+     ]
+    },
+    "current sample": true
+   },
+   "Union3.1": {
+    "chi2 of LCDM": 40.559130611303225,
+    "chi2 that no history can remove": 6.685513164167472e-27,
+    "H0 of LCDM": 68.27366047369178,
+    "constant w": {
+     "delta_chi2": -0.3562572860324522,
+     "w": -0.9826999363400405
+    },
+    "w0wa": {
+     "delta_chi2": -10.55003230825703,
+     "w0": -0.7383504062148577,
+     "wa": -0.8521093298260268,
+     "H0": 66.45665589723502,
+     "sigma w0": 0.08721594508355823,
+     "sigma wa": 0.30324361810004735,
+     "correlation": -0.9275577177190314,
+     "parameters": [
+      0.3938176918085385,
+      -0.5079779971126525,
+      0.6645665589723502,
+      -0.7383504062148577,
+      -0.8521093298260268
+     ]
+    },
+    "current sample": true
+   },
+   "DES-Dovekie": {
+    "chi2 of LCDM": 56.34956285944585,
+    "chi2 that no history can remove": 1593.9958074982706,
+    "H0 of LCDM": 68.2067696487336,
+    "constant w": {
+     "delta_chi2": -1.5216239909763516,
+     "w": -0.9723757910904185
+    },
+    "w0wa": {
+     "delta_chi2": -10.839715865891044,
+     "w0": -0.819794314608014,
+     "wa": -0.6455209183569343,
+     "H0": 67.31735470413123,
+     "sigma w0": 0.058465844802914314,
+     "sigma wa": 0.24157204195274398,
+     "correlation": -0.911509502505465,
+     "parameters": [
+      0.4461867405886749,
+      -0.5716727826644044,
+      0.6731735470413124,
+      -0.819794314608014,
+      -0.6455209183569343
+     ]
+    },
+    "current sample": true
+   },
+   "Union3": {
+    "chi2 of LCDM": 43.66342497702407,
+    "chi2 that no history can remove": 3.0020375230237707e-27,
+    "H0 of LCDM": 68.25453850760815,
+    "constant w": {
+     "delta_chi2": -0.7761860410894101,
+     "w": -0.9743466061861014
+    },
+    "w0wa": {
+     "delta_chi2": -13.840743212665789,
+     "w0": -0.6852496593807982,
+     "wa": -0.9959100436826207,
+     "H0": 65.94546038742254,
+     "sigma w0": 0.09105810288231679,
+     "sigma wa": 0.3148981453010113,
+     "correlation": -0.9312380031098755,
+     "parameters": [
+      0.33915811399833035,
+      -0.4443958076164903,
+      0.6594546038742255,
+      -0.6852496593807982,
+      -0.9959100436826207
+     ]
+    },
+    "current sample": false
+   },
+   "DES-SN5YR": {
+    "chi2 of LCDM": 71.0568268786057,
+    "chi2 that no history can remove": 1593.6750646495184,
+    "H0 of LCDM": 68.13573061352088,
+    "constant w": {
+     "delta_chi2": -4.311180407394119,
+     "w": -0.9525767363925902
+    },
+    "w0wa": {
+     "delta_chi2": -18.054581953661554,
+     "w0": -0.7650193858466984,
+     "wa": -0.7820900729274405,
+     "H0": 66.72147955562517,
+     "sigma w0": 0.059341769942599855,
+     "sigma wa": 0.24372932925159563,
+     "correlation": -0.9072915900833146,
+     "parameters": [
+      0.4110354448711313,
+      -0.5302878538713653,
+      0.6672147955562516,
+      -0.7650193858466984,
+      -0.7820900729274405
+     ]
+    },
+    "current sample": false
+   }
+  },
+  "corrected": {
+   "none": {
+    "chi2 of LCDM": 13.648845289220631,
+    "chi2 that no history can remove": 0.0,
+    "H0 of LCDM": 68.38042313615584,
+    "constant w": {
+     "delta_chi2": -0.23795842828949887,
+     "w": -1.0188151910898362
+    },
+    "w0wa": {
+     "delta_chi2": -6.653738045395006,
+     "w0": -0.49107649694506256,
+     "wa": -1.4846457845175138,
+     "H0": 64.0048346829,
+     "sigma w0": 0.23116944890272764,
+     "sigma wa": 0.6684789500686514,
+     "correlation": -0.9813674225496991,
+     "parameters": [
+      0.033395913403142886,
+      -0.07976842180680142,
+      0.6400483468289999,
+      -0.49107649694506256,
+      -1.4846457845175138
+     ]
+    },
+    "current sample": true
+   },
+   "Pantheon+": {
+    "chi2 of LCDM": 68.26160291841504,
+    "chi2 that no history can remove": 1351.3314343072834,
+    "H0 of LCDM": 68.27156393229457,
+    "constant w": {
+     "delta_chi2": -1.178040173649677,
+     "w": -0.9738833702566012
+    },
+    "w0wa": {
+     "delta_chi2": -6.92297198461462,
+     "w0": -0.8588076414576554,
+     "wa": -0.47910474602713043,
+     "H0": 67.45055319240237,
+     "sigma w0": 0.05619494586446908,
+     "sigma wa": 0.2234675723314509,
+     "correlation": -0.8887888672385398,
+     "parameters": [
+      0.4507119554957015,
+      -0.5638356049960749,
+      0.6745055319240236,
+      -0.8588076414576554,
+      -0.47910474602713043
+     ]
+    },
+    "current sample": true
+   },
+   "Union3.1": {
+    "chi2 of LCDM": 39.08187104278352,
+    "chi2 that no history can remove": 6.685513164167472e-27,
+    "H0 of LCDM": 68.30347771622365,
+    "constant w": {
+     "delta_chi2": -0.634190990370179,
+     "w": -0.9769172400014207
+    },
+    "w0wa": {
+     "delta_chi2": -9.579326803571334,
+     "w0": -0.7490747828359546,
+     "wa": -0.7920504270671425,
+     "H0": 66.45514936098338,
+     "sigma w0": 0.08622682584469754,
+     "sigma wa": 0.2971132030377077,
+     "correlation": -0.9271793992798931,
+     "parameters": [
+      0.27630298813803145,
+      -0.3611604890671324,
+      0.6645514936098339,
+      -0.7490747828359546,
+      -0.7920504270671425
+     ]
+    },
+    "current sample": true
+   },
+   "DES-Dovekie": {
+    "chi2 of LCDM": 54.968058077449115,
+    "chi2 that no history can remove": 1593.9958074982706,
+    "H0 of LCDM": 68.23423834609082,
+    "constant w": {
+     "delta_chi2": -2.0006425573575655,
+     "w": -0.9683207450289971
+    },
+    "w0wa": {
+     "delta_chi2": -10.038924524664274,
+     "w0": -0.8273233892363496,
+     "wa": -0.5952072632500733,
+     "H0": 67.28999239868597,
+     "sigma w0": 0.05777333739931893,
+     "sigma wa": 0.23661935533781323,
+     "correlation": -0.9103402073055213,
+     "parameters": [
+      0.32720243095777696,
+      -0.4231283416643999,
+      0.6728999239868596,
+      -0.8273233892363496,
+      -0.5952072632500733
+     ]
+    },
+    "current sample": true
+   },
+   "Union3": {
+    "chi2 of LCDM": 42.213000029951026,
+    "chi2 that no history can remove": 3.0020375230237707e-27,
+    "H0 of LCDM": 68.28443460735255,
+    "constant w": {
+     "delta_chi2": -1.1705697349301545,
+     "w": -0.9685052998947334
+    },
+    "w0wa": {
+     "delta_chi2": -12.820084758698169,
+     "w0": -0.6967543169522135,
+     "wa": -0.9332496242699078,
+     "H0": 65.94950844578642,
+     "sigma w0": 0.09002640735506118,
+     "sigma wa": 0.3086604073009192,
+     "correlation": -0.9308885431819285,
+     "parameters": [
+      0.219944136754343,
+      -0.29551611222785124,
+      0.6594950844578642,
+      -0.6967543169522135,
+      -0.9332496242699078
+     ]
+    },
+    "current sample": false
+   },
+   "DES-SN5YR": {
+    "chi2 of LCDM": 69.7749432794274,
+    "chi2 that no history can remove": 1593.6750646495184,
+    "H0 of LCDM": 68.16374663077274,
+    "constant w": {
+     "delta_chi2": -5.104636988095962,
+     "w": -0.9483835541283124
+    },
+    "w0wa": {
+     "delta_chi2": -17.3027192014603,
+     "w0": -0.7725052140887959,
+     "wa": -0.7316120243236063,
+     "H0": 66.69244944626894,
+     "sigma w0": 0.058697289516963416,
+     "sigma wa": 0.2389627684922473,
+     "correlation": -0.9062818903981242,
+     "parameters": [
+      0.2897788280790069,
+      -0.3790529108103357,
+      0.6669244944626894,
+      -0.7725052140887959,
+      -0.7316120243236063
+     ]
+    },
+    "current sample": false
+   }
+  },
+  "published, BAO and microwave background": -8.0
+ }
+}

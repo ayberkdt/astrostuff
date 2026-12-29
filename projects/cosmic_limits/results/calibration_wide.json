@@ -1,0 +1,57 @@
+{
+ "made with": {
+  "kozmos": "0.2.0",
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "sha256 of the library modules": {
+   "__init__.py": "5ddad8aa9294943d",
+   "convex_minimum.py": "abd6756313411e05",
+   "distance_limits.py": "789af6ba9a0166d9",
+   "expansion_set.py": "a416668bbac8065c",
+   "information_limits.py": "49ab2c0a3056fc74"
+  }
+ },
+ "simulations": 200,
+ "samples": {
+  "none": {
+   "gain in the data": 12.698602706623907,
+   "quantiles 16, 50, 84, 95": [
+    6.525144638816641,
+    9.424042843072346,
+    13.450847888855273,
+    17.56226540218998
+   ],
+   "share at least as large": 0.24
+  },
+  "Pantheon+": {
+   "gain in the data": 23.30898801918201,
+   "quantiles 16, 50, 84, 95": [
+    14.193453943866388,
+    19.10276464866425,
+    24.067034081517292,
+    29.103558803580864
+   ],
+   "share at least as large": 0.215
+  },
+  "Union3.1": {
+   "gain in the data": 25.147248647243387,
+   "quantiles 16, 50, 84, 95": [
+    11.823848203446955,
+    15.590803586034555,
+    21.229810880939144,
+    27.114446848563322
+   ],
+   "share at least as large": 0.08
+  },
+  "DES-Dovekie": {
+   "gain in the data": 24.341859934765086,
+   "quantiles 16, 50, 84, 95": [
+    12.876209106549707,
+    17.52405147752929,
+    23.06177191961118,
+    26.427690609109472
+   ],
+   "share at least as large": 0.11
+  }
+ }
+}

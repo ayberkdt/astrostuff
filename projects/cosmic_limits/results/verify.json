@@ -1,0 +1,400 @@
+{
+ "made with": {
+  "kozmos": "0.2.0",
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "sha256 of the library modules": {
+   "__init__.py": "5ddad8aa9294943d",
+   "convex_minimum.py": "abd6756313411e05",
+   "distance_limits.py": "789af6ba9a0166d9",
+   "expansion_set.py": "a416668bbac8065c",
+   "information_limits.py": "49ab2c0a3056fc74"
+  }
+ },
+ "conic solver": {
+  "none": {
+   "certified value": 12.948554186400951,
+   "conic solver, extrapolated to infinitely many steps": NaN,
+   "certified lower bound": 12.948554185598109,
+   "after the search over the densities": 12.948554199925281,
+   "conic solver by number of steps": {
+    "150": 12.950122309171313,
+    "300": 12.948687247194545,
+    "600": 12.948196966708007,
+    "1200": NaN
+   }
+  },
+  "Pantheon+": {
+   "certified value": 61.121680140001416,
+   "conic solver, extrapolated to infinitely many steps": 61.12338473796375,
+   "certified lower bound": 61.12168013719999,
+   "after the search over the densities": 61.1216801407782,
+   "conic solver by number of steps": {
+    "150": 61.14412233326263,
+    "300": 61.14709619182269,
+    "600": 61.1209422029883,
+    "1200": 61.122774104219886
+   }
+  },
+  "Union3.1": {
+   "certified value": 31.871240655673013,
+   "conic solver, extrapolated to infinitely many steps": 31.869111129351978,
+   "certified lower bound": 31.87124065412063,
+   "after the search over the densities": 31.871240668198734,
+   "conic solver by number of steps": {
+    "150": 31.88278513239164,
+    "300": 31.87549153607646,
+    "600": 31.87142198533124,
+    "1200": 31.869688843346793
+   }
+  },
+  "DES-Dovekie": {
+   "certified value": 46.14931826413864,
+   "conic solver, extrapolated to infinitely many steps": 46.14483737499989,
+   "certified lower bound": 46.14931826145655,
+   "after the search over the densities": 46.14931827129232,
+   "conic solver by number of steps": {
+    "150": 46.17440397836206,
+    "300": 46.16163767992783,
+    "600": 46.15336501461587,
+    "1200": 46.14696928490388
+   }
+  }
+ },
+ "minimum over the densities on a grid": {
+  "none": {
+   "smallest on the grid": 12.999422737935525,
+   "local minima on the grid": 1,
+   "at": [
+    [
+     1.0,
+     -1.5
+    ]
+   ],
+   "smallest at the edge": 23.894621479931185
+  },
+  "Pantheon+": {
+   "smallest on the grid": 61.2202926352155,
+   "local minima on the grid": 1,
+   "at": [
+    [
+     1.0,
+     -1.5
+    ]
+   ],
+   "smallest at the edge": 71.67991281074707
+  },
+  "Union3.1": {
+   "smallest on the grid": 31.939797976705016,
+   "local minima on the grid": 1,
+   "at": [
+    [
+     1.0,
+     -1.5
+    ]
+   ],
+   "smallest at the edge": 42.60343012520789
+  },
+  "DES-Dovekie": {
+   "smallest on the grid": 46.1998716026728,
+   "local minima on the grid": 1,
+   "at": [
+    [
+     1.0,
+     -1.5
+    ]
+   ],
+   "smallest at the edge": 57.31292533649379
+  }
+ },
+ "CAMB": {
+  "none": {
+   "H0": 65.85845227167107,
+   "largest relative difference of the comoving distance [Mpc] to CAMB": 6.110872043718629e-06,
+   "largest relative difference of c / H": 4.6272571947447716e-05,
+   "r_d here and in CAMB [Mpc]": [
+    147.91100448709685,
+    147.90735961233293
+   ],
+   "theta_* here and in CAMB": [
+    0.010347006393764591,
+    0.010346907510641044
+   ]
+  },
+  "Pantheon+": {
+   "H0": 68.48603186979662,
+   "largest relative difference of the comoving distance [Mpc] to CAMB": 0.00015873007774502845,
+   "largest relative difference of c / H": 0.0003286441251380001,
+   "r_d here and in CAMB [Mpc]": [
+    147.9331739451501,
+    147.92955494149598
+   ],
+   "theta_* here and in CAMB": [
+    0.010485887228525632,
+    0.010485805930230567
+   ]
+  },
+  "Union3.1": {
+   "H0": 67.87584449692152,
+   "largest relative difference of the comoving distance [Mpc] to CAMB": 6.0069708439081104e-05,
+   "largest relative difference of c / H": 5.0869760295557676e-05,
+   "r_d here and in CAMB [Mpc]": [
+    147.92223933531014,
+    147.91857699866682
+   ],
+   "theta_* here and in CAMB": [
+    0.01045324489181395,
+    0.01045313529603116
+   ]
+  },
+  "DES-Dovekie": {
+   "H0": 67.40967511470744,
+   "largest relative difference of the comoving distance [Mpc] to CAMB": 0.00011132514795908488,
+   "largest relative difference of c / H": 0.0002044931929808813,
+   "r_d here and in CAMB [Mpc]": [
+    147.89865002854245,
+    147.8950044048986
+   ],
+   "theta_* here and in CAMB": [
+    0.010427350405743347,
+    0.01042725997433558
+   ]
+  }
+ },
+ "nodes": {
+  "none": {
+   "improvement over LCDM with 30 nodes": -0.7002910892697791,
+   "with 60 nodes": -0.7002910892697791,
+   "chi2 of LCDM changes by": 0.0
+  },
+  "Pantheon+": {
+   "improvement over LCDM with 30 nodes": -7.1399227767503675,
+   "with 60 nodes": -7.205439199262628,
+   "chi2 of LCDM changes by": 38.86683951281391
+  },
+  "Union3.1": {
+   "improvement over LCDM with 30 nodes": -7.210630374574379,
+   "with 60 nodes": -7.210630374574379,
+   "chi2 of LCDM changes by": 0.0
+  },
+  "DES-Dovekie": {
+   "improvement over LCDM with 30 nodes": -8.81873980784534,
+   "with 60 nodes": -8.829608861676391,
+   "chi2 of LCDM changes by": 33.40875203515267
+  }
+ },
+ "tangents": {
+  "none": {
+   "chi2 above the minimum, exact and with tangents": [
+    [
+     2.943317646908092,
+     2.946340676735746
+    ],
+    [
+     8.999997775823406,
+     9.034466575221664
+    ],
+    [
+     6.067441213881814,
+     6.073274040488425
+    ],
+    [
+     8.999990018951678,
+     9.025968291170113
+    ],
+    [
+     8.999999668439521,
+     9.007263707731802
+    ],
+    [
+     8.99997778037364,
+     9.071463420160317
+    ],
+    [
+     8.999995635553727,
+     9.438751542441704
+    ],
+    [
+     8.99999923900518,
+     9.075070871873248
+    ],
+    [
+     8.999999418619879,
+     9.002454057088475
+    ],
+    [
+     8.999995949463575,
+     9.22558004684609
+    ],
+    [
+     8.999999709884872,
+     9.103008607188467
+    ],
+    [
+     8.999999077728958,
+     9.02437480920203
+    ]
+   ],
+   "largest difference": 0.4387559068879767
+  },
+  "Pantheon+": {
+   "chi2 above the minimum, exact and with tangents": [
+    [
+     6.692226407902886,
+     6.759055708376117
+    ],
+    [
+     8.999998936546497,
+     9.036384037016653
+    ],
+    [
+     7.473246926115273,
+     7.5345667846950235
+    ],
+    [
+     8.999999800792118,
+     9.030774299576017
+    ],
+    [
+     8.999999830361524,
+     9.020495770648871
+    ],
+    [
+     8.999997299770563,
+     9.063726458181286
+    ],
+    [
+     8.99999992238299,
+     9.229567049362366
+    ],
+    [
+     8.999999900558372,
+     8.770265504230373
+    ],
+    [
+     8.99999949565062,
+     9.018356908198022
+    ],
+    [
+     8.999999595877746,
+     9.074275897409485
+    ],
+    [
+     8.999999987835317,
+     9.124963114565126
+    ],
+    [
+     8.999999971145122,
+     9.024427633744502
+    ]
+   ],
+   "largest difference": 0.22973439632799852
+  },
+  "Union3.1": {
+   "chi2 above the minimum, exact and with tangents": [
+    [
+     5.71653986545472,
+     5.746931507837836
+    ],
+    [
+     8.999999601035604,
+     9.038341619383758
+    ],
+    [
+     7.321471618837052,
+     7.3533299124018825
+    ],
+    [
+     8.999999434351146,
+     9.03236619933876
+    ],
+    [
+     8.999997420863139,
+     9.01666094068635
+    ],
+    [
+     8.999994365507497,
+     9.071275828202147
+    ],
+    [
+     8.9999998824577,
+     9.289237106447217
+    ],
+    [
+     8.999999992382598,
+     8.73021043310505
+    ],
+    [
+     8.999999533335128,
+     9.015398967973454
+    ],
+    [
+     8.99999993788171,
+     9.090542684482493
+    ],
+    [
+     8.999999883655391,
+     9.110839429253936
+    ],
+    [
+     8.99999966916102,
+     9.024840792299294
+    ]
+   ],
+   "largest difference": 0.2892372239895167
+  },
+  "DES-Dovekie": {
+   "chi2 above the minimum, exact and with tangents": [
+    [
+     7.1663149708847556,
+     7.226702298347256
+    ],
+    [
+     8.999998901955237,
+     9.045099496462086
+    ],
+    [
+     7.658737687901777,
+     7.718041630440666
+    ],
+    [
+     8.999999067364868,
+     9.037764661507516
+    ],
+    [
+     8.99999940385495,
+     9.011107972838111
+    ],
+    [
+     8.999998340357308,
+     9.074051536590844
+    ],
+    [
+     8.99999969584264,
+     9.211856942028767
+    ],
+    [
+     8.99999906852431,
+     8.809935015242694
+    ],
+    [
+     8.999999945322038,
+     9.018572055802593
+    ],
+    [
+     8.999999864334399,
+     9.110279469598794
+    ],
+    [
+     8.999999815595245,
+     9.113164107132071
+    ],
+    [
+     8.999999958710177,
+     9.025745429226376
+    ]
+   ],
+   "largest difference": 0.21185724618612767
+  }
+ }
+}
