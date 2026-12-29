@@ -104,6 +104,26 @@ These derivatives agree with finite differences of the full calculation to $4\ti
 
 The best three modes are nearly the same for the three supernova samples (cosines of the principal angles between 0.82 and 1). The preference for evolution sits in two of them: the best one, which is $w$ at low redshift, and the fourth, which without supernovae is the second and depends on the matter density.
 
+\section{The spectra of the microwave background}
+\label{sec:method}
+
+The vector of residuals $r$ holds the 615 numbers of the Planck spectra, the priors on the optical depth and the calibration, nine lensing bandpowers and six growth rates, all in units of their errors. At one universe CAMB gives $r_0$ and its derivatives with respect to the nuisance parameters $\tau$, $\ln A_s$, $n_s$, the calibration and, if it is free, the strength of the smoothing; to $\omega_b$ and $\omega_{bc}$; and to $\ln X$ at the redshifts 0, 0.1, 0.2, 0.295, 0.4, 0.51, 0.706, 0.934, 1.321, 1.8 and 2.33 (central differences, tent functions of $\ln(1+z)$, a constant change beyond). A change of $\theta_*$ stretches the spectra, $\partial D_\ell/\partial\ln\theta_*=\ell\,\dd D_\ell/\dd\ell$. What the other changes do through $\theta_*$ is taken out of their derivatives, because $\theta_*$ can be calculated exactly for every history.
+
+After the nuisance parameters have been projected out, a QR factorization with the columns for $\ln X$ first splits $\chi^2$ into
+\begin{equation}
+\chi^2=c+(t-m)^TC^{-1}(t-m)+\sum_{i=1}^{11}\Big(\sum_kR_{ik}\,\delta\ln X_k+\sum_jS_{ij}\,\delta t_j+b_i\Big)^2 ,\qquad t=(\theta_*,\omega_b,\omega_{bc}).
+\end{equation}
+The first part replaces the three numbers, the second is added to the objective of the convex program. Its derivatives agree with finite differences to $3\times10^{-7}$, and twelve starting points lead to the same minimum to $10^{-9}$.
+
+The best history, smoothed over $\Delta\ln(1+z)=0.012$, goes back into CAMB, which uses the PPF prescription for the perturbations. The exact residuals replace the linear ones at this point, the fit is repeated until $\chi^2$ from both agrees, and the whole procedure once more with the derivatives at the solution. In the end the two differ by at most 0.02 for \lcdm\ and \form\ and by 0.15 for the best fields with all data; the text quotes CAMB. Equations for a fluid in place of the PPF prescription change $\chi^2$ of the best field without supernovae by \ppfdifference; with supernovae its steps make these equations unstable. The simulations use the linear approximation at one universe between \lcdm\ and \form. They have no upper limit on $w$; what lifting it gains is taken off the observed difference first.
+
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tables/spectratest}
+\caption{The test for a phantom phase with the spectra, the reconstructed lensing and the growth rate. ``Statistic'': $\chi^2$ of the best scalar field minus that of the best \form. $p$: the larger of the shares of 1000 simulated data sets each with \lcdm\ and with the best field that reach it. ``Bound'': the same for every field, from the $\chi^2$ law with three degrees of freedom. ``Twins'': distance between the preferred \form\ universe and the closest field in standard deviations, and the largest power of any test at 5\,\% false alarms. ``Free'': the statistic with a free strength of the smoothing, for all data and for the spectra alone.}
+\label{tab:spectratest}
+\end{table}
+
 \section{More results}
 
 Table~\ref{tab:floors} lists the points of figure 2 of the paper. Table~\ref{tab:properties} has the ranges of properties other than the mean of $w$, and table~\ref{tab:pairs} pairs of histories that the data can hardly tell apart. Tables~\ref{tab:chance} and~\ref{tab:coverage} belong to the simulations, tables~\ref{tab:design} and~\ref{tab:precision} to the design of new measurements, and table~\ref{tab:symmetry} to the Noether-symmetric potential.

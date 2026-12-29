@@ -12,4 +12,6 @@ Every number in the text and in the tables is written by `projects/cosmic_limits
 cd papers/cosmic_limits && latexmk -pdf main.tex supplement.tex
 ```
 
+Section 5.3 uses results of CAMB. Its licence asks that a publication with them goes to arXiv no later than to a journal.
+
 State: a working draft that has not been checked line by line. Before it goes anywhere: read the works that the [literature review](../../plan/active/cosmic-limits/LITERATURE_AND_NOVELTY.md) marks as "abstract", search NASA ADS, and repeat the calculation of at least one number by hand.

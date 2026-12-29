@@ -13,7 +13,7 @@ The paper observes that expansion histories with limits on the equation of state
 
 **1. The microwave background is reduced to three numbers, and the main negative result may not survive the rest.** The preprint that the authors cite as the closest work finds p between 0.009 and 0.07 with the full likelihood, against 0.08 to 0.44 with three numbers. "Present distances cannot show a phantom phase" is then a statement about a compression, not about present data.
 
-*What was done.* The preference for a phantom phase rests on the matter density, so the design study asks what a better one would do: with half the present error the distance between the twins rises from 1.31, 1.82 and 1.63 to 1.69, 2.32 and 2.09. The largest possible power at 5 % false alarms is then 52, 75 and 67 %. How much the full likelihood adds was not calculated. *What is left.* The objection stands. The title, the abstract and the conclusions say "distances" and name the three numbers. The full likelihood needs a rule for perturbations and is the first item of the next actions.
+*What was done.* The comparison was repeated with the Planck 2018 spectra, the reconstructed lensing and six growth rates (section 5.3). The difference between the best field and the best w0wa rises from 6.0, −0.2, 2.4 and 1.2 (no supernovae, Pantheon+, Union3.1, DES-Dovekie) to 8.5, 3.0, 6.3 and 4.8. Chance does this with probabilities of at most 0.04, 0.39, 0.10 and 0.19 for every field, and at most 0.008, 0.078, 0.008 and 0.026 for the two that were simulated. The twins move from 2.55, 1.31, 1.82 and 1.63 to 2.70, 1.91, 2.43 and 2.24 standard deviations. With a free strength of the smoothing of the peaks, which is anomalous in the 2018 release, the differences fall back to 5.3, 0.9, 3.5 and 2.3. *What is left.* The objection was right: the negative result is one about distances and three numbers, and all data together say more. Abstract, text and conclusions now say so. The new fits have no certificate, and the newer Planck maps, in which the anomaly is small, were not used. That is the first thing to do next.
 
 **2. The limits hold for a class that contains histories nobody would propose.** The best fields are staircases with w = 1 for a moment. A method that must be right for these is bound to be bad. The factor 3 to 8 measures the size of the class, not the poverty of the data.
 
@@ -66,6 +66,7 @@ The paper observes that expansion histories with limits on the equation of state
 | The set is convex exactly if the known components keep to the limits | Yes, as mathematics; priority to be confirmed |
 | No scalar field gains more than 0.7, 7.1, 7.2, 8.8 | Yes, for the three-number microwave background; the numbers were known, the proof is new and covers all densities |
 | w ≥ −1.03 is enough to do as well as w0wa | Yes, with supernovae |
-| The phantom phase cannot be shown with these data | Only for the three-number microwave background and the universes named |
+| The phantom phase cannot be shown with these data | For the three-number microwave background and the universes named. With the spectra it could be, in 61 to 78 % of the cases at 5 % false alarms; what is seen has a probability of chance of up to 0.04 without supernovae and 0.10 to 0.39 with them |
+| The smoothing anomaly helps w0wa against every scalar field | Yes, for the release of 2018 |
 | Most of the information on the mean of w comes from the form | Yes, also for a narrower class |
 | The expansion rate at redshift 1.7 separates best | Yes; the necessary precision is far from present surveys |
