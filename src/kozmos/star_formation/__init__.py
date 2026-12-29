@@ -1,6 +1,6 @@
-"""Star formation: cloud stability, time scales and star formation laws."""
+"""Star formation: cloud stability, time scales, star formation laws and the history of the universe's stars."""
 
-from kozmos.star_formation import clouds, laws
+from kozmos.star_formation import clouds, cosmic_history, laws
 from kozmos.star_formation.clouds import (
     MEAN_MOLECULAR_WEIGHT,
     MOLECULAR_WEIGHT_PER_H,
@@ -27,6 +27,14 @@ from kozmos.star_formation.clouds import (
     virial_parameter,
     virial_parameter_from_surface_density,
 )
+from kozmos.star_formation.cosmic_history import (
+    core_collapse_efficiency,
+    ionized_volume_fraction,
+    madau_dickinson_rate,
+    reionization_optical_depth,
+    stellar_mass_density,
+    supernova_neutrino_background,
+)
 from kozmos.star_formation.laws import (
     depletion_time_yr,
     free_fall_sfr_surface_density,
@@ -46,11 +54,14 @@ __all__ = [
     "cloud_star_formation_rate_kg_s",
     "clouds",
     "column_density_m2",
+    "core_collapse_efficiency",
+    "cosmic_history",
     "crossing_time_s",
     "depletion_time_yr",
     "free_fall_efficiency",
     "free_fall_sfr_surface_density",
     "free_fall_time_s",
+    "ionized_volume_fraction",
     "isothermal_collapse_accretion_rate_kg_s",
     "jeans_length_m",
     "jeans_mass_kg",
@@ -60,6 +71,7 @@ __all__ = [
     "life_cycle_sfr_surface_density",
     "linewidth_size_km_s",
     "mach_number",
+    "madau_dickinson_rate",
     "magnetic_critical_mass_kg",
     "mass_density_kg_m3",
     "MEAN_MOLECULAR_WEIGHT",
@@ -67,9 +79,12 @@ __all__ = [
     "MOLECULAR_WEIGHT_PER_H2",
     "normalized_mass_to_flux_ratio",
     "number_density_m3",
+    "reionization_optical_depth",
     "sfr_calibration_msun_yr",
     "sfr_radio_1p4ghz_msun_yr",
     "sound_speed_m_s",
+    "stellar_mass_density",
+    "supernova_neutrino_background",
     "surface_density_kg_m2",
     "toomre_q_gas",
     "two_dimensional_jeans_mass_msun",
