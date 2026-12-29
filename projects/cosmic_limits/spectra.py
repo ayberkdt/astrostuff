@@ -131,12 +131,30 @@ class Universe(NamedTuple):
 
 
 class Boltzmann:
-    def __init__(self, growth_redshift: np.ndarray) -> None:
+    """CAMB for a flat universe with any density of the dark energy.
+
+    Nonlinear growth changes the lensing by a few per cent. The formulas for it take w and its slope today for the whole
+    history. That is right for w0wa and wrong for a history with steps, so the correction is calculated once, for the
+    cosmological constant ``reference``, and used for all universes.
+    """
+
+    def __init__(self, growth_redshift: np.ndarray, reference: Universe) -> None:
         self.calls, self.growth_redshift = 0, growth_redshift
         relativistic = float(photon_density_h2()) * (1.0 + 3.044 * 7.0 / 8.0 * (4.0 / 11.0) ** (4.0 / 3.0) * 2.0 / 3.0)
         self.known = NEUTRINO_MATTER + relativistic
+        linear, full = self.raw(reference), self.raw(reference, nonlinear=True)
+        self.added = {name: full[name] - linear[name] for name in ("TT", "EE", "TE")}
+        self.factor = np.ones(linear["PP"].size)
+        self.factor[2:] = full["PP"][2:] / linear["PP"][2:]
 
     def __call__(self, u: Universe, lensing_strength: float = 1.0) -> dict[str, np.ndarray]:
+        out = self.raw(u, lensing_strength)
+        for name, added in self.added.items():
+            out[name] = out[name] + lensing_strength * added
+        out["PP"] = out["PP"] * self.factor
+        return out
+
+    def raw(self, u: Universe, lensing_strength: float = 1.0, nonlinear: bool = False) -> dict[str, np.ndarray]:
         w = np.gradient(u.ln_dark, X) / 3.0 - 1.0
         a = np.exp(-X[::-1])
         a, w = np.concatenate([[1e-4], a]), np.concatenate([[w[-1]], w[::-1]])
@@ -145,24 +163,17 @@ class Boltzmann:
         h = float(np.sqrt(u.omega_bc + self.known + np.exp(u.ln_dark[0])))
         p = camb.CAMBparams(DarkEnergy=dark)
         p.set_cosmology(
-            H0=100.0 * h,
-            ombh2=u.omega_b,
-            omch2=u.omega_bc - u.omega_b,
-            mnu=0.06,
-            omk=0.0,
-            tau=u.tau,
-            Alens=lensing_strength,
-        )
+            H0=100.0 * h, ombh2=u.omega_b, omch2=u.omega_bc - u.omega_b, mnu=0.06, omk=0.0, tau=u.tau, Alens=lensing_strength
+        )  # fmt: skip
         p.InitPower.set_params(As=np.exp(u.ln_amplitude) * 1e-10, ns=u.n_s)
         p.set_matter_power(redshifts=sorted({0.0, *self.growth_redshift}, reverse=True), kmax=2.0)
         p.set_for_lmax(2600, lens_potential_accuracy=1)
-        p.NonLinearModel.set_params(halofit_version="takahashi")  # the default does not finish for every w(a)
+        p.NonLinear = camb.model.NonLinear_lens if nonlinear else camb.model.NonLinear_none
         results = camb.get_results(p)
         self.calls += 1
         total = results.get_cmb_power_spectra(p, CMB_unit="muK", spectra=("total",))["total"]
-        potential = (
-            results.get_lens_potential_cls(2600)[:, 0] / lensing_strength
-        )  # the strength is for the smoothing only
+        # the strength is meant for the smoothing of the peaks; CAMB scales the potential too
+        potential = results.get_lens_potential_cls(2600)[:, 0] / lensing_strength
         growth = results.get_fsigma8()[:-1][::-1]
         return {"TT": total[:, 0], "EE": total[:, 1], "TE": total[:, 3], "PP": potential, "growth": growth}
 
@@ -456,7 +467,7 @@ class Study:
 
     def __init__(self) -> None:
         self.residuals = Residuals()
-        self.boltzmann = Boltzmann(self.residuals.growth.z)
+        self.boltzmann = Boltzmann(self.residuals.growth.z, constant())
         self.reference = respond(self.boltzmann, self.residuals, constant())
 
     def fit(self, sample: str, late: Late, truth: Truth | None = None, **options) -> SpectraFit:
@@ -481,7 +492,9 @@ class Study:
             best = fit.best()
             y, setting, point = best.standardized, fit.setting(best.standardized), best.point
             history = ramp_history(best.region, point)
-            ln_dark, details = smooth(np.log(history.dark_density(np.expm1(X)) / setting.unit)), {}
+            ln_dark = smooth(np.log(history.dark_density(np.expm1(X)) / setting.unit))
+            corners = np.round([history.redshift, np.log(history.density / setting.unit)], 6)
+            details = {"corners of the history, z": corners[0].tolist(), "ln X there": corners[1].tolist()}
         numbers = fit.predicted(setting, point, y)
         rest = numbers.bao - fit.data.bao
         distances = float(rest @ np.linalg.solve(fit.bao.covariance, rest))
@@ -585,7 +598,7 @@ def described(s: Solution, reference: float) -> dict:
         "of all else, linear approximation": s.linear, **s.details, "omega_b": s.universe.omega_b, "tau": s.universe.tau,
         "n_s": s.universe.n_s, "strength of the smoothing": s.smoothing,
     }  # fmt: skip
-    return {k: float(v) for k, v in out.items()}
+    return {k: v if isinstance(v, list) else float(v) for k, v in out.items()}
 
 
 def floor(study: Study, sample: str, variant: str, response: Response, target: float) -> float:
