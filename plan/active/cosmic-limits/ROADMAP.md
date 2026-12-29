@@ -14,9 +14,9 @@ Stage B. Written: `limits/expansion_set.py`, `limits/convex_minimum.py`, `projec
 
 Acceptance: derivatives against finite differences to $4\times10^{-11}$; singular values that do not depend on the grid (0.4 % between 400 and 800 steps); a reduction to finitely many numbers that needs no grid at all (theorem 2), tested both ways.
 
-## Phase 3: An original result (done, novelty to be confirmed)
+## Phase 3: An original result (done)
 
-Stage C. Written: `limits/distance_limits.py`, `limits/information_limits.py`, [PROOFS_AND_COUNTEREXAMPLES.md](PROOFS_AND_COUNTEREXAMPLES.md).
+Stage C. The novelty has to be confirmed by somebody who can search more than was searched here. Written: `limits/distance_limits.py`, `limits/information_limits.py`, [PROOFS_AND_COUNTEREXAMPLES.md](PROOFS_AND_COUNTEREXAMPLES.md).
 
 Acceptance: theorems 1 and 2 with proofs and counterexamples; not found in the literature that was searched. Two other candidates were given up because they exist ([REJECTED_HYPOTHESES.md](REJECTED_HYPOTHESES.md)).
 
@@ -38,8 +38,14 @@ Stage F. Written: paper, supplement, figures, records, certificates, instruction
 
 Acceptance: a fresh clone runs the tests and rebuilds the figures and tables from the records.
 
-## Phase 7: Beyond three numbers of the microwave background
+## Phase 7: Beyond three numbers of the microwave background (done)
 
-Full spectra, a bound for the bend, smooth classes: see [NEXT_ACTIONS.md](NEXT_ACTIONS.md).
+For the Planck release of 2018. Written: `projects/cosmic_limits/spectra.py`. Asked for by the critical report.
 
-Acceptance: a bound for all scalar fields with the compressed Planck likelihood.
+Acceptance: fits with CAMB and its perturbations that recover the published strength of the smoothing and the published gain of $w_0w_a$; the best scalar field, the floor, the twins and the probabilities of chance with all data.
+
+## Phase 8: Newer data and proofs
+
+The newer processing of the Planck maps, a certificate for the linearized spectra, a bound for the bend, smooth classes: see [NEXT_ACTIONS.md](NEXT_ACTIONS.md).
+
+Acceptance: finding F5 with a likelihood whose peaks are not anomalous.

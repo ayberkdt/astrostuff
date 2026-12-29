@@ -22,9 +22,10 @@ The class is $w_- \le w(z) \le w_+$ with any time dependence. Its members with $
 * Does the preference for evolution survive other data, other physics, documented errors of calibration? (`systematics.py`)
 * Can distances tell whether the potential has the Noether symmetries that this repository looked for? (`symmetry.py`)
 * Do the rules hold for universes that the analyst has not seen? (`blind.py`)
+* Do the answers survive if the spectra of the microwave background, its lensing and the growth of structures are used in place of three numbers? This was left out at first and taken up because the critical report named it as the strongest objection. (`spectra.py`)
 
 ## Questions that were left out, and why
 
-* **Growth of structure and full spectra.** A class of histories does not fix the perturbations: a fluid needs a sound speed, a field with $w < -1$ is unstable, and the answer would depend on that choice. The project `projects/dark_energy` has the full spectra for models that do fix them.
+* **Proofs with the spectra.** A class of histories does not fix the perturbations: a fluid needs a sound speed, a field with $w < -1$ is unstable. The fits with spectra assume a sound speed equal to that of light and have no certificate.
 * **Modified gravity, interacting dark energy.** Theorem 1 assumes a dark energy that is conserved by itself. [Hauptmann2026] and the papers it cites discuss how an interaction can look like a phantom phase.
 * **Local measurements of $H_0$.** They disagree with the data used here; combining them would mix a different problem into this one.
