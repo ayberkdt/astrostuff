@@ -97,6 +97,27 @@ def test_every_point_of_the_set_belongs_to_a_history(low, high):
         assert w.min() > low - 1e-6 and (high is None or w.max() < high + 1e-6)
 
 
+@pytest.mark.parametrize(("low", "high"), [(-1.0, 1.0), (-1.0, None), (-3.0, 1.0), (-1.5, 0.5)])
+def test_the_explicit_history_reaches_the_last_redshift(low, high):
+    rng = np.random.default_rng(3)
+    region = ExpansionSet(NODES, known, low, high, last_redshift=LAST)
+    for share in (0.0, 1e-4, 0.03, 0.4, 0.97):
+        density = 0.7 * np.exp(3.0 * (1.0 + rng.uniform(low, 0.4)) * np.log1p(NODES))
+        d = (known(NODES) + density) ** -0.5
+        long, short = region._integrals(d, False)
+        s = 0.5 * (long.value + short.value)
+        ends = [region._beyond(float(d[-1]), side)[0] for side in (0, 1)]
+        far = ends[0] + share * (ends[1] - ends[0])
+        history = ramp_history(region, np.concatenate([d, s, [np.sum(s) + far]]))
+        assert history.comoving_distance(LAST) == pytest.approx(np.sum(s) + far, rel=1e-9)
+        assert np.allclose(history.comoving_distance(NODES), np.concatenate([[0.0], np.cumsum(s)]), rtol=0, atol=1e-11)
+        w = history.equation_of_state(np.geomspace(1e-3, 1080.0, 4000))
+        assert w.min() > low - 1e-6 and (high is None or w.max() < high + 1e-6)
+    for wrong in (1.01 * ends[0], 0.99 * ends[1] - 1e-3):
+        with pytest.raises(ValueError, match="not in the set"):
+            ramp_history(region, np.concatenate([d, s, [np.sum(s) + wrong]]))
+
+
 def _average(rng, low, high, terms):
     """Average D and the scales k_j^(-1/2) of two allowed histories; return the range of w of the average."""
     x = np.linspace(0.0, np.log1p(NODES[-1]), 3001)

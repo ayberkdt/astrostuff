@@ -21,8 +21,8 @@ Three facts make this set of histories tractable. Their proofs are in ``papers/c
   I_i from one node to the next. The values that occur are exactly those with (2) for neighbours and with I_i between
   the integrals of two extreme histories, one that keeps w_low as long as it can and then follows w_high, and one that
   does the opposite. Nothing is lost by the reduction, however the history varies between the nodes.
-* Every allowed set of numbers belongs to a history that follows w_low except for one ramp with w_high between two nodes
-  (``ramp_history``).
+* Every allowed set of numbers belongs to a history that follows w_low except for one ramp with w_high between two nodes,
+  and one after the last node if the distance to a last redshift beyond them is given (``ramp_history``).
 
 Without an upper limit the ramps are steps.
 """
@@ -630,7 +630,9 @@ class RampHistory:
 def ramp_history(expansion_set: ExpansionSet, x: ArrayLike) -> RampHistory:
     """Construct an explicit history that has the distances of a given point of the set.
 
-    X(z) ~ (1 + z)^(3 (1 + w_low)) except for one ramp X(z) ~ (1 + z)^(3 (1 + w_high)) between any two nodes.
+    X(z) ~ (1 + z)^(3 (1 + w_low)) except for one ramp X(z) ~ (1 + z)^(3 (1 + w_high)) between any two nodes. If the
+    distance to a last redshift belongs to the point, one more ramp begins at the last node and ends where that distance
+    is right.
 
     Parameters
     ----------
@@ -657,7 +659,8 @@ def ramp_history(expansion_set: ExpansionSet, x: ArrayLike) -> RampHistory:
 
     Verification
     ------------
-    tests/unit/test_expansion_set.py: the distances of the history are those of the point, and w stays between the limits.
+    tests/unit/test_expansion_set.py: the distances of the history, also the one to the last redshift, are those of the
+    point, and w stays between the limits.
     """
     point = np.asarray(x, dtype=float)
     d, segment = expansion_set._halves(point)
@@ -703,4 +706,48 @@ def ramp_history(expansion_set: ExpansionSet, x: ArrayLike) -> RampHistory:
         points, levels = chain(a + shift, i)
         corner += points[1:]
         height += levels[1:]
+    if expansion_set.last_redshift is not None:
+        far = float(point[-1] - np.sum(segment))
+        turn, level = _ramp_beyond(expansion_set, corner[-1], height[-1], far)
+        if turn > corner[-1] or level > height[-1]:
+            corner.append(turn)
+            height.append(level)
     return RampHistory(np.expm1(np.array(corner)), np.exp(np.array(height)), low, expansion_set.known_density)
+
+
+def _ramp_beyond(expansion_set: ExpansionSet, begin: float, height: float, far: float) -> tuple[float, float]:
+    """End of a ramp at the last node, ln(1 + z) and ln X, for a comoving distance from there to the last redshift."""
+    assert expansion_set.last_redshift is not None
+    low, high, end = expansion_set.low, expansion_set.high, float(np.log1p(expansion_set.last_redshift))
+
+    def distance(turn: float, level: float) -> float:
+        total = 0.0
+        for p, q, start, exponent in ((begin, turn, height, high), (turn, end, level - low * (turn - begin), low)):
+            if q > p:
+                edges = np.linspace(p, q, 41)
+                y = (edges[:-1, None] + np.diff(edges)[:, None] * _X).ravel()
+                weight = (np.diff(edges)[:, None] * _W).ravel() * np.exp(y)
+                dark = np.exp(start + exponent * (y - begin))
+                total += float(np.sum(weight * (np.asarray(expansion_set.known_density(np.expm1(y))) + dark) ** -0.5))
+        return total
+
+    longest = distance(begin, height)
+    if far > longest * (1.0 + 1e-7):
+        raise ValueError("the point is not in the set")
+    if far > longest * (1.0 - 1e-10):
+        return begin, height
+    if np.isfinite(high):
+        if far < distance(end, height + high * (end - begin)) * (1.0 - 1e-7):
+            raise ValueError("the point is not in the set")
+
+        def excess(turn: float) -> float:
+            return distance(turn, height + high * (turn - begin)) - far
+
+        turn = float(brentq(excess, begin, end, xtol=1e-14)) if excess(end) < 0.0 else end
+        return turn, height + high * (turn - begin)
+    if far <= 0.0:
+        raise ValueError("the point is not in the set")
+    step = 1.0
+    while distance(begin, height + step) > far:
+        step *= 2.0
+    return begin, height + float(brentq(lambda s: distance(begin, height + s) - far, 0.0, step, xtol=1e-14))

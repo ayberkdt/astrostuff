@@ -43,6 +43,7 @@ def test_the_history_exists(limits):
         return 0.3 * (1.0 + t) ** 3 + 1e-4 * (1.0 + t) ** 4
 
     region, rng = ExpansionSet(z, known, low, high), np.random.default_rng(12)
+    whole = ExpansionSet(z, known, low, high, last_redshift=1090.0)
     n = region.n
     for _ in range(10):
         rise = 3.0 * (1.0 + rng.uniform(low, 1.0, n)) * np.diff(np.log1p(z))
@@ -50,10 +51,15 @@ def test_the_history_exists(limits):
         ends = [region.values(np.concatenate([d, np.full(n, s)])) for s in (0.0, 1.0)]
         longest, shortest = ends[0][n : 2 * n], 1.0 - ends[1][2 * n : 3 * n]
         x = np.concatenate([d, shortest + rng.uniform(0.0, 1.0, n) * (longest - shortest)])
-        history = ramp_history(region, x)
+        nodes = region.comoving_distances(x)
+        # the conditions on the distance beyond the last node, for the distance zero
+        most, least = whole.values(np.concatenate([x, nodes[-1:]]))[3 * n + 1 : 3 * n + 3] * [1.0, -1.0]
+        last = nodes[-1] + least + rng.uniform(0.0, 1.0) * (most - least)
+        history = ramp_history(whole, np.append(x, last))
         assert history.hubble_distance(z) == pytest.approx(d, rel=1e-10)
-        assert history.comoving_distance(z) == pytest.approx(region.comoving_distances(x), abs=1e-10)
-        w = history.equation_of_state(np.linspace(0.0, 2.329, 5000))
+        assert history.comoving_distance(z) == pytest.approx(nodes, abs=1e-10)
+        assert history.comoving_distance(1090.0) == pytest.approx(last, rel=1e-9)
+        w = history.equation_of_state(np.concatenate([np.linspace(0.0, 2.329, 5000), np.geomspace(2.34, 1089.0, 1000)]))
         assert w.min() > low - 1e-6 and (high is None or w.max() < high + 1e-6)
 
 
