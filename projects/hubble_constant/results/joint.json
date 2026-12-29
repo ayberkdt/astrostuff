@@ -212,5 +212,35 @@
    "hubble_constant": 66.06971138696552
   },
   "start": "standard"
+ },
+ "standard | every -3 < w < 1 | with ladder": {
+  "early": "standard",
+  "late": "every -3 < w < 1",
+  "ladder": true,
+  "chi2": 648.005924151171,
+  "chi2 Planck": 577.9417328730544,
+  "chi2 late": 70.06419127087194,
+  "weak limits": 7.244712746521939e-09,
+  "last gain": -0.000704650471561763,
+  "rounds": 3,
+  "seconds": 92.63687539100647,
+  "parameters": {
+   "100 theta": 1.0411954753619728,
+   "omega_b": 0.022517099686524752,
+   "omega_bc": 0.14189959021191031,
+   "lensing": 1.1466490574355677,
+   "calibration": 1.0000002127896959,
+   "ln amplitude": 2.9341822280062546,
+   "tilt": 0.9660165569869967
+  },
+  "sound horizon": 147.1037491238125,
+  "z decoupling": 1089.6763470169615,
+  "z drag": 1060.2190185274526,
+  "ln distance": 9.538016756200008,
+  "history": {
+   "lower_bound": 70.06419118982662,
+   "hubble_constant": 68.00136103074563
+  },
+  "start": "the fit without ladder"
  }
 }
