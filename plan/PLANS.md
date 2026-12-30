@@ -11,7 +11,7 @@ How plans move between the two sections: [00_README.md](00_README.md).
 | PLAN-EXPANSION | Scientific expansion program v1.1: WP00 baseline and WP01-WP08 research areas | 2026-12-20 | tasks: 0 PASS, 92 not started (of 92) | [README.md](active/expansion/README.md) |
 | PLAN-SYMMETRY | Symmetry and topology: from conserved quantities to dark energy, light rings, the cosmic web and the spin of galaxies | 2026-12-28 | phases: 10 done, 0 in progress, 2 not started (of 12) | [README.md](active/symmetry-topology/README.md) |
 | PLAN-COSMIC-LIMITS | Cosmic limits: what distances can and cannot say about dark energy, over all expansion histories | 2026-12-29 | phases: 7 done, 0 in progress, 1 not started (of 8) | [README.md](active/cosmic-limits/README.md) |
-| PLAN-WITHOUT-FORMULAS | The universe without formulas: the microwave background, the Hubble constant, stars and inverse problems, asked of whole classes of functions | 2026-12-29 | phases: 5 done, 0 in progress, 1 not started (of 6) | [README.md](active/without-formulas/README.md) |
+| PLAN-WITHOUT-FORMULAS | The universe without formulas: the microwave background, the Hubble constant, stars and inverse problems, asked of whole classes of functions | 2026-12-29 | phases: 6 done, 0 in progress, 1 not started (of 7) | [README.md](active/without-formulas/README.md) |
 
 ## Archive (2)
 

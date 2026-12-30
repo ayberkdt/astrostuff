@@ -14,10 +14,10 @@ At run time the library uses only NumPy and SciPy. Astropy and ERFA are used to 
 
 | | |
 |---|---|
-| **646** functions, **35** constants | every one with a source record; in all 729 records the equation was read from the text of the source |
-| **6298** tests | run on every push ([CI](.github/workflows/ci.yml): Linux, Windows and macOS, Python 3.12 and 3.13; once more with the oldest NumPy and SciPy allowed) |
-| **46** claims, **17** maps of assumptions | what the functions get right, against which published number, and which assumption each result needs; checked with [YKN](https://github.com/ayberkdt/YKN) |
-| **28** packages | from FITS files and photometry to Lagrangians, geodesics, topology, dark energy and the microwave background |
+| **655** functions, **35** constants | every one with a source record; in all 743 records the equation was read from the text of the source |
+| **6392** tests | run on every push ([CI](.github/workflows/ci.yml): Linux, Windows and macOS, Python 3.12 and 3.13; once more with the oldest NumPy and SciPy allowed) |
+| **48** claims, **18** maps of assumptions | what the functions get right, against which published number, and which assumption each result needs; checked with [YKN](https://github.com/ayberkdt/YKN) |
+| **29** packages | from FITS files and photometry to Lagrangians, geodesics, topology, dark energy, the microwave background and the first nuclei |
 
 Current numbers, generated from the code: [plan/STATUS.md](plan/STATUS.md).
 
@@ -25,13 +25,14 @@ Current numbers, generated from the code: [plan/STATUS.md](plan/STATUS.md).
 
 ```
 pip install -e .
-python examples/start_here.py            # 20 seconds, no data: spectra, haloes, stars, an inverse problem
+python examples/start_here.py            # half a minute, no data: spectra, light elements, haloes, stars, an inverse problem
 python examples/planck_parameters.py     # one minute: from the Planck data to the parameters of the universe
 python examples/three_telescopes.py      # three minutes: the same from Planck, ACT DR6 and SPT-3G together
 python examples/start_here.py --ladder   # the Hubble constant from the 3492 equations of the distance ladder
+python examples/early_dark_energy.py     # ten seconds: a field before recombination and a larger Hubble constant
 ```
 
-There is nothing to compile. The second script returns H₀ = 67.10 ± 0.62 km/s/Mpc from the measured spectra of the microwave background (the Planck collaboration: 67.27 ± 0.60), the third one 67.18 ± 0.46 from three telescopes (their collaborations: 67.19 ± 0.38, with maps of the lensing that are not used here), the last one 73.04 ± 1.01 from Cepheids and supernovae (the SH0ES team: 73.04 ± 1.01). Why the two numbers differ is [one of the questions below](#two-values-of-the-hubble-constant).
+There is nothing to compile. The second script returns H₀ = 67.10 ± 0.62 km/s/Mpc from the measured spectra of the microwave background (the Planck collaboration: 67.27 ± 0.60), the third one 67.18 ± 0.46 from three telescopes (their collaborations: 67.19 ± 0.38, with maps of the lensing that are not used here), the fourth one 73.04 ± 1.01 from Cepheids and supernovae (the SH0ES team: 73.04 ± 1.01). Why the two numbers differ is [one of the questions below](#two-values-of-the-hubble-constant).
 
 A new idea is a Python function: a dark energy, an ionization history, a primordial spectrum, a spacetime, a Lagrangian. For example, six numbers and the oldest light of the universe:
 
@@ -149,6 +150,22 @@ The numbers are the median and the 16th and 84th percentiles of the marginal pos
 
 Dark energy need not be a constant. For a scalar field with an exponential potential (slope λ = 2) in a universe that also holds matter, twelve different starting states all flow to the same point: the field ends up holding 75% of the density whatever it started with (the trajectories end within 2 × 10⁻¹² of the fixed point). The fixed points and their stability are computed from the table of Copeland, Sami & Tsujikawa (2006). Record: [quintessence.json](figures/quintessence.json).
 
+### The first minutes
+
+![Left: how the light elements form while the universe cools from twenty billion to sixty million kelvin; at three to four minutes nearly all neutrons end in helium. Right: the abundances of helium and deuterium against the density of the atoms, with the measured values and the density that the microwave background gives](figures/first_minutes.png)
+
+`kozmos.nucleosynthesis` begins when the universe is a hundredth of a second old. Weak reactions decide how many neutrons there are; when it is cold enough, twelve nuclear reactions build deuterium, helium and a trace of lithium. The only unknown is how dense the atoms are:
+
+```python
+from kozmos.nucleosynthesis import light_elements
+
+made = light_elements(0.02237)  # the density that Planck finds in the microwave background, times h²
+made.helium_fraction, made.deuterium  # 0.2471 and 2.448e-05
+light_elements(0.02237, n_eff=4.0).deuterium  # 2.76e-05: a fourth neutrino would have been seen
+```
+
+Old clouds of gas, which keep the deuterium of the first minutes, and the picture of the sky 380 000 years later agree on that density. Helium, deuterium and helium-3 come out within 0.1% of the [code PRIMAT](https://arxiv.org/abs/2011.11320), which follows hundreds of reactions, lithium within 2%. The rates of the reactions are measured ones; another evaluation of the same experiments gives 5.6% more deuterium, which is more than the error of the astronomical measurement. The expansion of the universe can be any function of the temperature.
+
 ### The oldest light, from first principles
 
 ![Spectra of the temperature and the polarization of the microwave background, computed with the library, on top of the Planck 2018 measurements; dashed, the same universe with an earlier recombination](figures/microwave_background.png)
@@ -157,22 +174,36 @@ Dark energy need not be a constant. For a scalar field with an exponential poten
 
 It is written in NumPy, so it is slower than the compiled codes (9 seconds for a lensed spectrum up to ℓ = 2500 on one processor), and it is easy to change. Against [CAMB](https://camb.info) the spectra agree within 0.2% for ℓ from 30 to 2500, the matter power spectrum within 0.2%, σ₈ within 2 × 10⁻⁵, the sound horizon within 5 × 10⁻⁴ Mpc, also for a dark energy that crosses w = −1 and for a recombination that happens much earlier or later. The equations need no approximation for the tight coupling of light and matter, because the solver treats the scattering implicitly.
 
+A scalar field may take part from the beginning. Its potential is one more function that you write:
+
+```python
+import numpy as np
+from kozmos.cmb import Universe, with_scalar_field
+
+hill = lambda phi: 4.56e8 * (1.0 - np.cos(phi / 0.153)) ** 3  # density Omega h², phi in reduced Planck masses
+early = with_scalar_field(Universe(h=0.72, omega_b=0.0226, omega_c=0.130), hill, start=0.43)
+early.sound_horizon(early.drag_redshift)  # 141.5 Mpc in place of 144.3 without the field
+```
+
+This one stands still at first, holds a tenth of all energy at redshift 3700, swings through its minimum and fades. The spectra agree with those of CAMB, which solves for the same field with other equations, within 0.2%. `python examples/early_dark_energy.py` shows what it does to the Hubble constant.
+
 ### Two values of the Hubble constant
 
-![Left: tension between the distance ladder and the rest of the data in standard deviations, for seven early universes and up to four late ones; near five for most, 0.7 and 1.5 for any ionization history with a late expansion that follows no formula, between two and three if that expansion has to supply the lensing, and more than three when ACT and SPT-3G are added. Right: the sound horizon measured without the microwave background, 135 to 137 Mpc, against 147 from Planck](figures/hubble_constant.png)
+![Left: tension between the distance ladder and the rest of the data in standard deviations, for early universes in three groups and four late universes each; near five for most, 0.7 and 1.5 for any ionization history with a late expansion that follows no formula and Planck alone, more if deuterium, lenses made by the history or ACT and SPT-3G are added; with everything together near two only for a scalar field before recombination. Right: the sound horizon measured without the microwave background, 135 to 137 Mpc, against 147 from Planck](figures/hubble_constant.png)
 
-The distance ladder of Cepheids and supernovae says 73, the microwave background says 67. If both are right, an assumption between them is wrong. Which one? Usually candidates are tried one model at a time. Here every assumption is replaced by the weakest one of its kind: *any* dark energy whose w stays between two limits, *any* positive spectrum of the first density waves, *any* history in which the electrons are captured one after the other. For each combination the program finds the best universe without and with the ladder. The rise of χ² is the price, its square root the tension.
+The distance ladder of Cepheids and supernovae says 73, the microwave background says 67. If both are right, an assumption between them is wrong. Which one? Usually candidates are tried one model at a time. Here every assumption is replaced by the weakest one of its kind: *any* dark energy whose w stays between two limits, *any* positive spectrum of the first density waves, *any* history in which the electrons are captured one after the other, a scalar field before that time in *any* potential that falls to a minimum. For each combination the program finds the best universe without and with the ladder. The rise of χ² is the price, its square root the tension.
 
 - **No dark energy helps on its own**: 5.1 to 5.7 standard deviations. For w ≥ −1 that is proved: at least 5.95, for every expansion history and all densities.
 - **No spectrum of the first waves helps**: 4.9 to 5.6.
-- **An earlier recombination is not enough**: 3.7 with a cosmological constant, 4.1 with w₀ and wₐ.
-- **The two together seem to be enough**: an earlier recombination *and* a late expansion that follows no formula leave 0.7 standard deviations for −1 ≤ w ≤ 1 and 1.5 for −3 < w < 1. That it takes both was [argued before](https://arxiv.org/abs/2407.18292). But this universe hides a lot of dark energy where no distance is measured, 32% of everything at redshift 3.9. Matter then clumps slowly, and its lenses are too weak for the spectra of Planck: they would have to be 1.32 times as strong. If the history has to supply the lensing itself, two to three standard deviations are left.
-
-A second test comes from the ground. Two telescopes have seen finer detail than Planck since, and their spectra were not used for this last universe:
+- **An earlier recombination is not enough**: 3.7 with a cosmological constant, 4.1 with w₀ and wₐ. Together with a late expansion that follows no formula it leaves only 0.7, for Planck. (That it takes both was [argued before](https://arxiv.org/abs/2407.18292).) But that universe hides 32% dark energy at redshift 3.9, where no distance is measured, so that its lenses are too weak by a factor of 1.32; its first minutes leave too little deuterium, by 7 standard deviations; and it fails the finer measurements from the ground:
 
 ![Left: free electrons against redshift, in the standard universe and in the one that reconciles Planck with the ladder, where they are captured earlier; below, the share of dark energy in that universe, with a second peak of 32% at redshift 3.9, beyond the last measured distance. Right: three spectra measured by ACT and SPT-3G and the prediction of that universe, as differences from the standard one; beyond multipole 1500 the prediction leaves the measurements](figures/changed_recombination.png)
 
-They prefer the standard universe, by 76 in χ². If these spectra are fitted as well, even with lenses as strong as anyone likes, the ladder costs 3.2 to 4.0 standard deviations, whatever the late expansion was. What the table does not contain: more energy before recombination, a supernova luminosity that changes with distance, and errors in the data.
+- **With every measurement at once, a field before recombination is the cheapest way out.** Spectra from three telescopes, the map of the lenses, deuterium, oscillations and supernovae: the standard early universe pays 5.1 to 6.0 standard deviations, any ionization history 3.3 to 3.8, an axion-like field 2.2 (2.6 to 2.9 if the late expansion is free too), a field in any potential 2.0. This is the [early dark energy](https://arxiv.org/abs/1811.04083) that others have proposed, found again without its formula, and next to its competitors on one scale. It is no discovery: without the ladder the data ask for the field only at the level of one chance in twenty.
+
+![Left: the potential in which the best early scalar field rolls down, and its share in all energy, which reaches 13% near redshift 3500 and falls to a third of that until last scattering. Right: which measurement pays for the ladder in three early universes](figures/everything_together.png)
+
+What the table does not contain: more kinds of light particles, a supernova luminosity that changes with distance, and errors in the data.
 
 The ladder itself was asked too. It assumes that brightness and period of the Cepheids follow a straight line. For *any* falling relation it gives 72.4 ± 1.1, and the tension with Planck in the standard model shrinks from 5.1 to 4.3, as [Högås and Mörtsell](https://arxiv.org/abs/2412.07840) found with a bent line. Project: [projects/hubble_constant](projects/hubble_constant/README.md). Short paper: [papers/hubble_constant](papers/hubble_constant/README.md). Who did what before: [literature](plan/active/without-formulas/LITERATURE_AND_NOVELTY.md).
 
@@ -572,7 +603,7 @@ def comoving_distance_mpc(z, cosmology):
 
 For every public function, a test checks that the record exists, that the key is defined in the [bibliography](bibliography/), that the docstring cites the same source, and that the test file it points to exists. The entries in the bibliography are also tested: [bibliography/verify.py](bibliography/verify.py) queries every DOI at Crossref and every arXiv identifier at arXiv.
 
-A source says where an equation comes from, not that the function gets it right. That is the second layer: [claims/](claims/README.md) holds 46 statements of the kind "this function returns the published numbers, for these cases", each with one test, and [theories/](theories/README.md) holds 17 maps of assumptions. [YKN](https://github.com/ayberkdt/YKN) records the evidence for the claims and checks the maps in exact algebra: whether a result follows, which assumptions it needs, and whether the code computes it (47 functions). A [workflow](.github/workflows/claims.yml) runs it.
+A source says where an equation comes from, not that the function gets it right. That is the second layer: [claims/](claims/README.md) holds 48 statements of the kind "this function returns the published numbers, for these cases", each with one test, and [theories/](theories/README.md) holds 18 maps of assumptions. [YKN](https://github.com/ayberkdt/YKN) records the evidence for the claims and checks the maps in exact algebra: whether a result follows, which assumptions it needs, and whether the code computes it (47 functions). A [workflow](.github/workflows/claims.yml) runs it.
 
 Opening the text of a source changed results. Nine of the things found while reading:
 

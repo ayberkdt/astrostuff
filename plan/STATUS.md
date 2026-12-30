@@ -2,11 +2,11 @@
 
 This file is generated from the source registry by `python bibliography/registry_report.py`; do not edit it by hand.
 
-- Public functions tied to a source: 646
-- Functions whose records were all read from the source text: 646
-- Source records: 729 (read: 729, pending: 0)
+- Public functions tied to a source: 655
+- Functions whose records were all read from the source text: 655
+- Source records: 743 (read: 743, pending: 0)
 - Constants with a source: 35 (awaiting verification: 0)
-- Test functions: 1588 (parametrized and property tests count as one)
+- Test functions: 1628 (parametrized and property tests count as one)
 - Infrastructure functions exempt from the source rule: 4
 
 `read`: the equation was read from the text of the source while the code was written. `pending`: the equation
@@ -33,6 +33,7 @@ was written as remembered and tested, but the text of the source has not been op
 ### `kozmos.archives.ground_cmb`
 
 - `load_act_dr6`: [Louis2025] section 6.2: 45 bandpowers in each of TT, TE and EE (arXiv:2503.14452 page 26); the files and the prior A = 1 +- 0.003 from ACT_DR6_CMB_only.yaml in the repository Lbalkenhol/candl_data (MIT licence) (read)
+- `load_act_dr6_lensing`: [Qu2024] table 4: ten bandpowers between the multipoles 40 and 763 (arXiv:2304.05202 page 36); section 9.1: the errors include those of the spectra that calibrate the map (page 37) (read)
 - `load_spt3g_d1`: [Camphuis2025] section V.D: the CMB-only likelihood with 196 bandpowers; Eq. (42): beta = -0.0004826 (arXiv:2506.20707 pages 26, 28); the files and the prior T = 1 +- 0.0036 from SPT3G_D1_TnE_lite.yaml in the repository SouthPoleTelescope/spt_candl_data (read)
 
 ### `kozmos.archives.growth_data`
@@ -175,7 +176,7 @@ was written as remembered and tested, but the text of the source has not been op
 
 ### `kozmos.cmb.perturbations`
 
-- `mode_functions`: [MaBertschinger1995] Eq. (18), (21a), (21b), (23d), (27) metric; (49), (51) massless and (55), (56), (58) massive neutrinos; (63), (65) photons; (66) baryons; (96), (97) initial conditions (arXiv:astro-ph/9506072 pages 9-30) (read); [SUNDIALS2026] files src/arkode/arkode_butcher_erk.def and arkode_butcher_dirk.def, tables ARKODE_ARK436L2SA, commit 312fc0f (read); [Fang2008] Eq. (8)-(10), (14)-(16) with f_zeta = 0 and c_Gamma = 0.4 (arXiv:0808.3125 pages 3, 4) (read); [Blas2011] Eq. (4.2)-(4.4): photons and massless neutrinos far inside the horizon follow the metric (arXiv:1104.2933 page 22) (read)
+- `mode_functions`: [MaBertschinger1995] Eq. (18), (21a), (21b), (23d), (27) metric; (49), (51) massless and (55), (56), (58) massive neutrinos; (63), (65) photons; (66) baryons; (96), (97) initial conditions (arXiv:astro-ph/9506072 pages 9-30) (read); [SUNDIALS2026] files src/arkode/arkode_butcher_erk.def and arkode_butcher_dirk.def, tables ARKODE_ARK436L2SA, commit 312fc0f (read); [Fang2008] Eq. (8)-(10), (14)-(16) with f_zeta = 0 and c_Gamma = 0.4 (arXiv:0808.3125 pages 3, 4) (read); [Blas2011] Eq. (4.2)-(4.4): photons and massless neutrinos far inside the horizon follow the metric (arXiv:1104.2933 page 22) (read); [Smith2020] Eq. (9): the change of a field in a known potential, in the synchronous gauge (arXiv:1908.06995v1 page 4) (read); [Hu1998] Eq. (4), (5), (8)-(10): a fluid with a sound speed of 1 in its rest frame (arXiv:astro-ph/9801234 page 3) (read)
 
 ### `kozmos.cmb.recombination`
 
@@ -184,10 +185,14 @@ was written as remembered and tested, but the text of the source has not been op
 - `ionization_history`: [Seager1999] Eq. (1), (2), (5) for x_p, x_HeII and T_M; Eq. (6), (7) for the Saha equilibrium of helium (arXiv:astro-ph/9909275 pages 3, 4) (read); [CAMB2026] file fortran/recfast.f90 at commit 7f73680, header and subroutine ION: atomic constants, the corrections that reproduce CosmoRec, and the photoionization by the triplet line (read); [Wong2008] Eq. (2), (5), (7)-(11): triplet states and continuum opacity of hydrogen for helium (arXiv:0711.1357 pages 2, 3) (read)
 - `reionization_fraction`: [Lewis2008] Eq. (B3) with Delta_y = 1.5 sqrt(1 + z_re) Delta_z and f = 1 + f_He; the second step for helium at z = 3.5 (arXiv:0804.3865 page 11) (read)
 
+### `kozmos.cmb.scalar_field`
+
+- `with_scalar_field`: [Smith2020] Eq. (1)-(3), (5) the background, (4) the example (arXiv:1908.06995v1 page 3) (read)
+
 ### `kozmos.cmb.spectra`
 
 - `cmb_spectra`: [ZaldarriagaSeljak1997] Eq. (19): C_l = (4 pi)^2 integral k^2 dk P(k) Delta_X(k) Delta_Y(k) (arXiv:astro-ph/9609170 page 6) (read)
-- `lensing_potential`: [ChallinorLewis2005] Eq. (5): C_l^psi = 16 pi integral dk/k P_R [integral dchi T_Psi j_l(k chi) (chi_* - chi)/(chi_* chi)]^2 (arXiv:astro-ph/0502425 section II) (read)
+- `lensing_potential`: [ChallinorLewis2005] Eq. (5): C_l^psi = 16 pi integral dk/k P_R [integral dchi T_Psi j_l(k chi) (chi_* - chi)/(chi_* chi)]^2 (arXiv:astro-ph/0502425 section II) (read); [Takahashi2012] appendix, Eq. (A1)-(A14): the correction for nonlinear structure (arXiv:1208.2701 page 10) (read)
 - `matter_power`: [MaBertschinger1995] Eq. (89), (90) and section 7: the spectrum is that of the primordial perturbation times the squared transfer function (arXiv:astro-ph/9506072 pages 28-30) (read)
 - `primordial_power`: [Planck2020] section 2.1: a power law with the amplitude A_s at k = 0.05 / Mpc and the index n_s; Table 2 for their values (arXiv:1807.06209 pages 4, 16) (read)
 - `transfer_functions`: [SeljakZaldarriaga1996] Eq. (11)-(13): the anisotropy as an integral along the line of sight (arXiv:astro-ph/9603033 pages 7, 8) (read); [ZaldarriagaSeljak1997] Eq. (18): Delta_E = sqrt((l+2)!/(l-2)!) times the integral of 3 g Pi / (4 x^2) j_l(x) (arXiv:astro-ph/9609170 page 6) (read)
@@ -246,6 +251,8 @@ was written as remembered and tested, but the text of the source has not been op
 - `bandpower_residuals`: [PrinceDunkley2019] Eq. (1) (arXiv:1909.05869 page 2); the code of the paper (planck_lite_py.py, commit 2c0d0f6) divides the theory by the square of the calibration (read)
 - `bandpowers`: [PrinceDunkley2019] Eq. (1): -2 ln L = (C_th - C_data)^T Q^-1 (C_th - C_data) for the binned spectra (arXiv:1909.05869 page 2) (read)
 - `bin_spectrum`: [PrinceDunkley2019] Eq. (4), Eq. (5): C_b = sum_l w_l C_l with w_l = l (l + 1) / sum_l l (l + 1) (arXiv:1909.05869 page 3) (read)
+- `lensing_bandpowers`: [Qu2024] Eq. (48): a Gaussian likelihood for the bandpowers of the lensing spectrum (arXiv:2304.05202 page 37) (read)
+- `lensing_residuals`: [Qu2024] Eq. (48) for the likelihood and table 4 for C^kappa = [L (L + 1)]^2 C^phi / 4 (arXiv:2304.05202 pages 36, 37) (read)
 - `windowed_bandpowers`: [Louis2025] section 6.2, Eq. (33): -2 ln L = (D_th - D_data) Sigma^-1 (D_th - D_data) for the bandpowers of the microwave background without foregrounds (arXiv:2503.14452 page 26) (read)
 - `windowed_residuals`: [Camphuis2025] Eq. (42): C_l - beta l dC_l/dl for the aberration, and section V.D: the same two calibrations (arXiv:2506.20707 pages 26, 28) (read); [Louis2025] section 6.2, the sentence after Eq. (33): a single overall calibration and a single polarization efficiency (arXiv:2503.14452 page 26) (read)
 
@@ -350,6 +357,10 @@ was written as remembered and tested, but the text of the source has not been op
 - `thawing_e_function`: [RubanoScudellaro2002] Eq. (32)-(35) (arXiv:astro-ph/0103335 page 6): a(tau), (1 + z)^3, H and Omega_m of the solution with u_2 = v_2 = 0 (read)
 - `thawing_eos`: [RubanoScudellaro2002] Eq. (22) (equation of state in the variables u, v) and Eq. (31): w = -(3 + 2 tau^2) / (3 + 4 tau^2) (arXiv:astro-ph/0103335 pages 5-6) (read)
 - `thawing_potential_amplitudes`: [RubanoScudellaro2002] Eq. (45): tau_0 as a function of Omega_m0 (arXiv:astro-ph/0103335 page 8) (read)
+
+### `kozmos.cosmology.nonlinear_power`
+
+- `nonlinear_power`: [Takahashi2012] appendix, Eq. (A1)-(A14) (arXiv:1208.2701 page 10) (read)
 
 ### `kozmos.cosmology.particle_mesh`
 
@@ -600,6 +611,19 @@ was written as remembered and tested, but the text of the source has not been op
 - `discrete_noether_charge`: [LeokShingel2011] section 1.3, discrete Noether's theorem: J . xi = <-D_1 L_d, xi_Q(q_k)> (arXiv:1102.2685 page 4) (read)
 - `variational_path`: [LeokShingel2011] section 2 (Galerkin variational integrators) and section 1.3 (discrete Noether theorem, variational error analysis) (arXiv:1102.2685 pages 3-5) (read)
 - `variational_step_matrix`: [LeokShingel2011] section 1.2: the map is symplectic (arXiv:1102.2685 page 3) (read)
+
+### `kozmos.nucleosynthesis.light_elements`
+
+- `light_elements`: [Pitrou2018] Eq. (12), (40) expansion; (137)-(141) network and reverse rates; (C5)-(C8) baryons; section V.A the three stages (arXiv:1801.08023 pages 8, 11, 24, 25, 28, 29, 52) (read); [NUBASE2020] table nubase_4.mas20.txt, columns 19-31: mass excess of n, 1H, 2H, 3H, 3He, 4He, 7Li, 7Be (read); [LINX2025] folder linx/data/nuclear_rates/key_PRIMAT_2023, commit 0e41596: rates and uncertainties of twelve reactions (read)
+
+### `kozmos.nucleosynthesis.plasma`
+
+- `neutrino_temperature_ratio`: [Pitrou2018] Eq. (29)-(33): a T is proportional to S^(-1/3) after the neutrinos have decoupled (arXiv:1801.08023 page 9) (read)
+- `pair_plasma`: [Pitrou2018] Eq. (A1), (A3): energy density and pressure of a Fermi gas as integrals over the momentum; Eq. (24) entropy (arXiv:1801.08023 pages 9, 41) (read)
+
+### `kozmos.nucleosynthesis.weak_rates`
+
+- `neutron_proton_rates`: [Pitrou2018] Eq. (77)-(83), (89)-(91) rates and lifetime; (99)-(106) and (B32)-(B36) radiation; (115), (119), (B23)-(B25) recoil and weak magnetism (arXiv:1801.08023 pages 16, 19, 22, 23, 47, 48) (read)
 
 ### `kozmos.observing.detector`
 
@@ -1130,6 +1154,7 @@ was written as remembered and tested, but the text of the source has not been op
 - [HouriYasui2015]: 1
 - [Howell1989]: 1
 - [Hoyt2026]: 1
+- [Hu1998]: 1
 - [IRAF2026]: 1
 - [IRSA2026]: 3
 - [Inayoshi2020]: 5
@@ -1148,6 +1173,7 @@ was written as remembered and tested, but the text of the source has not been op
 - [KruglikovSteneker2022]: 1
 - [Krumholz2015]: 17
 - [KubiznakKrtous2007]: 1
+- [LINX2025]: 1
 - [Leclerc2022]: 7
 - [LeokShingel2011]: 3
 - [Lewis2008]: 1
@@ -1169,6 +1195,7 @@ was written as remembered and tested, but the text of the source has not been op
 - [Morton1991]: 3
 - [Moster2013]: 2
 - [MurrayCorreia2010]: 12
+- [NUBASE2020]: 1
 - [NewmanZiff2001]: 3
 - [Otto2023]: 2
 - [Page2005]: 13
@@ -1177,6 +1204,7 @@ was written as remembered and tested, but the text of the source has not been op
 - [Perlick2018]: 1
 - [Photutils2026]: 3
 - [PhotutilsPSF2026]: 2
+- [Pitrou2018]: 4
 - [Planck2020]: 1
 - [Pols2011]: 1
 - [Popovic2025]: 1
@@ -1186,6 +1214,7 @@ was written as remembered and tested, but the text of the source has not been op
 - [PrinceDunkley2019]: 5
 - [Prsa2016]: 4
 - [Pugliese2011]: 2
+- [Qu2024]: 3
 - [Reininghaus2012]: 1
 - [Reynolds2021]: 4
 - [Riess2022]: 4
@@ -1210,9 +1239,11 @@ was written as remembered and tested, but the text of the source has not been op
 - [ShethTormen1999]: 2
 - [Shupe2005]: 4
 - [SkyView2026]: 1
+- [Smith2020]: 2
 - [Stark1990]: 4
 - [Stetson1987]: 1
 - [TAP2019]: 3
+- [Takahashi2012]: 2
 - [Tinker2008]: 3
 - [TonryDavis1979]: 11
 - [TsamparlisPaliathanasis2018]: 7
