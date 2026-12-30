@@ -2,7 +2,7 @@
 
 [main.pdf](main.pdf): a short paper, a draft. What does the distance ladder of Cepheids and supernovae cost in the best universe if the primordial spectrum, the ionization history and the late expansion are each *any function* of a class?
 
-Every number in the text and in the table is written by `projects/hubble_constant/tables.py` into `numbers.tex` and `tables/`, the figures by `projects/hubble_constant/figures.py`.
+Every number in the text and in the table is written by `projects/hubble_constant/tables.py` into `numbers.tex` and `tables/`, the figures by `projects/hubble_constant/figures.py`. The page layout is in [journal_style.tex](../journal_style.tex).
 
 ```
 cd papers/hubble_constant && latexmk -pdf main.tex

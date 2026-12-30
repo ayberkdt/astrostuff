@@ -1,0 +1,31 @@
+% Single-column page for supplements. Loaded with \input{../supplement_style} after
+% \documentclass[11pt,letterpaper]{article}; the supplement defines \papertitle.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[tableposition=top]{caption}
+\usepackage[sort&compress,numbers]{natbib}
+\bibliographystyle{unsrtnat}
+\usepackage{graphicx,booktabs,xcolor}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\definecolor{linkblue}{RGB}{0,82,184}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,pdfauthor={Ayberk Demirkanat}}
+\AtBeginDocument{\hypersetup{pdftitle={Supplemental Material}}}
+\graphicspath{{figures/}}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=5pt}
+\renewcommand{\figurename}{Fig.}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\newcommand{\supplementtitle}{\begin{center}
+{\Large\bfseries\boldmath Supplemental Material for ``\papertitle''\par}
+\vspace{8pt}
+{\large Ayberk Demirkanat\par}
+\vspace{2pt}
+{\itshape Department of Astronautical Engineering, Istanbul Technical University, Istanbul, 34469, T\"urkiye\par}
+\end{center}}

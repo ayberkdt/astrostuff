@@ -1,47 +1,40 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{lmodern}
-\usepackage[margin=2.5cm]{geometry}
-\usepackage{amsmath,amssymb}
-\usepackage{booktabs,graphicx,microtype}
-\usepackage[font=small,labelfont=bf]{caption}
-\usepackage[numbers,sort&compress]{natbib}
-\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
-\usepackage{xcolor}
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\input{../journal_style}
 \input{numbers}
 \newcommand{\lcdm}{\ensuremath{\Lambda}CDM}
 \newcommand{\form}{\ensuremath{w_0w_a}}
 \newcommand{\hunit}{\ensuremath{\mathrm{km\,s^{-1}\,Mpc^{-1}}}}
-\graphicspath{{figures/}}
-
-\title{The price of the distance ladder\\ in universes without formulas}
-\author{Ayberk Demirkanat\\[2pt]
-\small Department of Astronautical Engineering, Istanbul Technical University}
-\date{Draft of 29 December 2026}
+\newcommand{\papertitle}{The Price of the Distance Ladder\\ in Universes without Formulas}
+\newcommand{\runningtitle}{The Price of the Distance Ladder in Universes without Formulas}
+\newcommand{\paperdate}{30 December 2026}
 
 \begin{document}
-\maketitle
 
-\begin{abstract}
-\noindent The distance ladder of Cepheids and supernovae and the microwave background disagree on the Hubble constant by five standard deviations if the universe is \lcdm. We replace each assumption between them by a class of functions and ask what the ladder costs in the best universe of the class. The late expansion may be any history with $-1\le w\le1$ or with $-3<w<1$, the primordial spectrum any positive function, the ionization history any monotone one. With Planck 2018, DESI DR2 and Pantheon+ the price is \sigmaStdL\ to \sigmaStdA\ standard deviations in every late class and \sigmaSpecL\ to \sigmaSpecA\ for every primordial spectrum; for $w\ge-1$ and the standard early universe a lower bound of \provedsigmanec\ is proved with interval arithmetic. A free ionization history lowers the price to \sigmaIonL\ in \lcdm\ and to \sigmaIonW\ in \form. Together with a late expansion without a formula it removes the disagreement (\sigmaIonA\ and \sigmaIonB\ for the two classes), but only if the strength of the lensing is a free number: the late history hides so much dark energy beyond the measured distances that its own lenses are too weak. If a smooth dark energy has to supply the lensing, two to three standard deviations are left. With free lensing and the spectra of ACT DR6 and SPT-3G D1 it is \sigmaIonGA\ and \sigmaIonGB. More energy before recombination is outside of the classes. If the period--luminosity relation of the Cepheids may be any decreasing function, the ladder gives $\hubblefree$ in place of $\hubbleline$~\hunit.
-\end{abstract}
+\titleblock{\begin{abstract}
+The distance ladder of Cepheids and supernovae and the microwave background disagree on the Hubble constant by five standard deviations if the universe is \lcdm. We replace each assumption between them by a class of functions and ask what the ladder costs in the best universe of the class. The late expansion may be any history with $-1\le w\le1$ or with $-3<w<1$, the primordial spectrum any positive function, the ionization history any monotone one. With Planck 2018, DESI DR2 and Pantheon+ the price is \sigmaStdL\ to \sigmaStdA\ standard deviations in every late class and \sigmaSpecL\ to \sigmaSpecA\ for every primordial spectrum; for $w\ge-1$ and the standard early universe a lower bound of \provedsigmanec\ is proved with interval arithmetic. A free ionization history lowers the price to \sigmaIonL\ in \lcdm\ and to \sigmaIonW\ in \form. Together with a late expansion without a formula it removes the disagreement (\sigmaIonA\ and \sigmaIonB\ for the two classes), but only if the strength of the lensing is a free number: the late history hides so much dark energy beyond the measured distances that its own lenses are too weak. If a smooth dark energy has to supply the lensing, two to three standard deviations are left. With free lensing and the spectra of ACT DR6 and SPT-3G D1 it is \sigmaIonGA\ and \sigmaIonGB. More energy before recombination is outside of the classes. If the period--luminosity relation of the Cepheids may be any decreasing function, the ladder gives $\hubblefree$ in place of $\hubbleline$~\hunit.
+\end{abstract}}
 
-\section{The question}
+\section{Introduction}
 
-The distance ladder of Cepheids and supernovae finds $H_0=\hubbleline$~\hunit\ \citep{Riess2022}. The microwave background gives a Hubble constant of $67.4\pm0.5$ if the universe is \lcdm\ \citep{PlanckVI}. If both measurements are right, an assumption between them is wrong. Candidates are usually tried one model at a time, and the answer then depends on the model. Here we replace each assumption by the weakest one of its kind, a class of functions, and ask what the ladder costs in the best universe of the class.
+\lettrine{T}{}he distance ladder of Cepheids and supernovae finds $H_0=\hubbleline$~\hunit\ \citep{Riess2022}. The microwave background gives a Hubble constant of $67.4\pm0.5$ if the universe is \lcdm\ \citep{PlanckVI}. If both measurements are right, an assumption between them is wrong. Candidates are usually tried one model at a time, and the answer then depends on the model. Here we replace each assumption by the weakest one of its kind, a class of functions, and ask what the ladder costs in the best universe of the class.
 
 Much of what follows is known for particular families or under weaker statements. Late modifications of the expansion do not help \citep{Efstathiou2021,Bansal2026}, and small ones can raise the Hubble constant only if $w<-1$ at some redshift \citep{Heisenberg2022}. Supernovae that are calibrated by the ladder make the sound horizon shorter than the one of the microwave background, whatever the late expansion was \citep{Bernal2016,Aylor2019}. A changed recombination helps for Planck alone but not together with acoustic oscillations and supernovae \citep{Lee2023,Lynch2024}, the hints for it disappear with a changing dark energy \citep{Reeves2026}, and maps from the ground see none \citep{Calabrese2025}. A primordial spectrum with features can bring Planck alone to a high Hubble constant \citep{Hazra2022}, and overfits once distances are added \citep{Lee2025}. A rescaled sound horizon with a flexible dark energy leaves a gap between oscillations and supernovae \citep{Zhou2026}. A Cepheid relation with a break lowers the result of the ladder by about one unit \citep{Hogas2025}. We test these statements on classes of functions and on one scale, confirm most of them, and prove one.
 
-\section{Data and classes}
+\section{Data and Model Classes}
 
-\paragraph{Data.} The 613 bandpowers of the Planck 2018 spectra above multipole 30 \citep{PlanckV,PrinceDunkley2019}; the 13 distances of DESI DR2 \citep{DESI2025}; from Pantheon+ \citep{Scolnic2022,Brout2022} the 1580 supernovae above redshift 0.01 and the 77 in galaxies with a Cepheid distance, with their common covariance matrix, reduced to 30 redshifts without a noticeable loss \citep{Companion}. \emph{With the ladder} the Cepheids give the luminosity of the supernovae. \emph{Without the ladder} all Cepheid distances may be wrong by one common factor. Both fits use the same supernovae and differ by one measured number, so the square root of the rise of $\chi^2$ is the tension in standard deviations.
+\subsection{Data}
+
+The 613 bandpowers of the Planck 2018 spectra above multipole 30 \citep{PlanckV,PrinceDunkley2019}; the 13 distances of DESI DR2 \citep{DESI2025}; from Pantheon+ \citep{Scolnic2022,Brout2022} the 1580 supernovae above redshift 0.01 and the 77 in galaxies with a Cepheid distance, with their common covariance matrix, reduced to 30 redshifts without a noticeable loss \citep{Companion}. \emph{With the ladder} the Cepheids give the luminosity of the supernovae. \emph{Without the ladder} all Cepheid distances may be wrong by one common factor. Both fits use the same supernovae and differ by one measured number, so the square root of the rise of $\chi^2$ is the tension in standard deviations.
 
 A second set of spectra has more information at small angles: Planck up to multipole 1000 in temperature and 600 in polarization, and beyond that the bandpowers of the Atacama Cosmology Telescope \citep[ACT DR6,][]{Louis2025} and of the South Pole Telescope \citep[SPT-3G D1,][]{Camphuis2025}, both without foregrounds and up to multipole 3000, 516 numbers in all. This is how the collaborations combine them.
 
-\paragraph{Late universe.} \lcdm; $w=w_0+w_az/(1+z)$ \citep{ChevallierPolarski2001,Linder2003}; every expansion history with $-1\le w(z)\le1$, which includes every canonical scalar field with $V\ge0$; every history with $-3<w(z)<1$. For the last two the smallest $\chi^2$ over all histories is a convex problem, solved with a lower bound \citep{Companion}. The late universe sees the early one through three numbers: the sound horizon $r_d$, the matter density, and the distance to last scattering.
+\subsection{Late Universe}
 
-\paragraph{Early universe.} The \emph{standard} one has the ionization history of \citet{Seager1999} with later corrections and a primordial power law. \emph{Any ionization history}: the free electrons are $x_e(z)=x_{\rm std}(g(z))$ with an increasing function $g$, linear between eleven redshifts from 600 to 1800, that is, any history that falls monotonically between the usual limits, on this grid. A weak limit of 50\,\% on each step holds the directions that no datum sees; it adds at most \weakmost\ to $\chi^2$. \emph{Any primordial spectrum}: 102 numbers that must not be negative, linear in wavenumber between 0.0014 and 0.26~Mpc$^{-1}$. The spectra are computed anew at each step of the fit with a solver written for this purpose (appendix). The strength of the lensing is a free number, because a class of late histories does not say how structure grows. For a smooth dark energy in general relativity it does, so the fits to Planck are repeated with the strength that the history itself supplies (appendix~\ref{sec:lenses}).
+The late universe is one of four: \lcdm; $w=w_0+w_az/(1+z)$ \citep{ChevallierPolarski2001,Linder2003}; every expansion history with $-1\le w(z)\le1$, which includes every canonical scalar field with $V\ge0$; every history with $-3<w(z)<1$. For the last two the smallest $\chi^2$ over all histories is a convex problem, solved with a lower bound \citep{Companion}. The late universe sees the early one through three numbers: the sound horizon $r_d$, the matter density, and the distance to last scattering.
+
+\subsection{Early Universe}
+
+The \emph{standard} one has the ionization history of \citet{Seager1999} with later corrections and a primordial power law. \emph{Any ionization history}: the free electrons are $x_e(z)=x_{\rm std}(g(z))$ with an increasing function $g$, linear between eleven redshifts from 600 to 1800, that is, any history that falls monotonically between the usual limits, on this grid. A weak limit of 50\,\% on each step holds the directions that no datum sees; it adds at most \weakmost\ to $\chi^2$. \emph{Any primordial spectrum}: 102 numbers that must not be negative, linear in wavenumber between 0.0014 and 0.26~Mpc$^{-1}$. The spectra are computed anew at each step of the fit with a solver written for this purpose (appendix). The strength of the lensing is a free number, because a class of late histories does not say how structure grows. For a smooth dark energy in general relativity it does, so the fits to Planck are repeated with the strength that the history itself supplies (appendix~\ref{sec:lenses}).
 
 \section{Results}
 
@@ -52,21 +45,32 @@ A second set of spectra has more information at small angles: Planck up to multi
 \end{figure}
 
 \begin{table}[tb]
-\centering\small
-\input{tables/price}
+\centering
 \caption{Rise of $\chi^2$ by the distance ladder (in brackets its square root) for each early and late universe.}
 \label{tab:price}
+\small
+\input{tables/price}
 \end{table}
 
-\paragraph{The ladder measures the sound horizon.} Oscillations give distances in units of $r_d$, calibrated supernovae give them in megaparsec. At one redshift the expansion history drops out, $r_d=\theta\,d_L/(1+z)$ with the measured angle $\theta$. Over all redshifts we find $r_d=\rulerL$~Mpc in \lcdm, $\rulerA$ for every history with $-1\le w\le1$ and $\rulerB$ for $-3<w<1$. The standard early universe has $\rulerplanck$, which raises $\chi^2$ by \rulercostB\ in the widest class. No late history moves this number; what it assumes is one luminosity for nearby and distant supernovae and that no light is lost on the way.
+\subsection{Sound Horizon}
 
-\paragraph{No late universe lowers the price.} With the standard early universe the ladder costs \riseStdL\ in \lcdm, \riseStdW\ in \form, and \riseStdA\ and \riseStdB\ for the two classes: \sigmaStdL\ to \sigmaStdA\ standard deviations (table~\ref{tab:price}). A scalar field makes the disagreement worse. For $w\ge-1$ this can be proved. With the compressed microwave background of DESI (the acoustic angle and two densities) in place of the spectra, every expansion history of the class and all densities of baryons and matter have a $\chi^2$ with the ladder that exceeds that of an explicit history without it by at least \provednec, or \provedsigmanec\ standard deviations; for $-1\le w\le1$ the numbers are \provedfield\ and \provedsigmafield. The proof is a set of multipliers that is checked with interval arithmetic by an independent program.
+Oscillations give distances in units of $r_d$, calibrated supernovae give them in megaparsec. At one redshift the expansion history drops out, $r_d=\theta\,d_L/(1+z)$ with the measured angle $\theta$. Over all redshifts we find $r_d=\rulerL$~Mpc in \lcdm, $\rulerA$ for every history with $-1\le w\le1$ and $\rulerB$ for $-3<w<1$. The standard early universe has $\rulerplanck$, which raises $\chi^2$ by \rulercostB\ in the widest class. No late history moves this number; what it assumes is one luminosity for nearby and distant supernovae and that no light is lost on the way.
 
-\paragraph{A primordial spectrum without a form does not help.} With 102 free numbers the best universes without the ladder fit better by \gainSpecL\ in \lcdm, which is no more than what so many numbers take from the noise. The price stays between \riseSpecL\ and \riseSpecA. The spectrum can imitate the heights of the peaks but not their places, which are seen in temperature and in polarization, so the sound horizon does not move: $\horizonladderSpecL$~Mpc with the ladder.
+\subsection{Late Expansion}
 
-\paragraph{An ionization history without a form helps, but not enough.} Without the ladder its eleven numbers gain only \gainIonL: Planck, oscillations and supernovae do not ask for another history. With the ladder the best history moves the last scattering to redshift \lastladderIonL, the sound horizon to $\horizonladderIonL$~Mpc and the Hubble constant to $\hubbleladderIonL$. The price falls to \riseIonL\ or \sigmaIonL\ standard deviations in \lcdm. Planck itself pays only \skyladderIonL; the rest is paid by the distances. A shorter ruler at a fixed acoustic angle needs a last scattering that is nearer, and the matter density that the peaks allow then no longer agrees with the ratios of the distances of DESI and Pantheon+. \citet{Lee2023} and \citet{Lynch2024} describe the same obstacle. With \form\ the price is \riseIonW\ (\sigmaIonW).
+With the standard early universe the ladder costs \riseStdL\ in \lcdm, \riseStdW\ in \form, and \riseStdA\ and \riseStdB\ for the two classes: \sigmaStdL\ to \sigmaStdA\ standard deviations (table~\ref{tab:price}). A scalar field makes the disagreement worse. For $w\ge-1$ this can be proved. With the compressed microwave background of DESI (the acoustic angle and two densities) in place of the spectra, every expansion history of the class and all densities of baryons and matter have a $\chi^2$ with the ladder that exceeds that of an explicit history without it by at least \provednec, or \provedsigmanec\ standard deviations; for $-1\le w\le1$ the numbers are \provedfield\ and \provedsigmafield. The proof is a set of multipliers that is checked with interval arithmetic by an independent program.
 
-\paragraph{Two changes together seem to remove the disagreement.} If neither the ionization history nor the late expansion has a formula, the obstacle goes away. The price is \riseIonA\ in the class $-1\le w\le1$ and \riseIonB\ in the class $-3<w<1$, that is \sigmaIonA\ and \sigmaIonB\ standard deviations. (The wider class is better by about 8 with the ladder and by 10 without it, so its price is not the smaller one.) In the first case (fig.~\ref{fig:rival}, left) a last scattering at redshift \lastladderIonA\ makes the ruler $\horizonladderIonA$~Mpc long, which is what the ladder asks for. The dark energy is \growone\ times denser at redshift 1 than today and \growtwo\ times at redshift 2.3; it stands in for the matter that the peaks do not allow. It need not cross $w=-1$. That changes of recombination alone need further changes at late times was argued by \citet{Poulin2024}, and in general terms by \citet{Vagnozzi2023}. The universe has a baryon density of \baryonsladderIonA, while the light elements give $0.02218\pm0.00055$ \citep{Schoneberg2024}, which was not used. The weak limit on the steps of the ionization history contributes \weakIonA\ and \weakIonB\ to the two prices, which is almost everything.
+\subsection{Primordial Spectrum}
+
+With 102 free numbers the best universes without the ladder fit better by \gainSpecL\ in \lcdm, which is no more than what so many numbers take from the noise. The price stays between \riseSpecL\ and \riseSpecA. The spectrum can imitate the heights of the peaks but not their places, which are seen in temperature and in polarization, so the sound horizon does not move: $\horizonladderSpecL$~Mpc with the ladder.
+
+\subsection{Ionization History}
+
+Without the ladder its eleven numbers gain only \gainIonL: Planck, oscillations and supernovae do not ask for another history. With the ladder the best history moves the last scattering to redshift \lastladderIonL, the sound horizon to $\horizonladderIonL$~Mpc and the Hubble constant to $\hubbleladderIonL$. The price falls to \riseIonL\ or \sigmaIonL\ standard deviations in \lcdm. Planck itself pays only \skyladderIonL; the rest is paid by the distances. A shorter ruler at a fixed acoustic angle needs a last scattering that is nearer, and the matter density that the peaks allow then no longer agrees with the ratios of the distances of DESI and Pantheon+. \citet{Lee2023} and \citet{Lynch2024} describe the same obstacle. With \form\ the price is \riseIonW\ (\sigmaIonW).
+
+\subsection{Ionization History and Late Expansion}
+
+If neither the ionization history nor the late expansion has a formula, the obstacle goes away. The price is \riseIonA\ in the class $-1\le w\le1$ and \riseIonB\ in the class $-3<w<1$, that is \sigmaIonA\ and \sigmaIonB\ standard deviations. (The wider class is better by about 8 with the ladder and by 10 without it, so its price is not the smaller one.) In the first case (fig.~\ref{fig:rival}, left) a last scattering at redshift \lastladderIonA\ makes the ruler $\horizonladderIonA$~Mpc long, which is what the ladder asks for. The dark energy is \growone\ times denser at redshift 1 than today and \growtwo\ times at redshift 2.3; it stands in for the matter that the peaks do not allow. It need not cross $w=-1$. That changes of recombination alone need further changes at late times was argued by \citet{Poulin2024}, and in general terms by \citet{Vagnozzi2023}. The universe has a baryon density of \baryonsladderIonA, while the light elements give $0.02218\pm0.00055$ \citep{Schoneberg2024}, which was not used. The weak limit on the steps of the ionization history contributes \weakIonA\ and \weakIonB\ to the two prices, which is almost everything.
 
 \begin{figure}[tb]
 \centering\includegraphics[width=\textwidth]{changed_recombination}
@@ -74,15 +78,21 @@ A second set of spectra has more information at small angles: Planck up to multi
 \label{fig:rival}
 \end{figure}
 
-\paragraph{Its lenses are too weak.} In this universe the distance to last scattering is shorter than a constant dark energy beyond redshift 2.3 would make it. So the dark energy has to go on growing where no distance is measured; in the shortest possible episode it holds \sharemost\,\% of all energy at redshift \sharewhere\ (fig.~\ref{fig:rival}, left). Structure then forms slowly. We followed this history through the complete equations: the spectra of Planck come out as good as in the fit (within \wholeshift\ in $\chi^2$), but only if the lensing is \wholeneeded\ times as strong as the history makes it. With the lensing of the history itself $\chi^2$ is worse by \wholepenalty. If the lensing has to come from the history already in the fit, the price is \riseIonOA\ and \riseIonOB\ in the two classes, or \sigmaIonOA\ and \sigmaIonOB\ standard deviations; in \lcdm\ it is \riseIonOL\ (\sigmaIonOL). These fits use a quick formula for the lenses. The complete equations for the same universes give \explicitA\ and \explicitB, that is \sigmaexplicitA\ and \sigmaexplicitB\ standard deviations.
+\subsection{Strength of the Lensing}
 
-\paragraph{Smaller angles.} The universes that are best for Planck and the ladder can be compared with data that were not used for them. For Planck at large scales, ACT and SPT-3G together the best standard universe, also fitted to Planck only, has $\chi^2=\groundstandard$, with nothing adjusted but calibrations. The universes that remove the disagreement for Planck have \groundrivalA\ (fig.~\ref{fig:rival}) and \groundrivalB, the best one with \lcdm\ at late times \groundrival. If everything may adjust itself to these data as well, the price is \riseIonGA\ and \riseIonGB\ in the two late classes, or \sigmaIonGA\ and \sigmaIonGB\ standard deviations, where it was \sigmaIonA\ and \sigmaIonB\ for Planck alone. In \lcdm\ it is \riseIonGL\ (\sigmaIonGL). With the standard ionization history it is \riseStdGL\ in \lcdm\ and \riseStdGB\ in the widest class. Without the ladder the free history gains \gainIonGL\ in \lcdm\ for its eleven numbers; \citet{Camphuis2025} find a gain of 14.2 for seven numbers with a similar set of data, and a Hubble constant that remains more than $3\,\sigma$ away from the ladder.
+In the best universe with $-1\le w\le1$ the distance to last scattering is shorter than a constant dark energy beyond redshift 2.3 would make it. So the dark energy has to go on growing where no distance is measured; in the shortest possible episode it holds \sharemost\,\% of all energy at redshift \sharewhere\ (fig.~\ref{fig:rival}, left). Structure then forms slowly. We followed this history through the complete equations: the spectra of Planck come out as good as in the fit (within \wholeshift\ in $\chi^2$), but only if the lensing is \wholeneeded\ times as strong as the history makes it. With the lensing of the history itself $\chi^2$ is worse by \wholepenalty. If the lensing has to come from the history already in the fit, the price is \riseIonOA\ and \riseIonOB\ in the two classes, or \sigmaIonOA\ and \sigmaIonOB\ standard deviations; in \lcdm\ it is \riseIonOL\ (\sigmaIonOL). These fits use a quick formula for the lenses. The complete equations for the same universes give \explicitA\ and \explicitB, that is \sigmaexplicitA\ and \sigmaexplicitB\ standard deviations.
 
-\paragraph{The ladder without a straight line.} In the ladder of \citet{Riess2022} the absolute magnitude of a Cepheid is a straight line in the logarithm of its period. If it may be any decreasing function (25 values), the same 3492 equations give $H_0=\hubblefree$. The gain in $\chi^2$ is \gainfree\ for 23 more numbers, with a probability of \chancefree\ by chance; Cepheids with periods above 30 days are a few hundredths of a magnitude brighter than the line. The tension with Planck in \lcdm\ falls from \planckline\ to \planckfree\ standard deviations. \citet{Hogas2025} found the same, before us, with a relation whose slope changes with the period. The calibrated supernovae of the fits above use the published Cepheid distances, so table~\ref{tab:price} would shrink accordingly.
+\subsection{Small-Angle Spectra}
 
-\section{What this does not say}
+The universes that are best for Planck and the ladder can be compared with data that were not used for them. For Planck at large scales, ACT and SPT-3G together the best standard universe, also fitted to Planck only, has $\chi^2=\groundstandard$, with nothing adjusted but calibrations. The universes that remove the disagreement for Planck have \groundrivalA\ (fig.~\ref{fig:rival}) and \groundrivalB, the best one with \lcdm\ at late times \groundrival. If everything may adjust itself to these data as well, the price is \riseIonGA\ and \riseIonGB\ in the two late classes, or \sigmaIonGA\ and \sigmaIonGB\ standard deviations, where it was \sigmaIonA\ and \sigmaIonB\ for Planck alone. In \lcdm\ it is \riseIonGL\ (\sigmaIonGL). With the standard ionization history it is \riseStdGL\ in \lcdm\ and \riseStdGB\ in the widest class. Without the ladder the free history gains \gainIonGL\ in \lcdm\ for its eleven numbers; \citet{Camphuis2025} find a gain of 14.2 for seven numbers with a similar set of data, and a Hubble constant that remains more than $3\,\sigma$ away from the ladder.
 
-\begin{itemize}\itemsep2pt
+\subsection{Period--Luminosity Relation}
+
+In the ladder of \citet{Riess2022} the absolute magnitude of a Cepheid is a straight line in the logarithm of its period. If it may be any decreasing function (25 values), the same 3492 equations give $H_0=\hubblefree$. The gain in $\chi^2$ is \gainfree\ for 23 more numbers, with a probability of \chancefree\ by chance; Cepheids with periods above 30 days are a few hundredths of a magnitude brighter than the line. The tension with Planck in \lcdm\ falls from \planckline\ to \planckfree\ standard deviations. \citet{Hogas2025} found the same, before us, with a relation whose slope changes with the period. The calibrated supernovae of the fits above use the published Cepheid distances, so table~\ref{tab:price} would shrink accordingly.
+
+\section{Limitations}
+
+\begin{itemize}
 \item \emph{A kind of early universe is missing.} Extra energy before recombination, such as early dark energy or dark radiation, belongs to none of the classes. \citet{KnoxMillea2020} call an expansion that is faster just before recombination the least unlikely way out. Nothing here speaks against it.
 \item \emph{Most minima are not proved.} The fits with the full spectra come from a local search. For a free ionization history with the ladder it was started twice, from the fit without the ladder and from an earlier recombination or from the fit to Planck alone, and the better result counts; the fit without the ladder was then repeated from the solution with it. (In the second part of table~\ref{tab:price} the class $-3<w<1$ with the ladder has one start only.) A better universe may have been missed, which would lower the numbers of the table. Only the bounds for $w\ge-1$ hold for certain, and they use the compressed microwave background.
 \item \emph{``Any function'' means any function on a grid}: eleven nodes for the ionization history, 102 for the primordial spectrum, with straight lines between them.
@@ -93,19 +103,24 @@ A second set of spectra has more information at small angles: Planck up to multi
 \item \emph{The square root of a rise of $\chi^2$} is a tension in standard deviations if the model is linear and the errors are Gaussian. A class with bounds is not linear. In \simulated\ data sets that were simulated for a universe with a cosmological constant, with the standard early universe and the compressed microwave background, the root has mean $\simmeanB$ and standard deviation \simwidthB\ in the class $-3<w<1$, as it should. In the class $-1\le w\le1$ the mean is $\simmeanA$, because a cosmological constant lies on the edge of the class; the tensions of that column are too high by this amount. Free ionization histories were not simulated.
 \end{itemize}
 
-\paragraph{Data and code.} The library \texttt{kozmos} (packages \texttt{cmb}, \texttt{limits} and \texttt{cosmology}), the scripts, all records and the certificates (folder \texttt{projects/hubble\_constant}) are in the repository \url{https://github.com/ayberkdt/astrostuff}. The data are downloaded from their maintainers' repositories at fixed versions.
+\section*{Data and Code}
+
+The library \texttt{kozmos} (packages \texttt{cmb}, \texttt{limits} and \texttt{cosmology}), the scripts, all records and the certificates (folder \texttt{projects/hubble\_constant}) are in the repository \url{https://github.com/ayberkdt/astrostuff}. The data are downloaded from their maintainers' repositories at fixed versions. Every number in the text and in the table is generated from these records.
+
+\section*{Acknowledgments}
+
+Generative AI tools were used in the software development, the calculations, the figures and the writing of this draft. The author takes full responsibility for its content.
 
 \appendix
 
-\section{The solver for the microwave background}
+\section{Solver for the Microwave Background}
 
 The equations are those of \citet{MaBertschinger1995} in the conformal Newtonian gauge, with a line-of-sight integral \citep{SeljakZaldarriaga1996} and full-sky lensing \citep{ChallinorLewis2005}. The scattering terms are treated implicitly, so that no expansion for tight coupling is needed; an ionization history of any shape can be used without a check of the validity of such an expansion. Dark energy follows the parametrized post-Friedmann equations \citep{Fang2008}. For the parameters of Planck the solver was compared with CAMB 2.0.5 \citep{LewisChallinorLasenby2000}: the spectra agree within 0.2\,\% for multipoles from 30 to 2500, the redshift of last scattering within 0.02, the sound horizon within $5\times10^{-4}$~Mpc, and the $\chi^2$ of the Planck bandpowers within 1. The agreement is the same if recombination is moved: with the free electrons of a CAMB run in which the Lyman-$\alpha$ photons escape faster or slower, for a last scattering at redshifts of 1069, 1125 and 1173, the spectra differ by at most 0.25\,\%. With the best parameters of table 2 of \citet{PlanckVI} and nothing adjusted, $\chi^2=585.3$ for 613 bandpowers.
 
-\section{Lenses of a history without a formula}\label{sec:lenses}
+\section{Lensing for a Free Expansion History}\label{sec:lenses}
 
 Matter without pressure next to a smooth dark energy grows as $\ddot\delta+2H\dot\delta=4\pi G\rho_m\delta$ \citep{Demianski2004}, and the power of the lensing potential is an integral over the square of the growth along the line of sight \citep{ChallinorLewis2005}. We use the ratio $A$ of this power to that of a universe with a cosmological constant that has the same early universe and the same distance to last scattering, averaged over the multipoles from 30 to 700 with weights that reproduce the smoothing of the peaks. For three histories with $A$ between 0.84 and 0.94 it agrees with the complete equations within 0.2\,\%. For these fits the histories have fourteen more nodes, between redshifts 2.7 and 1000. As $\ln A$ is not linear in the history, the convex problem is solved again and again with $\ln A$ linear around the last solution and with the term $(\ln A-\ln A_{\rm needed})^2/0.005^2$ in $\chi^2$, until nothing changes. The result is a local minimum.
 
-\bibliographystyle{unsrtnat}
 \bibliography{references}
 
 \end{document}

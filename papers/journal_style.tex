@@ -1,0 +1,103 @@
+% Two-column journal page for the papers in this folder. Loaded with \input{../journal_style} after
+% \documentclass[10pt,twocolumn,letterpaper]{article}; a paper defines \papertitle, \runningtitle and \paperdate.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage[scaled=0.98]{XCharter} % large, open letters; reads well in narrow columns
+\usepackage[xcharter,vvarbb]{newtxmath}
+% indices of indices stay readable
+\DeclareMathSizes{10}{10}{7.4}{6.1}
+\DeclareMathSizes{9}{9}{6.9}{6.1}
+\DeclareMathSizes{8}{8}{6.4}{6.1}
+\let\openbox\relax % newtxmath already defines it
+\usepackage{amsthm}
+\usepackage[letterpaper,textwidth=7in,top=0.95in,bottom=0.85in,headsep=0.22in,columnsep=0.28in]{geometry}
+\usepackage[explicit]{titlesec}
+\usepackage{lettrine}
+\usepackage{enumitem}
+\usepackage[tableposition=top]{caption}
+\usepackage{fancyhdr}
+\usepackage[sort&compress,numbers]{natbib}
+\bibliographystyle{unsrtnat}
+\renewcommand{\bibfont}{\footnotesize}
+\setlength{\bibsep}{0pt plus 1pt}
+\usepackage{graphicx,booktabs,xcolor}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\definecolor{linkblue}{RGB}{0,82,184}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,pdfauthor={Ayberk Demirkanat}}
+\AtBeginDocument{\hypersetup{pdftitle={\runningtitle}}}
+\graphicspath{{figures/}}
+
+% the whole citation is blue, brackets included
+\NewCommandCopy{\plaincitep}{\citep}
+\RenewDocumentCommand{\citep}{o o m}{{\color{linkblue}%
+  \IfNoValueTF{#1}{\plaincitep{#3}}{\IfNoValueTF{#2}{\plaincitep[#1]{#3}}{\plaincitep[#1][#2]{#3}}}}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+% headings
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\thesection.\Alph{subsection}}
+\newcommand{\sectionlabel}{\thesection.\space}
+\newcommand{\subsectionlabel}{\Alph{subsection}.\space}
+\titleformat{\section}{\large\bfseries\boldmath\centering}{\sectionlabel}{0pt}{#1}
+\titleformat{name=\section,numberless}{\large\bfseries\boldmath\centering}{}{0pt}{#1}
+\titlespacing{\section}{0pt}{15pt plus 4pt minus 2pt}{6pt}
+\titleformat{\subsection}{\normalsize\bfseries\boldmath\raggedright}{\subsectionlabel}{0pt}{#1}
+\titlespacing{\subsection}{0pt}{11pt plus 3pt minus 1pt}{4pt}
+\let\plainappendix\appendix
+\renewcommand{\appendix}{\plainappendix
+  \renewcommand{\thesection}{\Alph{section}}\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}%
+  \renewcommand{\sectionlabel}{Appendix \thesection.\space}\renewcommand{\subsectionlabel}{\thesubsection.\space}}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=5pt}
+\setlength{\DefaultNindent}{0pt}
+\setlist{leftmargin=1.5em,itemsep=2pt,topsep=4pt,parsep=0pt}
+
+% running head
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Demirkanat}
+\fancyhead[C]{\small\itshape\runningtitle}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% figures and tables span both columns
+\makeatletter
+\renewenvironment{figure}[1][]{\@dblfloat{figure}[t]}{\end@dblfloat}
+\renewenvironment{table}[1][]{\@dblfloat{table}[t]}{\end@dblfloat}
+\g@addto@macro\normalsize{%
+  \abovedisplayskip=9pt plus 3pt minus 2pt \belowdisplayskip=9pt plus 3pt minus 2pt
+  \abovedisplayshortskip=7pt plus 3pt \belowdisplayshortskip=8pt plus 3pt minus 1pt
+  \jot=6pt}
+\makeatother
+\setcounter{dbltopnumber}{3}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\dblfloatpagefraction}{0.8}
+\raggedbottom
+\setlength{\parskip}{0pt plus 0.6pt}\linespread{1.08}\normalsize
+\setlength{\lineskip}{2pt}\setlength{\lineskiplimit}{1.5pt}
+\setlength{\emergencystretch}{1.5em}
+
+\renewenvironment{abstract}{\begin{center}\begin{minipage}{6.1in}\bfseries\boldmath\small\setlength{\parindent}{1em}\indent}{\end{minipage}\end{center}}
+
+% title block over both columns; the abstract is the argument
+\newcommand{\titleblock}[1]{\twocolumn[{%
+  \centering
+  {\LARGE\bfseries\boldmath\papertitle\par}
+  \vspace{14pt}
+  {\large Ayberk Demirkanat\par}
+  \vspace{3pt}
+  {\itshape Department of Astronautical Engineering, Istanbul Technical University, Istanbul, 34469, T\"urkiye\par}
+  \vspace{4pt}
+  {\footnotesize Working draft of \paperdate. Not peer reviewed; the results have not yet been checked line by line.\par}
+  \vspace{8pt}
+  #1
+  \vspace{10pt}
+}]\thispagestyle{plain}}

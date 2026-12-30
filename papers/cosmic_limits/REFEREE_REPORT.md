@@ -13,7 +13,7 @@ The paper observes that expansion histories with limits on the equation of state
 
 **1. The microwave background is reduced to three numbers, and the main negative result may not survive the rest.** The preprint that the authors cite as the closest work finds p between 0.009 and 0.07 with the full likelihood, against 0.08 to 0.44 with three numbers. "Present distances cannot show a phantom phase" is then a statement about a compression, not about present data.
 
-*What was done.* The comparison was repeated with the Planck 2018 spectra, the reconstructed lensing and six growth rates (section 5.3). The difference between the best field and the best w0wa rises from 6.0, −0.2, 2.4 and 1.2 (no supernovae, Pantheon+, Union3.1, DES-Dovekie) to 8.3, 3.8, 6.2 and 4.7. Chance does this with probabilities of at most 0.04, 0.28, 0.10 and 0.20 for every field, and at most 0.007, 0.042, 0.014 and 0.022 for the two that were simulated. The twins move from 2.55, 1.31, 1.82 and 1.63 to 2.71, 1.90, 2.39 and 2.21 standard deviations. With a free strength of the smoothing of the peaks, which is anomalous in the 2018 release, the differences fall back to 5.2, 1.4, 3.4 and 2.2. *What is left.* The objection was right: the negative result is one about distances and three numbers, and all data together say more. Abstract, text and conclusions now say so. The new fits have no certificate, and the newer Planck maps, in which the anomaly is small, were not used. That is the first thing to do next.
+*What was done.* The comparison was repeated with the Planck 2018 spectra, the reconstructed lensing and six growth rates (section V.C). The difference between the best field and the best w0wa rises from 6.0, −0.2, 2.4 and 1.2 (no supernovae, Pantheon+, Union3.1, DES-Dovekie) to 8.3, 3.8, 6.2 and 4.7. Chance does this with probabilities of at most 0.04, 0.28, 0.10 and 0.20 for every field, and at most 0.007, 0.042, 0.014 and 0.022 for the two that were simulated. The twins move from 2.55, 1.31, 1.82 and 1.63 to 2.71, 1.90, 2.39 and 2.21 standard deviations. With a free strength of the smoothing of the peaks, which is anomalous in the 2018 release, the differences fall back to 5.2, 1.4, 3.4 and 2.2. *What is left.* The objection was right: the negative result is one about distances and three numbers, and all data together say more. Abstract, text and conclusions now say so. The new fits have no certificate, and the newer Planck maps, in which the anomaly is small, were not used. That is the first thing to do next.
 
 **2. The limits hold for a class that contains histories nobody would propose.** The best fields are staircases with w = 1 for a moment. A method that must be right for these is bound to be bad. The factor 3 to 8 measures the size of the class, not the poverty of the data.
 
@@ -49,15 +49,15 @@ The paper observes that expansion histories with limits on the equation of state
 
 ## Minor points
 
-10. Flatness is assumed and matters. *Answer:* an open universe with the curvature that DESI prefers within ΛCDM removes most of the preference for a phantom phase. This is now one of the three points in section 5.2.
-11. The evidence for evolution comes from nearby supernovae. *Answer:* yes, 8.8 becomes 0.5 without the supernovae below redshift 0.1 (DES-Dovekie). Also in section 5.2.
+10. Flatness is assumed and matters. *Answer:* an open universe with the curvature that DESI prefers within ΛCDM removes most of the preference for a phantom phase. This is now one of the three points in section V.B.
+11. The evidence for evolution comes from nearby supernovae. *Answer:* yes, 8.8 becomes 0.5 without the supernovae below redshift 0.1 (DES-Dovekie). Also in section V.B.
 12. The blind test was made and analysed by the same program. *Answer:* it is called what it is; the truths were sealed with a checksum, and the thresholds were fixed before.
 13. Goodness of fit is not discussed. *Answer:* the best field histories have chi-square values of 12.9 for 16 data without supernovae; the supernova samples are described by their authors.
 14. A measurement of the expansion rate at redshift 1.7 to 0.5 % is far away. *Answer:* the paper says so and gives 1 % and 0.25 % as well.
 15. The three samples are quoted side by side, which invites the reader to count them as three confirmations. *Answer:* the text says that they share supernovae; no combined number is given.
 16. The simulations use four truths. The least favourable field is not known. *Answer:* the chi-square bound with three degrees of freedom covers all of them in the linear approximation; none of the four truths exceeds it.
 
-17. Without a form ΛCDM is not even rejected. *Answer:* the free class gains 12.7 to 25.1, and chance does as well with probabilities of 0.08 to 0.24. Section 5.1 says so, and that such a test is weaker than one against a form.
+17. Without a form ΛCDM is not even rejected. *Answer:* the free class gains 12.7 to 25.1, and chance does as well with probabilities of 0.08 to 0.24. Section V.A says so, and that such a test is weaker than one against a form.
 
 ## Verdict on the claims
 
