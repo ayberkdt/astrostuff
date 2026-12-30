@@ -12,6 +12,7 @@ from kozmos.inversion import (
     confidence_limit,
     linear_data,
     smallest_chi_square,
+    strict_limits,
     strict_range,
     tikhonov,
     uncovered,
@@ -214,6 +215,47 @@ def test_guards(blurred):
         tikhonov(blurred, 2, strength=-1.0)
     with pytest.raises(ValueError, match="order"):
         tikhonov(blurred, 5)
+
+
+@pytest.mark.parametrize("size", [(5, 12), (30, 8), (13, 61), (6, 40)])
+def test_the_active_set_meets_the_conditions_of_an_optimum(size):
+    """No column shortens the rest, those in use are at right angles to it; also with columns that depend on each other."""
+    rng = np.random.default_rng(sum(size))
+    for trial in range(40):
+        columns = np.abs(rng.normal(1.0, 0.6, size)) if trial % 2 else rng.normal(0.0, 1.0, size)
+        columns[:, 1] = columns[:, 0]  # twice the same
+        columns[:, 3] = columns[:, 4] + 1e-9 * columns[:, 5]
+        columns /= np.linalg.norm(columns, axis=0)
+        inside = columns @ np.where(rng.random(size[1]) < 0.5, rng.random(size[1]), 0.0)
+        target = inside if trial % 4 < 2 else rng.normal(0.0, 1.0, size[0])
+        target /= np.linalg.norm(target)
+        x = strict_limits._active_set(columns, target)
+        rest = target - columns @ x
+        gain = columns.T @ rest
+        assert x.min() >= 0.0 and gain.max() < 1e-12 and np.abs(gain[x > 0.0]).max(initial=0.0) < 1e-12
+        again, distance = strict_limits._positive_least_squares(columns, 60.0 * target)
+        assert distance == pytest.approx(60.0 * np.linalg.norm(rest), abs=1e-7)  # columns 3 and 4 differ by 1e-9
+        assert columns @ again == pytest.approx(60.0 * columns @ x, abs=1e-6)
+
+
+@pytest.mark.parametrize("answer", ["no convergence", "a singular matrix", "a wrong solution"])
+def test_limits_do_not_depend_on_the_solver_of_scipy(blurred, monkeypatch, answer):
+    """Older releases of SciPy fail here on some processors."""
+    cases = [(shape, smallest_chi_square(blurred, shape)[0] + 9.0) for shape in ("positive", "decreasing")]
+    expected = [strict_range(blurred, WEIGHT, bound, shape) for shape, bound in cases]
+
+    def failing(matrix, target, maxiter=None):
+        if answer == "no convergence":
+            raise RuntimeError("Maximum number of iterations reached.")
+        if answer == "a singular matrix":
+            raise np.linalg.LinAlgError("Matrix is singular.")
+        return np.zeros(matrix.shape[1]), 1.0
+
+    monkeypatch.setattr(strict_limits, "nnls", failing)
+    for (shape, bound), both in zip(cases, expected, strict=True):
+        for limit, before in zip(strict_range(blurred, WEIGHT, bound, shape), both, strict=True):
+            assert limit.value == pytest.approx(before.value, abs=1e-8)
+            assert limit.attained == pytest.approx(limit.value, abs=1e-6)
 
 
 def test_what_no_datum_sees():
