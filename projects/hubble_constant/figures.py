@@ -21,21 +21,21 @@ EARLY = {
     "standard": "standard early universe",
     "any spectrum": "any primordial spectrum",
     "any ionization": "any ionization history",
-    "standard, own lensing": "standard, with its own lensing",
-    "any ionization, own lensing": "any ionization, with its own lensing",
-    "standard, with ACT and SPT": "standard, with ACT and SPT-3G",
-    "any ionization, with ACT and SPT": "any ionization, with ACT and SPT-3G",
+    "standard, own lensing": "standard,\nwith its own lensing",
+    "any ionization, own lensing": "any ionization,\nwith its own lensing",
+    "standard, with ACT and SPT": "standard,\nwith ACT and SPT-3G",
+    "any ionization, with ACT and SPT": "any ionization,\nwith ACT and SPT-3G",
 }
 
 installed = {f.name for f in font_manager.fontManager.ttflist}
 FAMILY = next((f for f in ("Source Sans 3", "Source Sans Pro") if f in installed), "DejaVu Sans")
 plt.rcParams.update(
     {
-        "font.family": [FAMILY, "DejaVu Sans"], "font.size": 10, "axes.titlesize": 11, "axes.titlelocation": "left",
+        "font.family": [FAMILY, "DejaVu Sans"], "font.size": 9.5, "axes.titlesize": 10, "axes.titlelocation": "left",
         "axes.labelcolor": INK, "axes.titlecolor": INK, "text.color": INK, "xtick.color": MUTED, "ytick.color": MUTED,
         "axes.edgecolor": "#c4c4c4", "axes.linewidth": 0.8, "axes.spines.top": False, "axes.spines.right": False,
         "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.7, "axes.axisbelow": True, "legend.frameon": False,
-        "legend.fontsize": 9.5, "mathtext.fontset": "custom", "mathtext.it": FAMILY, "mathtext.rm": FAMILY, "savefig.dpi": 200,
+        "legend.fontsize": 9, "pdf.fonttype": 42, "mathtext.fontset": "custom", "mathtext.it": FAMILY, "mathtext.rm": FAMILY, "savefig.dpi": 200,
     }
 )  # fmt: skip
 
@@ -54,7 +54,7 @@ def price() -> dict[tuple[str, str], float]:
 
 
 def price_and_ruler() -> None:
-    figure, (left, right) = plt.subplots(1, 2, figsize=(10.6, 6.2), layout="constrained", width_ratios=(1.15, 1.0))
+    figure, (left, right) = plt.subplots(1, 2, figsize=(7.4, 4.9), layout="constrained", width_ratios=(1.15, 1.0))
     found = price()
     rows = [e for e in EARLY if any(k[0] == e for k in found)]
     for i, early in enumerate(rows):
@@ -70,9 +70,9 @@ def price_and_ruler() -> None:
     left.grid(axis="y", visible=False)
     left.set_xlim(0.0, 6.5)
     left.set_ylim(-0.6, len(rows) - 0.4)
-    left.set_xlabel("tension with the distance ladder [standard deviations]")
-    left.set_title("The price of the ladder, whatever is given up")
-    figure.legend(loc="outside upper left", ncols=4, handletextpad=0.3, columnspacing=1.6)
+    left.set_xlabel("tension with the ladder [standard deviations]")
+    left.set_title("The price of the ladder,\nwhatever is given up")
+    figure.legend(loc="outside upper left", ncols=4, handletextpad=0.3, columnspacing=1.4)
 
     record = read("horizon")
     names = list(LATE)
@@ -87,15 +87,15 @@ def price_and_ruler() -> None:
     right.axvspan(centre - 2 * error, centre + 2 * error, color=BAND, linewidth=0)
     right.axvline(centre, color=INK, linewidth=1.0)
     right.annotate("Planck, with the\nstandard early universe", (centre, 0.25), xytext=(-12, 0), textcoords="offset points",
-                   ha="right", va="center", fontsize=9.5, color=MUTED)  # fmt: skip
+                   ha="right", va="center", fontsize=9, color=MUTED)  # fmt: skip
     right.set_yticks(range(1, len(names) + 1), [LABEL[n] for n in names[::-1]])
     right.tick_params(axis="y", colors=INK, length=0)
-    right.grid(axis="y", visible=False)
+    right.grid(False)
     right.set_ylim(-0.2, len(names) + 0.6)
     right.set_xlim(129.0, 149.0)
     right.set_xticks([130, 135, 140, 145])
     right.set_xlabel("sound horizon [Mpc]")
-    right.set_title("The sound horizon, asked of the late universe alone")
+    right.set_title("The sound horizon,\nasked of the late universe alone")
     save(figure, "hubble_constant")
     for (early, late), value in found.items():
         print(f"{early:28s} {late:18s} {value:.2f}")
@@ -108,7 +108,7 @@ def rival() -> None:
     fit, record = read("joint")[name], read("where_to_look")
     model = EarlyUniverse(ionization=True)
     x = np.array(list(fit["parameters"].values()))
-    figure = plt.figure(figsize=(10.6, 5.6), layout="constrained")
+    figure = plt.figure(figsize=(7.4, 4.6), layout="constrained")
     changes, sky = figure.subfigures(1, 2, width_ratios=(1.0, 1.12), wspace=0.03)
 
     early, late = changes.subplots(2, 1, height_ratios=(1.2, 1.0))
@@ -118,11 +118,13 @@ def rival() -> None:
         z = 1.0 / u.scale_factor - 1.0
         keep = (z > 600.0) & (z < 1700.0)
         early.plot(z[keep], u.electrons[keep], color=color, linestyle=style, linewidth=2.0, label=label)
+    for axis in (early, late):
+        axis.grid(False)  # words stand inside
     early.set_yscale("log")
     early.set_xlim(600.0, 1700.0)
     early.set_xlabel("redshift")
     early.set_ylabel("electrons per hydrogen")
-    early.set_title("Two changes that Planck and the ladder accept together")
+    early.set_title("Two changes that Planck\nand the ladder accept together")
     early.legend(loc="lower right")
     place = [fit["ln distance"], fit["parameters"]["omega_bc"], fit["sound horizon"]]
     z = np.expm1(np.linspace(0.0, np.log(16.0), 1200))
@@ -135,7 +137,7 @@ def rival() -> None:
     late.minorticks_off()
     late.set_xlim(1.0, 16.0)
     late.set_ylim(0.0, 0.75)
-    late.annotate("no distances from here on", (3.33, 0.66), xytext=(5, 0), textcoords="offset points", fontsize=9.5,
+    late.annotate("no distances from here on", (3.33, 0.66), xytext=(5, 0), textcoords="offset points", fontsize=9,
                   color=MUTED)  # fmt: skip
     late.axvline(3.33, color=MUTED, linewidth=0.9)
     late.set_xlabel("redshift")
@@ -144,6 +146,7 @@ def rival() -> None:
     rows = (("TT", "temperature"), ("TE", "temperature \u00d7 polarization"), ("EE", "polarization"))
     for axis, (spectrum, words) in zip(sky.subplots(3, 1, sharex=True, sharey=True), rows, strict=True):
         band = {k: np.array(v) for k, v in record[name]["bands of ACT and SPT"][spectrum].items()}
+        axis.grid(False)
         axis.axhline(0.0, color=INK, linestyle="--", linewidth=1.4)
         axis.errorbar(band["multipole"], band["data"] / band["error"], np.ones(band["error"].size), fmt="o",
                       color="#8a8a8a", markersize=4, elinewidth=1.2, label="measured by ACT and SPT-3G")  # fmt: skip
@@ -151,13 +154,14 @@ def rival() -> None:
         axis.set_xlim(400.0, 3000.0)
         axis.set_ylim(-4.6, 4.6)
         axis.set_yticks([-3, 0, 3])
-        axis.text(430.0, 4.3, words, va="top", color=MUTED, fontsize=9.5)
+        axis.text(430.0, 4.3, words, va="top", color=MUTED, fontsize=9)
         if spectrum == "TT":
-            axis.set_title("The same universe at small angles, minus the standard one")
+            axis.set_title("The same universe at small angles,\nminus the standard one")
             axis.legend(loc="lower left", borderaxespad=0.1)
         elif spectrum == "TE":
             axis.set_ylabel("difference / error")
     axis.set_xlabel("multipole")
+    changes.align_ylabels()
     save(figure, "changed_recombination")
 
 

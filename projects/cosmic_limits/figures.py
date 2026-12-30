@@ -41,6 +41,12 @@ def read(name: str) -> dict:
     return json.loads((RESULTS / f"{name}.json").read_text(encoding="utf-8"))
 
 
+def without_grid(*axes) -> None:
+    """For axes with words inside: a grid line must not run through them."""
+    for axis in axes:
+        axis.grid(False)
+
+
 def save(figure, name: str, gallery: str | None = None) -> None:
     PAPER.mkdir(parents=True, exist_ok=True)
     figure.savefig(PAPER / f"{name}.pdf", bbox_inches="tight", metadata={"CreationDate": None})
@@ -84,6 +90,7 @@ def allowed_region() -> None:
     left.annotate("average", points.mean(axis=0), xytext=(8, -14), textcoords="offset points", fontsize=9)
     right.annotate("average", points.mean(axis=0), xytext=(8, -14), textcoords="offset points", fontsize=9)
     left.set_ylabel("H$_0$ / H at z = 1")
+    without_grid(*axes)
     save(figure, "allowed_region")
 
 
@@ -127,6 +134,7 @@ def cost() -> None:
     axis.set_ylabel("\u03c7\u00b2 of the best history minus \u039bCDM")
     axis.set_ylim(-23.0, 0.8)
     axis.legend(loc="upper left")
+    without_grid(axis)
     save(figure, "cost_of_the_floor", "dark_energy_floor")
 
 
@@ -160,6 +168,7 @@ def forms() -> None:
         axis.set_title(f"DESI + CMB {LABEL[name]}")
     axes[0].set_ylabel("\u03c7\u00b2 of the best field minus \u039bCDM")
     axes[0].legend(loc="upper right")
+    without_grid(*axes)
     save(figure, "forms")
 
 
@@ -210,6 +219,7 @@ def twins() -> None:
     right.set_title(f"What is measured: {record['distance from the closest field']:.1f} standard deviations in all")
     right.set_ylim(-4.6, 6.4)
     right.legend(loc="upper left", title="lines: difference; bars: errors of DESI DR2", title_fontsize=9, ncols=2)
+    without_grid(*axes)
     save(figure, "twins", "dark_energy_twins")
 
 
@@ -321,7 +331,7 @@ def design() -> None:
 def matter() -> None:
     """Chi-square of the best field and of LCDM against the matter density."""
     record = read("systematics")["matter density"]
-    figure, axes = plt.subplots(1, 4, figsize=(7.6, 2.9), sharey=True, layout="constrained")
+    figure, axes = plt.subplots(1, 4, figsize=(7.6, 3.1), sharey=True, layout="constrained")
     for axis, name in zip(axes, CURRENT, strict=True):
         entry = record[name]
         x = np.array(entry["omega_bc"])
@@ -337,7 +347,7 @@ def matter() -> None:
         axis.set_title(LABEL[name])
         axis.set_xlabel("$\\omega_{bc}$")
     axes[0].set_ylabel("\u03c7\u00b2 minus its smallest value for fields")
-    axes[0].legend(loc="upper left")
+    figure.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncols=2)
     save(figure, "matter_density")
 
 
