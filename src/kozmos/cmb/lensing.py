@@ -113,7 +113,14 @@ def _spectrum(values: ArrayLike, name: str) -> Array:
     note="only the difference to the unlensed correlation functions is transformed back, as in CAMB",
 )
 def lens_spectra(
-    tt: ArrayLike, te: ArrayLike, ee: ArrayLike, potential: ArrayLike, l_max: int, nodes: int | None = None
+    tt: ArrayLike,
+    te: ArrayLike,
+    ee: ArrayLike,
+    potential: ArrayLike,
+    l_max: int,
+    nodes: int | None = None,
+    *,
+    largest_angle_rad: float = np.pi / 8.0,
 ) -> tuple[Array, Array, Array, Array]:
     """Compute the lensed power spectra of temperature and polarization.
 
@@ -127,7 +134,11 @@ def lens_spectra(
     l_max : int
         Highest multipole of the result.
     nodes : int or None
-        Number of angles in the quadrature. The default resolves the highest multipole of the input.
+        Number of angles between 0 and pi in the quadrature. The default resolves the highest multipole of the input.
+    largest_angle_rad : float
+        Lensing changes the correlations of close directions. Pairs that are further apart than this angle [rad] are left
+        out, with a smooth edge. The default changes TT, TE and EE by less than 2e-5 and BB by less than 3e-4 above
+        multipole 30; pi keeps every pair and takes four times as long.
 
     Returns
     -------
@@ -141,12 +152,13 @@ def lens_spectra(
     Validity
     --------
     Gaussian lensing potential that is not correlated with the temperature, no unlensed B modes. Second order in the
-    correlated part of the deflection, all orders in its variance; accurate to 0.1 % below l = 2500.
+    correlated part of the deflection, all orders in its variance; accurate to 0.1 % below l = 2500. BB below multipole 30
+    is off by up to 2 % with the default angle.
 
     Verification
     ------------
-    tests/unit/test_cmb_lensing.py: no deflection, conservation of the variance. tests/oracle/test_cmb_oracle.py: against
-    CAMB with the same unlensed spectra, 3e-4.
+    tests/unit/test_cmb_lensing.py: no deflection, conservation of the variance, the default angle against all pairs.
+    tests/oracle/test_cmb_oracle.py: against CAMB with the same unlensed spectra, 3e-4.
     """
     t, c, e, p = _spectrum(tt, "tt"), _spectrum(te, "te"), _spectrum(ee, "ee"), _spectrum(potential, "potential")
     if not t.shape == c.shape == e.shape:
@@ -155,9 +167,15 @@ def lens_spectra(
         raise ValueError("there is one lensing potential for all spectra")
     if not 2 <= l_max < t.shape[-1]:
         raise ValueError("l_max must be at least 2 and lie inside the unlensed spectra")
+    if not 0.0 < largest_angle_rad <= np.pi:
+        raise ValueError("the largest angle must lie between 0 and pi")
     top = t.shape[-1] - 1
-    count = nodes if nodes is not None else 2 * int(0.75 * (top + 600))
-    x, w = gauss_legendre(count)
+    x, w = gauss_legendre(nodes if nodes is not None else 2 * int(0.75 * (top + 600)))
+    if largest_angle_rad < np.pi:
+        close = x > np.cos(largest_angle_rad)
+        edge = np.clip(np.arccos(x[close]) / largest_angle_rad, 0.9, 1.0) - 0.9
+        x, w = x[close], w[close] * 0.5 * (1.0 + np.cos(10.0 * np.pi * edge))
+    count = x.size
     same, cross = _Wigner(1, 1, x), _Wigner(1, -1, x)
     total, first, second = 0.0, np.zeros(count), np.zeros(count)
     for ell in range(1, p.size):

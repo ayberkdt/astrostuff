@@ -18,10 +18,10 @@ from numpy.typing import ArrayLike, NDArray
 from scipy.interpolate import CubicSpline
 
 from kozmos._sources import source
-from kozmos.cmb._tools import spherical_bessel_table
+from kozmos.cmb._tools import HUBBLE_100, spherical_bessel_table
 from kozmos.cmb.lensing import lens_spectra
 from kozmos.cmb.perturbations import ModeFunctions, mode_functions
-from kozmos.cmb.universe import HUBBLE_100, Universe
+from kozmos.cmb.universe import Universe
 from kozmos.cosmology.nonlinear_power import nonlinear_power
 from kozmos.cosmology.power_spectrum import no_wiggle_transfer
 

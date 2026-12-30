@@ -30,7 +30,9 @@ from numpy.typing import ArrayLike, NDArray
 from scipy.interpolate import CubicSpline
 
 from kozmos._sources import source
-from kozmos.cmb.universe import HUBBLE_100, Universe
+from kozmos.cmb._tools import HUBBLE_100
+from kozmos.cmb.scalar_field import FieldMotion
+from kozmos.cmb.universe import Universe
 
 Array = NDArray[np.float64]
 
@@ -120,8 +122,10 @@ class _Block:
         self.u, self.today = u, float(u.conformal_time[-1])
         self.species, self.momenta = len(u._masses), u._nodes.size
         # rows: 0 eta, 1 cold dark matter, 2 baryons, 3 common velocity, 4 slip, 5 dark energy | F_0, F_3.. | Pi, A, B |
-        # G_1, G_3.. | N_0.. | massive neutrinos. A scalar field has its momentum in row 7, before F_3.
+        # G_1, G_3.. | N_0.. | massive neutrinos. A scalar field has its momentum in row 7, before F_3; if its potential is
+        # known, rows 5 and 7 hold the change of the field and its rate.
         self.scalar = u.scalar_field and u.dark_energy is not None
+        self.rolling = self.scalar and isinstance(u.dark_energy, FieldMotion)
         self.f = 8 if self.scalar else 7
         self.p = self.f + self.photons - 2
         self.g = self.p + 3
@@ -239,6 +243,8 @@ class _Block:
         if self.dynamic:
             extra, flow, drive = self.dark_energy(y, t, density, momentum)
             density, momentum = density + extra, momentum + flow
+        elif self.rolling:
+            density, momentum = density + 0.5 * (t[12] * y[7] + t[13] * y[5]), momentum + 0.5 * k2 * t[12] * y[5]
         elif self.scalar:
             density, momentum = density + t[11] * y[5], momentum + t[11] * k * y[7]
         dh, de = 2.0 * (k2 * y[0] + density) / rate, momentum / k2
@@ -253,7 +259,9 @@ class _Block:
         out[3] = (-rate * y[3] + k * (buoyancy + ratio * pressure)) / (1.0 + ratio)
         out[4] = k * (pressure - buoyancy) + rate * baryon
         out[5] = 0.0 if drive is None else drive
-        if self.scalar:
+        if self.rolling:
+            out[5], out[7] = y[7], -2.0 * rate * y[7] - (k2 + t[14]) * y[5] - 0.5 * t[12] * dh  # [Smith2020] Eq. (9)
+        elif self.scalar:
             # [Hu1998] Eq. (4), (5), (8) for c_eff = 1 and no viscosity; y[7] is (1 + w) times the velocity
             w, moving, turning = t[12], t[13], t[14]
             stiff = 3.0 * rate * (1.0 - w)
@@ -294,7 +302,7 @@ class _Block:
             density, momentum = density + extra, momentum + flow
         dh = 2.0 * (k2 * y[0] * (1.0 - 4.0 * light / k2) + density) / rate / (1.0 - 8.0 * light / k2)
         # light, and a scalar field as well, stays behind when matter falls: theta = -h' / 2 in this gauge
-        behind = 2.0 / 3.0 * light + (0.5 * t[11] * t[13] if self.scalar else 0.0)
+        behind = 2.0 / 3.0 * light + (0.5 * (t[11] if self.rolling else t[11] * t[13]) if self.scalar else 0.0)
         de = (momentum - behind * dh) / k2
         if observe:
             alpha, phi, newton, dphi = self.observables(y[0], t, dh, de, shear)
@@ -401,13 +409,20 @@ class _Block:
 def _background_table(u: Universe) -> CubicSpline:
     """Everything the equations need, as functions of ln eta: a, aH, kappa', c_s^2, 4 pi G a^2 rho_i, (aH)', inertias.
 
-    For a scalar field also 4 pi G a^2 rho, w, 1 + w and the rate of ln(1 + w).
+    For a scalar field also 4 pi G a^2 rho, w, 1 + w and the rate of ln(1 + w); if its potential is known, 4 pi G a^2 (rho + p),
+    the rate of the field, and a^2 times the first and the second derivative of the potential.
     """
+    motion = u.dark_energy if u.scalar_field and isinstance(u.dark_energy, FieldMotion) else None
+    if motion is not None and np.max(np.abs(motion.expansion / u.expansion - 1.0)) > 1e-6:
+        raise ValueError("the motion of the scalar field was computed for another universe; use with_scalar_field")
     a, g = u.scale_factor, 1.5 * HUBBLE_100**2
     baryons, cold = g * u.omega_b / a, g * u.omega_c / a
     photons, neutrinos = g * u._photons / a**2, g * (u._radiation - u._photons) / a**2
     dark = u.dark_energy_density(a)
-    slope = np.gradient(np.log(np.maximum(dark, 1e-300)), u._log_a) if u.dark_energy is not None else 0.0 * a
+    if motion is not None:
+        slope = -6.0 * motion.kinetic / motion.energy
+    else:
+        slope = np.gradient(np.log(np.maximum(dark, 1e-300)), u._log_a) if u.dark_energy is not None else 0.0 * a
     pull = u.omega_b / a + u.omega_c / a + 2.0 * u._radiation / a**2 + u._dark * dark * a**2 * (-2.0 - slope)
     inertia = baryons + cold + 4.0 / 3.0 * (photons + neutrinos)
     for m in u._masses:
@@ -428,7 +443,9 @@ def _background_table(u: Universe) -> CubicSpline:
         inertia,
         inertia_dark,
     )
-    if u.scalar_field and u.dark_energy is not None:
+    if motion is not None:
+        columns += (inertia_dark, motion.rate, motion.force, motion.stiffness)
+    elif u.scalar_field and u.dark_energy is not None:
         w, change = u.dark_energy_equation_of_state(u._log_a)
         moving = np.maximum(1.0 + w, 0.0)
         columns += (g * u._dark * dark * a**2, w, moving, u.expansion * change / np.maximum(moving, _FROZEN))
@@ -440,6 +457,12 @@ def _background_table(u: Universe) -> CubicSpline:
     where="Eq. (4), (5), (8)-(10): a fluid with a sound speed of 1 in its rest frame (arXiv:astro-ph/9801234 page 3)",
     status="read",
     note="for a dark energy with scalar_field=True",
+)
+@source(
+    "Smith2020",
+    where="Eq. (9): the change of a field in a known potential, in the synchronous gauge (arXiv:1908.06995v1 page 4)",
+    status="read",
+    note="its energy is the linear change of Eq. (2), its momentum that of the stress tensor, k^2 phi' delta phi / a^2",
 )
 @source(
     "Blas2011",
@@ -495,14 +518,16 @@ def mode_functions(
     References
     ----------
     [MaBertschinger1995] Eq. (21), (49)-(66), (96); [SUNDIALS2026]; [Fang2008] Eq. (8)-(16); [Blas2011] Eq. (4.2)-(4.4);
-    [Hu1998] Eq. (4), (5), (8)-(10).
+    [Hu1998] Eq. (4), (5), (8)-(10); [Smith2020] Eq. (9).
 
     Validity
     --------
     Flat universe, adiabatic scalar perturbations, linear theory. Radiation is replaced by its streaming solution once
     k eta > 120 and eta > 700 Mpc (for k > 0.17 / Mpc: once the universe is transparent). A scalar field is taken as smooth
     from then on. If it had a tenth of the energy at recombination, the spectra are good to 0.3 % above multipole 30 and to
-    3 % below.
+    3 % below. A field that stands still, w = -1, must not start with a corner in w: that takes an infinite force, and the
+    equations for the density and the velocity are singular there. A limit such as w > -0.98 avoids it, and a field in a given
+    potential (``with_scalar_field``) has its own equation, which may stop and turn.
 
     Verification
     ------------

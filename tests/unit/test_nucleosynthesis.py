@@ -93,6 +93,17 @@ def test_baryons_are_conserved_and_the_start_is_in_equilibrium():
     assert made.helium_mass_fraction == pytest.approx(0.2458, abs=2e-4)
 
 
+def test_the_clock():
+    # with constant numbers of particles t = sqrt(3 / (32 pi G rho)): 0.99 s at 1e10 K (10.7 kinds) and 178 s at 1e9 K
+    made = light_elements(0.0224, n_eff=3.044)
+    times = np.exp(np.interp(-np.log([5e10, 1e8]), -np.log(made.temperature_k), np.log(made.time_s)))
+    photons = 4 * 5.670374419e-8 / 299792458.0**3
+    kinds = np.array([1 + 7 / 4 + 3 * 7 / 8, 1 + 3.044 * 7 / 8 * (4 / 11) ** (4 / 3)])
+    simple = np.sqrt(3 / (32 * np.pi * 6.6743e-11 * photons * kinds * np.array([5e10, 1e8]) ** 4))
+    assert times == pytest.approx(simple, rel=5e-3)
+    assert np.all(np.diff(made.time_s) > 0.0)
+
+
 def test_faster_expansion_is_the_same_as_more_neutrinos():
     extra = 0.7
 

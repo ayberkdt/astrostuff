@@ -1,11 +1,15 @@
-"""Numerical pieces of the spectra: spherical Bessel functions for many orders at once, Gauss-Legendre nodes."""
+"""Pieces that several modules need: spherical Bessel functions for many orders at once, Gauss-Legendre nodes, a unit."""
 
 from __future__ import annotations
 
 import numpy as np
 from numpy.typing import NDArray
 
+from kozmos.core.constants import SPEED_OF_LIGHT
+
 Array = NDArray[np.float64]
+
+HUBBLE_100 = 1e5 / SPEED_OF_LIGHT.value  # 100 km/s/Mpc in 1/Mpc
 
 
 def spherical_bessel_table(orders: NDArray[np.int64], x: Array) -> tuple[Array, Array]:

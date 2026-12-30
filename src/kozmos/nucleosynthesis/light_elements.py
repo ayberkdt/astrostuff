@@ -79,6 +79,8 @@ class LightElements:
         Numbers of nuclei relative to hydrogen; helium-3 includes tritium and lithium-7 includes beryllium-7.
     temperature_k : ndarray
         Temperatures [K] of the stored history, falling.
+    time_s : ndarray
+        Times since the beginning [s] at these temperatures.
     abundances : ndarray
         Numbers of ``NUCLEI`` per baryon at these temperatures, one row per nucleus.
     """
@@ -88,6 +90,7 @@ class LightElements:
     helium3: float
     lithium7: float
     temperature_k: Array
+    time_s: Array
     abundances: Array
 
     @property
@@ -311,7 +314,11 @@ def light_elements(
     history[1, : first.t.size - 1] = 1.0 - first.y[0, :-1]
     n, p, d, t, he3, he4, li7, be7 = found.y[:, -1]
     hydrogen = p + n
+    places = np.concatenate([first.t[:-1], found.t])
+    grid = np.linspace(hot, cold, 600)
+    clock = CubicSpline(grid[::-1], [network.state(x)[1] for x in grid[::-1]]).antiderivative()
+    begin = -0.5 * network.state(hot)[1]  # radiation alone: the time is half of the inverse expansion rate
     return LightElements(
         float(4.0 * he4), float(d / hydrogen), float((he3 + t) / hydrogen), float((li7 + be7) / hydrogen),
-        np.exp(np.concatenate([first.t[:-1], found.t])), history,
+        np.exp(places), begin + np.asarray(clock(places) - clock(hot)), history,
     )  # fmt: skip
