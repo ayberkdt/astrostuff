@@ -21,7 +21,7 @@ import sys
 
 import numpy as np
 from common import RESULTS, read, write
-from early import MARGIN, OPTICAL_DEPTH, REDSHIFTS, compare, ionization_history
+from early import MARGIN, OPTICAL_DEPTH, compare, ionization_history
 from joint import EARLY
 from late import LATE, LateUniverse
 
@@ -42,7 +42,7 @@ def whole(fit: dict) -> Universe:
     today = float(history.dark_density(0.0))
     return Universe(
         h=float(history.hubble_distance(0.0)) ** -1 / setting.unit**0.5, omega_b=x[1], omega_c=x[2] - x[1],
-        optical_depth=OPTICAL_DEPTH, ionization=ionization_history(x[-REDSHIFTS.size :]) if model.ionization else None,
+        optical_depth=OPTICAL_DEPTH, ionization=ionization_history(x[model.ionization_part]) if model.ionization else None,
         dark_energy=lambda z: history.dark_density(z) / today,
     )  # fmt: skip
 

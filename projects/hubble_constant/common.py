@@ -12,10 +12,10 @@ import numpy as np
 import kozmos
 from kozmos.archives import pantheon
 from kozmos.archives.distance_data import load_desi_bao
-from kozmos.archives.ground_cmb import load_act_dr6, load_spt3g_d1
+from kozmos.archives.ground_cmb import load_act_dr6, load_act_dr6_lensing, load_spt3g_d1
 from kozmos.archives.planck_lite import load_planck_lite
 from kozmos.archives.sh0es import load_sh0es_ladder
-from kozmos.cosmology.cmb_likelihood import Bandpowers, WindowedBandpowers, bandpowers
+from kozmos.cosmology.cmb_likelihood import Bandpowers, LensingBandpowers, WindowedBandpowers, bandpowers
 from kozmos.limits import SupernovaNodes, calibrated_supernova_nodes
 
 HERE = Path(__file__).resolve().parent
@@ -69,6 +69,12 @@ def ground() -> tuple[WindowedBandpowers, WindowedBandpowers]:
     """The bandpowers of ACT DR6 and SPT-3G D1 up to l = 3000, where the lensing by small structures does not matter yet."""
     limits = dict.fromkeys(("TT", "TE", "EE"), (0.0, 3000.0))
     return load_act_dr6(RAW / "act_dr6").select(**limits), load_spt3g_d1(RAW / "spt3g_d1").select(**limits)
+
+
+@lru_cache
+def lensing_map() -> LensingBandpowers:
+    """The spectrum of the lenses in the map of ACT DR6, ten bandpowers between the multipoles 40 and 763."""
+    return load_act_dr6_lensing(RAW / "act_dr6_lensing")
 
 
 @lru_cache

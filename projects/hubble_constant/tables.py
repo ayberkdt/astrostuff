@@ -14,18 +14,29 @@ from late import LATE, LateUniverse
 PAPER = ROOT / "papers" / "hubble_constant"
 EARLY = {
     "standard": ("standard", "Std"),
-    "any spectrum": ("any positive primordial spectrum", "Spec"),
-    "any ionization": ("any monotone ionization history", "Ion"),
+    "any spectrum": ("any primordial spectrum", "Spec"),
+    "any ionization": ("any ionization history", "Ion"),
     "standard, with ACT and SPT": ("standard", "StdG"),
-    "any ionization, with ACT and SPT": ("any monotone ionization history", "IonG"),
+    "any ionization, with ACT and SPT": ("any ionization history", "IonG"),
     "standard, own lensing": ("standard", "StdO"),
-    "any ionization, own lensing": ("any monotone ionization history", "IonO"),
+    "any ionization, own lensing": ("any ionization history", "IonO"),
+    "any ionization, with deuterium": ("any ionization history", "IonD"),
+    "standard, all data": ("standard", "StdE"),
+    "any ionization, all data": ("any ionization history", "IonE"),
+    "a field that does not turn, all data": ("early field that does not turn", "FieldE"),
+    "an axion-like field, all data": ("early axion-like field", "AxionE"),
+    "a field in any potential, all data": ("early field in any potential", "PotE"),
 }
 GROUPS = {
     "Planck 2018": ("standard", "any spectrum", "any ionization"),
     "Planck 2018, lensing as strong as the history makes it": ("standard, own lensing", "any ionization, own lensing"),
+    "Planck 2018 and the abundance of deuterium": ("any ionization, with deuterium",),
     "Planck 2018, ACT DR6 and SPT-3G D1": ("standard, with ACT and SPT", "any ionization, with ACT and SPT"),
-}
+    "everything: also the lensing map of ACT, deuterium, and lensing from the history": (
+        "standard, all data", "any ionization, all data", "a field that does not turn, all data",
+        "an axion-like field, all data", "a field in any potential, all data",
+    ),
+}  # fmt: skip
 LATER = {
     "LCDM": ("\\lcdm", "L"),
     "w0wa": ("\\form", "W"),
@@ -57,7 +68,12 @@ def into_readme(found: dict) -> None:
     words = {"any spectrum": "any positive primordial spectrum", "any ionization": "any monotone ionization history",
              "standard, with ACT and SPT": "standard", "standard, own lensing": "standard",
              "any ionization, with ACT and SPT": "any monotone ionization history",
-             "any ionization, own lensing": "any monotone ionization history"}  # fmt: skip
+             "any ionization, own lensing": "any monotone ionization history",
+             "any ionization, with deuterium": "any monotone ionization history", "standard, all data": "standard",
+             "any ionization, all data": "any monotone ionization history",
+             "a field that does not turn, all data": "an early scalar field that does not turn round",
+             "an axion-like field, all data": "an early axion-like field",
+             "a field in any potential, all data": "an early scalar field in any potential"}  # fmt: skip
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * 5]
     for title, members in GROUPS.items():
         lines.append(f"| *{title}* | | | | |")
@@ -90,7 +106,8 @@ def main() -> None:
         put(f"sky{tag}", f"{without['chi2 Planck']:.1f}")
         put(f"skyladder{tag}", f"{with_['chi2 Planck'] - without['chi2 Planck']:.1f}")
         put(f"lateladder{tag}", f"{with_['chi2 late'] - without['chi2 late']:.1f}")
-        plain = found.get(("standard" + early.removeprefix("any ionization").removeprefix("any spectrum"), late))
+        kind = early if early in ("standard", "any spectrum", "any ionization") else early.split(", ")[0]
+        plain = found.get(("standard" + early.removeprefix(kind), late))
         if plain is not None and not tag.startswith("Std"):
             put(f"gain{tag}", f"{plain[0]['chi2'] - without['chi2']:.1f}")
         put(f"dragladder{tag}", f"{with_['z drag']:.0f}")
@@ -149,6 +166,23 @@ def main() -> None:
     put("groundrivalB", f"{seen['any ionization | every -3 < w < 1 | with ladder']['total']:.0f}")
     forecast = read("where_to_look")["any ionization | LCDM | with ladder"]
     put("forecast", f"{forecast['the goal of the Simons Observatory | all']['3000']:.0f}")
+
+    paid = read("who_pays")
+    for name, entry in paid["deuterium"].items():
+        early, late, ladder = name.split(" | ")
+        if ladder == "with ladder":
+            put(f"deuterium{EARLY[early][1]}{LATER[late][1]}", f"{abs(entry['off [sigma]']):.1f}")
+    short = {"supernovae": "supernovae", "oscillations": "oscillations", "Planck": "planck", "ACT": "act",
+             "SPT-3G": "spt", "lensing map": "map", "deuterium": "deut"}  # fmt: skip
+    for early in ("standard, all data", "any ionization, all data", "a field in any potential, all data"):
+        pair = [paid["chi2"][f"{early} | LCDM | {ladder} ladder"] for ladder in ("without", "with")]
+        for name, tag in short.items():
+            put(f"pay{tag}{EARLY[early][1]}", f"{pair[1][name] - pair[0][name]:.1f}")
+        put(f"paysky{EARLY[early][1]}", f"{sum(pair[1][k] - pair[0][k] for k in ('Planck', 'ACT', 'SPT-3G')):.1f}")
+    for ladder, tag in (("without ladder", "free"), ("with ladder", "")):
+        entry = paid["field"][f"a field in any potential, all data | LCDM | {ladder}"]
+        put(f"fieldshare{tag}", f"{100.0 * entry['largest share']:.1f}")
+        put(f"fieldwhere{tag}", f"{round(entry['redshift'], -2):.0f}")
 
     horizon = read("horizon")
     for late, entry in horizon["late universe"].items():

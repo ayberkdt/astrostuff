@@ -1,0 +1,1133 @@
+{
+ "made with": {
+  "kozmos": "0.2.0",
+  "python": "3.13.18",
+  "numpy": "2.5.5"
+ },
+ "deuterium": {
+  "standard | LCDM | without ladder": {
+   "omega_b": 0.022630250372523007,
+   "predicted [1e-5]": [
+    2.4020821215257335,
+    2.536598720331175
+   ],
+   "off [sigma]": 0.0
+  },
+  "standard | LCDM | with ladder": {
+   "omega_b": 0.02275222731379458,
+   "predicted [1e-5]": [
+    2.380936835090006,
+    2.5142692978550465
+   ],
+   "off [sigma]": 0.312001939881159
+  },
+  "standard | w0wa | without ladder": {
+   "omega_b": 0.022597157780742366,
+   "predicted [1e-5]": [
+    2.407867117754329,
+    2.5427076763485714
+   ],
+   "off [sigma]": 0.0
+  },
+  "standard | w0wa | with ladder": {
+   "omega_b": 0.022606630744384605,
+   "predicted [1e-5]": [
+    2.406209006862727,
+    2.5409567112470395
+   ],
+   "off [sigma]": 0.0
+  },
+  "standard | every |w| <= 1 | without ladder": {
+   "omega_b": 0.022706830982522498,
+   "predicted [1e-5]": [
+    2.3887740134021085,
+    2.5225453581526267
+   ],
+   "off [sigma]": 0.10900862724686233
+  },
+  "standard | every |w| <= 1 | with ladder": {
+   "omega_b": 0.022767881319241512,
+   "predicted [1e-5]": [
+    2.378243211583258,
+    2.5114248314319205
+   ],
+   "off [sigma]": 0.38191209610005694
+  },
+  "standard | every -3 < w < 1 | without ladder": {
+   "omega_b": 0.022545262621552067,
+   "predicted [1e-5]": [
+    2.4169809418613637,
+    2.5523318746056
+   ],
+   "off [sigma]": 0.0
+  },
+  "standard | every -3 < w < 1 | with ladder": {
+   "omega_b": 0.022517099686524752,
+   "predicted [1e-5]": [
+    2.4219484633667054,
+    2.557577577315241
+   ],
+   "off [sigma]": 0.0
+  },
+  "any spectrum | LCDM | without ladder": {
+   "omega_b": 0.022792246717844376,
+   "predicted [1e-5]": [
+    2.374059605890444,
+    2.507006943820309
+   ],
+   "off [sigma]": 0.4906370965927157
+  },
+  "any spectrum | LCDM | with ladder": {
+   "omega_b": 0.02301180345280046,
+   "predicted [1e-5]": [
+    2.336849316984864,
+    2.4677128787360165
+   ],
+   "off [sigma]": 1.4654024939647317
+  },
+  "any spectrum | w0wa | without ladder": {
+   "omega_b": 0.02278695630683877,
+   "predicted [1e-5]": [
+    2.374967053283839,
+    2.507965208267734
+   ],
+   "off [sigma]": 0.46703915900519305
+  },
+  "any ionization | LCDM | without ladder": {
+   "omega_b": 0.022557576370931295,
+   "predicted [1e-5]": [
+    2.4148137536317846,
+    2.5500433238351645
+   ],
+   "off [sigma]": 0.0
+  },
+  "any spectrum | w0wa | with ladder": {
+   "omega_b": 0.022892225857699428,
+   "predicted [1e-5]": [
+    2.3570069424264597,
+    2.4889993312023417
+   ],
+   "off [sigma]": 0.9356225922414408
+  },
+  "any spectrum | every |w| <= 1 | without ladder": {
+   "omega_b": 0.02289370444521097,
+   "predicted [1e-5]": [
+    2.356756118306234,
+    2.4887344609313833
+   ],
+   "off [sigma]": 0.942189580267397
+  },
+  "any ionization | LCDM | with ladder": {
+   "omega_b": 0.022638113142922474,
+   "predicted [1e-5]": [
+    2.4007106564944007,
+    2.5351504532580873
+   ],
+   "off [sigma]": 0.0
+  },
+  "any spectrum | every |w| <= 1 | with ladder": {
+   "omega_b": 0.02313263864822269,
+   "predicted [1e-5]": [
+    2.3167382634548397,
+    2.4464756062083106
+   ],
+   "off [sigma]": 1.9980474011426614
+  },
+  "any spectrum | every -3 < w < 1 | without ladder": {
+   "omega_b": 0.02278147950361607,
+   "predicted [1e-5]": [
+    2.3759070154007835,
+    2.5089578082632276
+   ],
+   "off [sigma]": 0.44260437673558506
+  },
+  "any ionization | w0wa | without ladder": {
+   "omega_b": 0.02258552954510687,
+   "predicted [1e-5]": [
+    2.4099048084442893,
+    2.5448594777171696
+   ],
+   "off [sigma]": 0.0
+  },
+  "any spectrum | every -3 < w < 1 | with ladder": {
+   "omega_b": 0.02279165665527205,
+   "predicted [1e-5]": [
+    2.374160791902259,
+    2.507113796248786
+   ],
+   "off [sigma]": 0.48800537177754705
+  },
+  "any ionization | w0wa | with ladder": {
+   "omega_b": 0.022790609538327226,
+   "predicted [1e-5]": [
+    2.3743403709981115,
+    2.5073034317740057
+   ],
+   "off [sigma]": 0.4833349908453002
+  },
+  "standard, with ACT and SPT | LCDM | without ladder": {
+   "omega_b": 0.022545110377927557,
+   "predicted [1e-5]": [
+    2.4170077544974418,
+    2.5523601887492986
+   ],
+   "off [sigma]": 0.0
+  },
+  "standard, with ACT and SPT | LCDM | with ladder": {
+   "omega_b": 0.022610128342008918,
+   "predicted [1e-5]": [
+    2.405597231025774,
+    2.5403106759632172
+   ],
+   "off [sigma]": 0.0
+  },
+  "any ionization | every -3 < w < 1 | without ladder": {
+   "omega_b": 0.02280510247151196,
+   "predicted [1e-5]": [
+    2.3718566465755173,
+    2.5046806187837465
+   ],
+   "off [sigma]": 0.547958801159043
+  },
+  "any ionization | every -3 < w < 1 | with ladder": {
+   "omega_b": 0.024282914247873374,
+   "predicted [1e-5]": [
+    2.1374490428833783,
+    2.2571461892848474
+   ],
+   "off [sigma]": 6.929678836659971
+  },
+  "any ionization, with ACT and SPT | every -3 < w < 1 | without ladder": {
+   "omega_b": 0.022607227779916264,
+   "predicted [1e-5]": [
+    2.406104561083909,
+    2.5408464165046083
+   ],
+   "off [sigma]": 0.0
+  },
+  "any ionization, with ACT and SPT | every -3 < w < 1 | with ladder": {
+   "omega_b": 0.02330367568080706,
+   "predicted [1e-5]": [
+    2.288707215445381,
+    2.4168748195103227
+   ],
+   "off [sigma]": 2.747301668739778
+  },
+  "any ionization, with ACT and SPT | LCDM | without ladder": {
+   "omega_b": 0.02251729143795818,
+   "predicted [1e-5]": [
+    2.4219145898003664,
+    2.557541806829187
+   ],
+   "off [sigma]": 0.0
+  },
+  "any ionization, with ACT and SPT | LCDM | with ladder": {
+   "omega_b": 0.02260042795840617,
+   "predicted [1e-5]": [
+    2.407294526101075,
+    2.5421030195627354
+   ],
+   "off [sigma]": 0.0
+  },
+  "standard, with ACT and SPT | every -3 < w < 1 | without ladder": {
+   "omega_b": 0.022485143891012395,
+   "predicted [1e-5]": [
+    2.4276034573307634,
+    2.5635492509412865
+   ],
+   "off [sigma]": 0.0
+  },
+  "standard, with ACT and SPT | every -3 < w < 1 | with ladder": {
+   "omega_b": 0.022477258975106645,
+   "predicted [1e-5]": [
+    2.4290018264564863,
+    2.5650259287380495
+   ],
+   "off [sigma]": 0.0
+  },
+  "any ionization | every |w| <= 1 | without ladder": {
+   "omega_b": 0.023264895531835878,
+   "predicted [1e-5]": [
+    2.2950186854972925,
+    2.423539731885141
+   ],
+   "off [sigma]": 2.577902069561162
+  },
+  "any ionization | every |w| <= 1 | with ladder": {
+   "omega_b": 0.024310840451925393,
+   "predicted [1e-5]": [
+    2.1333528734576706,
+    2.2528206343713
+   ],
+   "off [sigma]": 7.04624254276164
+  },
+  "any ionization, with ACT and SPT | every |w| <= 1 | without ladder": {
+   "omega_b": 0.02282161381488374,
+   "predicted [1e-5]": [
+    2.369031721372716,
+    2.5016974977695883
+   ],
+   "off [sigma]": 0.621535410181945
+  },
+  "any ionization, with ACT and SPT | every |w| <= 1 | with ladder": {
+   "omega_b": 0.02339732755067651,
+   "predicted [1e-5]": [
+    2.273570761994645,
+    2.400890724666345
+   ],
+   "off [sigma]": 3.155220135467955
+  },
+  "standard, with ACT and SPT | every |w| <= 1 | without ladder": {
+   "omega_b": 0.02257791962003762,
+   "predicted [1e-5]": [
+    2.411239736551054,
+    2.5462691617979134
+   ],
+   "off [sigma]": 0.0
+  },
+  "standard, with ACT and SPT | every |w| <= 1 | with ladder": {
+   "omega_b": 0.022615728282246277,
+   "predicted [1e-5]": [
+    2.404618210359575,
+    2.5392768301397113
+   ],
+   "off [sigma]": 0.0
+  },
+  "any ionization, with ACT and SPT | w0wa | without ladder": {
+   "omega_b": 0.022548629887735438,
+   "predicted [1e-5]": [
+    2.4163880236316673,
+    2.5517057529550407
+   ],
+   "off [sigma]": 0.0
+  },
+  "standard, with ACT and SPT | w0wa | without ladder": {
+   "omega_b": 0.02251693617400316,
+   "predicted [1e-5]": [
+    2.421977348988092,
+    2.557608080531425
+   ],
+   "off [sigma]": 0.0
+  },
+  "standard, with ACT and SPT | w0wa | with ladder": {
+   "omega_b": 0.022522517511818746,
+   "predicted [1e-5]": [
+    2.420991657495339,
+    2.556567190315078
+   ],
+   "off [sigma]": 0.0
+  },
+  "any ionization, with ACT and SPT | w0wa | with ladder": {
+   "omega_b": 0.022690425103173758,
+   "predicted [1e-5]": [
+    2.391615755413547,
+    2.5255462377167057
+   ],
+   "off [sigma]": 0.035555210806391076
+  },
+  "standard, own lensing | LCDM | without ladder": {
+   "omega_b": 0.022498576919696017,
+   "predicted [1e-5]": [
+    2.425223910296826,
+    2.5610364492734483
+   ],
+   "off [sigma]": 0.0
+  },
+  "standard, own lensing | LCDM | with ladder": {
+   "omega_b": 0.022608804532970053,
+   "predicted [1e-5]": [
+    2.405828755375128,
+    2.540555165676135
+   ],
+   "off [sigma]": 0.0
+  },
+  "any ionization, own lensing | LCDM | without ladder": {
+   "omega_b": 0.02243528072484905,
+   "predicted [1e-5]": [
+    2.4364668386103596,
+    2.5729089815725397
+   ],
+   "off [sigma]": 0.0
+  },
+  "any ionization, own lensing | LCDM | with ladder": {
+   "omega_b": 0.02256673939155537,
+   "predicted [1e-5]": [
+    2.4132029654014344,
+    2.548342331463915
+   ],
+   "off [sigma]": 0.0
+  },
+  "any ionization, own lensing | w0wa | without ladder": {
+   "omega_b": 0.022413475677201086,
+   "predicted [1e-5]": [
+    2.4403579657653482,
+    2.577018011848208
+   ],
+   "off [sigma]": 0.0
+  },
+  "any ionization, own lensing | w0wa | with ladder": {
+   "omega_b": 0.022648241528348427,
+   "predicted [1e-5]": [
+    2.3989457296403622,
+    2.5332866905002227
+   ],
+   "off [sigma]": 0.0
+  },
+  "standard, own lensing | w0wa | without ladder": {
+   "omega_b": 0.022411130542096272,
+   "predicted [1e-5]": [
+    2.440777009555316,
+    2.577460522090414
+   ],
+   "off [sigma]": 0.0
+  },
+  "standard, own lensing | w0wa | with ladder": {
+   "omega_b": 0.02243737056076019,
+   "predicted [1e-5]": [
+    2.436094392449137,
+    2.5725156784262886
+   ],
+   "off [sigma]": 0.0
+  },
+  "standard, all data | LCDM | without ladder": {
+   "omega_b": 0.02247112324190047,
+   "predicted [1e-5]": [
+    2.430090814544472,
+    2.566175900158963
+   ],
+   "off [sigma]": 0.0
+  },
+  "standard, all data | LCDM | with ladder": {
+   "omega_b": 0.02252828561172166,
+   "predicted [1e-5]": [
+    2.4199736115733557,
+    2.555492133821464
+   ],
+   "off [sigma]": 0.0
+  },
+  "standard, all data | w0wa | without ladder": {
+   "omega_b": 0.022439206219258784,
+   "predicted [1e-5]": [
+    2.4357673153787887,
+    2.572170285040001
+   ],
+   "off [sigma]": 0.0
+  },
+  "standard, all data | w0wa | with ladder": {
+   "omega_b": 0.022461476603178224,
+   "predicted [1e-5]": [
+    2.4318044026452013,
+    2.5679854491933325
+   ],
+   "off [sigma]": 0.0
+  },
+  "standard, all data | every |w| <= 1 | without ladder": {
+   "omega_b": 0.022481038299007033,
+   "predicted [1e-5]": [
+    2.4283314233165516,
+    2.5643179830222786
+   ],
+   "off [sigma]": 0.0
+  },
+  "standard, all data | every |w| <= 1 | with ladder": {
+   "omega_b": 0.022530352737573357,
+   "predicted [1e-5]": [
+    2.4196089277856236,
+    2.555107027741619
+   ],
+   "off [sigma]": 0.0
+  },
+  "a field that does not turn, all data | LCDM | without ladder": {
+   "omega_b": 0.02253657888459253,
+   "predicted [1e-5]": [
+    2.418511001727496,
+    2.5539476178242357
+   ],
+   "off [sigma]": 0.0
+  },
+  "standard, all data | every -3 < w < 1 | without ladder": {
+   "omega_b": 0.022426841158668664,
+   "predicted [1e-5]": [
+    2.437971785717752,
+    2.574498205717946
+   ],
+   "off [sigma]": 0.0
+  },
+  "standard, all data | every -3 < w < 1 | with ladder": {
+   "omega_b": 0.022444253387997923,
+   "predicted [1e-5]": [
+    2.4348683503123656,
+    2.5712209779298583
+   ],
+   "off [sigma]": 0.0
+  },
+  "any ionization, all data | LCDM | without ladder": {
+   "omega_b": 0.02247603879073649,
+   "predicted [1e-5]": [
+    2.429218330359938,
+    2.565254556860095
+   ],
+   "off [sigma]": 0.0
+  },
+  "a field that does not turn, all data | LCDM | with ladder": {
+   "omega_b": 0.022744811488066112,
+   "predicted [1e-5]": [
+    2.3822144791092796,
+    2.5156184899393996
+   ],
+   "off [sigma]": 0.27886740281442296
+  },
+  "any ionization, all data | LCDM | with ladder": {
+   "omega_b": 0.022600561876817617,
+   "predicted [1e-5]": [
+    2.407271081986783,
+    2.542078262578043
+   ],
+   "off [sigma]": 0.0
+  },
+  "any ionization, all data | w0wa | without ladder": {
+   "omega_b": 0.022467379629072956,
+   "predicted [1e-5]": [
+    2.4307556000155084,
+    2.566877913616377
+   ],
+   "off [sigma]": 0.0
+  },
+  "any ionization, all data | w0wa | with ladder": {
+   "omega_b": 0.02267510769725328,
+   "predicted [1e-5]": [
+    2.3942735032571876,
+    2.5283528194395903
+   ],
+   "off [sigma]": 0.0
+  },
+  "any ionization, all data | every |w| <= 1 | without ladder": {
+   "omega_b": 0.022568303080295334,
+   "predicted [1e-5]": [
+    2.4129282410353587,
+    2.548052222533339
+   ],
+   "off [sigma]": 0.0
+  },
+  "an axion-like field, all data | LCDM | without ladder": {
+   "omega_b": 0.02258381765609494,
+   "predicted [1e-5]": [
+    2.410205010841584,
+    2.545176491448713
+   ],
+   "off [sigma]": 0.0
+  },
+  "an axion-like field, all data | LCDM | with ladder": {
+   "omega_b": 0.02268502462918142,
+   "predicted [1e-5]": [
+    2.3925522988133205,
+    2.5265352275468667
+   ],
+   "off [sigma]": 0.011365059849232508
+  },
+  "any ionization, all data | every |w| <= 1 | with ladder": {
+   "omega_b": 0.02277880265265333,
+   "predicted [1e-5]": [
+    2.376366634051065,
+    2.509443165557925
+   ],
+   "off [sigma]": 0.43065958101122515
+  },
+  "any ionization, all data | every -3 < w < 1 | without ladder": {
+   "omega_b": 0.02238538238785728,
+   "predicted [1e-5]": [
+    2.445384932050515,
+    2.5823264882453443
+   ],
+   "off [sigma]": 0.0
+  },
+  "any ionization, all data | every -3 < w < 1 | with ladder": {
+   "omega_b": 0.022760097130122354,
+   "predicted [1e-5]": [
+    2.3795820893694692,
+    2.5128386863741596
+   ],
+   "off [sigma]": 0.34715386603562864
+  },
+  "a field in any potential, all data | LCDM | without ladder": {
+   "omega_b": 0.022576068432369065,
+   "predicted [1e-5]": [
+    2.4115646373845876,
+    2.5466122570781247
+   ],
+   "off [sigma]": 0.0
+  },
+  "a field in any potential, all data | LCDM | with ladder": {
+   "omega_b": 0.022659885917516644,
+   "predicted [1e-5]": [
+    2.3969190180647346,
+    2.53114648307636
+   ],
+   "off [sigma]": 0.0
+  },
+  "standard, own lensing | every |w| <= 1 | without ladder": {
+   "omega_b": 0.02253861864517979,
+   "predicted [1e-5]": [
+    2.4181514695516917,
+    2.5535679518465866
+   ],
+   "off [sigma]": 0.0
+  },
+  "standard, own lensing | every |w| <= 1 | with ladder": {
+   "omega_b": 0.022615836053935932,
+   "predicted [1e-5]": [
+    2.4045993747836816,
+    2.539256939771568
+   ],
+   "off [sigma]": 0.0
+  },
+  "any ionization, own lensing | every |w| <= 1 | without ladder": {
+   "omega_b": 0.022596897940281118,
+   "predicted [1e-5]": [
+    2.4079126232167334,
+    2.5427557301168706
+   ],
+   "off [sigma]": 0.0
+  },
+  "any ionization, own lensing | every |w| <= 1 | with ladder": {
+   "omega_b": 0.02328163918017861,
+   "predicted [1e-5]": [
+    2.2922905030005283,
+    2.420658771168558
+   ],
+   "off [sigma]": 2.6510765515355628
+  },
+  "an axion-like field, all data | w0wa | without ladder": {
+   "omega_b": 0.022562786713469517,
+   "predicted [1e-5]": [
+    2.4138976191188166,
+    2.5490758857894704
+   ],
+   "off [sigma]": 0.0
+  },
+  "an axion-like field, all data | w0wa | with ladder": {
+   "omega_b": 0.022665547137024556,
+   "predicted [1e-5]": [
+    2.395934601255922,
+    2.5301069389262536
+   ],
+   "off [sigma]": 0.0
+  },
+  "standard, own lensing | every -3 < w < 1 | without ladder": {
+   "omega_b": 0.022333405717668647,
+   "predicted [1e-5]": [
+    2.454726433707509,
+    2.5921911139951295
+   ],
+   "off [sigma]": 0.0
+  },
+  "an axion-like field, all data | every |w| <= 1 | without ladder": {
+   "omega_b": 0.02259959927980461,
+   "predicted [1e-5]": [
+    2.4074396043554076,
+    2.5422562221993106
+   ],
+   "off [sigma]": 0.0
+  },
+  "an axion-like field, all data | every |w| <= 1 | with ladder": {
+   "omega_b": 0.02270427970215301,
+   "predicted [1e-5]": [
+    2.3892156029027025,
+    2.523011676665254
+   ],
+   "off [sigma]": 0.09758912440054611
+  },
+  "standard, own lensing | every -3 < w < 1 | with ladder": {
+   "omega_b": 0.022350093787135813,
+   "predicted [1e-5]": [
+    2.4517213679737937,
+    2.5890177645803263
+   ],
+   "off [sigma]": 0.0
+  },
+  "an axion-like field, all data | every -3 < w < 1 | without ladder": {
+   "omega_b": 0.02255590826098784,
+   "predicted [1e-5]": [
+    2.41510716696455,
+    2.550353168314565
+   ],
+   "off [sigma]": 0.0
+  },
+  "any ionization, own lensing | every -3 < w < 1 | without ladder": {
+   "omega_b": 0.022353654696911605,
+   "predicted [1e-5]": [
+    2.4510808571751013,
+    2.588341385176907
+   ],
+   "off [sigma]": 0.0
+  },
+  "an axion-like field, all data | every -3 < w < 1 | with ladder": {
+   "omega_b": 0.022674737046749435,
+   "predicted [1e-5]": [
+    2.3943378699107813,
+    2.5284207906257854
+   ],
+   "off [sigma]": 0.0
+  },
+  "any ionization, own lensing | every -3 < w < 1 | with ladder": {
+   "omega_b": 0.023429737522024388,
+   "predicted [1e-5]": [
+    2.268366945691394,
+    2.395395494650112
+   ],
+   "off [sigma]": 3.2960009785620388
+  },
+  "any ionization, with deuterium | every -3 < w < 1 | without ladder": {
+   "omega_b": 0.02269788968022071,
+   "predicted [1e-5]": [
+    2.3903221561628953,
+    2.5241801969080178
+   ],
+   "off [sigma]": 0.06898220709192393
+  },
+  "any ionization, with deuterium | every -3 < w < 1 | with ladder": {
+   "omega_b": 0.023000475901183016,
+   "predicted [1e-5]": [
+    2.3387478558952957,
+    2.4697177358254323
+   ],
+   "off [sigma]": 1.4153306097659712
+  },
+  "any ionization, with deuterium | every |w| <= 1 | without ladder": {
+   "omega_b": 0.022761955691969267,
+   "predicted [1e-5]": [
+    2.3792623155181807,
+    2.512501005187199
+   ],
+   "off [sigma]": 0.3554537954316965
+  },
+  "any ionization, with deuterium | LCDM | without ladder": {
+   "omega_b": 0.02255356498834672,
+   "predicted [1e-5]": [
+    2.4155194283013306,
+    2.550788516286205
+   ],
+   "off [sigma]": 0.0
+  },
+  "any ionization, with deuterium | every |w| <= 1 | with ladder": {
+   "omega_b": 0.02303477539309879,
+   "predicted [1e-5]": [
+    2.333006144896456,
+    2.4636544890106573
+   ],
+   "off [sigma]": 1.5668733814206468
+  },
+  "any ionization, with deuterium | LCDM | with ladder": {
+   "omega_b": 0.0226377635870367,
+   "predicted [1e-5]": [
+    2.4007716030568496,
+    2.535214812828033
+   ],
+   "off [sigma]": 0.0
+  },
+  "any ionization, with deuterium | w0wa | without ladder": {
+   "omega_b": 0.02258922031744268,
+   "predicted [1e-5]": [
+    2.4092577722590263,
+    2.5441762075055316
+   ],
+   "off [sigma]": 0.0
+  },
+  "any ionization, with deuterium | w0wa | with ladder": {
+   "omega_b": 0.02272784398897618,
+   "predicted [1e-5]": [
+    2.385141583853016,
+    2.518709512548785
+   ],
+   "off [sigma]": 0.20301709596497242
+  }
+ },
+ "chi2": {
+  "standard, all data | LCDM | without ladder": {
+   "Planck": 220.16146268678781,
+   "ACT": 116.65192065058673,
+   "SPT-3G": 137.58012886626327,
+   "lensing map": 15.871363101113875,
+   "deuterium": 0.0,
+   "calibrations and weak limits": 0.5958275634716252,
+   "oscillations": 16.05245288266161,
+   "supernovae": 52.41480448806114,
+   "strength of the lenses": 0.5097097403718607,
+   "total": 559.8376699793179
+  },
+  "standard, all data | LCDM | with ladder": {
+   "Planck": 220.9074525306404,
+   "ACT": 117.58207750026654,
+   "SPT-3G": 138.9314103811794,
+   "lensing map": 17.170490092428633,
+   "deuterium": 0.0,
+   "calibrations and weak limits": 0.7134759785155671,
+   "oscillations": 12.396695087072787,
+   "supernovae": 84.47904307770243,
+   "strength of the lenses": 0.7386662082286364,
+   "total": 592.9193108560344
+  },
+  "standard, all data | w0wa | without ladder": {
+   "Planck": 220.12451044554416,
+   "ACT": 114.17396998325096,
+   "SPT-3G": 136.08170789558739,
+   "lensing map": 13.909956872263574,
+   "deuterium": 0.0,
+   "calibrations and weak limits": 0.35311264087810523,
+   "oscillations": 10.785724004877826,
+   "supernovae": 50.68227337497507,
+   "strength of the lenses": 0.12108881537350413,
+   "total": 546.2323440327506
+  },
+  "standard, all data | w0wa | with ladder": {
+   "Planck": 220.619976384798,
+   "ACT": 113.2809795466208,
+   "SPT-3G": 136.12315323559392,
+   "lensing map": 13.765980432856116,
+   "deuterium": 0.0,
+   "calibrations and weak limits": 0.3196557287486338,
+   "oscillations": 15.151017915120406,
+   "supernovae": 73.39935768988282,
+   "strength of the lenses": 0.08007120439761195,
+   "total": 572.7401921380183
+  },
+  "standard, all data | every |w| <= 1 | without ladder": {
+   "Planck": 220.27518429613087,
+   "ACT": 117.1064413690154,
+   "SPT-3G": 137.93013387581416,
+   "lensing map": 16.34144443359851,
+   "deuterium": 0.0,
+   "calibrations and weak limits": 0.6482672265315584,
+   "oscillations": 14.517960028456303,
+   "supernovae": 47.68669012666253,
+   "strength of the lenses": 0.7482394278768894,
+   "total": 555.2543607840862
+  },
+  "standard, all data | every |w| <= 1 | with ladder": {
+   "Planck": 220.93634664654752,
+   "ACT": 117.62581760546256,
+   "SPT-3G": 138.99528484850185,
+   "lensing map": 17.240944666932517,
+   "deuterium": 0.0,
+   "calibrations and weak limits": 0.7232037101656098,
+   "oscillations": 11.994826081783346,
+   "supernovae": 83.21540491507699,
+   "strength of the lenses": 1.0575942522273465,
+   "total": 591.7894227266977
+  },
+  "a field that does not turn, all data | LCDM | without ladder": {
+   "Planck": 219.7479932359218,
+   "ACT": 112.82252411400948,
+   "SPT-3G": 138.03576632031195,
+   "lensing map": 14.779218143287471,
+   "deuterium": 0.0,
+   "calibrations and weak limits": 0.4145471227563971,
+   "oscillations": 15.898907720091662,
+   "supernovae": 52.49703579634154,
+   "strength of the lenses": 0.30192818383608255,
+   "total": 554.4979206365564
+  },
+  "standard, all data | every -3 < w < 1 | without ladder": {
+   "Planck": 220.58649166382415,
+   "ACT": 113.45395559778501,
+   "SPT-3G": 135.63731896302806,
+   "lensing map": 13.735642518129268,
+   "deuterium": 0.0,
+   "calibrations and weak limits": 0.29258859476995097,
+   "oscillations": 3.2582620433489593,
+   "supernovae": 40.55400568774682,
+   "strength of the lenses": 0.02756895161183337,
+   "total": 527.5458340202441
+  },
+  "standard, all data | every -3 < w < 1 | with ladder": {
+   "Planck": 221.2212470356141,
+   "ACT": 112.70833663595977,
+   "SPT-3G": 135.66908985495198,
+   "lensing map": 13.807343956393588,
+   "deuterium": 0.0,
+   "calibrations and weak limits": 0.27068125396688486,
+   "oscillations": 8.583493893067686,
+   "supernovae": 61.100980929899414,
+   "strength of the lenses": 0.008481183181366703,
+   "total": 553.3696547430347
+  },
+  "any ionization, all data | LCDM | without ladder": {
+   "Planck": 216.70073606351178,
+   "ACT": 106.46040007142093,
+   "SPT-3G": 137.42469148841622,
+   "lensing map": 13.689957832605256,
+   "deuterium": 0.0,
+   "calibrations and weak limits": 1.5047359926652202,
+   "oscillations": 10.503135274863093,
+   "supernovae": 53.864278825055486,
+   "strength of the lenses": 0.02552170504114315,
+   "total": 540.1734572535792
+  },
+  "a field that does not turn, all data | LCDM | with ladder": {
+   "Planck": 221.98752043932606,
+   "ACT": 114.99599939188869,
+   "SPT-3G": 139.7269642274626,
+   "lensing map": 14.812296848316175,
+   "deuterium": 0.07776702835246774,
+   "calibrations and weak limits": 0.3587262237556644,
+   "oscillations": 12.311022867820848,
+   "supernovae": 61.04928000893792,
+   "strength of the lenses": 0.27712525876215466,
+   "total": 565.5967022946226
+  },
+  "any ionization, all data | LCDM | with ladder": {
+   "Planck": 217.6655406732889,
+   "ACT": 105.59815073515044,
+   "SPT-3G": 137.97815652075218,
+   "lensing map": 13.767392902088869,
+   "deuterium": 0.0,
+   "calibrations and weak limits": 1.7046346646457091,
+   "oscillations": 11.243031444918515,
+   "supernovae": 63.39857318853276,
+   "strength of the lenses": 2.224914844362047e-06,
+   "total": 551.3554823542922
+  },
+  "any ionization, all data | w0wa | without ladder": {
+   "Planck": 216.7017022466511,
+   "ACT": 106.27145370325113,
+   "SPT-3G": 137.31731495068883,
+   "lensing map": 13.661100629680357,
+   "deuterium": 0.0,
+   "calibrations and weak limits": 1.5584293545542862,
+   "oscillations": 8.678720928311684,
+   "supernovae": 50.125957598777354,
+   "strength of the lenses": 0.021026294442890503,
+   "total": 534.3357057063577
+  },
+  "any ionization, all data | w0wa | with ladder": {
+   "Planck": 217.71882405943302,
+   "ACT": 105.50105436650392,
+   "SPT-3G": 138.34605395254238,
+   "lensing map": 13.753578201986349,
+   "deuterium": 0.0,
+   "calibrations and weak limits": 1.8962889799435176,
+   "oscillations": 11.241193096350248,
+   "supernovae": 60.50833278647111,
+   "strength of the lenses": 0.00021160062147629333,
+   "total": 548.965537043852
+  },
+  "any ionization, all data | every |w| <= 1 | without ladder": {
+   "Planck": 216.511013623652,
+   "ACT": 106.01862224040275,
+   "SPT-3G": 137.9401464610114,
+   "lensing map": 13.769485545939894,
+   "deuterium": 0.0,
+   "calibrations and weak limits": 1.8166246037810945,
+   "oscillations": 8.477035013995163,
+   "supernovae": 46.44564685466094,
+   "strength of the lenses": 0.038441048142921375,
+   "total": 531.0170153915861
+  },
+  "an axion-like field, all data | LCDM | without ladder": {
+   "Planck": 217.30189830937243,
+   "ACT": 113.66475038907792,
+   "SPT-3G": 138.65039677526195,
+   "lensing map": 14.84879867872196,
+   "deuterium": 0.0,
+   "calibrations and weak limits": 0.43662006873855613,
+   "oscillations": 13.685200170136758,
+   "supernovae": 53.01926446700948,
+   "strength of the lenses": 0.29073692330967305,
+   "total": 551.8976657816287
+  },
+  "an axion-like field, all data | LCDM | with ladder": {
+   "Planck": 218.3870544245869,
+   "ACT": 114.86291073904778,
+   "SPT-3G": 140.2406343628325,
+   "lensing map": 14.916724502069634,
+   "deuterium": 0.00012916458537679735,
+   "calibrations and weak limits": 0.41034824605848186,
+   "oscillations": 11.893069068542427,
+   "supernovae": 55.98532316018513,
+   "strength of the lenses": 0.21899172870034533,
+   "total": 556.9151853966085
+  },
+  "any ionization, all data | every |w| <= 1 | with ladder": {
+   "Planck": 217.49337998954567,
+   "ACT": 107.44994039734908,
+   "SPT-3G": 139.24898571556463,
+   "lensing map": 13.891117650327965,
+   "deuterium": 0.18546767471676767,
+   "calibrations and weak limits": 1.657344328183899,
+   "oscillations": 9.30849673767321,
+   "supernovae": 54.76801935295558,
+   "strength of the lenses": 0.022308151060897785,
+   "total": 544.0250599973778
+  },
+  "any ionization, all data | every -3 < w < 1 | without ladder": {
+   "Planck": 216.86552871275774,
+   "ACT": 106.22627753175361,
+   "SPT-3G": 137.07779389373133,
+   "lensing map": 13.625608514842407,
+   "deuterium": 0.0,
+   "calibrations and weak limits": 1.4649257744270592,
+   "oscillations": 3.3071269970500214,
+   "supernovae": 40.44664829653686,
+   "strength of the lenses": 0.01292870223507947,
+   "total": 519.0268384233341
+  },
+  "any ionization, all data | every -3 < w < 1 | with ladder": {
+   "Planck": 217.20032132462836,
+   "ACT": 107.02462904920783,
+   "SPT-3G": 138.91068805761338,
+   "lensing map": 13.81222645475708,
+   "deuterium": 0.12051580670348035,
+   "calibrations and weak limits": 1.8291886411507938,
+   "oscillations": 6.214741498182554,
+   "supernovae": 47.29382688708438,
+   "strength of the lenses": 0.013276088295910426,
+   "total": 532.4194138076238
+  },
+  "a field in any potential, all data | LCDM | without ladder": {
+   "Planck": 217.04632936168673,
+   "ACT": 113.34288607016394,
+   "SPT-3G": 138.41198736861418,
+   "lensing map": 14.521773051212815,
+   "deuterium": 0.0,
+   "calibrations and weak limits": 0.3973056543064935,
+   "oscillations": 12.456229921463445,
+   "supernovae": 53.32491833005386,
+   "strength of the lenses": 0.23955994053022778,
+   "total": 549.7409896980317
+  },
+  "a field in any potential, all data | LCDM | with ladder": {
+   "Planck": 218.03089235481372,
+   "ACT": 113.86794954203042,
+   "SPT-3G": 139.85130546125103,
+   "lensing map": 14.491233656515575,
+   "deuterium": 0.0,
+   "calibrations and weak limits": 0.3575170109533019,
+   "oscillations": 11.036596856350497,
+   "supernovae": 55.78512972533345,
+   "strength of the lenses": 0.16974397266352526,
+   "total": 553.5903685799115
+  },
+  "an axion-like field, all data | w0wa | without ladder": {
+   "Planck": 217.15480356214772,
+   "ACT": 111.9121832608285,
+   "SPT-3G": 137.46209540055196,
+   "lensing map": 14.021832567198478,
+   "deuterium": 0.0,
+   "calibrations and weak limits": 0.3366958676265811,
+   "oscillations": 10.088507712974208,
+   "supernovae": 50.526527809850286,
+   "strength of the lenses": 0.08076534684163761,
+   "total": 541.5834115280194
+  },
+  "an axion-like field, all data | w0wa | with ladder": {
+   "Planck": 217.56227448011992,
+   "ACT": 112.56306799619082,
+   "SPT-3G": 139.21224515357514,
+   "lensing map": 14.40317995998743,
+   "deuterium": 0.0,
+   "calibrations and weak limits": 0.32589543832148904,
+   "oscillations": 10.657877001984652,
+   "supernovae": 53.91023201194609,
+   "strength of the lenses": 0.04242965361623163,
+   "total": 548.6772016957418
+  },
+  "an axion-like field, all data | every |w| <= 1 | without ladder": {
+   "Planck": 217.53701643423884,
+   "ACT": 114.33052466481894,
+   "SPT-3G": 139.1441290911074,
+   "lensing map": 15.265123241017761,
+   "deuterium": 0.0,
+   "calibrations and weak limits": 0.48577210672426285,
+   "oscillations": 11.649113553021355,
+   "supernovae": 47.30097613798576,
+   "strength of the lenses": 0.459737846026556,
+   "total": 546.1723930749408
+  },
+  "an axion-like field, all data | every |w| <= 1 | with ladder": {
+   "Planck": 218.9865314392199,
+   "ACT": 115.80845281010605,
+   "SPT-3G": 140.8073308166737,
+   "lensing map": 15.176772102322653,
+   "deuterium": 0.009523637201265766,
+   "calibrations and weak limits": 0.426075553398338,
+   "oscillations": 10.30437660625593,
+   "supernovae": 51.04046624939804,
+   "strength of the lenses": 0.3335292496060447,
+   "total": 552.8930584641819
+  },
+  "an axion-like field, all data | every -3 < w < 1 | without ladder": {
+   "Planck": 217.42761547798838,
+   "ACT": 111.38751012140325,
+   "SPT-3G": 136.99401024554675,
+   "lensing map": 14.037886654411963,
+   "deuterium": 0.0,
+   "calibrations and weak limits": 0.30653081795384457,
+   "oscillations": 3.2502173432447403,
+   "supernovae": 40.512860100026465,
+   "strength of the lenses": 0.018546574299584506,
+   "total": 523.935177334875
+  },
+  "an axion-like field, all data | every -3 < w < 1 | with ladder": {
+   "Planck": 217.52977472996386,
+   "ACT": 111.8192780754938,
+   "SPT-3G": 138.96178178688348,
+   "lensing map": 14.625189389620608,
+   "deuterium": 0.0,
+   "calibrations and weak limits": 0.31920555205115053,
+   "oscillations": 5.006710582464933,
+   "supernovae": 44.10485745760853,
+   "strength of the lenses": 0.005081336365449829,
+   "total": 532.3718789104518
+  }
+ },
+ "field": {
+  "a field that does not turn, all data | LCDM | without ladder": {
+   "largest share": 0.03712157876045426,
+   "redshift": 3060.2788096895956
+  },
+  "a field that does not turn, all data | LCDM | with ladder": {
+   "largest share": 0.09739044785178455,
+   "redshift": 2943.1274322628656
+  },
+  "an axion-like field, all data | LCDM | without ladder": {
+   "largest share": 0.08715543906902333,
+   "redshift": 3407.0522840907997
+  },
+  "an axion-like field, all data | LCDM | with ladder": {
+   "largest share": 0.1332856732246325,
+   "redshift": 3531.1654449141997
+  },
+  "a field in any potential, all data | LCDM | without ladder": {
+   "largest share": 0.09483986583088545,
+   "redshift": 3418.1526903162894
+  },
+  "a field in any potential, all data | LCDM | with ladder": {
+   "largest share": 0.127013295558655,
+   "redshift": 3451.6713759348263
+  },
+  "an axion-like field, all data | w0wa | without ladder": {
+   "largest share": 0.07061546455407151,
+   "redshift": 3440.462118215498
+  },
+  "an axion-like field, all data | w0wa | with ladder": {
+   "largest share": 0.12036938207202365,
+   "redshift": 3519.698031243946
+  },
+  "an axion-like field, all data | every |w| <= 1 | without ladder": {
+   "largest share": 0.09309468424613053,
+   "redshift": 3407.0522840907997
+  },
+  "an axion-like field, all data | every |w| <= 1 | with ladder": {
+   "largest share": 0.14265237699897307,
+   "redshift": 3542.670220191935
+  },
+  "an axion-like field, all data | every -3 < w < 1 | without ladder": {
+   "largest share": 0.06317141892309559,
+   "redshift": 3474.1995719137058
+  },
+  "an axion-like field, all data | every -3 < w < 1 | with ladder": {
+   "largest share": 0.11627458212443889,
+   "redshift": 3531.1654449141997
+  }
+ }
+}

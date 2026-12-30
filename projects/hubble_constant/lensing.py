@@ -27,15 +27,50 @@ WEIGHTS = np.array([0.10, 0.19, 0.22, 0.20, 0.15, 0.09, 0.05])
 GRID = np.linspace(0.0, np.log1p(LAST), 2 * int(np.ceil(np.log1p(LAST) / STEP)) + 1)  # ln(1 + z), half steps
 
 
-def strength(nodes: np.ndarray, ln_dark: np.ndarray, known: np.ndarray, matter: float, baryons: float) -> np.ndarray:
+def bulges(nodes: np.ndarray, ln_dark: np.ndarray, known: np.ndarray, segments: np.ndarray, unit: float) -> np.ndarray:
+    """What has to be added to X in the middle between two nodes so that the distance between them is right.
+
+    A point of the set of histories fixes the density at the nodes and the comoving distance from each node to the next.
+    ``segments``: these distances, one row for every row of ``ln_dark``; ``unit``: the length c / (100 km/s/Mpc) in their unit.
+    A parabola is added to X; the explicit history of ``ramp_history`` has corners instead, but the lenses are the same to
+    0.1 %.
+    """
+    x, w = np.polynomial.legendre.leggauss(8)
+    x, w, width = 0.5 * (x + 1.0), 0.5 * w, np.diff(nodes)[:, None]
+    y = nodes[:-1, None] + width * x
+    rest, weight, shape = np.exp(np.interp(y, GRID, np.log(known))), width * w * np.exp(y) * unit, 4.0 * x * (1.0 - x)
+    total = rest + np.exp(ln_dark[:, :-1, None] * (1.0 - x) + ln_dark[:, 1:, None] * x)
+    limit = 0.7 * total.min(axis=-1)
+    out = np.zeros(segments.shape)
+    for _ in range(4):
+        here = total + out[..., None] * shape
+        distance = np.sum(weight * here**-0.5, axis=-1)
+        slope = np.sum(-0.5 * weight * here**-1.5 * shape, axis=-1)
+        out = np.maximum(out - (distance - segments) / slope, -limit)
+    return out
+
+
+def strength(
+    nodes: np.ndarray,
+    ln_dark: np.ndarray,
+    known: np.ndarray,
+    matter: float,
+    baryons: float,
+    bulge: np.ndarray | None = None,
+) -> np.ndarray:
     """ln of the lensing power of several histories, up to a constant that depends on the early universe only.
 
     ``nodes``: ln(1 + z) of the redshifts where ln X is given (rows of ``ln_dark``, X in units of (100 km/s/Mpc)^2); ln X is
-    linear between them and constant beyond. ``known``: all other densities on the grid of this module, same units.
+    linear between them and constant beyond; a parabola with the height ``bulge`` is added to X. ``known``: all other
+    densities on the grid of this module, same units.
     """
     y = GRID
     rows = np.atleast_2d(ln_dark)
     dark = np.exp(np.stack([np.interp(y, nodes, row) for row in rows]))
+    if bulge is not None:
+        place = np.clip(np.searchsorted(nodes, y, side="right") - 1, 0, nodes.size - 2)
+        t = np.clip((y - nodes[place]) / (nodes[place + 1] - nodes[place]), 0.0, 1.0)
+        dark = dark + 4.0 * t * (1.0 - t) * bulge[:, place]
     rate = np.sqrt(known + dark)  # H / (100 km/s/Mpc)
     slowness = np.exp(y) / rate
     # comoving distance at the full steps, by Simpson's rule
@@ -76,7 +111,7 @@ def strength(nodes: np.ndarray, ln_dark: np.ndarray, known: np.ndarray, matter: 
 
 def main() -> None:
     from common import read
-    from early import EarlyUniverse, universe
+    from early import universe
     from joint import EARLY
     from late import LateUniverse
     from whole import whole
@@ -90,7 +125,7 @@ def main() -> None:
         x = np.array(list(fit["parameters"].values()))
         late = LateUniverse(fit["late"], fit["ladder"], own_lensing=EARLY[fit["early"]].own_lensing)
         q = np.array([fit["ln distance"], fit["parameters"]["omega_bc"], fit["sound horizon"], 1.0])
-        real, plain = whole(fit), universe(EarlyUniverse(ionization=True), x)
+        real, plain = whole(fit), universe(EARLY[fit["early"]], x)
         z = np.expm1(GRID)
         known = late.known(q)
         dark = (np.asarray(real.hubble_km_s_mpc(z)) / 100.0) ** 2 - known

@@ -20,7 +20,7 @@ import sys
 
 import numpy as np
 from common import acoustic_oscillations, supernovae
-from lensing import GRID, strength
+from lensing import GRID, bulges, strength
 from scipy.optimize import brentq, least_squares
 
 from kozmos.core.constants import SPEED_OF_LIGHT_KM_S
@@ -73,6 +73,8 @@ class LateUniverse:
         return self.fit.changed(early=EarlyNumbers(float(q[2]), float(q[1]), float(np.exp(q[0])), REDSHIFT))
 
     def __call__(self, q) -> float:
+        if self.own_lensing and q[3] <= 0.0:
+            return float("inf")  # no history makes lenses that weak
         if self.options is None:
             return self._model(self._at(q), q)
         return self._lensed(q)[0] if self.own_lensing else self._class(self._at(q))
@@ -109,6 +111,27 @@ class LateUniverse:
         fit = self._at(q)
         return fit.setting(), np.asarray(fit.best(gap=1e-6).point)
 
+    def parts(self, q) -> dict:
+        """chi-square of the oscillations, of the supernovae and of the strength of the lensing in the best history."""
+        total, fit = self(q), self._at(q)
+        setting = fit.setting()
+        if self.options is not None:
+            point = self._lensed(q)[1] if self.own_lensing else self.best(q)[1]
+        else:
+            h, w0, wa = self.last["hubble_constant"] / 100.0, self.last["w0"], self.last["wa"]
+            today = h * h - float(setting.region.known_density(0.0)) / setting.unit
+            point = fit.point_of(
+                setting, lambda t: today * (1.0 + t) ** (3.0 * (1.0 + w0 + wa)) * np.exp(-3.0 * wa * t / (1.0 + t))
+            )
+        expected = fit.predicted(setting, point)
+        out = {"oscillations": 0.0, "supernovae": 0.0}
+        if self.bao_root is not None:
+            out["oscillations"] = float(np.sum((self.bao_root @ (expected.bao - fit.data.bao)) ** 2))
+        if self.sn_root is not None:
+            out["supernovae"] = float(np.sum((self.sn_root @ (expected.supernovae - fit.data.supernovae)) ** 2))
+        out["strength of the lenses"] = total - out["oscillations"] - out["supernovae"]
+        return out
+
     def dark_energy(self, q, z) -> tuple[np.ndarray, np.ndarray]:
         """Density of the dark energy over that of today, and its share of all energy, in the best history of a class."""
         setting, point = self.best(q)
@@ -134,18 +157,32 @@ class LateUniverse:
         return float(brentq(off, -8.0, 2.0, xtol=1e-13))
 
     def _excess(self, q, setting, point, derivatives: bool) -> tuple[float, np.ndarray | None]:
-        """ln of the strength of a history over the one that the spectra need, and its slope in the Hubble distances."""
+        """ln of the strength of a history over the one that the spectra need.
+
+        With derivatives also its slope in the coordinates of the point: the Hubble distances at the nodes and the comoving
+        distances between them.
+        """
         region = setting.region
         known, nodes = self.known(q), np.log1p(region.redshift)
-        d = region.hubble_distances(point)
-        dark = d**-2 - region.known
-        rows = np.log(np.maximum(dark, 1e-300) / setting.unit)[None]
+        d, segments = region.hubble_distances(point), np.diff(region.comoving_distances(point))
+        dark = (d**-2 - region.known) / setting.unit
+        rows, distances = np.maximum(dark, 1e-12)[None], segments[None]
+        shift = 1e-4 * d**-2 / setting.unit
         if derivatives:
-            rows = np.vstack([rows, rows + 1e-3 * np.eye(rows.size)])
+            n = segments.size
+            rows = np.vstack([rows, rows + np.diag(shift), np.repeat(rows, n, axis=0)])
+            distances = np.vstack([np.repeat(distances, d.size + 1, axis=0), segments * (1.0 + 1e-5 * np.eye(n))])
         base = float(strength(np.array([0.0]), np.array([[self._constant(q, known)]]), known, q[1], self.baryons)[0])
-        found = strength(nodes, rows, known, q[1], self.baryons)
+        rows = np.log(rows)
+        bulge = bulges(nodes, rows, known, distances, setting.unit**-0.5)
+        found = strength(nodes, rows, known, q[1], self.baryons, bulge)
         value = float(found[0]) - base - float(np.log(q[3]))
-        return value, (found[1:] - found[0]) / 1e-3 * (-2.0 * d**-3 / dark) if derivatives else None
+        if not derivatives:
+            return value, None
+        change = found[1:] - found[0]
+        return value, np.concatenate(
+            [change[: d.size] / shift * (-2.0 * d**-3 / setting.unit), change[d.size :] / (1e-5 * segments)]
+        )
 
     @staticmethod
     def _same_history(setting, point: np.ndarray, other) -> np.ndarray:
@@ -162,7 +199,7 @@ class LateUniverse:
         """Smallest chi-square of a class whose histories have to bend the light as the spectra need."""
         fit = self._at(q)
         setting = fit.setting()
-        region, plain, n = setting.region, fit.objective(setting), setting.region.n + 1
+        region, plain, n = setting.region, fit.objective(setting), 2 * setting.region.n + 1  # all but the last distance
 
         def exact(x: np.ndarray) -> float:
             inside = region.values(x)

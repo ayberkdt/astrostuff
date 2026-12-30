@@ -1,6 +1,6 @@
 """Figures of this project and of its paper, from the records in ``results`` alone.
 
-python figures.py        # writes two PNG files in figures/ at the top of the repository and two PDF files for the paper
+python figures.py        # writes three PNG files in figures/ at the top of the repository and three PDF files for the paper
 """
 
 from __future__ import annotations
@@ -8,7 +8,8 @@ from __future__ import annotations
 import matplotlib.pyplot as plt
 import numpy as np
 from common import ROOT, read
-from early import REDSHIFTS, EarlyUniverse, universe
+from early import REDSHIFTS, EarlyUniverse, field_in_its_potential, field_share, universe
+from joint import EARLY as MODELS
 from late import LATE, LateUniverse
 from matplotlib import font_manager
 
@@ -17,14 +18,34 @@ INK, MUTED, GRID, BAND = "#191919", "#666666", "#e6e6e6", "#d9e8fb"
 LABEL = {"LCDM": "cosmological constant", "w0wa": "w$_0$ + w$_a$ z / (1 + z)", "every |w| <= 1": "every \u22121 \u2264 w \u2264 1",
          "every -3 < w < 1": "every \u22123 < w < 1"}  # fmt: skip
 STYLE = dict(zip(LATE, ((BLUE, "o"), (AMBER, "^"), (TEAL, "D"), (ORANGE, "s")), strict=True))
-EARLY = {
-    "standard": "standard early universe",
-    "any spectrum": "any primordial spectrum",
-    "any ionization": "any ionization history",
-    "standard, own lensing": "standard,\nwith its own lensing",
-    "any ionization, own lensing": "any ionization,\nwith its own lensing",
-    "standard, with ACT and SPT": "standard,\nwith ACT and SPT-3G",
-    "any ionization, with ACT and SPT": "any ionization,\nwith ACT and SPT-3G",
+GROUPS = {
+    "Planck": {
+        "standard": "standard early universe",
+        "any spectrum": "any primordial spectrum",
+        "any ionization": "any ionization history",
+    },
+    "Any ionization, Planck and also \u2026": {
+        "any ionization, with deuterium": "the light elements",
+        "any ionization, own lensing": "lenses made by the history",
+        "any ionization, with ACT and SPT": "ACT and SPT-3G",
+    },
+    "Everything together": {
+        "standard, all data": "standard early universe",
+        "any ionization, all data": "any ionization history",
+        "an axion-like field, all data": "early axion-like field",
+        "a field in any potential, all data": "early field, any potential",
+    },
+}
+VIOLET, GREEN, GRAY = "#6a4ce2", "#008a17", "#8a8a8a"
+PAPER = {
+    "facecolor": "white",
+    "edgecolor": "none",
+    "pad": 1.5,
+}  # behind words, so that no line of the grid runs through them
+WAYS = {  # the early universes that were fitted to all data
+    "standard, all data": ("standard early universe", GRAY, "o"),
+    "any ionization, all data": ("any ionization history", VIOLET, "s"),
+    "a field in any potential, all data": ("early field, any potential", GREEN, "D"),
 }
 
 installed = {f.name for f in font_manager.fontManager.ttflist}
@@ -44,7 +65,7 @@ def price() -> dict[tuple[str, str], float]:
     """Square root of the rise of chi-square by the ladder, for every pair that has been fitted."""
     record = read("joint")
     out = {}
-    for early in EARLY:
+    for early in (row for group in GROUPS.values() for row in group):
         for late in LATE:
             names = [f"{early} | {late} | {which} ladder" for which in ("without", "with")]
             if all(n in record for n in names):
@@ -54,22 +75,28 @@ def price() -> dict[tuple[str, str], float]:
 
 
 def price_and_ruler() -> None:
-    figure, (left, right) = plt.subplots(1, 2, figsize=(7.4, 4.9), layout="constrained", width_ratios=(1.15, 1.0))
+    figure, (left, right) = plt.subplots(1, 2, figsize=(7.4, 6.6), layout="constrained", width_ratios=(1.2, 1.0))
     found = price()
-    rows = [e for e in EARLY if any(k[0] == e for k in found)]
-    for i, early in enumerate(rows):
-        known = [late for late in LATE if (early, late) in found]
-        for j, late in enumerate(known):
-            color, marker = STYLE[late]
-            y = len(rows) - 1 - i + 0.18 * (0.5 * (len(known) - 1) - j)
-            left.plot([0.0, found[early, late]], [y, y], color=color, linewidth=1.6)
-            left.plot(found[early, late], y, marker, color=color, markersize=7, markeredgecolor="white",
-                      label=LABEL[late] if i == 0 else None)  # fmt: skip
-    left.set_yticks(range(len(rows)), [EARLY[e] for e in rows[::-1]])
+    y, ticks = 0.0, {}
+    for title, rows in GROUPS.items():
+        y -= 0.55
+        left.text(0.14, y, title, color=MUTED, fontsize=9, va="center", bbox=PAPER)
+        for early, words in rows.items():
+            y -= 0.75
+            ticks[y] = words
+            known = [late for late in LATE if (early, late) in found]
+            for j, late in enumerate(known):
+                color, marker = STYLE[late]
+                here, first = y + 0.155 * (0.5 * (len(known) - 1) - j), early == "standard"
+                left.plot([0.0, found[early, late]], [here, here], color=color, linewidth=1.6)
+                left.plot(found[early, late], here, marker, color=color, markersize=6, markeredgecolor="white",
+                          label=LABEL[late] if first else None)  # fmt: skip
+        y -= 0.55
+    left.set_yticks(list(ticks), list(ticks.values()))
     left.tick_params(axis="y", colors=INK, length=0)
     left.grid(axis="y", visible=False)
     left.set_xlim(0.0, 6.5)
-    left.set_ylim(-0.6, len(rows) - 0.4)
+    left.set_ylim(y + 0.1, -0.1)
     left.set_xlabel("tension with the ladder [standard deviations]")
     left.set_title("The price of the ladder,\nwhatever is given up")
     figure.legend(loc="outside upper left", ncols=4, handletextpad=0.3, columnspacing=1.4)
@@ -98,7 +125,7 @@ def price_and_ruler() -> None:
     right.set_title("The sound horizon,\nasked of the late universe alone")
     save(figure, "hubble_constant")
     for (early, late), value in found.items():
-        print(f"{early:28s} {late:18s} {value:.2f}")
+        print(f"{early:34s} {late:18s} {value:.2f}")
     print(np.round([record["late universe"][n]["r_d [Mpc]"] for n in names], 2))
 
 
@@ -113,7 +140,7 @@ def rival() -> None:
 
     early, late = changes.subplots(2, 1, height_ratios=(1.2, 1.0))
     for history, color, style, label in ((np.zeros(REDSHIFTS.size), INK, "--", "standard recombination"),
-                                         (x[-REDSHIFTS.size :], BLUE, "-", "best with the ladder")):  # fmt: skip
+                                         (x[model.ionization_part], BLUE, "-", "best with the ladder")):  # fmt: skip
         u = universe(model, np.concatenate([x[: -REDSHIFTS.size], history]))
         z = 1.0 / u.scale_factor - 1.0
         keep = (z > 600.0) & (z < 1700.0)
@@ -165,6 +192,66 @@ def rival() -> None:
     save(figure, "changed_recombination")
 
 
+def everything() -> None:
+    """The best scalar field for all data: its potential and its energy; and which measurement pays for the ladder."""
+    fits, paid = read("joint"), read("who_pays")["chi2"]
+    figure = plt.figure(figsize=(7.4, 4.9), layout="constrained")
+    fields, prices = figure.subfigures(1, 2, width_ratios=(1.0, 1.0), wspace=0.03)
+    hill, energy = fields.subplots(2, 1, height_ratios=(1.0, 1.15))
+    z = np.geomspace(500.0, 2e5, 700)
+    for name, ladder, color, style, words in (
+        ("an axion-like field, all data", "with", "#b9b9b9", "-", "axion-like, with the ladder"),
+        ("a field in any potential, all data", "without", GREEN, "--", "any potential, without the ladder"),
+        ("a field in any potential, all data", "with", GREEN, "-", "any potential, with the ladder"),
+    ):
+        x = np.array(list(fits[f"{name} | LCDM | {ladder} ladder"]["parameters"].values()))
+        u = universe(MODELS[name], x)
+        motion = u.dark_energy
+        potential, start = field_in_its_potential(MODELS[name], x)
+        gone = start - motion.value if MODELS[name].axion else motion.value  # way from the start
+        place = np.linspace(0.0, float(gone.max()), 300)
+        height = potential(start - place if MODELS[name].axion else place)
+        wide = 3.5 if color != GREEN else 2.0
+        hill.plot(place, height / 1e9, color=color, linestyle=style, linewidth=wide, label=words)
+        energy.plot(z, 100.0 * field_share(u, z), color=color, linestyle=style, linewidth=wide)
+    for axis in (hill, energy):
+        axis.grid(False)  # words stand inside
+    hill.set_xlim(0.0)
+    hill.set_ylim(0.0)
+    hill.set_xlabel("way of the field [reduced Planck mass]")
+    hill.set_ylabel("potential [10$^9$ \u03a9h\u00b2]")
+    hill.set_title("The early scalar field\nthat is best for all data")
+    energy.axvline(1090.0, color=MUTED, linewidth=0.9)
+    energy.annotate("last\nscattering", (1090.0, 1.0), xycoords=("data", "axes fraction"), xytext=(5, -3),
+                    textcoords="offset points", va="top", fontsize=9, color=MUTED)  # fmt: skip
+    energy.set_xscale("log")
+    energy.set_xlim(500.0, 1e5)
+    energy.set_ylim(0.0, 18.0)
+    energy.set_xlabel("redshift")
+    energy.set_ylabel("share of all energy [%]")
+    hill.legend(loc="upper right", borderaxespad=0.0, handlelength=1.6)
+    fields.align_ylabels()
+
+    axis = prices.subplots()
+    rows = {"supernovae": "supernovae", "oscillations": "acoustic oscillations", "Planck": "Planck", "ACT": "ACT",
+            "SPT-3G": "SPT-3G", "lensing map": "map of the lenses", "deuterium": "deuterium"}  # fmt: skip
+    for j, (early, (words, color, marker)) in enumerate(WAYS.items()):
+        pair = [paid[f"{early} | LCDM | {ladder} ladder"] for ladder in ("without", "with")]
+        for i, row in enumerate(rows):
+            rise, y = pair[1][row] - pair[0][row], len(rows) - 1 - i + 0.22 * (1 - j)
+            axis.plot([0.0, rise], [y, y], color=color, linewidth=1.6)
+            axis.plot(rise, y, marker, color=color, markersize=6, markeredgecolor="white",
+                      label=words if i == 0 else None)  # fmt: skip
+    axis.axvline(0.0, color=INK, linewidth=0.9)
+    axis.set_yticks(range(len(rows)), list(rows.values())[::-1])
+    axis.tick_params(axis="y", colors=INK, length=0)
+    axis.grid(axis="y", visible=False)
+    axis.set_xlabel("rise of \u03c7\u00b2 by the ladder")
+    axis.set_title("Who pays for the ladder,\nwith a cosmological constant")
+    axis.legend(loc="center right", frameon=True, facecolor="white", edgecolor="none", framealpha=1.0, borderpad=0.2)
+    save(figure, "everything_together")
+
+
 def save(figure, name: str) -> None:
     figure.savefig(ROOT / "figures" / f"{name}.png", bbox_inches="tight", facecolor="white")
     folder = ROOT / "papers" / "hubble_constant" / "figures"
@@ -176,3 +263,4 @@ def save(figure, name: str) -> None:
 if __name__ == "__main__":
     price_and_ruler()
     rival()
+    everything()

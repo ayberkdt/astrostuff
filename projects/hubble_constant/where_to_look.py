@@ -84,7 +84,7 @@ def seen_from_the_ground(c: np.ndarray) -> tuple[dict[str, float], np.ndarray]:
     def differences(values: np.ndarray) -> np.ndarray:
         there = x.copy()
         there[which] = values
-        return np.concatenate([residuals(early, there, *d_l(c)), (weight * (there - centre))[which]])
+        return np.concatenate([residuals(early, there, *d_l(c), None), (weight * (there - centre))[which]])
 
     best = least_squares(differences, x[which])
     ends = np.cumsum([0, len(planck(True)), *(len(data) for data in ground())])
