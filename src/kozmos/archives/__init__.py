@@ -1,13 +1,16 @@
-"""Access to archives and data releases: TAP queries, Gaia, 2MASS, the Bright Star Catalogue, SkyView cutouts, Pantheon+, DESI."""
+"""Access to archives and data releases: TAP queries, Gaia, 2MASS, the Bright Star Catalogue, SkyView cutouts, Pantheon+, DESI, SH0ES,
+Planck, ACT and SPT-3G."""
 
 from kozmos.archives import (
     cache,
     distance_data,
     gaia,
+    ground_cmb,
     growth_data,
     heasarc,
     pantheon,
     planck_lite,
+    sh0es,
     skyview,
     tap,
     twomass,
@@ -31,6 +34,10 @@ from kozmos.archives.gaia import (
     cone_search,
     nearby_stars,
 )
+from kozmos.archives.ground_cmb import (
+    load_act_dr6,
+    load_spt3g_d1,
+)
 from kozmos.archives.growth_data import (
     load_sdss_growth,
     read_growth_table,
@@ -53,6 +60,7 @@ from kozmos.archives.planck_lite import (
     load_planck_lite,
     read_planck_lite,
 )
+from kozmos.archives.sh0es import SH0ES_FILES, SH0ES_HOSTS, load_sh0es_ladder
 from kozmos.archives.skyview import (
     ATTEMPTS,
     ENDPOINT,
@@ -79,14 +87,18 @@ __all__ = [
     "ENDPOINT",
     "FILES",
     "gaia",
+    "ground_cmb",
     "growth_data",
     "heasarc",
     "IRSA_TAP",
     "key",
     "load",
+    "load_act_dr6",
     "load_desi_bao",
     "load_planck_lite",
     "load_sdss_growth",
+    "load_sh0es_ladder",
+    "load_spt3g_d1",
     "load_supernovae",
     "nearby_stars",
     "pantheon",
@@ -105,6 +117,9 @@ __all__ = [
     "read_planck_lite",
     "read_table",
     "read_union3",
+    "sh0es",
+    "SH0ES_FILES",
+    "SH0ES_HOSTS",
     "skyview",
     "SUPERNOVA_SAMPLES",
     "SURVEYS",

@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.3",
+  "method_id": "inversion.strict_limits.confidence_limit",
+  "summary": "Limit on a property of an unknown positive or monotone function",
+  "implementations": [
+    {
+      "symbol": "kozmos.inversion.strict_limits.confidence_limit"
+    }
+  ],
+  "citations": [],
+  "required_claims": [
+    {
+      "claim_id": "inversion.strict_limits.confidence_limit#coverage",
+      "proposition": "in 20 000 simulated data sets from the least favourable function of the class the limit holds in 95 per cent, within 0.6",
+      "scope": {
+        "side": {
+          "set": [
+            "upper",
+            "lower"
+          ]
+        },
+        "shape": {
+          "set": [
+            "positive",
+            "decreasing"
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    }
+  ]
+}

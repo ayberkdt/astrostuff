@@ -92,6 +92,7 @@ UNSUPPORTED: dict[str, str] = {
         "logarithmic quantity: magnitude (mag) or log10 of a cgs quantity (dex)",
         "absolute_bolometric_magnitude_mag",
         "distance_modulus_mag",
+        "known_modulus_mag",
         "log_surface_gravity_cgs",
     ),
     **_group(
@@ -175,6 +176,18 @@ QUANTITY_WORDS = {
 
 NO_UNIT_SUFFIX: dict[str, str] = {
     **_group("a number of particles", "corrected_halo_size"),
+    **_group("logarithm of a dimensionless number, ln(10^10 A_s)", "ln_amplitude"),
+    **_group(
+        "per comoving cubic megaparsec, documented in the docstring (Msun Mpc^-3, Msun yr^-1 Mpc^-3, Mpc^-3); the "
+        "function name states no unit",
+        "density",
+        "halo_mass_function",
+        "madau_dickinson_rate",
+        "schechter_luminosity_density",
+        "stellar_mass_density",
+        "supernova_rate",
+    ),
+    **_group("solar masses, documented in the docstring", "stellar_mass_of_halo"),
     **_group(
         "geometric units, G = c = hbar = k = 1, as the module docstring says",
         "inverse_temperature",
@@ -211,6 +224,18 @@ NO_UNIT_SUFFIX: dict[str, str] = {
         "in units of a scale of the same object, named in the docstring (R / R_d, V / sqrt(G M_d / R_d))",
         "exponential_disc_velocity",
         "radius_over_scale_length",
+    ),
+    **_group(
+        "distance between two sets of data in standard deviations, and the range or length of any property in its own "
+        "unit, as the docstring says",
+        "distance",
+        "smallest_expected_length",
+        "width",
+    ),
+    **_group(
+        "any unit of length, and its inverse square for the density, as the docstring says (H in units of c)",
+        "hubble_distance",
+        "known_density",
     ),
     **_group(
         "energy per unit mass [km^2/s^2], documented in the docstring; the suffixes have no such unit",
@@ -482,7 +507,7 @@ HEAD_NOUN_DIMENSIONS = {
     "length": {L},
     "wavelength": {L},
     "luminosity": {Dimension.of(M=1, L=2, T=-3)},
-    "temperature": {Dimension.of(Theta=1)},
+    "temperature": {Dimension.of(Theta=1), Dimension.of(M=1, L=2, T=-2)},  # k T of a spectrum of neutrinos
     "velocity": {Dimension.of(L=1, T=-1), Dimension.of(ANGLE=1, T=-1)},  # angular velocity
     "speed": {Dimension.of(L=1, T=-1)},
     "pressure": {Dimension.of(M=1, L=-1, T=-2)},

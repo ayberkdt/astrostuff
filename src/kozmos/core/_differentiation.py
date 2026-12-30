@@ -702,13 +702,18 @@ def _kink_at(f: Callable[[Array], ArrayLike], x: Array, result: Array) -> bool:
     step down while it stands above twenty rounding errors, and the two smallest such steps decide: a kink is
     reported if Q has not fallen below half between them. A jump of the slope below about 1e-6 sqrt(|f| |f''|) is
     hidden by the curvature at every step and is not found.
+
+    The rounding error is estimated from the size of f. Where f is a sum of terms that cancel it is larger, and Q
+    rises like 1 / h towards small steps. So Q must also stand five times above what the smaller steps have shown
+    of it; for a kink, where Q h falls by ten from one decade to the next, this changes nothing.
     """
     center = _call(f, x, _Trace())
     shape = np.shape(center)
     for i in range(x.size):
         base = _FIRST_STEP * max(1.0, abs(float(x[i])))
         slope = np.abs(result[..., i])
-        previous = None  # (decade, |Q|, above the noise)
+        previous = None  # (|Q|, above the noise)
+        rounding = np.zeros(shape)  # the largest |Q| h of the smaller steps
         kink = np.zeros(shape, dtype=bool)
         decided = np.zeros(shape, dtype=bool)
         for decade in range(-_DOWN, 1):  # from the smallest step up: the first pair above the noise decides
@@ -720,7 +725,8 @@ def _kink_at(f: Callable[[Array], ArrayLike], x: Array, result: Array) -> bool:
                 quotient = np.abs(plus - 2.0 * center + minus) / h
                 values = np.maximum.reduce([np.abs(plus), np.abs(minus), np.abs(center)])
                 noise = 20.0 * (4.0 * 1.1 * _EPS * values + 4.0 * _EPS * abs(float(x[i])) * slope) / h
-                above = np.isfinite(quotient) & (quotient > noise)
+                above = np.isfinite(quotient) & (quotient > np.maximum(noise, 5.0 * rounding / h))
+                rounding = np.where(np.isfinite(quotient), np.maximum(rounding, quotient * h), rounding)
             if previous is not None:
                 both = above & previous[1] & ~decided
                 with np.errstate(invalid="ignore"):

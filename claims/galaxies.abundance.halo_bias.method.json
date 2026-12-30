@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.3",
+  "method_id": "galaxies.abundance.halo_bias",
+  "summary": "Clustering of haloes relative to matter",
+  "implementations": [
+    {
+      "symbol": "kozmos.galaxies.abundance.halo_bias"
+    }
+  ],
+  "citations": [],
+  "required_claims": [
+    {
+      "claim_id": "galaxies.abundance.halo_bias#all_matter",
+      "proposition": "weighted with the mass that they contain, haloes of all masses cluster like the matter: the mean bias is one within 3e-5",
+      "scope": {
+        "kind": {
+          "set": [
+            "sheth_tormen",
+            "press_schechter"
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    }
+  ]
+}

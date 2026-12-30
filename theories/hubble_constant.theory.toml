@@ -1,0 +1,48 @@
+schema = "ykn-theory/1"
+title = "What the Hubble constant and the sound horizon rest on"
+about = "Acoustic oscillations and supernovae at the same redshift, in a flat universe. The project hubble_constant asks which assumption has to go if the two values of the Hubble constant are both right; this map says which assumption enters where. Sources: [DESI2025DR2] for the oscillations, [Riess2022] for the ladder."
+
+[quantities]
+z  = { means = "redshift", unit = "1", sign = "positive" }
+c  = { means = "speed of light", unit = "m/s", sign = "positive" }
+H0 = { means = "expansion rate today", unit = "1/s", sign = "positive" }
+X  = { means = "distance in units of c / H0: the integral of H0 / H up to z, which holds the whole late history", unit = "1", sign = "positive" }
+D  = { means = "comoving distance", unit = "m", sign = "positive" }
+dL = { means = "distance that a source of known luminosity seems to have", unit = "m", sign = "positive" }
+r  = { means = "sound horizon at the end of the drag", unit = "m", sign = "positive" }
+a  = { means = "measured angle of the oscillations", unit = "1", sign = "positive" }
+q  = { means = "part of the light that arrives", unit = "1", sign = "positive" }
+
+[assumptions.distance]
+says = "D = c*X/H0"
+basis = "definition"
+
+[assumptions.oscillations]
+says = "a = r/D"
+basis = "law"
+means = "the oscillations are a ruler of the length r"
+
+[assumptions.reciprocity]
+says = "dL = (1 + z)*D"
+basis = "idealization"
+means = "no light is lost or added on the way, and the supernovae have the same luminosity everywhere"
+
+[assumptions.dimming]
+says = "dL = (1 + z)*D/sqrt(q)"
+basis = "condition"
+instead_of = "reciprocity"
+means = "a part of the light is lost, or distant supernovae are fainter than nearby ones"
+
+[results.horizon]
+says = "r = a*dL/(1 + z)"
+means = "with calibrated supernovae the oscillations measure the sound horizon; the late history drops out"
+
+[results.late]
+says = "H0 = c*X*(1 + z)/dL"
+means = "the ladder needs the late history only through X, which is nearly z for the nearby supernovae"
+using = ["distance", "reciprocity"]
+
+[results.early]
+says = "H0 = a*c*X/r"
+means = "the oscillations need the sound horizon, which only a theory of the early universe can supply"
+using = ["distance", "oscillations"]

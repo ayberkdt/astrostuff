@@ -802,6 +802,7 @@ SUFFIX_UNITS: dict[str, str] = {
     "j": "J",
     "erg": "erg",
     "ev": "eV",
+    "mev": "MeV",
     "pa": "Pa",
     "hpa": "hPa",
     "t": "T",

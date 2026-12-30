@@ -94,6 +94,26 @@ def test_number_of_symmetries_and_their_defects(lagrangian, n, order, expected):
             assert abs(defect) < 1e-9, str(symmetry)
 
 
+def test_rounding_of_terms_that_cancel_is_not_a_kink():
+    """At this point the terms of the condition cancel to 0.06, and their rounding looked like a jump of the slope. The same
+    happened on Apple processors in ``test_number_of_symmetries_and_their_defects``."""
+    projective = point_symmetries(free, 3).symmetries[11]
+    assert str(projective).startswith("xi = t^2, eta_1 = t q1")
+    q, v = [1.1513691721409272, 0.6579500680248467, 1.384845605845575], [1.03442, 1.64217, 0.04914]
+    a = [-0.20419668212000805, -1.0959970457174089, 1.2232436651983958]
+    for speed in (v, [1.034420799017549, 1.6421709791918642, 0.04913795013614401]):
+        defect = nt.symmetry_defect(
+            free,
+            q,
+            speed,
+            0.9781803439308936,
+            symmetry_generator(projective),
+            symmetry_boundary_term(free, projective),
+            a,
+        )
+        assert abs(defect) < 1e-12
+
+
 def test_the_basis_is_readable():
     names = [str(s) for s in point_symmetries(free, 1).symmetries]
     assert names == ["eta_1 = 1", "xi = 1", "xi = 2 t, eta_1 = q1", "eta_1 = t, f = 1.7 q1",

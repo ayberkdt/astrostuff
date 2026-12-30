@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.3",
+  "method_id": "cmb.recombination.ionization_history",
+  "summary": "Free electrons and temperature of the gas during recombination",
+  "implementations": [
+    {
+      "symbol": "kozmos.cmb.recombination.ionization_history"
+    }
+  ],
+  "citations": [],
+  "required_claims": [
+    {
+      "claim_id": "cmb.recombination.ionization_history#planck",
+      "proposition": "with the densities of five columns of Table 2 of Planck 2018 (VI) the redshifts of last scattering and of the end of the drag, the two sound horizons and the acoustic angle are those of the table within 0.4 of their errors",
+      "scope": {
+        "data": {
+          "set": [
+            "TT",
+            "TE",
+            "TTTEEE",
+            "lensing",
+            "BAO"
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    }
+  ]
+}

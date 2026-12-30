@@ -1,0 +1,57 @@
+schema = "ykn-theory/1"
+title = "What a rising density of the dark energy would mean"
+about = "A flat universe with matter and a scalar field, in units 8 pi G = 1. What is left of the expansion rate after the matter is taken away can only fall with time if the field is canonical and nothing flows between it and the matter. This is the condition w >= -1 on which kozmos.limits rests; [Mishra2026] and [Sapone2026] discuss the flow."
+
+[quantities]
+H    = { means = "expansion rate", unit = "1/s", varies = true }
+rhom = { means = "density of the matter", unit = "1/s^2", sign = "nonnegative", varies = true }
+rho  = { means = "density of the rest, called dark energy", unit = "1/s^2", sign = "positive", varies = true }
+p    = { means = "pressure of the dark energy", unit = "1/s^2", varies = true }
+phi  = { means = "scalar field", unit = "1", varies = true }
+V    = { means = "potential energy of the field", unit = "1/s^2", varies = true }
+w    = { means = "equation of state, pressure over density", unit = "1", varies = true }
+Q    = { means = "energy that flows from the matter to the dark energy per time", unit = "1/s^3", varies = true }
+
+[assumptions.friedmann]
+says = "3*H^2 = rhom + rho"
+basis = "law"
+means = "Einstein's equation for a flat universe; it defines rho as what the matter leaves"
+
+[assumptions.slowing]
+says = "2*H' = -rhom - rho - p"
+basis = "law"
+means = "the second of Einstein's equations"
+
+[assumptions.density]
+says = "rho = phi'^2/2 + V"
+basis = "hypothesis"
+means = "the dark energy is a canonical scalar field"
+
+[assumptions.pressure]
+says = "p = phi'^2/2 - V"
+basis = "hypothesis"
+means = "the same"
+
+[assumptions.ratio]
+says = "w = p/rho"
+basis = "definition"
+
+[assumptions.conserved]
+says = "rhom' = -3*H*rhom"
+basis = "idealization"
+means = "matter is only thinned out: nothing flows between it and the dark energy"
+
+[assumptions.flow]
+says = "rhom' = -3*H*rhom - Q"
+basis = "condition"
+instead_of = "conserved"
+means = "matter loses the energy Q per time and volume to the dark energy"
+
+[results.never_rises]
+says = "rho' = -3*H*phi'^2"
+means = "the density of the dark energy cannot rise while the universe expands"
+
+[results.lower_limit]
+says = "(1 + w)*rho = phi'^2"
+means = "w is never below -1"
+using = ["density", "pressure", "ratio"]

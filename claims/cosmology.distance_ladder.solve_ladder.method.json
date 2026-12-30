@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.3",
+  "method_id": "cosmology.distance_ladder.solve_ladder",
+  "summary": "Solution of a distance ladder in one step",
+  "implementations": [
+    {
+      "symbol": "kozmos.cosmology.distance_ladder.solve_ladder"
+    }
+  ],
+  "citations": [],
+  "required_claims": [
+    {
+      "claim_id": "cosmology.distance_ladder.solve_ladder#coverage",
+      "proposition": "in 400 simulated ladders the Hubble constant scatters around the true one with the stated error, within 10 per cent",
+      "scope": {
+        "anchor": {
+          "set": [
+            "measured"
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    }
+  ]
+}

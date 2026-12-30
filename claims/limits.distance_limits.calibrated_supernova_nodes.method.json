@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.3",
+  "method_id": "limits.distance_limits.calibrated_supernova_nodes",
+  "summary": "Distances in megaparsec from supernovae with calibrated luminosity",
+  "implementations": [
+    {
+      "symbol": "kozmos.limits.distance_limits.calibrated_supernova_nodes"
+    }
+  ],
+  "citations": [],
+  "required_claims": [
+    {
+      "claim_id": "limits.distance_limits.calibrated_supernova_nodes#distances",
+      "proposition": "from supernovae without noise the distances of a universe with this Hubble constant come back within 0.1 per cent",
+      "scope": {
+        "h0": {
+          "points": [
+            60,
+            80
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    }
+  ]
+}

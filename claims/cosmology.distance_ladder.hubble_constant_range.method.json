@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.3",
+  "method_id": "cosmology.distance_ladder.hubble_constant_range",
+  "summary": "Hubble constants that a ladder allows without a formula for the Cepheids",
+  "implementations": [
+    {
+      "symbol": "kozmos.cosmology.distance_ladder.hubble_constant_range"
+    }
+  ],
+  "citations": [],
+  "required_claims": [
+    {
+      "claim_id": "cosmology.distance_ladder.hubble_constant_range#bent",
+      "proposition": "a bend in the luminosity of the Cepheids, which biases the usual straight line by more than 0.5 km/s/Mpc, biases the free decreasing relation by less than a tenth of that",
+      "scope": {
+        "bend": {
+          "points": [
+            0.5,
+            1.0
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    }
+  ]
+}

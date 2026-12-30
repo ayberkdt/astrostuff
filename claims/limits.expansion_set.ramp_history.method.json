@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.3",
+  "method_id": "limits.expansion_set.ramp_history",
+  "summary": "The history with one ramp between two redshifts that belongs to a point of the set",
+  "implementations": [
+    {
+      "symbol": "kozmos.limits.expansion_set.ramp_history"
+    }
+  ],
+  "citations": [],
+  "required_claims": [
+    {
+      "claim_id": "limits.expansion_set.ramp_history#exists",
+      "proposition": "for Hubble distances and comoving distances anywhere within the conditions of the set there is a history with exactly these distances whose equation of state keeps to the limits everywhere",
+      "scope": {
+        "limits": {
+          "set": [
+            "scalar_field",
+            "null_energy_condition",
+            "phantom_allowed"
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    }
+  ]
+}

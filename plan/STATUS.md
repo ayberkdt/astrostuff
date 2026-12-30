@@ -2,11 +2,11 @@
 
 This file is generated from the source registry by `python bibliography/registry_report.py`; do not edit it by hand.
 
-- Public functions tied to a source: 597
-- Functions whose records were all read from the source text: 597
-- Source records: 670 (read: 670, pending: 0)
+- Public functions tied to a source: 646
+- Functions whose records were all read from the source text: 646
+- Source records: 729 (read: 729, pending: 0)
 - Constants with a source: 35 (awaiting verification: 0)
-- Test functions: 1431 (parametrized and property tests count as one)
+- Test functions: 1588 (parametrized and property tests count as one)
 - Infrastructure functions exempt from the source rule: 4
 
 `read`: the equation was read from the text of the source while the code was written. `pending`: the equation
@@ -22,12 +22,18 @@ was written as remembered and tested, but the text of the source has not been op
 - `read_des_dovekie`: [Popovic2025] files DES-Dovekie_HD.csv and covtot_inv_000.npz of the sample (read)
 - `read_des_y5`: [DES2024SN5YR] files DESY5/DES-SN5YR_HD.csv and covsys_000.txt of the sample (read)
 - `read_union3`: [Rubin2023] files Union3/lcparam_full.txt and mag_covmat.txt of the sample (read)
+- `read_union3_1`: [Hoyt2026] file mu_mat_union3.1_UNITY1.7_template_cosmo=2_0_mu.fits; its layout is described in the README of the repository rubind/union3_release (read)
 
 ### `kozmos.archives.gaia`
 
 - `absolute_magnitude`: [Babusiaux2018] Section 2: M_G = G + 5 + 5 log10(ϖ/1000), ϖ in milliarcseconds (read)
 - `cone_search`: [ADQL2023] Section 4.2.11 (CIRCLE), 4.2.12 (CONTAINS), 4.2.18 (POINT) (read); [IRSA2026] TAP_SCHEMA.columns, table_name = 'gaia_dr3_source' (read)
 - `nearby_stars`: [IRSA2026] TAP_SCHEMA.columns, table_name = 'gaia_dr3_source' (read); [Babusiaux2018] Appendix B: archive query and filters; Section 2 (read)
+
+### `kozmos.archives.ground_cmb`
+
+- `load_act_dr6`: [Louis2025] section 6.2: 45 bandpowers in each of TT, TE and EE (arXiv:2503.14452 page 26); the files and the prior A = 1 +- 0.003 from ACT_DR6_CMB_only.yaml in the repository Lbalkenhol/candl_data (MIT licence) (read)
+- `load_spt3g_d1`: [Camphuis2025] section V.D: the CMB-only likelihood with 196 bandpowers; Eq. (42): beta = -0.0004826 (arXiv:2506.20707 pages 26, 28); the files and the prior T = 1 +- 0.0036 from SPT3G_D1_TnE_lite.yaml in the repository SouthPoleTelescope/spt_candl_data (read)
 
 ### `kozmos.archives.growth_data`
 
@@ -50,6 +56,10 @@ was written as remembered and tested, but the text of the source has not been op
 
 - `load_planck_lite`: [PrinceDunkley2019] text after Eq. (1): the plik-lite spectra are estimates of the CMB bandpowers with the foregrounds already marginalized (arXiv:1909.05869 page 2), and the data directory of the authors' repository (read)
 - `read_planck_lite`: [PrinceDunkley2019] Section II.A: two low-l temperature bins, 2 <= l <= 15 and 16 <= l <= 29 (arXiv:1909.05869 page 2); file layout from planck_lite_py.py of the same authors (read)
+
+### `kozmos.archives.sh0es`
+
+- `load_sh0es_ladder`: [Riess2022] section 2.1: the vector q (arXiv:2112.04510 page 12); README.md in the directory SH0ES_Data of the release: the three files, and the slope of -3.285 that was subtracted (read)
 
 ### `kozmos.archives.skyview`
 
@@ -158,6 +168,34 @@ was written as remembered and tested, but the text of the source has not been op
 - `thermodynamic_number`: [WeiLiuMann2022] Eq. (6), (10): total winding number of the whole plane (arXiv:2208.01932 pages 2-3) (read)
 - `thermodynamic_states`: [WeiLiuMann2022] Eq. (4)-(6), (10), (14)-(17), table I (arXiv:2208.01932 pages 2-4) (read)
 
+### `kozmos.cmb.lensing`
+
+- `lens_spectra`: [ChallinorLewis2005] Eq. (35), (38)-(40) temperature, (54)-(60) polarization (arXiv:astro-ph/0502425 sections III.B, III.B.1) (read)
+- `reduced_wigner_d`: [PrezeauReinecke2010] Eq. (8), the recursion in l, and Eq. (27) for l = m (arXiv:1002.1050 pages 1, 3) (read)
+
+### `kozmos.cmb.perturbations`
+
+- `mode_functions`: [MaBertschinger1995] Eq. (18), (21a), (21b), (23d), (27) metric; (49), (51) massless and (55), (56), (58) massive neutrinos; (63), (65) photons; (66) baryons; (96), (97) initial conditions (arXiv:astro-ph/9506072 pages 9-30) (read); [SUNDIALS2026] files src/arkode/arkode_butcher_erk.def and arkode_butcher_dirk.def, tables ARKODE_ARK436L2SA, commit 312fc0f (read); [Fang2008] Eq. (8)-(10), (14)-(16) with f_zeta = 0 and c_Gamma = 0.4 (arXiv:0808.3125 pages 3, 4) (read); [Blas2011] Eq. (4.2)-(4.4): photons and massless neutrinos far inside the horizon follow the metric (arXiv:1104.2933 page 22) (read)
+
+### `kozmos.cmb.recombination`
+
+- `helium_recombination_coefficient`: [Seager1999] Eq. (4) and the text after Eq. (5): p = 0.711, q = 10^-16.744 (arXiv:astro-ph/9909275 pages 3, 4) (read); [Wong2008] text after Eq. (5): p = 0.761, q = 10^-16.306, T1 = 10^5.114 K, T2 = 3 K for the triplets (arXiv:0711.1357 page 3) (read)
+- `hydrogen_recombination_coefficient`: [Seager1999] Eq. (3) and the text after Eq. (5): a = 4.309, b = -0.6166, c = 0.6703, d = 0.5300 (arXiv:astro-ph/9909275 pages 3, 4) (read)
+- `ionization_history`: [Seager1999] Eq. (1), (2), (5) for x_p, x_HeII and T_M; Eq. (6), (7) for the Saha equilibrium of helium (arXiv:astro-ph/9909275 pages 3, 4) (read); [CAMB2026] file fortran/recfast.f90 at commit 7f73680, header and subroutine ION: atomic constants, the corrections that reproduce CosmoRec, and the photoionization by the triplet line (read); [Wong2008] Eq. (2), (5), (7)-(11): triplet states and continuum opacity of hydrogen for helium (arXiv:0711.1357 pages 2, 3) (read)
+- `reionization_fraction`: [Lewis2008] Eq. (B3) with Delta_y = 1.5 sqrt(1 + z_re) Delta_z and f = 1 + f_He; the second step for helium at z = 3.5 (arXiv:0804.3865 page 11) (read)
+
+### `kozmos.cmb.spectra`
+
+- `cmb_spectra`: [ZaldarriagaSeljak1997] Eq. (19): C_l = (4 pi)^2 integral k^2 dk P(k) Delta_X(k) Delta_Y(k) (arXiv:astro-ph/9609170 page 6) (read)
+- `lensing_potential`: [ChallinorLewis2005] Eq. (5): C_l^psi = 16 pi integral dk/k P_R [integral dchi T_Psi j_l(k chi) (chi_* - chi)/(chi_* chi)]^2 (arXiv:astro-ph/0502425 section II) (read)
+- `matter_power`: [MaBertschinger1995] Eq. (89), (90) and section 7: the spectrum is that of the primordial perturbation times the squared transfer function (arXiv:astro-ph/9506072 pages 28-30) (read)
+- `primordial_power`: [Planck2020] section 2.1: a power law with the amplitude A_s at k = 0.05 / Mpc and the index n_s; Table 2 for their values (arXiv:1807.06209 pages 4, 16) (read)
+- `transfer_functions`: [SeljakZaldarriaga1996] Eq. (11)-(13): the anisotropy as an integral along the line of sight (arXiv:astro-ph/9603033 pages 7, 8) (read); [ZaldarriagaSeljak1997] Eq. (18): Delta_E = sqrt((l+2)!/(l-2)!) times the integral of 3 g Pi / (4 x^2) j_l(x) (arXiv:astro-ph/9609170 page 6) (read)
+
+### `kozmos.cmb.universe`
+
+- `fermi_dirac_nodes`: [MaBertschinger1995] Eq. (52): the density of massive neutrinos is an integral over q^2 f_0(q) (arXiv:astro-ph/9506072 page 19) (read)
+
 ### `kozmos.coordinates.precession`
 
 - `bias_precession_matrix`: [ERFA2023] pmat06.c, fw2m.c (read)
@@ -208,6 +246,8 @@ was written as remembered and tested, but the text of the source has not been op
 - `bandpower_residuals`: [PrinceDunkley2019] Eq. (1) (arXiv:1909.05869 page 2); the code of the paper (planck_lite_py.py, commit 2c0d0f6) divides the theory by the square of the calibration (read)
 - `bandpowers`: [PrinceDunkley2019] Eq. (1): -2 ln L = (C_th - C_data)^T Q^-1 (C_th - C_data) for the binned spectra (arXiv:1909.05869 page 2) (read)
 - `bin_spectrum`: [PrinceDunkley2019] Eq. (4), Eq. (5): C_b = sum_l w_l C_l with w_l = l (l + 1) / sum_l l (l + 1) (arXiv:1909.05869 page 3) (read)
+- `windowed_bandpowers`: [Louis2025] section 6.2, Eq. (33): -2 ln L = (D_th - D_data) Sigma^-1 (D_th - D_data) for the bandpowers of the microwave background without foregrounds (arXiv:2503.14452 page 26) (read)
+- `windowed_residuals`: [Camphuis2025] Eq. (42): C_l - beta l dC_l/dl for the aberration, and section V.D: the same two calibrations (arXiv:2506.20707 pages 26, 28) (read); [Louis2025] section 6.2, the sentence after Eq. (33): a single overall calibration and a single polarization efficiency (arXiv:2503.14452 page 26) (read)
 
 ### `kozmos.cosmology.dark_energy`
 
@@ -228,6 +268,11 @@ was written as remembered and tested, but the text of the source has not been op
 - `omega_matter`: [Frieman2008] Eq. q (sec2.tex line 140): Omega_i(z) = rho_i(z) / rho_crit(z); rho_M ∝ (1+z)^3 (sec2.tex line 86) (read)
 - `omega_radiation`: [Frieman2008] Eq. q (sec2.tex line 140); rho_R ∝ (1+z)^4 (sec2.tex lines 87-88) (read)
 - `total_eos`: [Frieman2008] Eq. q (sec2.tex line 136-137) and w_i = p_i/rho_i (sec2.tex line 68) (read)
+
+### `kozmos.cosmology.distance_ladder`
+
+- `hubble_constant_range`: [Riess2022] Eq. (1): m = mu + M + b (log P - 1) + Z [O/H] and Eq. (6) (arXiv:2112.04510 pages 9, 12) (read)
+- `solve_ladder`: [Riess2022] Eq. (1)-(6): y = L q, chi2 = (y - L q)^T C^-1 (y - L q), q = (L^T C^-1 L)^-1 L^T C^-1 y (arXiv:2112.04510 pages 9 to 12) (read)
 
 ### `kozmos.cosmology.distance_likelihood`
 
@@ -351,6 +396,16 @@ was written as remembered and tested, but the text of the source has not been op
 - `orbital_speed_m_s`: [MurrayCorreia2010] TeX label eq30 (read)
 - `true_anomaly`: [MurrayCorreia2010] TeX label eq17 and eq33 (read)
 
+### `kozmos.galaxies.abundance`
+
+- `halo_bias`: [ShethTormen1999] Eq. (12): b = 1 + (a nu - 1)/delta_1 + (2 p / delta_1) / (1 + (a nu)^p) (arXiv:astro-ph/9901122 page 4) (read)
+- `halo_mass_function`: [Tinker2008] Eq. (2): dn/dM = f(sigma) rho_mean / M  d ln(1/sigma) / dM (arXiv:0803.2706 page 7) (read)
+- `halo_multiplicity_function`: [Tinker2008] Eq. (3), Table 2; Eq. (5)-(8) for the redshift (arXiv:0803.2706 pages 7, 9, 12) (read); [ShethTormen1999] Eq. (10): nu f(nu) = A (1 + 1/nu'^p) (nu'/2)^(1/2) exp(-nu'/2) / sqrt(pi), nu' = a nu, a = 0.707, p = 0.3; Press and Schechter: a = 1, p = 0, A = 1/2 (arXiv:astro-ph/9901122 page 3) (read)
+- `lagrangian_radius_mpc`: [Tinker2008] text before Eq. (2): R = (3 M / 4 pi rho_mean)^(1/3) (arXiv:0803.2706 page 7) (read)
+- `match_abundance`: [Moster2013] section 3.1: abundance matching, galaxies and haloes are paired in the order of their masses (arXiv:1205.5807 page 4) (read)
+- `schechter_luminosity_density`: [MadauDickinson2014] Eq. (14): rho = Gamma(2 + alpha, L_min/L*) phi* L* for a Schechter function (arXiv:1403.0007 page 46) (read)
+- `stellar_mass_of_halo`: [Moster2013] Eq. (2): m/M = 2 N [(M/M_1)^-beta + (M/M_1)^gamma]^-1 (arXiv:1205.5807 page 4); Eq. (11)-(14), Table 1 (page 8) (read)
+
 ### `kozmos.galaxies.angular_momentum`
 
 - `halo_spin_parameter`: [Bullock2001] Eq. (5): lambda' = J / (sqrt 2 M V R) (arXiv:astro-ph/0011001 page 3) (read)
@@ -410,6 +465,19 @@ was written as remembered and tested, but the text of the source has not been op
 - `pullback`: [Carroll1997] Eq. (5.5), (5.6): the pullback of 1-forms (arXiv:gr-qc/9712019 page 130) (read)
 - `wedge`: [Carroll1997] Eq. (1.79), (1.81) (arXiv:gr-qc/9712019 pages 21, 22) (read)
 
+### `kozmos.inversion.smooth_solutions`
+
+- `backus_gilbert`: [HansenLupo2019] Eq. (11)-(17), (19), (21)-(23): the method of Backus and Gilbert, g = W^-1 R / (R^T W^-1 R) with W = (1 - lambda) A + lambda Cov (arXiv:1903.06476 pages 3, 4) (read)
+- `tikhonov`: [Hansen2008] Eq. (2.6): x = argmin |A x - b|^2 + lambda^2 |L x|^2 (page 12 of the manual); Eq. (2.41): the smallest |L x| with |A x - b| <= delta (page 25) (read)
+
+### `kozmos.inversion.strict_limits`
+
+- `confidence_limit`: [Stark1990] section 3.1, Eq. (25), (26): lambda . delta bounds the functional for every model of the class if lambda . f(t) dominates its kernel (read)
+- `linear_data`: [Hansen2008] Eq. (2.1): integral K(s, t) f(t) dt = g(s), a Fredholm equation of the first kind (page 9 of the manual) (read)
+- `smallest_chi_square`: [Stark1990] section 2.2, Eq. (21): the misfit |f*[x] - delta| that defines the models consistent with the data (read)
+- `strict_range`: [Stark1990] section 2.2, Eq. (11), (12): the interval [inf H, sup H] over the models that fit the data; section 3.2, Eq. (26): its dual for x >= 0, sup {lambda . delta - chi |lambda| : lambda . f(t) <= h(t)}; section 3.1: v(D) <= v(P) (read)
+- `uncovered`: [Stark1990] section 5.2: for functions x >= 0 a vector lambda is admissible exactly if h(t) - lambda . f(t) >= 0 for all t (read)
+
 ### `kozmos.io.fits`
 
 - `list_hdus`: [FITS2018] Eq. 1 and 2 (data size), Section 3.3-3.4 (HDU order), XTENSION keyword (read)
@@ -417,6 +485,26 @@ was written as remembered and tested, but the text of the source has not been op
 - `read_fits`: [FITS2018] Table 8 (BITPIX), Eq. 3 (BZERO, BSCALE), Section 5 (big-endian byte order), Fig. 1 (axis order) (read)
 - `read_table`: [FITS2018] Section 7.3.1 (mandatory keywords, Eq. 8), 7.3.2 (TTYPEn, TSCALn, TZEROn, TNULLn, TDIMn, Table 19; Eq. 7 is printed in Section 7.2.2), 7.3.3 (Table 18, data types, main table), 7.3.5 (variable-length arrays, THEAP) (read)
 - `write_fits`: [FITS2018] Section 3.3.1, 4.4.1 (mandatory keywords), Table 8, Section 5 (read)
+
+### `kozmos.limits.convex_minimum`
+
+- `minimize_convex`: [Boyd2004] algorithm 11.2, page 612 (primal-dual interior-point method), and Eq. (5.2), page 216 (lower bound from multipliers) (read)
+- `point_inside`: [Boyd2004] Section 11.4.1, Eq. (11.19) and page 580 (phase I method: a point strictly inside from a minimization) (read)
+
+### `kozmos.limits.distance_limits`
+
+- `calibrated_supernova_nodes`: [Riess2022] Eq. (3): m_B = mu + M_B for supernovae in galaxies with Cepheids, simultaneously with those in the Hubble flow and their common covariance (arXiv:2112.04510 page 10) (read)
+- `supernova_nodes`: [DESI2025DR2] Section IV.C: supernova magnitudes with their full covariance and a free absolute magnitude (arXiv:2503.14738 page 18) (read)
+
+### `kozmos.limits.expansion_set`
+
+- `later_hubble_distances`: [Sahni2008] Eq. (2.5)-(2.8): Om(z) = (H^2 / H0^2 - 1) / ((1 + z)^3 - 1) equals the matter density for a cosmological constant and exceeds it in quintessence (arXiv:0807.3548 page 3) (read); [Lewis2025] Section II, Eq. (1)-(3): the null energy condition says that the density of a conserved dark energy does not decrease with redshift (arXiv:2412.13894 page 3) (read)
+- `ramp_history`: [Lewis2025] Section II: a dark energy that obeys the null energy condition has a density that does not decrease with redshift (arXiv:2412.13894 page 3) (read)
+
+### `kozmos.limits.information_limits`
+
+- `largest_power`: [Dette2009] Eq. (2.4) and the text below it: the distance to the closest member of the other model governs the power (arXiv:0908.1912 page 4) (read)
+- `smallest_expected_length`: [Armstrong2018] Theorem 3.2: expected length of the shortest confidence set at a given member of a convex class (arXiv:1511.06028v4 page 20) (read)
 
 ### `kozmos.mechanics.axisymmetric`
 
@@ -750,6 +838,15 @@ was written as remembered and tested, but the text of the source has not been op
 - `virial_parameter`: [Krumholz2015] Section 8 (Giant Molecular Clouds), Larson's third law: α_vir = 5σ²R/(GM) (read); [McKee2007] TeX label alpha_vir_def (read)
 - `virial_parameter_from_surface_density`: [McKee2007] TeX label alpha_vir_def (read)
 
+### `kozmos.star_formation.cosmic_history`
+
+- `core_collapse_efficiency`: [MadauDickinson2014] Eq. (16): k_CC = integral phi dm / integral m phi dm = 0.0068 per solar mass for 8 to 40 solar masses (arXiv:1403.0007 page 49) (read)
+- `ionized_volume_fraction`: [Robertson2015] Eq. (1), (4), (5): dQ/dt = n_ion / n_H - Q / t_rec with n_ion = f_esc xi_ion psi, xi_ion = 10^53.14 photons per second and unit rate, a clumping factor of 3 and 20000 K (arXiv:1502.02024 pages 2, 3) (read)
+- `madau_dickinson_rate`: [MadauDickinson2014] Eq. (15): psi = 0.015 (1+z)^2.7 / (1 + ((1+z)/2.9)^5.6) (arXiv:1403.0007 page 48) (read)
+- `reionization_optical_depth`: [Robertson2015] Eq. (3): tau = c n_H sigma_T integral f_e Q (1 + z)^2 / H dz (arXiv:1502.02024 page 2) (read)
+- `stellar_mass_density`: [MadauDickinson2014] Eq. (2): rho_*(z) = (1 - R) integral_z^inf psi dz' / (H(z') (1 + z')) (arXiv:1403.0007 page 5); R = 0.27 for Salpeter (pages 6, 7) (read)
+- `supernova_neutrino_background`: [Horiuchi2009] Eq. (7): d phi/dE = c integral R(z) dN/dE'(E (1+z)) (1+z) |dt/dz| dz; Eq. (8): thermal spectrum with a sixth of 3e53 erg for one species (arXiv:0812.3157 page 7) (read)
+
 ### `kozmos.star_formation.laws`
 
 - `depletion_time_yr`: [Krumholz2015] Section 8 (Giant Molecular Clouds), Depletion Time: t_dep = Σ_gas / Σ̇_* (read)
@@ -968,20 +1065,26 @@ was written as remembered and tested, but the text of the source has not been op
 - [Aizpuru2021]: 2
 - [Alam2021]: 4
 - [Armitage2011]: 3
+- [Armstrong2018]: 1
 - [Astropy2022]: 8
 - [Babusiaux2018]: 2
 - [BanadosReyes2016]: 29
 - [Bardeen1972]: 1
+- [Blas2011]: 1
 - [Bleile2022]: 1
 - [Bludman2010]: 13
+- [Boyd2004]: 2
 - [Brout2022]: 8
 - [Bullock2001]: 3
+- [CAMB2026]: 1
 - [CODATA2022]: 3
 - [CalabrettaGreisen2002]: 6
 - [Caldarelli1999]: 2
+- [Camphuis2025]: 2
 - [Cariglia2014]: 3
 - [Carroll1997]: 58
 - [Chabrier2003]: 8
+- [ChallinorLewis2005]: 2
 - [Cheng2010]: 1
 - [ChevallierPolarski2001]: 1
 - [Chiang2020]: 1
@@ -993,15 +1096,17 @@ was written as remembered and tested, but the text of the source has not been op
 - [CunhaBertiHerdeiro2017]: 2
 - [CunhaHerdeiro2020]: 7
 - [DES2024SN5YR]: 1
-- [DESI2025DR2]: 11
+- [DESI2025DR2]: 12
 - [DehnenRead2011]: 11
 - [Delplace2017]: 2
 - [Demianski2004]: 2
+- [Dette2009]: 1
 - [Dumas2009]: 3
 - [EHT2019]: 4
 - [ERFA2023]: 33
 - [EisensteinHu1998]: 1
 - [FITS2018]: 5
+- [Fang2008]: 1
 - [Faure2023]: 5
 - [ForemanMackey2013]: 3
 - [Frieman2008]: 17
@@ -1011,16 +1116,20 @@ was written as remembered and tested, but the text of the source has not been op
 - [Gourgoulhon2007]: 3
 - [Govaerts2008]: 1
 - [Groth1986]: 3
+- [Hansen2008]: 2
+- [HansenLupo2019]: 1
 - [Helmi2004]: 4
 - [Hierarch2009]: 1
 - [HoffleitWarren1991]: 1
 - [Hogg1999]: 21
 - [HoggBovyLang2010]: 3
+- [Horiuchi2009]: 1
 - [Horne1986]: 3
 - [Houri2010]: 1
 - [Houri2017]: 3
 - [HouriYasui2015]: 1
 - [Howell1989]: 1
+- [Hoyt2026]: 1
 - [IRAF2026]: 1
 - [IRSA2026]: 3
 - [Inayoshi2020]: 5
@@ -1041,11 +1150,16 @@ was written as remembered and tested, but the text of the source has not been op
 - [KubiznakKrtous2007]: 1
 - [Leclerc2022]: 7
 - [LeokShingel2011]: 3
+- [Lewis2008]: 1
+- [Lewis2025]: 2
 - [Linder2003]: 3
 - [Linder2005]: 7
 - [Liu1995]: 11
+- [Louis2025]: 3
 - [Lupton2004]: 3
+- [MaBertschinger1995]: 3
 - [Maccio2007]: 1
+- [MadauDickinson2014]: 4
 - [Mamajek2015]: 2
 - [Markakis2014]: 5
 - [Mazza2021]: 1
@@ -1053,6 +1167,7 @@ was written as remembered and tested, but the text of the source has not been op
 - [MoMaoWhite1998]: 7
 - [Moffat1969]: 1
 - [Morton1991]: 3
+- [Moster2013]: 2
 - [MurrayCorreia2010]: 12
 - [NewmanZiff2001]: 3
 - [Otto2023]: 2
@@ -1062,19 +1177,25 @@ was written as remembered and tested, but the text of the source has not been op
 - [Perlick2018]: 1
 - [Photutils2026]: 3
 - [PhotutilsPSF2026]: 2
+- [Planck2020]: 1
 - [Pols2011]: 1
 - [Popovic2025]: 1
 - [Porciani2002]: 3
 - [Pranav2019]: 3
+- [PrezeauReinecke2010]: 1
 - [PrinceDunkley2019]: 5
 - [Prsa2016]: 4
 - [Pugliese2011]: 2
 - [Reininghaus2012]: 1
 - [Reynolds2021]: 4
+- [Riess2022]: 4
+- [Robertson2015]: 2
 - [RubanoScudellaro2002]: 5
 - [Rubin2023]: 1
 - [SExtractorDocs2026]: 2
 - [SIBrochure9]: 2
+- [SUNDIALS2026]: 1
+- [Sahni2008]: 1
 - [Salpeter1955]: 4
 - [Sathyaprakash2009]: 7
 - [Schaefer2009]: 11
@@ -1083,11 +1204,16 @@ was written as remembered and tested, but the text of the source has not been op
 - [SchmalzingBuchert1997]: 4
 - [SciPyDocs2026]: 2
 - [Scolnic2022]: 1
+- [Seager1999]: 3
 - [Sefusatti2016]: 1
+- [SeljakZaldarriaga1996]: 1
+- [ShethTormen1999]: 2
 - [Shupe2005]: 4
 - [SkyView2026]: 1
+- [Stark1990]: 4
 - [Stetson1987]: 1
 - [TAP2019]: 3
+- [Tinker2008]: 3
 - [TonryDavis1979]: 11
 - [TsamparlisPaliathanasis2018]: 7
 - [VanderPlas2018]: 4
@@ -1099,8 +1225,10 @@ was written as remembered and tested, but the text of the source has not been op
 - [Warren2006]: 2
 - [WeiLiuMann2022]: 2
 - [Will2014]: 6
+- [Wong2008]: 2
 - [Wright2010]: 3
 - [Zaghloul2011]: 1
+- [ZaldarriagaSeljak1997]: 2
 - [Zinnecker2007]: 1
 - [vanDokkum2001]: 1
 

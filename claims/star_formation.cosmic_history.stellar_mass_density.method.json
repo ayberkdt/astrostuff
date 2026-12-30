@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.3",
+  "method_id": "star_formation.cosmic_history.stellar_mass_density",
+  "summary": "Mass of the stars that a star formation history leaves behind",
+  "implementations": [
+    {
+      "symbol": "kozmos.star_formation.cosmic_history.stellar_mass_density"
+    }
+  ],
+  "citations": [],
+  "required_claims": [
+    {
+      "claim_id": "star_formation.cosmic_history.stellar_mass_density#review",
+      "proposition": "for the published fit half of the stars formed before z = 1.3, a quarter before the maximum, a quarter after z = 0.7 and about one per cent before z = 6 (abstract of Madau and Dickinson 2014)",
+      "scope": {
+        "epoch": {
+          "set": [
+            "half_before_1.3",
+            "quarter_before_the_peak",
+            "quarter_after_0.7",
+            "percent_before_6"
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    }
+  ]
+}

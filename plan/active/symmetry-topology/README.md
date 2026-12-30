@@ -112,6 +112,7 @@ The three numbers of the prior are a compression. With 613 bandpowers of the Pla
 | the last with the growth of structure (SDSS, six redshifts) | +24.4 | −3.0 | −12.3 |
 
 - The conclusion does not depend on the compression: no entry changes by more than 1.2.
+- Added on 29 December 2026: the fits of w0-wa in this table stopped 0.1 to 0.3 above their minimum. Started from the solutions of `projects/cosmic_limits/spectra.py`, the same program gains 9.3, 8.7 and 12.1 in the first, second and fifth row. The other rows were not repeated.
 - The growth measurements count against the pure exponential as well: it predicts f σ₈ 7 % below the cosmological constant at redshifts 0.4 to 0.85.
 - Checks: the likelihood returns the four reference values of [PrinceDunkley2019]'s code to 2e-11; the fit to the microwave background alone returns the eight parameters of [Planck2020] Table 2 within 0.2σ and their errors within 8 %; w0-wa with Planck and DESI gains 9.1 where [DESI2025DR2] Table VI has 9.7 with another Planck likelihood; higher accuracy settings of CAMB change the difference between two models by 0.12.
 - An exponential with a free slope was fitted as well, as in [Akrami2025]. With DES-SN5YR the best fit is 0.83; the mean of the posterior distribution, which is what that paper gives, is below.

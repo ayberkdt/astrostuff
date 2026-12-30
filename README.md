@@ -14,12 +14,38 @@ At run time the library uses only NumPy and SciPy. Astropy and ERFA are used to 
 
 | | |
 |---|---|
-| **597** functions, **35** constants | every one with a source record; in all 670 records the equation was read from the text of the source |
-| **5837** tests | run on every push ([CI](.github/workflows/ci.yml): Linux, Windows and macOS, Python 3.12 and 3.13; once more with the oldest NumPy and SciPy allowed) |
-| **31** claims, **15** maps of assumptions | what the functions get right, against which published number, and which assumption each result needs; checked with [YKN](https://github.com/ayberkdt/YKN) |
-| **25** packages | from FITS files and photometry to Lagrangians, geodesics, topology and dark energy |
+| **646** functions, **35** constants | every one with a source record; in all 729 records the equation was read from the text of the source |
+| **6298** tests | run on every push ([CI](.github/workflows/ci.yml): Linux, Windows and macOS, Python 3.12 and 3.13; once more with the oldest NumPy and SciPy allowed) |
+| **46** claims, **17** maps of assumptions | what the functions get right, against which published number, and which assumption each result needs; checked with [YKN](https://github.com/ayberkdt/YKN) |
+| **28** packages | from FITS files and photometry to Lagrangians, geodesics, topology, dark energy and the microwave background |
 
 Current numbers, generated from the code: [plan/STATUS.md](plan/STATUS.md).
+
+## Try it on a real question
+
+```
+pip install -e .
+python examples/start_here.py            # 20 seconds, no data: spectra, haloes, stars, an inverse problem
+python examples/planck_parameters.py     # one minute: from the Planck data to the parameters of the universe
+python examples/three_telescopes.py      # three minutes: the same from Planck, ACT DR6 and SPT-3G together
+python examples/start_here.py --ladder   # the Hubble constant from the 3492 equations of the distance ladder
+```
+
+There is nothing to compile. The second script returns H₀ = 67.10 ± 0.62 km/s/Mpc from the measured spectra of the microwave background (the Planck collaboration: 67.27 ± 0.60), the third one 67.18 ± 0.46 from three telescopes (their collaborations: 67.19 ± 0.38, with maps of the lensing that are not used here), the last one 73.04 ± 1.01 from Cepheids and supernovae (the SH0ES team: 73.04 ± 1.01). Why the two numbers differ is [one of the questions below](#two-values-of-the-hubble-constant).
+
+A new idea is a Python function: a dark energy, an ionization history, a primordial spectrum, a spacetime, a Lagrangian. For example, six numbers and the oldest light of the universe:
+
+```python
+from kozmos.cmb import Universe, cmb_spectra
+
+universe = Universe(h=0.6736, omega_b=0.02237, omega_c=0.1200, optical_depth=0.0544)
+sky = cmb_spectra(universe)
+sky.tt.argmax()  # 220: the first acoustic peak
+universe.sound_horizon(universe.drag_redshift)  # 147.1 Mpc
+universe.age_gyr()  # 13.80
+
+wilder = Universe(dark_energy=lambda z: 1.0 + 0.1 * z / (1.0 + z))  # any density, also one that crosses w = -1
+```
 
 ## A first look
 
@@ -122,6 +148,61 @@ The numbers are the median and the 16th and 84th percentiles of the marginal pos
 ![Phase plane of a scalar field with an exponential potential: twelve trajectories from different starting points spiral into the same fixed point](figures/quintessence.png)
 
 Dark energy need not be a constant. For a scalar field with an exponential potential (slope λ = 2) in a universe that also holds matter, twelve different starting states all flow to the same point: the field ends up holding 75% of the density whatever it started with (the trajectories end within 2 × 10⁻¹² of the fixed point). The fixed points and their stability are computed from the table of Copeland, Sami & Tsujikawa (2006). Record: [quintessence.json](figures/quintessence.json).
+
+### The oldest light, from first principles
+
+![Spectra of the temperature and the polarization of the microwave background, computed with the library, on top of the Planck 2018 measurements; dashed, the same universe with an earlier recombination](figures/microwave_background.png)
+
+`kozmos.cmb` follows the waves in the plasma of the young universe: recombination of hydrogen and helium, photons, baryons, dark matter, massless and massive neutrinos and any dark energy, the anisotropy along the line of sight, and the deflection of the light by the matter in front of it. With the published parameters of Planck and nothing adjusted, χ² is 585 for the 613 measured numbers. The dashed curve is the same universe with a recombination that happens 5% earlier: the measurements would notice a tenth of that.
+
+It is written in NumPy, so it is slower than the compiled codes (9 seconds for a lensed spectrum up to ℓ = 2500 on one processor), and it is easy to change. Against [CAMB](https://camb.info) the spectra agree within 0.2% for ℓ from 30 to 2500, the matter power spectrum within 0.2%, σ₈ within 2 × 10⁻⁵, the sound horizon within 5 × 10⁻⁴ Mpc, also for a dark energy that crosses w = −1 and for a recombination that happens much earlier or later. The equations need no approximation for the tight coupling of light and matter, because the solver treats the scattering implicitly.
+
+### Two values of the Hubble constant
+
+![Left: tension between the distance ladder and the rest of the data in standard deviations, for seven early universes and up to four late ones; near five for most, 0.7 and 1.5 for any ionization history with a late expansion that follows no formula, between two and three if that expansion has to supply the lensing, and more than three when ACT and SPT-3G are added. Right: the sound horizon measured without the microwave background, 135 to 137 Mpc, against 147 from Planck](figures/hubble_constant.png)
+
+The distance ladder of Cepheids and supernovae says 73, the microwave background says 67. If both are right, an assumption between them is wrong. Which one? Usually candidates are tried one model at a time. Here every assumption is replaced by the weakest one of its kind: *any* dark energy whose w stays between two limits, *any* positive spectrum of the first density waves, *any* history in which the electrons are captured one after the other. For each combination the program finds the best universe without and with the ladder. The rise of χ² is the price, its square root the tension.
+
+- **No dark energy helps on its own**: 5.1 to 5.7 standard deviations. For w ≥ −1 that is proved: at least 5.95, for every expansion history and all densities.
+- **No spectrum of the first waves helps**: 4.9 to 5.6.
+- **An earlier recombination is not enough**: 3.7 with a cosmological constant, 4.1 with w₀ and wₐ.
+- **The two together seem to be enough**: an earlier recombination *and* a late expansion that follows no formula leave 0.7 standard deviations for −1 ≤ w ≤ 1 and 1.5 for −3 < w < 1. That it takes both was [argued before](https://arxiv.org/abs/2407.18292). But this universe hides a lot of dark energy where no distance is measured, 32% of everything at redshift 3.9. Matter then clumps slowly, and its lenses are too weak for the spectra of Planck: they would have to be 1.32 times as strong. If the history has to supply the lensing itself, two to three standard deviations are left.
+
+A second test comes from the ground. Two telescopes have seen finer detail than Planck since, and their spectra were not used for this last universe:
+
+![Left: free electrons against redshift, in the standard universe and in the one that reconciles Planck with the ladder, where they are captured earlier; below, the share of dark energy in that universe, with a second peak of 32% at redshift 3.9, beyond the last measured distance. Right: three spectra measured by ACT and SPT-3G and the prediction of that universe, as differences from the standard one; beyond multipole 1500 the prediction leaves the measurements](figures/changed_recombination.png)
+
+They prefer the standard universe, by 76 in χ². If these spectra are fitted as well, even with lenses as strong as anyone likes, the ladder costs 3.2 to 4.0 standard deviations, whatever the late expansion was. What the table does not contain: more energy before recombination, a supernova luminosity that changes with distance, and errors in the data.
+
+The ladder itself was asked too. It assumes that brightness and period of the Cepheids follow a straight line. For *any* falling relation it gives 72.4 ± 1.1, and the tension with Planck in the standard model shrinks from 5.1 to 4.3, as [Högås and Mörtsell](https://arxiv.org/abs/2412.07840) found with a bent line. Project: [projects/hubble_constant](projects/hubble_constant/README.md). Short paper: [papers/hubble_constant](papers/hubble_constant/README.md). Who did what before: [literature](plan/active/without-formulas/LITERATURE_AND_NOVELTY.md).
+
+### Where the stars come from, and how many are missing
+
+![Left: measured star formation rate of the universe against redshift with the range of all histories that rise once and fall. Right: ratio of the mass in stars that surveys see to the mass that was formed; four of five surveys lie near 0.6](figures/star_formation_history.png)
+
+`star_formation` turns any history of star formation into what it leaves behind: the mass of stars, supernovae and their neutrinos, the light that ionized the gas between the galaxies. The history itself is not known, only measured in ranges of redshift. A fitting formula hides that. Here the question is asked for *every* history that is not negative and fits the measured rates: could the stars that surveys see be all the stars that were formed? With the infrared rates three surveys say no at 3 to 5 standard deviations and a fourth at 2.7, whatever the history looks like; a fifth is compatible with it. The best ratio is about 0.6. The review from which the numbers are taken found the same gap for its formula, so the shape of the formula is not the reason. Either the rates or the masses carry a common error of about 40%. The limits are proved for every function with interval arithmetic by [uncertis](https://github.com/ayberkdt/uncertis). Project: [projects/star_formation_history](projects/star_formation_history/README.md).
+
+`galaxies` gives the number of dark haloes of any mass for any power spectrum, how strongly they cluster, and how many stars they hold.
+
+### A function that nobody can measure directly
+
+Most of astronomy is like that: blurred, indirect, incomplete numbers about a function. The usual way out is to smooth. `kozmos.inversion` offers that too (`tikhonov`, `backus_gilbert`), but first it answers the question that needs no smoothing: if the function is only known to be positive, or to fall, or to have one maximum, how large can a property of it be?
+
+```python
+import numpy as np
+from kozmos.inversion import linear_data, strict_range
+
+t = np.linspace(0.0, 10.0, 200)
+centres = np.array([1.0, 3.5, 6.0, 8.5])  # four measurements, each blurred over 1.5 units
+blur = lambda t: np.exp(-0.5 * ((t - centres[:, None]) / 1.5) ** 2)
+data = linear_data(t, blur, [1.75, 1.27, 0.60, 0.22], [0.05] * 4)
+low, high = strict_range(data, np.gradient(t), chi2_limit=9.49)  # the integral of the function, 95%
+low.value, high.value  # 2.46 and 6.59: every positive function that fits lies between
+high.extreme  # one that reaches the upper end
+high.coefficients  # the combination of the four numbers that proves it
+```
+
+Both ends are proved and both are reached. The theory is that of [Stark (1992)](https://doi.org/10.1029/92JB00739); `confidence_limit` gives limits with a guaranteed coverage. The same program finds the range of the star formation histories above, and a close relative of it the range of the Hubble constant when the Cepheids follow no formula.
 
 ### Symmetry and topology: from conserved quantities to the sky
 
@@ -251,17 +332,39 @@ Two waves carry their energy along the equator of the Earth in one direction onl
 
 ![Difference of chi-square from the cosmological constant against the share of the symmetric exponential in the potential, for three supernova samples, without and with the microwave background](figures/symmetric_dark_energy.png)
 
-The horizontal axis goes from a cosmological constant (f = 0) to the pure symmetric potential (f = 1); below zero the fit is better than that of the cosmological constant. With DESI DR2 distances and supernovae alone (left) the answer depends on the supernova sample. A prior on three numbers of the microwave background (right) decides it: the pure symmetric potential has as many free parameters as the cosmological constant and fits worse with every sample, by 4 to 20 in χ². **The data speak against the most symmetric potential**, how strongly depends on the sample. The best mixture gains 2.5 to 3.8 for one more parameter, or 8.7 with the Dark Energy Survey sample before its new calibration (DES-SN5YR, not in the figure); the w0-wa model gains 7.6 to 18.0, for two.
+The horizontal axis goes from a cosmological constant (f = 0) to the pure symmetric potential (f = 1); below zero the fit is better than that of the cosmological constant. With DESI DR2 distances and supernovae alone (left) the answer depends on the supernova sample. A prior on three numbers of the microwave background (right) decides it: the pure symmetric potential has as many free parameters as the cosmological constant and fits worse with every sample, by 4 to 20 in χ². **The data speak against the most symmetric potential**, how strongly depends on the sample. The best mixture gains 2.5 to 3.8 for one more parameter, or 8.7 with the Dark Energy Survey sample before its new calibration (DES-SN5YR, not in the figure); the w0-wa model gains 7.6 to 18.0, for two. (One of the three numbers is printed with the neutrinos in it, which was noticed later. Without them the mixture gains 2.9 to 4.2, or 9.4, and w0-wa 6.9 to 17.3; [details](plan/active/cosmic-limits/DATA_PROVENANCE.md).)
 
 Three numbers are a compression, and dark energy also slows the growth of structure. Both were tested:
 
 ![Left: difference of chi-square from the cosmological constant for three models with the full Planck spectra. Right: measured growth of structure at six redshifts, with the curves of the cosmological constant and of the pure exponential, which lies lower](figures/dark_energy_growth.png)
 
-With 613 numbers from the Planck 2018 spectra in place of three, the pure exponential is worse than the cosmological constant by 5 to 21 in χ². It also predicts 7% less growth (f σ₈ at redshift 0.5) than the cosmological constant does, and six measurements of the Sloan Digital Sky Survey prefer the latter: with them the gap widens from 21 to 24. The best mixture gains 2.3 to 3.5 (8.3 with DES-SN5YR), w0-wa 8 to 15 (19).
+With 613 numbers from the Planck 2018 spectra in place of three, the pure exponential is worse than the cosmological constant by 5 to 21 in χ². It also predicts 7% less growth (f σ₈ at redshift 0.5) than the cosmological constant does, and six measurements of the Sloan Digital Sky Survey prefer the latter: with them the gap widens from 21 to 24. The best mixture gains 2.3 to 3.5 (8.3 with DES-SN5YR), w0-wa 9 to 15 (19).
 
 A best fit is not a probability. Integrated over the other parameters, the data prefer the cosmological constant to the pure exponential by 9 to 1 (Union3), 11 to 1 (DES-SN5YR) and more than 24 000 to 1 (Pantheon+, DES-Dovekie). So two of the four samples exclude it and two only disfavour it. The mixture is preferred to the cosmological constant by less than 3 to 1, or 21 to 1 with DES-SN5YR. Record: [posterior.json](projects/dark_energy/posterior.json).
 
 The calculation was checked from outside. For the DESI data alone it returns the published Ωm = 0.2975 and h r_d = 101.54 Mpc; its gains for w0-wa agree with five published values within 0.1; its χ² agrees with the code Cobaya within 10⁻⁸ at 40 points. The Planck likelihood returns four published reference values to 10⁻¹⁰, and a fit to the microwave background alone returns the published parameters within 0.2σ. Records: [symmetric_result.json](projects/dark_energy/symmetric_result.json), [spectra_result.json](projects/dark_energy/spectra_result.json), [cobaya_comparison.json](projects/dark_energy/cobaya_comparison.json).
+
+#### All dark energies at once
+
+![Improvement of the fit over a cosmological constant against the lowest equation of state that is allowed, for four combinations of data; stars mark where the usual formula with two parameters is reached](figures/dark_energy_floor.png)
+
+Every fit above assumes a formula for the dark energy. `kozmos.limits` does without one: it searches over *all* expansion histories whose equation of state w stays between two limits, and returns the best one together with a proof that none is better. That is possible because these histories form a convex set in the variable 1/H, exactly if matter and radiation keep to the same limits, and because finitely many data reduce the set to finitely many numbers without loss. Neither statement was found in the literature; both are short, and nobody has refereed them yet.
+
+The figure shows what the freedom to go below w = −1 buys. At w = −1, the limit for a canonical scalar field, no history gains more than 0.7 in χ² over the cosmological constant with DESI and the microwave background, and 7.1 to 8.8 with supernovae. [Hauptmann (2026)](https://www.researchgate.net/publication/416480466) had found the same numbers on ever finer grids. The stars mark the usual formula w₀ + wₐ z/(1+z). It needs w ≈ −1.5 at high redshift; with supernovae a dark energy that never falls below −1.03 does as well.
+
+![Mean equation of state in four ranges of redshift for three supernova samples: wide ranges for all histories, nearly as wide limits for any method, and the much smaller errors of the usual formula](figures/dark_energy_atlas.png)
+
+Because the set is convex, one can also compute what *no* analysis of these data can know. The errors that the formula quotes for the mean of w in a range of redshift (orange) are three to eight times smaller than any method can reach that is right for all histories (green). The difference is supplied by the formula, not by the data. And if the universe were the one that the formula prefers, its closest twin with a scalar field would lie only 1.3 to 1.8 standard deviations away. Better supernovae would hardly change that. An expansion rate near redshift 1.7 would, if it were known to a quarter of a per cent.
+
+What speaks for w < −1 was tested by taking the data apart:
+
+![Difference of chi-square between the best scalar field and the best fit with the usual formula, for eight variations of the data: with three numbers of the microwave background it is small and vanishes in a slightly open universe; with the Planck spectra it grows, and shrinks again if the smoothing of the peaks is free](figures/dark_energy_preference.png)
+
+With three numbers for the microwave background it needs the matter density, the galaxies at redshift 0.71 and a flat space. With the full Planck 2018 spectra, the lensing and the growth of structure the case gets stronger: chance does this in 1 to 4% of the cases in a universe with a cosmological constant, and in at most 4% (without supernovae) or 10 to 28% (with them) in any universe without a phantom phase. Most of the increase comes with an old puzzle: the peaks in the 2018 spectra are smoother than they should be. If the strength of the smoothing is left free, it goes away again. For the usual formula this was known ([Park and others 2025](https://arxiv.org/abs/2410.13627), [Peng & Piao 2025](https://arxiv.org/abs/2502.04641)); here it holds against every scalar field.
+
+A dark energy that changes at all needs the supernovae below redshift 0.1: with the Dark Energy Survey sample its gain falls from 8.8 to 0.5 in χ² without them.
+
+The symmetric potential above is a special case, and distances cannot see its symmetry: the closest symmetric universe to a potential of the same shape without it is a tenth of a standard deviation away. Paper, supplement and a critical report on both: [papers/cosmic_limits](papers/cosmic_limits/README.md). Proofs, failed attempts and limits of the study: [plan/active/cosmic-limits](plan/active/cosmic-limits/README.md).
 
 #### Counting light rings
 
@@ -410,7 +513,7 @@ The 9096 stars of the Bright Star Catalogue (5th edition) that carry a position 
 
 **Observing and data**
 
-- `archives`: TAP client, Gaia DR3 star samples and cone search (epoch transfer with proper motion), 2MASS point source cone search, Bright Star Catalogue, SkyView image cutouts (DSS2, 2MASS, WISE), Pantheon+ data, DESI DR2 distances and the supernova samples Union3, DES-SN5YR and DES-Dovekie; every download is recorded with a SHA-256 digest, and transient network errors are retried
+- `archives`: TAP client, Gaia DR3 star samples and cone search (epoch transfer with proper motion), 2MASS point source cone search, Bright Star Catalogue, SkyView image cutouts (DSS2, 2MASS, WISE), Pantheon+ data, the equations of the SH0ES distance ladder, the spectra of the microwave background from Planck 2018, ACT DR6 and SPT-3G, DESI DR2 distances and the supernova samples Union3, DES-SN5YR and DES-Dovekie; every download is recorded with a SHA-256 digest, and transient network errors are retried
 - `io`: FITS reader and writer (from the FITS 4.0 standard); primary unit, image extensions, binary table extensions (all column types, variable-length arrays, scaling and nulls) and ESO HIERARCH header cards
 - `observing`: target visibility and airmass (with precession and atmospheric refraction), CCD signal model, synthetic raw frame, signal-to-noise ratio
 - `reduction`: frame combining with sigma clipping, bias/dark/flat-field correction, gain and read-noise measurement, single-frame cosmic-ray cleaning (L.A.Cosmic), sky subtraction from dithered infrared frames
@@ -426,9 +529,11 @@ The 9096 stars of the Bright Star Catalogue (5th edition) that carry a position 
 - `black_holes`: Schwarzschild and Kerr radii, shadow size, accretion (Eddington, Bondi, thin disk), Hawking radiation, gravitational-wave frequency of merging binaries; Kerr circular orbits at any radius (energy, angular momentum, angular velocity), epicyclic and precession frequencies, frame dragging, horizon area, irreducible mass, surface gravity, temperature and entropy of a rotating hole, the area theorem for mergers; all black holes of one temperature with their heat capacities and winding numbers, with rotation, charge and a negative cosmological constant
 - `relativity`: special relativity (boosts, velocity addition, Doppler shift and aberration, four-momentum); metrics (Minkowski, Schwarzschild, Schwarzschild-de Sitter, Reissner-Nordström, Kerr, FLRW, two horizon-penetrating forms); light rings and their topological charge for any stationary, axisymmetric metric; all Killing vectors, Killing tensors and Killing-Yano forms of a metric, and proofs in exact arithmetic that there are no others, for matter and for light; metrics that differ from Kerr's (Johannsen, Johannsen-Psaltis, Kerr-Sen, Simpson-Visser, Zipoy-Voorhees, Tomimatsu-Sato); mass and angular momentum inside any closed surface; Christoffel symbols and geodesic integration for any metric given as a function, Killing constants and a Killing-equation check; Riemann, Ricci and Einstein tensors and the Kretschmann scalar; perihelion advance, light deflection, Shapiro delay, geodetic precession
 - `stars`: Lane-Emden polytropes, stellar scaling relations, Chandrasekhar mass, initial mass functions
-- `star_formation`: Jeans and Bonnor-Ebert masses, free-fall time, virial parameter, Kennicutt-Schmidt law, Toomre Q
-- `cosmology`: distance measures for w0-wa dark energy with curvature and radiation, Hubble diagram likelihood; equation of state, density parameters, deceleration parameter, onset of acceleration, age, big-rip time; linear growth factor, growth rate and growth index; quintessence (the autonomous system of the exponential potential with its fixed points, and a scalar field with any potential); the dark energy potential with the most Noether symmetries, in closed form; likelihoods for acoustic-scale and supernova distances and a microwave-background prior; sound horizon, drag and decoupling redshifts; likelihoods for the spectra of the microwave background and the growth of structure; linear power spectrum without oscillations; Gaussian random fields, tidal fields and Zel'dovich displacements; a particle-mesh N-body code
-- `galaxies`: angular momentum from tidal torques, spin parameters with their errors, haloes found by linking or by overdensity and cleaned of unbound particles, NFW haloes, potentials of galaxies, and the size and rotation curve of a disc that pulls its halo inwards
+- `star_formation`: Jeans and Bonnor-Ebert masses, free-fall time, virial parameter, Kennicutt-Schmidt law, Toomre Q; from any history of star formation to the mass of stars, the neutrinos of all supernovae and the reionization of the gas between the galaxies
+- `cmb`: the spectra of the microwave background from the equations of the young universe, for any ionization history, primordial spectrum and dark energy; transfer functions, matter power spectrum, lensing potential, lensed spectra; sound horizon and redshifts of last scattering and drag
+- `cosmology`: distance measures for w0-wa dark energy with curvature and radiation, Hubble diagram likelihood; equation of state, density parameters, deceleration parameter, onset of acceleration, age, big-rip time; linear growth factor, growth rate and growth index; quintessence (the autonomous system of the exponential potential with its fixed points, and a scalar field with any potential); the dark energy potential with the most Noether symmetries, in closed form; likelihoods for acoustic-scale and supernova distances and a microwave-background prior; sound horizon, drag and decoupling redshifts; likelihoods for the spectra of the microwave background and the growth of structure; linear power spectrum without oscillations; the distance ladder of Cepheids and supernovae as one system of equations, with a period-luminosity relation that is a line or any falling function; Gaussian random fields, tidal fields and Zel'dovich displacements; a particle-mesh N-body code
+- `limits`: the set of all expansion histories with limits on the equation of state of dark energy, the best of them for given distances with a proof, the range of any property among those that fit, and what no analysis of the data can know; also for supernovae with a calibrated luminosity and for an early universe that is given by its sound horizon and matter density
+- `galaxies`: number and clustering of dark haloes of any mass, Schechter functions and the stellar mass of a halo; angular momentum from tidal torques, spin parameters with their errors, haloes found by linking or by overdensity and cleaned of unbound particles, NFW haloes, potentials of galaxies, and the size and rotation curve of a disc that pulls its halo inwards
 - `waves`: waves in rotating shallow water and along an equator; adiabatic oscillations of a star, with the mode that topology demands
 - `ephemeris`: Kepler's equation and orbit relations
 
@@ -443,6 +548,7 @@ The 9096 stars of the Bright Star Catalogue (5th edition) that carry a position 
 - `core`: exact Taylor series of Python functions, in floating point and modulo a prime number, with linear algebra there; CODATA 2022 constants, IAU nominal values, angle arithmetic, quantities with dimension checking (`core.units`: `with_units` reads the unit from the suffix of each argument name, converts quantities given in other units and rejects a wrong dimension)
 - `time`, `coordinates`: Julian date, leap seconds, sidereal time, galactic and horizontal transforms, IAU 2006 precession
 - `statistics`: scatter of a sample without the errors of its values, linear fitting, MCMC with a convergence-driven stopping rule, convergence diagnostics, robust estimators
+- `inversion`: a function from blurred and incomplete numbers about it: the largest and the smallest value of any linear property over all positive, monotone or single-peaked functions that fit, with a proof; limits with a guaranteed coverage; Tikhonov regularization, the method of Backus and Gilbert, resolution and degrees of freedom
 
 ## How the source rule works
 
@@ -466,7 +572,7 @@ def comoving_distance_mpc(z, cosmology):
 
 For every public function, a test checks that the record exists, that the key is defined in the [bibliography](bibliography/), that the docstring cites the same source, and that the test file it points to exists. The entries in the bibliography are also tested: [bibliography/verify.py](bibliography/verify.py) queries every DOI at Crossref and every arXiv identifier at arXiv.
 
-A source says where an equation comes from, not that the function gets it right. That is the second layer: [claims/](claims/README.md) holds 31 statements of the kind "this function returns the published numbers, for these cases", each with one test, and [theories/](theories/README.md) holds 15 maps of assumptions. [YKN](https://github.com/ayberkdt/YKN) records the evidence for the claims and checks the maps in exact algebra: whether a result follows, which assumptions it needs, and whether the code computes it (47 functions). A [workflow](.github/workflows/claims.yml) runs it.
+A source says where an equation comes from, not that the function gets it right. That is the second layer: [claims/](claims/README.md) holds 46 statements of the kind "this function returns the published numbers, for these cases", each with one test, and [theories/](theories/README.md) holds 17 maps of assumptions. [YKN](https://github.com/ayberkdt/YKN) records the evidence for the claims and checks the maps in exact algebra: whether a result follows, which assumptions it needs, and whether the code computes it (47 functions). A [workflow](.github/workflows/claims.yml) runs it.
 
 Opening the text of a source changed results. Nine of the things found while reading:
 
@@ -502,10 +608,14 @@ python examples/hr_diagram.py
 python examples/optical_infrared.py
 python examples/physics_gallery.py
 python examples/relativity_gallery.py      # banner, orbits, energy conservation, quintessence, dark energy; about 3 minutes
+python examples/microwave_background.py    # about 1 minute
+python examples/three_telescopes.py        # about 3 minutes, no figure
 python projects/dark_energy/wcdm_analysis.py   # about 3 minutes
 python projects/dark_energy/symmetric_analysis.py    # about 6 minutes
 python projects/dark_energy/spectra_analysis.py      # about 20 minutes; needs CAMB: pip install -e ".[oracles]"
 python projects/dark_energy/posterior.py             # about 15 minutes; after symmetric_analysis.py
+python projects/hubble_constant/joint.py             # about half a day on two processors; the other scripts take minutes, simulate.py half an hour
+python projects/star_formation_history/limits.py     # about 3 minutes
 python projects/galaxies/web_and_spin.py             # about 5 minutes
 python projects/galaxies/percolation.py              # about 40 minutes
 python projects/galaxies/third_integral.py           # about 6 minutes
@@ -521,7 +631,7 @@ python examples/infrared_reduction.py      # the SOFI frames must be downloaded 
 python projects/hubble/h0_uncertainty_check.py
 ```
 
-The figures in the repository were produced with a local figure-audit tool (`datawiz`); the tool is not in this repository. If the tool is not installed, the scripts draw the same data with plain matplotlib ([examples/_plotting.py](examples/_plotting.py)); the appearance then differs from the figures in the repository. The ten figures of the section on symmetry and topology were drawn this way.
+The figures in the repository were produced with a local figure-audit tool (`datawiz`); the tool is not in this repository. If the tool is not installed, the scripts draw the same data with plain matplotlib ([examples/_plotting.py](examples/_plotting.py)); the appearance then differs from the figures in the repository. The figures of the sections on the microwave background, the Hubble constant, star formation, and symmetry and topology were drawn this way.
 
 ## Limits
 
@@ -543,10 +653,15 @@ The figures in the repository were produced with a local figure-audit tool (`dat
 - Symmetry search: "no symmetry" means none that is a polynomial of the chosen order in the chosen coordinates. The harmonic oscillator has five point symmetries, and four of them contain sin and cos of the time and are not found. Close to a special parameter value the singular values do not separate and the function refuses to answer.
 - Proofs in exact arithmetic: they exclude polynomials in the momenta up to the degree given, nothing else, and rest on the program being right. Checks from outside are the search in floating point (up to degree 7 or 8), the published proofs (up to 11) and the ranks printed in one of them; there is no second program for the higher degrees. A check from inside: a wrong equation would push the count below the number of products that are known to exist, 140 for a Kerr black hole at degree 12, and that never happens; a missing one could only raise it.
 - Symmetric dark energy: the odds rest on the compressed prior for the microwave background, the fits also on its spectra; its lensing is not used. The field starts at rest. The four supernova samples share many supernovae, so their results must not be multiplied. `sound_horizon_mpc` agrees with CAMB to 2e-6; the power spectrum has no acoustic oscillations and differs from CAMB by up to 7%.
+- Limits over all histories: background only, a flat universe, a dark energy that exchanges nothing with matter, and three numbers in place of the microwave background; the fits with its spectra are not proved to be the best. For the two main classes, w ≥ −1 and −1 ≤ w ≤ 1, the bounds are proved for all densities of baryons and matter; elsewhere the proof is for given densities, and the search over them is local. The theorems have not been refereed. More in [LIMITATIONS.md](plan/active/cosmic-limits/LIMITATIONS.md).
+- Microwave background: flat universes and scalar perturbations only, so no curvature and no gravitational waves; linear lensing potential with Limber's approximation (1% low at L = 8, 10% at L = 2). The recombination follows the three-level equations with the usual corrections, not a multi-level atom. One lensed spectrum takes 9 seconds on one processor; the compiled codes are faster.
+- Hubble constant without formulas: the best fits with a free ionization history or primordial spectrum come from a local search with one or two starting points and have no proof; only the bound for w ≥ −1 has one. Extra energy before recombination is not among the classes. "Any function" means any function on a grid. The strength of the lensing is a free number except where it says otherwise. The abundance of the light elements is not used; it speaks against an earlier recombination as well. More in [LIMITATIONS.md](plan/active/without-formulas/LIMITATIONS.md).
+- Inverse problems: the unknown function is taken as constant within the cells of a grid that the user gives; `uncovered` tests a limit against functions with finer structure. The measurement must be linear in the function and its errors Gaussian.
+- Star formation and haloes: the tables of rates and masses end in 2013. The number of haloes follows published fits to simulations, the best of them with an accuracy of 5%; the stellar mass of a halo has no scatter.
 - Cosmic web and spin: the web is made with the Zel'dovich approximation; haloes come from boxes of 42 and 60 Mpc/h without gas, three per cosmology. The published fits for disc sizes are reproduced within the 15% their authors state, except for the lowest spin and disc mass together, where two independent solutions of ours differ from the fit by up to 38%.
 - Waves: a star is a polytrope that does not rotate and has no magnetic field, its own gravity is held fixed (Cowling's approximation), and the ocean is one layer of water. No frequency was compared with an observed one.
 - Persistence: homology modulo two; the program is NumPy and needs 5 seconds for a smooth field of 128³ cells, a minute and 2 GB for one of 256³; compiled programs are faster.
-- Claims and theories: YKN shows that a test passes and that the algebra is right; it does not judge whether a test is a good one. It can compare 39 of the 268 formulas in docstrings with the code (none differs); most of the others use letters that the code does not have.
+- Claims and theories: YKN shows that a test passes and that the algebra is right; it does not judge whether a test is a good one. It can compare 40 of the 282 formulas in docstrings with the code (none differs); most of the others use letters that the code does not have.
 - SkyView cutouts are resampled images; photometric calibration needs the original archive data.
 
 ## Plan
@@ -555,6 +670,6 @@ The [plan/](plan/00_README.md) folder holds the design of the project: field sur
 
 ## License
 
-Copyright © 2026 Ayberk. All rights reserved; see the [LICENSE](LICENSE) file for details. The notice for the ERFA algorithms that some functions follow is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The data used by the analyses is not put in the repository; it is downloaded from its source at run time. Some of the figures are derived from DSS2, 2MASS, WISE, Gaia, Bright Star Catalogue, Pantheon+, Union3, Dark Energy Survey, DESI, Hubble STIS and ESO SOFI data; the reservation of rights does not cover these figures. `optical_infrared.png`, which contains DSS data, is shared under CC BY-NC-SA 4.0, and Gaia data is licensed under CC BY-NC 3.0 IGO. The terms of each survey and the requested acknowledgement texts are in the same notice file.
+Copyright © 2026 Ayberk. All rights reserved; see the [LICENSE](LICENSE) file for details. The notice for the ERFA algorithms that some functions follow is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The data used by the analyses is not put in the repository; it is downloaded from its source at run time. Some of the figures are derived from DSS2, 2MASS, WISE, Gaia, Bright Star Catalogue, Pantheon+, SH0ES, Planck, ACT, SPT-3G, Union3, Union3.1, Dark Energy Survey, DESI, Hubble STIS and ESO SOFI data; the reservation of rights does not cover these figures. `optical_infrared.png`, which contains DSS data, is shared under CC BY-NC-SA 4.0, and Gaia data is licensed under CC BY-NC 3.0 IGO. The terms of each survey and the requested acknowledgement texts are in the same notice file.
 
 This publication makes use of data products from the Two Micron All Sky Survey, which is a joint project of the University of Massachusetts and the Infrared Processing and Analysis Center/California Institute of Technology, funded by the National Aeronautics and Space Administration and the National Science Foundation. This publication makes use of data products from the Wide-field Infrared Survey Explorer, which is a joint project of the University of California, Los Angeles, and the Jet Propulsion Laboratory/California Institute of Technology, funded by the National Aeronautics and Space Administration. This research has made use of the NASA/IPAC Infrared Science Archive, which is funded by the National Aeronautics and Space Administration and operated by the California Institute of Technology. This research is based on observations made with the NASA/ESA Hubble Space Telescope obtained from the Space Telescope Science Institute, which is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS5-26555. These observations are associated with programs 8310 and 7245. Based on observations collected at the European Southern Observatory under ESO programme 184.D-1152(F).

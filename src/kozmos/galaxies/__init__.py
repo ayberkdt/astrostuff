@@ -1,6 +1,15 @@
 """Galaxies: the origin of their spin, haloes of dark matter and the discs that form in them."""
 
-from kozmos.galaxies import angular_momentum, halo, halo_finder, potentials, spherical_halo
+from kozmos.galaxies import abundance, angular_momentum, halo, halo_finder, potentials, spherical_halo
+from kozmos.galaxies.abundance import (
+    halo_bias,
+    halo_mass_function,
+    halo_multiplicity_function,
+    lagrangian_radius_mpc,
+    match_abundance,
+    schechter_luminosity_density,
+    stellar_mass_of_halo,
+)
 from kozmos.galaxies.angular_momentum import (
     halo_spin_parameter,
     second_moments,
@@ -42,6 +51,7 @@ from kozmos.galaxies.spherical_halo import (
 )
 
 __all__ = [
+    "abundance",
     "angular_momentum",
     "bound_members",
     "corrected_halo_size",
@@ -50,8 +60,11 @@ __all__ = [
     "friends_of_friends",
     "halo",
     "halo_angular_momentum",
+    "halo_bias",
     "halo_finder",
+    "halo_mass_function",
     "halo_multiplicity",
+    "halo_multiplicity_function",
     "halo_spin",
     "halo_spin_parameter",
     "HaloDisc",
@@ -60,18 +73,22 @@ __all__ = [
     "hernquist_potential",
     "isothermal_disc_scale_length_kpc",
     "kuzmin_kutuzov_potential",
+    "lagrangian_radius_mpc",
     "logarithmic_potential",
+    "match_abundance",
     "milky_way_potential_km2_s2",
     "miyamoto_nagai_potential",
     "nfw_energy_factor",
     "nfw_mass_fraction",
     "potentials",
+    "schechter_luminosity_density",
     "second_moments",
     "spherical_halo",
     "spherical_haloes",
     "SphericalHalo",
     "spheroidal_coordinates",
     "spin_parameter",
+    "stellar_mass_of_halo",
     "tidal_angular_momentum",
     "turnaround_spin_parameter",
     "virial_mass_msun",

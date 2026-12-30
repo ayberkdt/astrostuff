@@ -9,6 +9,7 @@ import pytest
 
 from kozmos.archives import distance_data as dd
 from kozmos.cosmology.distance_likelihood import supernova_data, supernova_fit
+from kozmos.io.fits import write_fits
 
 CACHE = Path(__file__).resolve().parents[2] / "data" / "raw"
 
@@ -51,6 +52,20 @@ def test_union3(tmp_path, sample):
     read = dd.read_union3(tmp_path / "t.txt", tmp_path / "c.txt")
     expected = supernova_data(z, m, z_heliocentric=z_hel, covariance=c)
     assert np.allclose(read.whitening, expected.whitening) and np.array_equal(read.z_heliocentric, z_hel)
+
+
+def test_union3_1(tmp_path, sample):
+    z, _, m, _, c = sample
+    inverse = np.linalg.inv(c + 0.01 * np.eye(len(z)))
+    image = np.zeros((len(z) + 1, len(z) + 1))
+    image[0, 1:], image[1:, 0], image[1:, 1:] = z, m, inverse
+    write_fits(tmp_path / "t.fits", image)
+    read = dd.read_union3_1(tmp_path / "t.fits")
+    expected = supernova_data(z, m, inverse_covariance=inverse)
+    assert np.allclose(read.whitening, expected.whitening) and np.array_equal(read.magnitude, m)
+    write_fits(tmp_path / "bad.fits", image[:-1])
+    with pytest.raises(ValueError, match="square"):
+        dd.read_union3_1(tmp_path / "bad.fits")
 
 
 def _csv(path, names, columns):
@@ -101,4 +116,4 @@ def test_the_real_tables():
     # the errors of the file are 1 % larger than the ones printed in the table
     assert np.allclose(np.sqrt(np.diag(bao.covariance)[:3]), [0.075, 0.167, 0.425], rtol=0.02)
     sizes = {name: len(dd.load_supernovae(name, CACHE / "distance_data")) for name in dd.SUPERNOVA_FILES}
-    assert sizes == {"union3": 22, "des_y5": 1829, "des_dovekie": 1820}
+    assert sizes == {"union3": 22, "union3_1": 22, "des_y5": 1829, "des_dovekie": 1820}

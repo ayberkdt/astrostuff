@@ -2,12 +2,14 @@
 
 Above multipole 30 the likelihood of the Planck spectra is Gaussian in the binned C_l, and the foregrounds and the
 instrument can be marginalized once and for all: what remains are 613 numbers with their covariance matrix ("plik-lite")
-and one calibration. This module holds the arithmetic; ``kozmos.archives.planck_lite`` reads the data. The theoretical
-spectra are an input: this library has no solver for them, and the distance prior of
-``early_universe.cmb_prior_chi2`` is what it offers without one.
+and one calibration. The telescopes on the ground publish the same kind of table, with a window function for every
+bandpower and a second calibration for the polarization. This module holds the arithmetic; ``kozmos.archives.planck_lite``
+and ``kozmos.archives.ground_cmb`` read the data. The theoretical spectra are an input: ``kozmos.cmb.cmb_spectra``
+computes them, and any other solver will do.
 
 Conventions. Spectra enter as D_l = l (l + 1) C_l / (2 pi) in microkelvin squared, as arrays whose index is the
-multipole (the first two entries, l = 0 and 1, are not used). The bandpowers are averages of C_l.
+multipole (the first two entries, l = 0 and 1, are not used). The bandpowers of Planck are averages of C_l, those with
+windows are averages of D_l.
 """
 
 from __future__ import annotations
@@ -107,12 +109,16 @@ def bandpowers(
         raise ValueError("every bin must satisfy 2 <= first <= last")
     if not np.allclose(matrix, matrix.T, rtol=1e-10, atol=0.0):
         raise ValueError("the covariance matrix is not symmetric")
-    # the variances span many orders of magnitude: factorize the correlation matrix
+    return Bandpowers(tuple(spectrum), low, high, values, _whitening(matrix))
+
+
+def _whitening(matrix: Array) -> Array:
+    """W with W^T W = C^-1; the variances span many orders of magnitude, so the correlation matrix is factorized."""
     if np.any(np.diag(matrix) <= 0.0):
         raise ValueError("the variances must be positive")
     sigma = np.sqrt(np.diag(matrix))
     lower = cholesky(matrix / np.outer(sigma, sigma), lower=True)
-    return Bandpowers(tuple(spectrum), low, high, values, solve_triangular(lower, np.diag(1.0 / sigma), lower=True))
+    return np.asarray(solve_triangular(lower, np.diag(1.0 / sigma), lower=True))
 
 
 @source(
@@ -221,3 +227,220 @@ def bandpower_residuals(
             raise ValueError(f"the data contain {name} bandpowers but no {name} spectrum was given")
         theory[chosen] = bin_spectrum(given, data.first[chosen], data.last[chosen])
     return data.whitening @ (data.value - theory / calibration**2)
+
+
+@dataclass(frozen=True, slots=True)
+class WindowedBandpowers:
+    """Measured averages of D_l = l (l + 1) C_l / (2 pi), each with its window function.
+
+    Attributes
+    ----------
+    spectrum : tuple of str
+        "TT", "TE" or "EE" for every bandpower.
+    window : ndarray (N, L + 1)
+        Weight of D_l in every bandpower; the column is the multipole.
+    value : ndarray (N,)
+        Bandpowers in microkelvin squared.
+    covariance : ndarray (N, N)
+        Their covariance matrix.
+    whitening : ndarray (N, N)
+        W with W^T W = C^-1.
+    aberration : float
+        beta <cos theta>: our velocity in units of that of light times the mean cosine of the angle between it and the field.
+    calibration_error : float
+        Standard deviation of the prior on the calibration, whose mean is 1.
+    """
+
+    spectrum: tuple[str, ...]
+    window: Array
+    value: Array
+    covariance: Array
+    whitening: Array
+    aberration: float = 0.0
+    calibration_error: float = float("inf")
+
+    def __len__(self) -> int:
+        return len(self.spectrum)
+
+    @property
+    def multipole(self) -> Array:
+        """Mean multipole of every window."""
+        return np.asarray(self.window @ np.arange(self.window.shape[1]) / self.window.sum(axis=1))
+
+    def select(self, **limits: tuple[float, float]) -> WindowedBandpowers:
+        """Keep the bandpowers whose mean multipole lies between limits, for example ``select(TT=(600, 3000))``.
+
+        A spectrum that is not named is left out. The errors of the rest are those that hold for any value of what was
+        left out.
+        """
+        if not limits or not set(limits) <= set(SPECTRA):
+            raise ValueError(f"name limits for some of {SPECTRA}")
+        keep = np.zeros(len(self), dtype=bool)
+        middle, names = self.multipole, np.array(self.spectrum)
+        for name, (low, high) in limits.items():
+            keep |= (names == name) & (middle >= low) & (middle <= high)
+        if not np.any(keep):
+            raise ValueError("no bandpower lies between these limits")
+        return windowed_bandpowers(
+            tuple(str(x) for x in names[keep]),
+            self.window[keep],
+            self.value[keep],
+            self.covariance[np.ix_(keep, keep)],
+            self.aberration,
+            self.calibration_error,
+        )
+
+
+@source(
+    "Louis2025",
+    where="section 6.2, Eq. (33): -2 ln L = (D_th - D_data) Sigma^-1 (D_th - D_data) for the bandpowers of the microwave "
+    "background without foregrounds (arXiv:2503.14452 page 26)",
+    status="read",
+    note="the factorization of the covariance matrix is linear algebra",
+)
+def windowed_bandpowers(
+    spectrum: tuple[str, ...],
+    window: ArrayLike,
+    value: ArrayLike,
+    covariance: ArrayLike,
+    aberration: float = 0.0,
+    calibration_error: float = float("inf"),
+) -> WindowedBandpowers:
+    """Prepare bandpowers with window functions for a likelihood.
+
+    Parameters
+    ----------
+    spectrum : tuple of str
+        "TT", "TE" or "EE" for every bandpower.
+    window : ndarray (N, L + 1)
+        Weight of D_l in every bandpower; the column is the multipole, starting at 0.
+    value : array_like (N,)
+        Bandpowers in microkelvin squared.
+    covariance : ndarray (N, N)
+        Covariance matrix of ``value``.
+    aberration : float, optional
+        beta <cos theta> of the field if the bandpowers have not been corrected for our motion.
+    calibration_error : float, optional
+        Standard deviation of the prior on the calibration, for the user; ``windowed_residuals`` does not add it.
+
+    Returns
+    -------
+    WindowedBandpowers
+
+    Raises
+    ------
+    ValueError
+        If the lengths do not match, a window is empty, or the matrix is not symmetric with positive variances.
+    numpy.linalg.LinAlgError
+        If the matrix is not positive definite.
+
+    References
+    ----------
+    [Louis2025] section 6.2, Eq. (33).
+
+    Validity
+    --------
+    Gaussian errors: multipoles from about 30.
+
+    Verification
+    ------------
+    tests/unit/test_cmb_likelihood.py
+    """
+    weights, values, matrix = (np.asarray(x, dtype=float) for x in (window, value, covariance))
+    n = len(spectrum)
+    if weights.ndim != 2 or weights.shape[0] != n or values.shape != (n,) or matrix.shape != (n, n):
+        raise ValueError("spectrum, window, value and covariance do not have matching lengths")
+    if not set(spectrum) <= set(SPECTRA):
+        raise ValueError(f"spectrum must name one of {SPECTRA} for every bandpower")
+    if np.any(weights.sum(axis=1) <= 0.0) or np.any(weights[:, :2] != 0.0):
+        raise ValueError("every window needs a positive sum and no weight at the multipoles 0 and 1")
+    size = np.sqrt(np.outer(np.diag(matrix), np.diag(matrix)))
+    if np.any(np.abs(matrix - matrix.T) > 1e-8 * size):
+        raise ValueError("the covariance matrix is not symmetric")
+    matrix = 0.5 * (matrix + matrix.T)
+    return WindowedBandpowers(
+        tuple(spectrum), weights, values, matrix, _whitening(matrix), float(aberration), float(calibration_error)
+    )
+
+
+@source(
+    "Louis2025",
+    where="section 6.2, the sentence after Eq. (33): a single overall calibration and a single polarization efficiency "
+    "(arXiv:2503.14452 page 26)",
+    status="read",
+    note="that they divide the theory, A^2 for every spectrum and P for every factor of E, is taken from the published code of the "
+    "likelihood (act_dr6_cmbonly.py, commit 627aeaf)",
+)
+@source(
+    "Camphuis2025",
+    where="Eq. (42): C_l - beta l dC_l/dl for the aberration, and section V.D: the same two calibrations "
+    "(arXiv:2506.20707 pages 26, 28)",
+    status="read",
+)
+def windowed_residuals(
+    data: WindowedBandpowers,
+    tt: ArrayLike,
+    te: ArrayLike | None = None,
+    ee: ArrayLike | None = None,
+    calibration: float = 1.0,
+    polarization: float = 1.0,
+) -> Array:
+    """Compute W (data - theory), a vector whose squared length is the chi-square.
+
+    The theory of a bandpower is the sum of window times D_l, divided by A^2 for TT, A^2 P for TE and A^2 P^2 for EE.
+
+    Parameters
+    ----------
+    data : WindowedBandpowers
+        Measured bandpowers.
+    tt, te, ee : ndarray
+        Theoretical D_l = l (l + 1) C_l / (2 pi) in microkelvin squared, lensed; the index is the multipole, starting at
+        0. ``te`` and ``ee`` may be omitted if the data do not contain them.
+    calibration, polarization : float, optional
+        A and P.
+
+    Returns
+    -------
+    ndarray
+        Whitened residuals, dimensionless.
+
+    Raises
+    ------
+    ValueError
+        If a spectrum that the data contain is missing, or ends where a window still has more than 1 % of its weight.
+
+    References
+    ----------
+    [Louis2025] section 6.2.
+    [Camphuis2025] Eq. (42), section V.D.
+
+    Validity
+    --------
+    As ``windowed_bandpowers``. The aberration is that of first order in the velocity.
+
+    Verification
+    ------------
+    tests/unit/test_cmb_likelihood.py: synthetic data; with the network, the chi-square of the test spectra that are published
+    with the two data sets, 695.5870410399649 (ACT) and the logarithm of the likelihood -83.20924274 (SPT-3G).
+    """
+    if not calibration > 0.0 or not polarization > 0.0:
+        raise ValueError("the calibrations must be positive")
+    theory = np.empty(len(data))
+    names = np.array(data.spectrum)
+    for power, (name, given) in enumerate(zip(SPECTRA, (tt, te, ee), strict=True)):
+        chosen = names == name
+        if not np.any(chosen):
+            continue
+        if given is None:
+            raise ValueError(f"the data contain {name} bandpowers but no {name} spectrum was given")
+        d_l = np.array(given, dtype=float)
+        window = data.window[chosen]
+        size = min(d_l.size, window.shape[1])
+        if np.any(np.abs(window[:, size:]).sum(axis=1) > 0.01 * window.sum(axis=1)):
+            raise ValueError(f"the {name} spectrum ends at multipole {d_l.size - 1}, inside a window")
+        if data.aberration != 0.0:
+            ell = np.arange(2.0, d_l.size)
+            factor = ell * (ell + 1.0)
+            d_l[2:] -= data.aberration * ell * factor * np.gradient(d_l[2:] / factor)
+        theory[chosen] = window[:, :size] @ d_l[:size] / (calibration**2 * polarization**power)
+    return data.whitening @ (data.value - theory)
