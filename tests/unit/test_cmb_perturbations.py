@@ -116,3 +116,31 @@ def test_guards(universe):
         mode_functions(universe, good, np.array([300.0]), multipoles=(3, 8, 8, 8))
     with pytest.raises(ValueError, match="tolerance"):
         mode_functions(universe, good, np.array([300.0]), tolerance=0.0)
+
+
+def test_a_scalar_field_that_never_moves_is_a_constant():
+    k, times = np.array([1e-3, 0.05]), np.array([300.0, 3000.0])
+    plain = mode_functions(Universe(), k, times)
+    field = mode_functions(Universe(dark_energy=lambda z: np.ones_like(z), scalar_field=True), k, times)
+    assert field.psi == pytest.approx(plain.psi, rel=1e-6)
+    assert field.temperature_monopole == pytest.approx(plain.temperature_monopole, rel=1e-5)
+
+
+def test_a_scalar_field_does_not_disturb_the_largest_waves():
+    # outside the horizon the potentials of the matter era are 3/5 whatever the universe contained before
+    def early(z):
+        return 1.0 + 5e9 / (1.0 + (3500.0 / (1.0 + z)) ** 5)
+
+    universe = Universe(dark_energy=early, scalar_field=True, neutrino_masses_ev=(0.0, 0.0, 0.0))
+    everything = float(3501.0 * universe.hubble_conformal(1 / 3501.0) / HUBBLE_100) ** 2
+    assert 0.03 < float(universe.dark_energy_density(1 / 3501.0)) * universe._dark / everything < 0.3
+    m = mode_functions(universe, np.array([1e-5]), np.array([3000.0]))
+    assert m.psi[0, 0] == pytest.approx(0.6, rel=0.01)
+    assert m.phi[0, 0] == pytest.approx(m.psi[0, 0], rel=0.02)
+
+
+def test_a_scalar_field_has_limits():
+    with pytest.raises(ValueError, match="scalar field"):
+        Universe(dark_energy=lambda z: (1 + z) ** -0.3, scalar_field=True)
+    with pytest.raises(ValueError, match="scalar field"):
+        Universe(dark_energy=lambda z: 1 + 1e-15 * (1 + z) ** 6.5, scalar_field=True)

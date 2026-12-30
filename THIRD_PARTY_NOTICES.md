@@ -1,6 +1,6 @@
 # Third-party notices
 
-This repository hosts no third-party source code or raw data; it contains a few figures derived from third-party data. The notices below cover the source code that some functions follow and the data on which the figures rest.
+This repository hosts no third-party source code and, with one small exception, no third-party data: a table of twelve nuclear reaction rates (see "Nuclear reaction rates" below). It contains a few figures derived from third-party data. The notices below cover the source code that some functions follow, that table, and the data on which the figures rest.
 
 ## ERFA (Essential Routines for Fundamental Astronomy)
 
@@ -48,6 +48,27 @@ POSSIBILITY OF SUCH DAMAGE.
 ```
 
 The presence of this notice here is not a legal assessment; the licence obligations of the parts derived from ERFA must be assessed separately by the owner of the repository.
+
+## Nuclear reaction rates
+
+`src/kozmos/nucleosynthesis/reaction_rates.txt` holds the rates of twelve reactions and their uncertainties. The numbers were copied from the twelve text files in the folder `linx/data/nuclear_rates/key_PRIMAT_2023` of the program LINX (https://github.com/cgiovanetti/LINX, commit 0e41596). Their headers say that LINX has them from PRIMAT v0.2.2 and name the publication of each rate; the module `kozmos.nucleosynthesis.light_elements` lists these publications. The program code of PRIMAT is under the GPL-3; none of it was copied. The licence of LINX:
+
+```
+Copyright 2024 Cara Giovanetti, Mariangela Lisanti, Hongwan Liu, Siddharth Mishra-Sharma, and Joushua T. Ruderman
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
 
 ## Data
 

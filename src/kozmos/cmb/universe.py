@@ -4,7 +4,8 @@
 a perturbation. Two of its arguments are functions, so that no formula has to be believed:
 
 ``dark_energy(z)``
-    the density of the dark energy relative to today, any positive function (1 for a cosmological constant);
+    the density of the dark energy relative to today, any positive function (1 for a cosmological constant). With
+    ``scalar_field`` it may matter at any time, also before recombination;
 ``ionization(z, x_e)``
     a replacement for the ionized fraction of the standard recombination.
 
@@ -119,6 +120,9 @@ class Universe:
         Temperature of the microwave background [K].
     dark_energy : callable or None
         ``dark_energy(z)``, density of the dark energy in units of its density today. None is a cosmological constant.
+    scalar_field : bool
+        How the dark energy is perturbed. False: by the prescription for any history, made for late times. True: as a
+        canonical scalar field, which exists for histories with -1 <= w <= 1 and is right at all times.
     ionization : callable or None
         ``ionization(z, x_e)`` returns the ionized fraction to be used where the standard recombination gives x_e.
     hydrogen_fudge : float
@@ -146,6 +150,7 @@ class Universe:
     helium_fraction: float = 0.2454
     temperature_k: float = CMB_TEMPERATURE
     dark_energy: Callable[[Array], ArrayLike] | None = None
+    scalar_field: bool = False
     ionization: Callable[[Array, Array], ArrayLike] | None = None
     hydrogen_fudge: float = HYDROGEN_FUDGE
 
@@ -200,6 +205,10 @@ class Universe:
 
         log_a = np.linspace(np.log(_A_START), 0.0, _POINTS)
         a = np.exp(log_a)
+        if self.scalar_field:
+            w = self.dark_energy_equation_of_state(log_a)[0]
+            if w.min() < -1.0 - 1e-6 or w.max() > 1.0 + 1e-6:
+                raise ValueError("a scalar field needs a dark energy with -1 <= w <= 1 at all times")
         aH = self.hubble_conformal(a)
         put("scale_factor", a)
         put("expansion", aH)
@@ -272,6 +281,11 @@ class Universe:
         if x.shape != arr.shape or not np.all(np.isfinite(x)) or np.any(x < 0.0):
             raise ValueError("dark_energy must return finite densities that are not negative, one for every redshift")
         return x
+
+    def dark_energy_equation_of_state(self, log_a: Array) -> tuple[Array, Array]:
+        """w of the dark energy and its derivative dw / d ln a on an increasing grid of ln a."""
+        density = CubicSpline(log_a, np.log(np.maximum(self.dark_energy_density(np.exp(log_a)), 1e-300)))
+        return -1.0 - density(log_a, 1) / 3.0, -density(log_a, 2) / 3.0
 
     def hubble_conformal(self, a: ArrayLike) -> Array:
         """The conformal expansion rate a H [1/Mpc] at the scale factor a."""
