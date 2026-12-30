@@ -212,6 +212,7 @@ NO_UNIT_SUFFIX: dict[str, str] = {
         "equivalent_width_sigma_vollmann_eversberg",
         "resolving_power_from_velocity",
         "half_amplitude_wavenumber",
+        "dark_energy_term",
         "neutrino_density_h2",
         "neutrino_temperature_ratio",
         "neutrino_mass_factor",
