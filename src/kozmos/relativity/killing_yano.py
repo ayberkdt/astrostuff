@@ -40,6 +40,7 @@ import numpy as np
 from numpy.typing import ArrayLike, NDArray
 
 from kozmos._sources import source
+from kozmos.core._linalg import svd
 from kozmos.core.taylor import TaylorSeries, _Algebra, _algebra, taylor_variables
 from kozmos.relativity.killing import _ROUNDING, _SURE, _cut, _norm, _orthonormal
 
@@ -347,7 +348,7 @@ def killing_yano_forms(
             rows = (left * weight[:, None, None, None])[used].reshape(-1, left.shape[-1])
             errors = (difference * weight[:, None, None, None])[used].reshape(rows.shape)
             noise = max(float(np.linalg.norm(errors)), _ROUNDING * scale)
-            _, s, vt = np.linalg.svd(rows, full_matrices=False)
+            _, s, vt = svd(rows, full_matrices=False)
             count = _cut(s, noise, scale, f"Killing-Yano forms of rank {rank}, degree {j}")
             separation = min(separation, s[count - 1] / noise) if count else separation
             sequence.append(s.size - count)
@@ -364,7 +365,7 @@ def killing_yano_forms(
     if dimension:
         kept = degree <= top + 1
         derivative = (u[kept][:, d_low:] @ space).reshape(-1, dimension)
-        _, s, vt = np.linalg.svd(derivative, full_matrices=False)
+        _, s, vt = svd(derivative, full_matrices=False)
         parallel = int(np.sum(s < max(1e-9, 1e3 * noise / scale) * max(1.0, float(s[0]))))
         space = space @ vt[::-1].T
     series = u[:, :d_low] @ space

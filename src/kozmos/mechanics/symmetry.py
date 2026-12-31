@@ -42,6 +42,7 @@ from numpy.typing import ArrayLike, NDArray
 
 from kozmos._sources import source
 from kozmos.core._differentiation import Method, jacobian
+from kozmos.core._linalg import svd
 from kozmos.mechanics.lagrangian import Lagrangian, euler_lagrange_accelerations
 from kozmos.mechanics.noether import BoundaryTerm, Generator, _variation_rate, noether_charge
 
@@ -254,7 +255,7 @@ def _null_space(matrix: Array, threshold: float) -> tuple[Array, Array, Array, f
     scaled = matrix / np.where(rows > 0.0, rows, 1.0)
     columns = np.linalg.norm(scaled, axis=0)
     columns = np.where(columns > 0.0, columns, 1.0)
-    _, s, vt = np.linalg.svd(scaled / columns, full_matrices=True)
+    _, s, vt = svd(scaled / columns, full_matrices=True)
     s = np.concatenate([s, np.zeros(matrix.shape[1] - s.size)])
     s = s / s[0] if s[0] > 0.0 else s
     null = s <= threshold
