@@ -15,7 +15,8 @@ os.environ.setdefault("OMP_NUM_THREADS", "1")
 
 import numpy as np
 from common import RESULTS, ground, planck, read, write
-from early import DEUTERIUM, DEUTERIUM_ERROR, OTHER_RATES, RATE_ERROR, compare, deuterium_curve, field_share, universe
+from common import deuterium as measured_deuterium
+from early import OTHER_RATES, RATE_ERROR, compare, deuterium_curve, field_share, universe
 from joint import EARLY
 from late import LATE, LateUniverse
 
@@ -41,11 +42,11 @@ def parts(fit: dict) -> dict:
 def deuterium(fit: dict) -> dict:
     """Abundance that the baryons of a universe give, with two evaluations of the nuclear reaction rates."""
     least = 1e5 * float(np.exp(deuterium_curve()(fit["parameters"]["omega_b"])))
-    most, seen = OTHER_RATES * least, 1e5 * DEUTERIUM
+    most, seen, error = OTHER_RATES * least, *(1e5 * v for v in measured_deuterium())
     nearest = min(max(seen, least), most)
     return {
         "omega_b": fit["parameters"]["omega_b"], "predicted [1e-5]": [least, most],
-        "off [sigma]": (seen - nearest) / np.hypot(1e5 * DEUTERIUM_ERROR, RATE_ERROR * nearest),
+        "off [sigma]": (seen - nearest) / np.hypot(error, RATE_ERROR * nearest),
     }  # fmt: skip
 
 

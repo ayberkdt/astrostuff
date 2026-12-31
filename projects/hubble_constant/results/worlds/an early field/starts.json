@@ -1,0 +1,22 @@
+{
+ "standard, all data | LCDM | without ladder": {
+  "standard": 19.435
+ },
+ "standard, all data | LCDM | with ladder": {
+  "the fit without ladder": 36.686
+ },
+ "an axion-like field, all data | LCDM | without ladder": {
+  "standard": 0.0
+ },
+ "an axion-like field, all data | LCDM | with ladder": {
+  "the fit without ladder": 0.0
+ },
+ "any ionization, all data | LCDM | without ladder": {
+  "standard": 13.16,
+  "the fit with ladder": 13.153
+ },
+ "any ionization, all data | LCDM | with ladder": {
+  "the fit without ladder": 20.059,
+  "earlier recombination": 20.074
+ }
+}

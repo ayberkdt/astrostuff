@@ -1,0 +1,16 @@
+{
+ "standard, all data | LCDM | without ladder": {
+  "standard": 31.796
+ },
+ "standard, all data | LCDM | with ladder": {
+  "the fit without ladder": 39.698
+ },
+ "any ionization, all data | LCDM | without ladder": {
+  "standard": 0.583,
+  "the fit with ladder": 0.538
+ },
+ "any ionization, all data | LCDM | with ladder": {
+  "the fit without ladder": 0.538,
+  "earlier recombination": 0.538
+ }
+}

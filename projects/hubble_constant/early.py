@@ -46,7 +46,7 @@ from dataclasses import dataclass, replace
 from functools import lru_cache
 
 import numpy as np
-from common import ground, lensing_map, planck
+from common import deuterium, ground, lensing_map, planck
 from scipy.interpolate import CubicSpline, PchipInterpolator
 from scipy.optimize import brentq
 
@@ -76,7 +76,6 @@ FIELD_REDSHIFTS = np.array([60000.0, 25000, 12000, 7500, 5000, 3500, 2500, 1800,
 FROZEN_BEFORE = 150000.0  # before this redshift the field hardly moves
 SLOWEST, FASTEST = 0.05, 6.0  # limits for the fall of the density
 PIVOT_REDSHIFT = 3500.0  # where the share of the field is a parameter
-DEUTERIUM, DEUTERIUM_ERROR = 2.527e-5, 0.030e-5  # nuclei per hydrogen, Cooke, Pettini and Steidel (2018)
 RATE_ERROR = 0.011  # of the prediction, from the published errors of the twelve reaction rates
 OTHER_RATES = 1.056  # prediction with the rates of PArthENoPE over ours; tests/oracle/test_nucleosynthesis_oracle.py
 
@@ -461,8 +460,9 @@ def residuals(
         out.append(lensing_residuals(lensing_map(), potential))
     if early.deuterium:
         least = float(np.exp(deuterium_curve()(x[1])))
-        nearest = min(max(DEUTERIUM, least), OTHER_RATES * least)
-        out.append([(DEUTERIUM - nearest) / np.hypot(DEUTERIUM_ERROR, RATE_ERROR * nearest)])
+        seen, error = deuterium()
+        nearest = min(max(seen, least), OTHER_RATES * least)
+        out.append([(seen - nearest) / np.hypot(error, RATE_ERROR * nearest)])
     return np.concatenate(out)
 
 

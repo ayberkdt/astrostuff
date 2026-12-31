@@ -73,7 +73,7 @@ do not get smaller errors. With the larger or the smaller of the two published e
 | File | Content |
 |---|---|
 | `tables.py` | the measurements, with the source of every number |
-| `limits.py` | all calculations; three minutes |
+| `limits.py` | all calculations; twenty minutes |
 | `certificate.py export`, `check` | the first result as files, and its proof; the check needs uncertis and 15 seconds |
 | `figures.py` | the figure |
 | `results/limits.json` | every number of this text |
