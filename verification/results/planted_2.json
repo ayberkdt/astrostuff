@@ -1,0 +1,455 @@
+{
+ "with the tests of that time": {
+  "in the code": {
+   "errors": 1196,
+   "found": 1137,
+   "share": 0.9507,
+   "95 % interval": [
+    0.9369,
+    0.9616
+   ]
+  },
+  "in tables": {
+   "errors": 153,
+   "found": 121,
+   "share": 0.7908,
+   "95 % interval": [
+    0.7197,
+    0.8478
+   ]
+  }
+ },
+ "in the code": {
+  "errors": 1196,
+  "found": 1137,
+  "share": 0.9507,
+  "95 % interval": [
+   0.9369,
+   0.9616
+  ]
+ },
+ "in tables": {
+  "errors": 153,
+  "found": 121,
+  "share": 0.7908,
+  "95 % interval": [
+   0.7197,
+   0.8478
+  ]
+ },
+ "change nothing": 110,
+ "by kind": {
+  "comparison": {
+   "errors": 127,
+   "found": 125,
+   "share": 0.9843,
+   "95 % interval": [
+    0.9444,
+    0.9957
+   ]
+  },
+  "forgotten": {
+   "errors": 200,
+   "found": 189,
+   "share": 0.945,
+   "95 % interval": [
+    0.9042,
+    0.969
+   ]
+  },
+  "function": {
+   "errors": 105,
+   "found": 96,
+   "share": 0.9143,
+   "95 % interval": [
+    0.8451,
+    0.9543
+   ]
+  },
+  "name": {
+   "errors": 160,
+   "found": 154,
+   "share": 0.9625,
+   "95 % interval": [
+    0.9206,
+    0.9827
+   ]
+  },
+  "number": {
+   "errors": 211,
+   "found": 194,
+   "share": 0.9194,
+   "95 % interval": [
+    0.8748,
+    0.9491
+   ]
+  },
+  "operation": {
+   "errors": 193,
+   "found": 183,
+   "share": 0.9482,
+   "95 % interval": [
+    0.9073,
+    0.9716
+   ]
+  },
+  "order": {
+   "errors": 135,
+   "found": 133,
+   "share": 0.9852,
+   "95 % interval": [
+    0.9476,
+    0.9959
+   ]
+  },
+  "sign": {
+   "errors": 65,
+   "found": 63,
+   "share": 0.9692,
+   "95 % interval": [
+    0.8946,
+    0.9915
+   ]
+  }
+ },
+ "by package": {
+  "astrometry": {
+   "errors": 19,
+   "found": 18,
+   "share": 0.9474,
+   "95 % interval": [
+    0.7536,
+    0.9906
+   ]
+  },
+  "black_holes": {
+   "errors": 69,
+   "found": 68,
+   "share": 0.9855,
+   "95 % interval": [
+    0.9224,
+    0.9974
+   ]
+  },
+  "cmb": {
+   "errors": 62,
+   "found": 53,
+   "share": 0.8548,
+   "95 % interval": [
+    0.7466,
+    0.9217
+   ]
+  },
+  "coordinates": {
+   "errors": 11,
+   "found": 11,
+   "share": 1.0,
+   "95 % interval": [
+    0.7412,
+    1.0
+   ]
+  },
+  "core": {
+   "errors": 171,
+   "found": 164,
+   "share": 0.9591,
+   "95 % interval": [
+    0.9179,
+    0.98
+   ]
+  },
+  "cosmology": {
+   "errors": 149,
+   "found": 144,
+   "share": 0.9664,
+   "95 % interval": [
+    0.9239,
+    0.9856
+   ]
+  },
+  "ephemeris": {
+   "errors": 4,
+   "found": 4,
+   "share": 1.0,
+   "95 % interval": [
+    0.5101,
+    1.0
+   ]
+  },
+  "galaxies": {
+   "errors": 40,
+   "found": 37,
+   "share": 0.925,
+   "95 % interval": [
+    0.8014,
+    0.9742
+   ]
+  },
+  "geometry": {
+   "errors": 38,
+   "found": 37,
+   "share": 0.9737,
+   "95 % interval": [
+    0.8651,
+    0.9953
+   ]
+  },
+  "inversion": {
+   "errors": 15,
+   "found": 12,
+   "share": 0.8,
+   "95 % interval": [
+    0.5481,
+    0.9295
+   ]
+  },
+  "io": {
+   "errors": 12,
+   "found": 11,
+   "share": 0.9167,
+   "95 % interval": [
+    0.6461,
+    0.9851
+   ]
+  },
+  "limits": {
+   "errors": 72,
+   "found": 70,
+   "share": 0.9722,
+   "95 % interval": [
+    0.9043,
+    0.9923
+   ]
+  },
+  "mechanics": {
+   "errors": 109,
+   "found": 102,
+   "share": 0.9358,
+   "95 % interval": [
+    0.8733,
+    0.9685
+   ]
+  },
+  "nucleosynthesis": {
+   "errors": 18,
+   "found": 18,
+   "share": 1.0,
+   "95 % interval": [
+    0.8241,
+    1.0
+   ]
+  },
+  "observing": {
+   "errors": 7,
+   "found": 7,
+   "share": 1.0,
+   "95 % interval": [
+    0.6457,
+    1.0
+   ]
+  },
+  "photometry": {
+   "errors": 19,
+   "found": 17,
+   "share": 0.8947,
+   "95 % interval": [
+    0.6861,
+    0.9706
+   ]
+  },
+  "radiation": {
+   "errors": 12,
+   "found": 12,
+   "share": 1.0,
+   "95 % interval": [
+    0.7575,
+    1.0
+   ]
+  },
+  "reduction": {
+   "errors": 8,
+   "found": 6,
+   "share": 0.75,
+   "95 % interval": [
+    0.4093,
+    0.9285
+   ]
+  },
+  "relativity": {
+   "errors": 133,
+   "found": 128,
+   "share": 0.9624,
+   "95 % interval": [
+    0.915,
+    0.9838
+   ]
+  },
+  "spectroscopy": {
+   "errors": 33,
+   "found": 31,
+   "share": 0.9394,
+   "95 % interval": [
+    0.8039,
+    0.9832
+   ]
+  },
+  "star_formation": {
+   "errors": 41,
+   "found": 41,
+   "share": 1.0,
+   "95 % interval": [
+    0.9143,
+    1.0
+   ]
+  },
+  "stars": {
+   "errors": 56,
+   "found": 56,
+   "share": 1.0,
+   "95 % interval": [
+    0.9358,
+    1.0
+   ]
+  },
+  "statistics": {
+   "errors": 13,
+   "found": 12,
+   "share": 0.9231,
+   "95 % interval": [
+    0.6669,
+    0.9863
+   ]
+  },
+  "time": {
+   "errors": 12,
+   "found": 12,
+   "share": 1.0,
+   "95 % interval": [
+    0.7575,
+    1.0
+   ]
+  },
+  "timeseries": {
+   "errors": 4,
+   "found": 4,
+   "share": 1.0,
+   "95 % interval": [
+    0.5101,
+    1.0
+   ]
+  },
+  "topology": {
+   "errors": 55,
+   "found": 50,
+   "share": 0.9091,
+   "95 % interval": [
+    0.8042,
+    0.9605
+   ]
+  },
+  "waves": {
+   "errors": 14,
+   "found": 12,
+   "share": 0.8571,
+   "95 % interval": [
+    0.6006,
+    0.9599
+   ]
+  }
+ },
+ "not found": [
+  "kozmos.astrometry.wcs:_invert_sip | operation | iterations += 1 -> iterations -= 1",
+  "kozmos.black_holes.thermodynamic_topology:kerr_newman_ads_mass | number | 2 -> 1",
+  "kozmos.cmb.perturbations:_Block.dark_energy | sign | -k2 -> k2",
+  "kozmos.cmb.perturbations:_Block.__init__ | comparison | u.opacity * u.conformal_time < 0.05 -> u.opacity * u.conformal_time > 0.05",
+  "kozmos.cmb.perturbations:_Block.streaming | operation | 1.0 - 8.0 * light / k2 -> 1.0 + 8.0 * light / k2",
+  "kozmos.cmb.perturbations:_Block.advance | forgotten | eta + _C[i] * h -> eta",
+  "kozmos.cmb.perturbations:_Block.solve | order | 4.0 * t[6] / (3.0 * t[4]) -> 3.0 * t[4] / (4.0 * t[6])",
+  "kozmos.cmb.perturbations:_background_table | operation | 4.0 / 3.0 * (photons + neutrinos) -> 4.0 / 3.0 / (photons + neutrinos)",
+  "kozmos.cmb.spectra:_time_grid | function | np.exp(x) -> np.expm1(x)",
+  "kozmos.cmb.spectra:_wavenumber_grid | forgotten | 1.0 + ratio -> ratio",
+  "kozmos.cmb.universe:Universe.dark_energy_equation_of_state | number | 1e-300 -> 0.0",
+  "kozmos.core._differentiation:_call | number | 0 -> 1",
+  "kozmos.core._differentiation:_planned | operation | 4.0 * _EPS * abs(float(x[i])) / h -> 4.0 * _EPS * abs(float(x[i])) * h",
+  "kozmos.core._differentiation:hessian_with_error | number | 0.5 -> 9.5",
+  "kozmos.core.finite_field:_fraction | number | 2 -> 3",
+  "kozmos.core.finite_field:ModularSeries._constant | number | 1 -> 0",
+  "kozmos.core.units:Quantity.drop_angle | comparison | e != 0 -> e == 0",
+  "kozmos.core.units:Quantity.isclose | name | atol -> rtol",
+  "kozmos.cosmology.cmb_likelihood:windowed_bandpowers | function | np.any(weights.sum(axis=1) <= 0.0) -> np.all(weights.sum(axis=1) <= 0.0)",
+  "kozmos.cosmology.cmb_likelihood:windowed_residuals | forgotten | 0.01 * window.sum(axis=1) -> 0.01",
+  "kozmos.cosmology.history:_evaluate | function | np.all(np.isfinite(e)) -> np.any(np.isfinite(e))",
+  "kozmos.cosmology.particle_mesh:lagrangian_growth | forgotten | p2 / today ** 2 -> p2",
+  "kozmos.cosmology.particle_mesh:evolve | function | np.any(np.diff(steps) <= 0.0) -> np.all(np.diff(steps) <= 0.0)",
+  "kozmos.galaxies.halo:isothermal_disc_scale_length_kpc | forgotten | np.asarray(angular_momentum_retention, dtype=float) * product -> product",
+  "kozmos.galaxies.potentials:spheroidal_coordinates | number | 2 -> 1",
+  "kozmos.galaxies.spherical_halo:halo_spin | operation | a ** 2 * hubble_ratio * d -> a ** 2 * hubble_ratio / d",
+  "kozmos.geometry.forms:codifferential | forgotten | n * (p + 1) -> p + 1",
+  "kozmos.inversion.smooth_solutions:tikhonov | order | (data.grid[i + order] - data.grid[i]) / order -> order / (data.grid[i + order] - data.grid[i])",
+  "kozmos.inversion.strict_limits:linear_data | function | np.all(np.isfinite(k)) -> np.any(np.isfinite(k))",
+  "kozmos.inversion.strict_limits:smallest_chi_square | forgotten | rest ** 2 -> rest",
+  "kozmos.io.fits:_parse_value | number | 2 -> 3",
+  "kozmos.limits.distance_limits:DistanceFit._start | forgotten | extra[0] @ start - extra[1] -> extra[0] @ start",
+  "kozmos.limits.information_limits:smallest_expected_length | forgotten | delta[-1] - z -> delta[-1]",
+  "kozmos.mechanics.hamiltonian:LegendreHamiltonian._finite_lagrangian | name | q -> v",
+  "kozmos.mechanics.lagrangian:_accelerations | function | np.max(scale * rounding) -> np.min(scale * rounding)",
+  "kozmos.mechanics.lagrangian:inertia_matrix | name | t -> lagrangian",
+  "kozmos.mechanics.lagrangian:generalized_momenta | name | t -> q_arr",
+  "kozmos.mechanics.lagrangian:action | function | np.any(np.diff(t_arr) <= 0.0) -> np.all(np.diff(t_arr) <= 0.0)",
+  "kozmos.mechanics.lagrangian:euler_lagrange_accelerations | name | v_arr -> v",
+  "kozmos.mechanics.variational:variational_path | number | 0 -> -1",
+  "kozmos.photometry.aperture:aperture_photometry | operation | x0 - outer - 1 -> x0 - outer + 1",
+  "kozmos.photometry.psf:_pixels_near | number | 0 -> 1",
+  "kozmos.reduction.calibration:gain_and_read_noise | number | 1 -> 0",
+  "kozmos.reduction.cosmic_rays:detect_cosmic_rays | operation | s - ndimage.median_filter(s, size=5, mode='nearest') -> s + ndimage.median_filter(s, size=5, mode='nearest')",
+  "kozmos.relativity.geodesics:normalize_tangent | forgotten | kappa - c -> kappa",
+  "kozmos.relativity.killing:_prolong | sign | -(vt[:conditions].T / values[:conditions]) -> vt[:conditions].T / values[:conditions]",
+  "kozmos.relativity.killing:_reducible_part | operation | rows[norms > 0] / norms[norms > 0][:, None] -> rows[norms > 0] * norms[norms > 0][:, None]",
+  "kozmos.relativity.killing_exact:_Hamiltonian._check | number | 2 -> 1",
+  "kozmos.relativity.killing_exact:_known | number | 2 -> 1",
+  "kozmos.spectroscopy.lines:voigt_profile | number | 0 -> -1",
+  "kozmos.spectroscopy.velocity:half_amplitude_wavenumber | number | 1 -> 2",
+  "kozmos.statistics.mcmc:sample_until_converged | forgotten | min_tau_multiple * tau_max -> tau_max",
+  "kozmos.topology.berry:quantum_geometric_tensor | function | np.max(np.abs(energies)) -> np.min(np.abs(energies))",
+  "kozmos.topology.berry:spectral_flow | operation | 1e-12 * max(1.0, float(np.max(np.abs(values)))) -> 1e-12 / max(1.0, float(np.max(np.abs(values))))",
+  "kozmos.topology.degree:_polygon | function | np.all(np.isfinite(points)) -> np.any(np.isfinite(points))",
+  "kozmos.topology.degree:find_zeros | operation | 0.25 * min([*others, *walls]) -> 0.25 / min([*others, *walls])",
+  "kozmos.waves.shallow_water:zonal_waves | number | 0.5 -> 0.6",
+  "kozmos.topology.persistence:_ranks | name | values -> field",
+  "kozmos.waves.stellar:polytropic_wave_profile | number | 8 -> 9",
+  "kozmos.cmb.perturbations:_PPF_SCALE | table | _PPF_SCALE[] -> 1 % more",
+  "kozmos.cmb.recombination:HYDROGEN_FUDGE | table | HYDROGEN_FUDGE[] -> 1 % more",
+  "kozmos.cmb.recombination:_A_SINGLET | table | _A_SINGLET[] -> 1 % more",
+  "kozmos.cmb.recombination:_A_TRIPLET | table | _A_TRIPLET[] -> 1 % more",
+  "kozmos.cmb.recombination:_HE1_ION | table | _HE1_ION[] -> 1 % more",
+  "kozmos.cmb.recombination:_HE2_ION | table | _HE2_ION[] -> 1 % more",
+  "kozmos.cmb.recombination:_HELIUM_OPACITY | table | _HELIUM_OPACITY[] -> 1 % more",
+  "kozmos.cmb.recombination:_HE_2P | table | _HE_2P[] -> 1 % more",
+  "kozmos.cmb.recombination:_HE_2PT | table | _HE_2PT[] -> 1 % more",
+  "kozmos.cmb.recombination:_HE_2S | table | _HE_2S[] -> 1 % more",
+  "kozmos.cmb.recombination:_HE_2ST | table | _HE_2ST[] -> 1 % more",
+  "kozmos.cmb.recombination:_HE_2ST_ION | table | _HE_2ST_ION[] -> 1 % more",
+  "kozmos.cmb.recombination:_SIGMA_SINGLET | table | _SIGMA_SINGLET[] -> 1 % more",
+  "kozmos.cmb.recombination:_SIGMA_TRIPLET | table | _SIGMA_TRIPLET[] -> 1 % more",
+  "kozmos.cmb.recombination:_TWO_PHOTON_HE | table | _TWO_PHOTON_HE[] -> 1 % more",
+  "kozmos.cosmology.early_universe:CMB_PRIOR_COVARIANCE | table | CMB_PRIOR_COVARIANCE[5] -> 1 % more",
+  "kozmos.cosmology.early_universe:CMB_PRIOR_MEAN | table | CMB_PRIOR_MEAN[2] -> 1 % more",
+  "kozmos.galaxies.abundance:COLLAPSE_THRESHOLD | table | COLLAPSE_THRESHOLD[] -> 1 % more",
+  "kozmos.galaxies.abundance:_SHETH_TORMEN | table | _SHETH_TORMEN[1] -> 1 % more",
+  "kozmos.galaxies.abundance:_TINKER | table | _TINKER[10] -> 1 % more",
+  "kozmos.limits.distance_limits:_MAG | table | _MAG[] -> 1 % more",
+  "kozmos.nucleosynthesis.light_elements:_CHARGE | table | _CHARGE[5] -> 1 % more",
+  "kozmos.nucleosynthesis.light_elements:_EXCESS | table | _EXCESS[0] -> 1 % more",
+  "kozmos.nucleosynthesis.light_elements:_SPIN | table | _SPIN[4] -> 1 % more",
+  "kozmos.nucleosynthesis.weak_rates:_AXIAL | table | _AXIAL[] -> 1 % more",
+  "kozmos.nucleosynthesis.weak_rates:_ELECTRON_MEV | table | _ELECTRON_MEV[] -> 1 % more",
+  "kozmos.nucleosynthesis.weak_rates:_MAGNETISM | table | _MAGNETISM[] -> 1 % more",
+  "kozmos.nucleosynthesis.weak_rates:_NODES | table | _NODES[11] -> 1 % more",
+  "kozmos.nucleosynthesis.weak_rates:_NUCLEON | table | _NUCLEON[] -> 1 % more",
+  "kozmos.reduction.cosmic_rays:_LAPLACE | table | _LAPLACE[3] -> 1 % more",
+  "kozmos.nucleosynthesis.weak_rates:_WEIGHTS | table | _WEIGHTS[7] -> 1 % more"
+ ],
+ "not reached": [
+  "kozmos.core.angles:HOUR_RAD | table | HOUR_RAD[] -> 1 % more"
+ ]
+}

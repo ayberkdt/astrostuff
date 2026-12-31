@@ -1,0 +1,497 @@
+{
+ "predictions": [
+  {
+   "subject": "gravity",
+   "name": "Mercury: advance of the perihelion beyond the pull of the planets",
+   "unit": "arcsec per century",
+   "measured": 42.981189113333336,
+   "error": [
+    0.005,
+    0.005
+   ],
+   "source": "[Will2014] section 4.2, Eq. (65) with the measured beta and gamma; the error is the rounding of 42.98",
+   "predicted": 42.98047538967741,
+   "error of the prediction": [
+    0.0,
+    0.0
+   ],
+   "inputs from": "orbit from the elements of the JPL",
+   "deviations": -0.14274473118547348,
+   "error that counts": 0.005,
+   "note": ""
+  },
+  {
+   "subject": "gravity",
+   "name": "Gravity Probe B: drift of a gyroscope in orbit around the Earth",
+   "unit": "mas/yr",
+   "measured": -6601.8,
+   "error": [
+    18.3,
+    18.3
+   ],
+   "source": "[Everitt2011] abstract",
+   "predicted": -6603.875285107693,
+   "error of the prediction": [
+    0.11746508416035795,
+    0.11746800937362423
+   ],
+   "inputs from": "orbit from [NASA2005GPB] page 6",
+   "deviations": -0.11340122165847608,
+   "error that counts": 18.300376991909122,
+   "note": "The formula is that of a circular orbit around a sphere."
+  },
+  {
+   "subject": "gravity",
+   "name": "Pulsar J1738+0333 and a white dwarf: change of the orbital period",
+   "unit": "1e-15",
+   "measured": -25.9,
+   "error": [
+    3.2,
+    3.2
+   ],
+   "source": "[Freire2012] table 1",
+   "predicted": -27.460936218149037,
+   "error of the prediction": [
+    1.221568132436466,
+    1.4085734497387847
+   ],
+   "inputs from": "masses from the spectrum of the white dwarf and the ratio of the velocities, same table",
+   "deviations": -0.4557166513083606,
+   "error that counts": 3.425234109106167,
+   "note": ""
+  },
+  {
+   "subject": "gravity",
+   "name": "Pulsar J0348+0432 and a white dwarf: change of the orbital period",
+   "unit": "1e-12",
+   "measured": -0.273,
+   "error": [
+    0.045,
+    0.045
+   ],
+   "source": "[Antoniadis2013] table 1",
+   "predicted": -0.2590857264575376,
+   "error of the prediction": [
+    0.005677279718656458,
+    0.005658904509029212
+   ],
+   "inputs from": "masses from the spectrum of the white dwarf and the ratio of the velocities, same table",
+   "deviations": 0.30678981814457135,
+   "error that counts": 0.04535441764858536,
+   "note": ""
+  },
+  {
+   "subject": "gravity",
+   "name": "Two white dwarfs, J0651+2844: change of the orbital period",
+   "unit": "1e-12",
+   "measured": -9.8,
+   "error": [
+    2.8,
+    2.8
+   ],
+   "source": "[Hermes2012] abstract",
+   "predicted": -8.189131221154925,
+   "error of the prediction": [
+    1.2466225546887146,
+    1.2101769664561322
+   ],
+   "inputs from": "masses from spectra and eclipses, same source",
+   "deviations": 0.5280961288451286,
+   "error that counts": 3.050332488457769,
+   "note": "The formula leaves tides out."
+  },
+  {
+   "subject": "gravity",
+   "name": "Star S2 around the black hole of the Milky Way: advance per orbit",
+   "unit": "arcmin",
+   "measured": 13.200000000000001,
+   "error": [
+    2.2800000000000002,
+    2.2800000000000002
+   ],
+   "source": "[GRAVITY2020] abstract and table E.1: 1.10 +- 0.19 of the relativistic term, which is about 12 arcmin",
+   "predicted": 12.155920952108962,
+   "error of the prediction": [
+    0.03766817092954098,
+    0.03765533961464862
+   ],
+   "inputs from": "orbit from the same table",
+   "deviations": -0.4578669243809228,
+   "error that counts": 2.2803111390994824,
+   "note": "The source measures the ratio to the theory, so only the size of the term is tested."
+  },
+  {
+   "subject": "gravity",
+   "name": "Ring around the black hole of the Milky Way: diameter",
+   "unit": "microarcsec",
+   "measured": 51.8,
+   "error": [
+    2.3,
+    2.3
+   ],
+   "source": "[EHT2022] abstract",
+   "predicted": 53.27148960184832,
+   "error of the prediction": [
+    0.16202008035361573,
+    0.16195835780902396
+   ],
+   "inputs from": "mass and distance from the orbits of stars, [GRAVITY2022]",
+   "deviations": 0.6381977897535486,
+   "error that counts": 2.3056952334738856,
+   "note": "The library gives the shadow; the bright ring may lie some percent outside of it."
+  },
+  {
+   "subject": "gravity",
+   "name": "Ring in the galaxy M87: diameter",
+   "unit": "microarcsec",
+   "measured": 42.0,
+   "error": [
+    3.0,
+    3.0
+   ],
+   "source": "[EHT2019] table 1",
+   "predicted": 37.85638413898789,
+   "error of the prediction": [
+    6.978075356550929,
+    4.0475114441503495
+   ],
+   "inputs from": "mass from the motion of stars, same table",
+   "deviations": -0.5455265718110704,
+   "error that counts": 7.59562608885557,
+   "note": "With the mass from the motion of gas in the same table, 3.5e9 suns, the ring would measure 21 microarcsec."
+  },
+  {
+   "subject": "universe",
+   "name": "Age of the universe, from the oldest star clusters",
+   "unit": "Gyr",
+   "measured": 13.5,
+   "error": [
+    0.280178514522438,
+    0.26925824035672524
+   ],
+   "source": "[Valcin2021] abstract",
+   "predicted": 13.802235003782217,
+   "error of the prediction": [
+    0.020894602078049915,
+    0.021026400381255306
+   ],
+   "inputs from": "[Planck2020] table 2",
+   "deviations": 1.0756980902084923,
+   "error that counts": 0.2809663850231783,
+   "note": ""
+  },
+  {
+   "subject": "universe",
+   "name": "Helium made in the first minutes, from the gas of small galaxies",
+   "unit": "mass fraction",
+   "measured": 0.2449,
+   "error": [
+    0.004,
+    0.004
+   ],
+   "source": "[Fields2020] Eq. (4)",
+   "predicted": 0.24706455593048013,
+   "error of the prediction": [
+    0.00012138620716922509,
+    0.00012170945412466194
+   ],
+   "inputs from": "baryons of [Planck2020], lifetime of the neutron",
+   "deviations": 0.5408886565742335,
+   "error that counts": 0.004001851220525736,
+   "note": ""
+  },
+  {
+   "subject": "universe",
+   "name": "Deuterium made in the first minutes, from clouds in front of quasars",
+   "unit": "1e-5 of hydrogen",
+   "measured": 2.527,
+   "error": [
+    0.03,
+    0.03
+   ],
+   "source": "[Cooke2018] abstract",
+   "predicted": 2.4481439919525694,
+   "error of the prediction": [
+    0.04567255786907343,
+    0.04541150829570463
+   ],
+   "inputs from": "baryons of [Planck2020], lifetime of the neutron, errors of the nuclear rates from [Pitrou2021]",
+   "deviations": -1.4430824854502895,
+   "error that counts": 0.05464414462962945,
+   "note": ""
+  },
+  {
+   "subject": "universe",
+   "name": "Lithium made in the first minutes, from old stars",
+   "unit": "1e-10 of hydrogen",
+   "measured": 1.6,
+   "error": [
+    0.3,
+    0.3
+   ],
+   "source": "[Fields2020] Eq. (6)",
+   "predicted": 5.519859506099493,
+   "error of the prediction": [
+    0.07714279207548143,
+    0.07684482263544216
+   ],
+   "inputs from": "baryons of [Planck2020], lifetime of the neutron",
+   "deviations": 12.657548193892291,
+   "error that counts": 0.309685528828637,
+   "note": "The lithium problem, known for decades; it is open whether the stars have burnt a part of it."
+  },
+  {
+   "subject": "universe",
+   "name": "Hubble constant, from Cepheids and supernovae",
+   "unit": "km/s/Mpc",
+   "measured": 73.04,
+   "error": [
+    1.01,
+    1.01
+   ],
+   "source": "[Riess2022] page 36",
+   "predicted": 67.36,
+   "error of the prediction": [
+    0.539999999999992,
+    0.539999999999992
+   ],
+   "inputs from": "[Planck2020] table 2, for a cosmological constant",
+   "deviations": -4.959422139484849,
+   "error that counts": 1.1452947218947582,
+   "note": "The subject of projects/hubble_constant."
+  },
+  {
+   "subject": "stars",
+   "name": "Supernovae of heavy stars in the universe today",
+   "unit": "1e-5 per Mpc^3 and year",
+   "measured": 9.1,
+   "error": [
+    1.56,
+    1.27
+   ],
+   "source": "[Frohmaier2021] abstract",
+   "predicted": 10.959073011763985,
+   "error of the prediction": [
+    0.0,
+    0.0
+   ],
+   "inputs from": "star formation from ultraviolet and infrared light, stars of 8 to 40 suns, [MadauDickinson2014]",
+   "deviations": 1.191713469079478,
+   "error that counts": 1.56,
+   "note": "The source of the star formation gives no error of its fit."
+  },
+  {
+   "subject": "stars",
+   "name": "Mass of all stars of the Milky Way",
+   "unit": "1e10 suns",
+   "measured": 5.43,
+   "error": [
+    0.57,
+    0.57
+   ],
+   "source": "[McMillan2017] abstract",
+   "predicted": 4.015841914547757,
+   "error of the prediction": [
+    1.721298013171481,
+    1.3121319892206347
+   ],
+   "inputs from": "mass of the halo from the same source, scatter of the relation from [Moster2013]",
+   "deviations": -0.7799153262545103,
+   "error that counts": 1.813220022542242,
+   "note": ""
+  },
+  {
+   "subject": "stars",
+   "name": "Milky Way: speed of a circular orbit at the Sun",
+   "unit": "km/s",
+   "measured": 229.0,
+   "error": [
+    8.015,
+    8.015
+   ],
+   "source": "[Eilers2019] abstract, systematic error of 2 to 5 %",
+   "predicted": 223.98798536462692,
+   "error of the prediction": [
+    0.0638873335587391,
+    0.06460564949389891
+   ],
+   "inputs from": "none; the constants of the model are those of [Helmi2004]",
+   "deviations": -0.6253094722801155,
+   "error that counts": 8.015254618001181,
+   "note": "A model made for orbits between 10 and 60 kpc."
+  }
+ ],
+ "data sets": [
+  {
+   "name": "Acoustic oscillations in the distribution of galaxies, DESI DR2",
+   "source": "[DESI2025DR2]",
+   "chi2": 14.283883284769923,
+   "numbers": 13,
+   "free": 1,
+   "probability": 0.28294860151340384,
+   "note": "the length of the sound horizon is left free"
+  },
+  {
+   "name": "The same with the sound horizon of this universe",
+   "source": "[DESI2025DR2]",
+   "chi2": 29.88247414720281,
+   "numbers": 13,
+   "free": 0,
+   "probability": 0.0048968027051579,
+   "note": "the errors of the universe of Planck are not counted; with them the source finds 2.3 standard deviations"
+  },
+  {
+   "name": "Brightness of supernovae, Pantheon+",
+   "source": "[Brout2022]",
+   "chi2": 1403.7377054897443,
+   "numbers": 1590,
+   "free": 1,
+   "probability": 0.9996770308475221,
+   "note": "the luminosity is left free"
+  },
+  {
+   "name": "Brightness of supernovae, Union3",
+   "source": "[Rubin2023]",
+   "chi2": 26.37429210770063,
+   "numbers": 22,
+   "free": 1,
+   "probability": 0.19253533939105635,
+   "note": "the luminosity is left free"
+  },
+  {
+   "name": "Brightness of supernovae, Union3.1",
+   "source": "[Hoyt2026]",
+   "chi2": 23.75010076917277,
+   "numbers": 22,
+   "free": 1,
+   "probability": 0.3053237642656253,
+   "note": "the luminosity is left free"
+  },
+  {
+   "name": "Brightness of supernovae, DES, five years",
+   "source": "[DES2024SN5YR]",
+   "chi2": 1645.0742531411252,
+   "numbers": 1829,
+   "free": 1,
+   "probability": 0.9991001856527612,
+   "note": "the luminosity is left free"
+  },
+  {
+   "name": "Brightness of supernovae, DES, Dovekie calibration",
+   "source": "[Popovic2025]",
+   "chi2": 1632.4110643695594,
+   "numbers": 1820,
+   "free": 1,
+   "probability": 0.9993007864319832,
+   "note": "the luminosity is left free"
+  },
+  {
+   "name": "Speed at which structure grows, SDSS",
+   "source": "[Alam2021]",
+   "chi2": 6.559725260073753,
+   "numbers": 6,
+   "free": 0,
+   "probability": 0.3634866639402684,
+   "note": ""
+  },
+  {
+   "name": "Matter seen by its gravity in front of the microwave background, ACT",
+   "source": "[Qu2024]",
+   "chi2": 14.156519599384747,
+   "numbers": 10,
+   "free": 0,
+   "probability": 0.1659712403730282,
+   "note": ""
+  },
+  {
+   "name": "Microwave background, Planck",
+   "source": "[PrinceDunkley2019]",
+   "chi2": 583.675376624917,
+   "numbers": 613,
+   "free": 1,
+   "probability": 0.7891029478188433,
+   "note": "the calibration of the maps is left free"
+  },
+  {
+   "name": "Microwave background, ACT",
+   "source": "[Louis2025]",
+   "chi2": 118.18439081164694,
+   "numbers": 108,
+   "free": 2,
+   "probability": 0.1970681188970264,
+   "note": "the calibration of the maps is left free"
+  },
+  {
+   "name": "Microwave background, SPT-3G",
+   "source": "[Camphuis2025]",
+   "chi2": 135.4818134838437,
+   "numbers": 156,
+   "free": 2,
+   "probability": 0.8559529008991945,
+   "note": "the calibration of the maps is left free"
+  }
+ ],
+ "repeated": [
+  {
+   "name": "Hubble constant from the distance ladder [km/s/Mpc]",
+   "source": "[Riess2022] page 36",
+   "printed": [
+    73.04,
+    1.01
+   ],
+   "found": [
+    73.04281910199114,
+    1.0071478513384493
+   ]
+  },
+  {
+   "name": "Matter density from acoustic oscillations",
+   "source": "[DESI2025DR2] Eq. (17)",
+   "printed": [
+    0.2975,
+    0.0086
+   ],
+   "found": [
+    0.297461814340885,
+    0.008617644137848851
+   ]
+  },
+  {
+   "name": "Sound horizon times h [Mpc], same fit",
+   "source": "[DESI2025DR2] Eq. (17)",
+   "printed": [
+    101.54,
+    0.73
+   ],
+   "found": [
+    101.5397735878406,
+    NaN
+   ]
+  },
+  {
+   "name": "Matter density from supernovae, Pantheon+",
+   "source": "[Brout2022] abstract",
+   "printed": [
+    0.334,
+    0.018
+   ],
+   "found": [
+    0.33157578178729913,
+    0.018195256068043647
+   ]
+  },
+  {
+   "name": "Matter density from supernovae, DES, Dovekie calibration",
+   "source": "[Popovic2025] abstract",
+   "printed": [
+    0.33,
+    0.015
+   ],
+   "found": [
+    0.3303168066709533,
+    0.015263654643531382
+   ]
+  }
+ ],
+ "two errors": 0.04550026389635839
+}

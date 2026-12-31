@@ -1,0 +1,180 @@
+{
+ "functions": 557,
+ "exceptions": {
+  "repeated": 9,
+  "untouched": 0,
+  "integers": 0,
+  "lists": 5,
+  "strided": 1,
+  "read-only": 0,
+  "one by one": 2,
+  "missing": 38
+ },
+ "found": {
+  "kozmos.astrometry.solve:find_shift": {
+   "missing": "ra_deg: the result has only ordinary numbers"
+  },
+  "kozmos.astrometry.triangles:blind_solve": {
+   "missing": "brightness: the result has only ordinary numbers"
+  },
+  "kozmos.astrometry.triangles:build_triangles": {
+   "missing": "ratio_limit: the result has only ordinary numbers"
+  },
+  "kozmos.astrometry.triangles:match_triangles": {
+   "missing": "ratio_limit: the result does not show it"
+  },
+  "kozmos.core.taylor:taylor_variables": {
+   "missing": "point: the result does not show it"
+  },
+  "kozmos.cosmology.cmb_likelihood:lensing_residuals": {
+   "missing": "potential: the result has only ordinary numbers"
+  },
+  "kozmos.cosmology.hubble_diagram:prepare_data": {
+   "missing": "covariance: the result has only ordinary numbers"
+  },
+  "kozmos.cosmology.nonlinear_power:nonlinear_power": {
+   "one by one": "ValueError: the wavenumbers must be positive and increasing, and the last axis of the spectrum must match them"
+  },
+  "kozmos.cosmology.scalar_field:exponential_quintessence_rhs": {
+   "missing": "n: the result has only ordinary numbers"
+  },
+  "kozmos.ephemeris.kepler:eccentric_anomaly": {
+   "missing": "tolerance: the result has only ordinary numbers"
+  },
+  "kozmos.galaxies.potentials:kuzmin_kutuzov_potential": {
+   "lists": "radius: TypeError: unsupported operand type(s) for ** or pow(): 'list' and 'int'"
+  },
+  "kozmos.galaxies.potentials:logarithmic_potential": {
+   "lists": "radius: TypeError: unsupported operand type(s) for ** or pow(): 'list' and 'int'"
+  },
+  "kozmos.galaxies.potentials:spheroidal_coordinates": {
+   "lists": "radius: TypeError: unsupported operand type(s) for ** or pow(): 'list' and 'int'"
+  },
+  "kozmos.io.fits:list_hdus": {
+   "repeated": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-169/test_variable_length_arrays_ma0/vla.fits'"
+  },
+  "kozmos.io.fits:read_fits": {
+   "repeated": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-169/test_scaling_and_unsigned_inte0/u16.fits'"
+  },
+  "kozmos.io.fits:read_table": {
+   "repeated": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-169/test_variable_length_arrays_ma0/vla.fits'"
+  },
+  "kozmos.io.fits:write_fits": {
+   "repeated": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-169/test_astropy_reads_what_we_wri0/sample.fits'"
+  },
+  "kozmos.limits.distance_limits:calibrated_supernova_nodes": {
+   "missing": "known_modulus_mag: the result has only ordinary numbers"
+  },
+  "kozmos.mechanics.axisymmetric:two_centre_potential": {
+   "lists": "radius: TypeError: unsupported operand type(s) for ** or pow(): 'list' and 'int'"
+  },
+  "kozmos.mechanics.axisymmetric:vinti_potential": {
+   "lists": "radius: TypeError: unsupported operand type(s) for ** or pow(): 'list' and 'int'"
+  },
+  "kozmos.mechanics.hamiltonian:canonical_symmetry_variation": {
+   "missing": "t: the result has only ordinary numbers"
+  },
+  "kozmos.mechanics.hamiltonian:hamilton_equations": {
+   "missing": "t: the result has only ordinary numbers"
+  },
+  "kozmos.mechanics.hamiltonian:poisson_bracket": {
+   "missing": "p: LegendreTransformError: Newton iteration for p = dL/dv found no descent step"
+  },
+  "kozmos.mechanics.integrators:forest_ruth_step": {
+   "missing": "t: the result has only ordinary numbers"
+  },
+  "kozmos.mechanics.integrators:leapfrog_dkd_step": {
+   "missing": "t: the result has only ordinary numbers"
+  },
+  "kozmos.mechanics.integrators:leapfrog_kdk_step": {
+   "missing": "t: the result has only ordinary numbers"
+  },
+  "kozmos.mechanics.lagrangian:euler_lagrange_accelerations": {
+   "missing": "max_condition: the result has only ordinary numbers"
+  },
+  "kozmos.mechanics.lagrangian:generalized_forces": {
+   "missing": "t: the result has only ordinary numbers"
+  },
+  "kozmos.mechanics.lagrangian:generalized_momenta": {
+   "missing": "t: the result has only ordinary numbers"
+  },
+  "kozmos.mechanics.lagrangian:inertia_matrix": {
+   "missing": "q: the result has only ordinary numbers"
+  },
+  "kozmos.mechanics.lagrangian:jacobi_function": {
+   "missing": "t: the result has only ordinary numbers"
+  },
+  "kozmos.mechanics.noether:symmetry_variation": {
+   "missing": "t: the result has only ordinary numbers"
+  },
+  "kozmos.mechanics.noether:t_translation_generator": {
+   "missing": "q: the result has only ordinary numbers"
+  },
+  "kozmos.observing.detector:simulate_raw_frame": {
+   "repeated": "differs by 1.4e-02"
+  },
+  "kozmos.photometry.background:background_map": {
+   "missing": "image: the result has only ordinary numbers"
+  },
+  "kozmos.photometry.background:estimate_background": {
+   "missing": "image: the result has only ordinary numbers"
+  },
+  "kozmos.photometry.detection:detect_sources": {
+   "missing": "image: the result has only ordinary numbers"
+  },
+  "kozmos.photometry.psf:fit_psf_width": {
+   "missing": "image: the result has only ordinary numbers"
+  },
+  "kozmos.photometry.psf:psf_photometry": {
+   "missing": "image: the result has only ordinary numbers"
+  },
+  "kozmos.reduction.calibration:combine": {
+   "missing": "frames: the result has only ordinary numbers"
+  },
+  "kozmos.reduction.cosmic_rays:detect_cosmic_rays": {
+   "missing": "f_lim: the result has only ordinary numbers"
+  },
+  "kozmos.relativity.geodesics:tangent_norm_squared": {
+   "strided": "u: differs by 3.8e-01"
+  },
+  "kozmos.relativity.metrics:kerr_eddington_finkelstein_metric": {
+   "missing": "mass_geometric_m: the result does not show it"
+  },
+  "kozmos.relativity.metrics:minkowski_metric": {
+   "missing": "x: the result has only ordinary numbers"
+  },
+  "kozmos.relativity.special:relativistic_momentum": {
+   "one by one": "ValueError: velocity_m_s must have a last axis of length 3"
+  },
+  "kozmos.spectroscopy.extraction:fit_sky_background": {
+   "missing": "data: the result has only ordinary numbers"
+  },
+  "kozmos.spectroscopy.extraction:optimal_extract": {
+   "missing": "profile_clip_sigma2: the result has only ordinary numbers"
+  },
+  "kozmos.spectroscopy.lines:fit_gaussian_line": {
+   "missing": "flux: RuntimeError: no starting values found for the Gaussian fit"
+  },
+  "kozmos.star_formation.clouds:linewidth_size_km_s": {
+   "missing": "exponent: the result has only ordinary numbers"
+  },
+  "kozmos.stars.imf:chabrier_sample": {
+   "repeated": "differs by 1.4e+00"
+  },
+  "kozmos.stars.imf:kroupa_sample": {
+   "repeated": "differs by 1.4e+00"
+  },
+  "kozmos.stars.imf:salpeter_sample": {
+   "repeated": "differs by 1.8e+00"
+  },
+  "kozmos.statistics.mcmc:autocorrelation_time": {
+   "missing": "c: the result has only ordinary numbers"
+  },
+  "kozmos.statistics.mcmc:stretch_factor": {
+   "repeated": "differs by 9.3e-01"
+  },
+  "kozmos.statistics.robust:sigma_clip": {
+   "missing": "x: the result does not show it"
+  }
+ }
+}

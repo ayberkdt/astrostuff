@@ -1,0 +1,928 @@
+{
+ "functions": {
+  "not examined": 98,
+  "as named": 185,
+  "as a logarithm": 4,
+  "as documented": 17,
+  "does not scale": 15
+ },
+ "pure numbers only": 257,
+ "as named": [
+  "kozmos.black_holes.accretion:accretion_luminosity_w",
+  "kozmos.black_holes.accretion:bondi_accretion_rate_kg_s",
+  "kozmos.black_holes.accretion:bondi_radius_m",
+  "kozmos.black_holes.accretion:eddington_accretion_rate_kg_s",
+  "kozmos.black_holes.accretion:eddington_luminosity_w",
+  "kozmos.black_holes.accretion:hills_mass_kg",
+  "kozmos.black_holes.accretion:salpeter_time_s",
+  "kozmos.black_holes.accretion:thin_disk_effective_temperature_k",
+  "kozmos.black_holes.accretion:thin_disk_peak_temperature_k",
+  "kozmos.black_holes.accretion:thin_disk_peak_temperature_radius_m",
+  "kozmos.black_holes.accretion:tidal_disruption_radius_m",
+  "kozmos.black_holes.basics:bekenstein_hawking_entropy",
+  "kozmos.black_holes.basics:chirp_mass_kg",
+  "kozmos.black_holes.basics:critical_impact_parameter_m",
+  "kozmos.black_holes.basics:gravitational_radius_m",
+  "kozmos.black_holes.basics:gravitational_redshift",
+  "kozmos.black_holes.basics:gw_frequency_at_isco_hz",
+  "kozmos.black_holes.basics:gw_frequency_derivative_hz_s",
+  "kozmos.black_holes.basics:gw_frequency_from_time_to_merger_hz",
+  "kozmos.black_holes.basics:hawking_evaporation_time_blackbody_s",
+  "kozmos.black_holes.basics:hawking_evaporation_time_s",
+  "kozmos.black_holes.basics:hawking_mass_loss_rate_kg_s",
+  "kozmos.black_holes.basics:hawking_temperature_k",
+  "kozmos.black_holes.basics:horizon_angular_velocity_rad_s",
+  "kozmos.black_holes.basics:isco_orbital_frequency_hz",
+  "kozmos.black_holes.basics:photon_sphere_radius_m",
+  "kozmos.black_holes.basics:schwarzschild_isco_radius_m",
+  "kozmos.black_holes.basics:schwarzschild_radius_m",
+  "kozmos.black_holes.basics:shadow_angular_diameter_uas",
+  "kozmos.black_holes.basics:time_to_merger_s",
+  "kozmos.black_holes.kerr:frame_dragging_angular_velocity_rad_s",
+  "kozmos.black_holes.kerr:kerr_area_theorem_margin_m2",
+  "kozmos.black_holes.kerr:kerr_bekenstein_hawking_entropy",
+  "kozmos.black_holes.kerr:kerr_circular_orbit_angular_velocity_rad_s",
+  "kozmos.black_holes.kerr:kerr_circular_orbit_frequency_hz",
+  "kozmos.black_holes.kerr:kerr_hawking_temperature_k",
+  "kozmos.black_holes.kerr:kerr_horizon_area_m2",
+  "kozmos.black_holes.kerr:kerr_irreducible_mass_kg",
+  "kozmos.black_holes.kerr:kerr_nodal_precession_frequency_hz",
+  "kozmos.black_holes.kerr:kerr_periastron_precession_frequency_hz",
+  "kozmos.black_holes.kerr:kerr_radial_epicyclic_frequency_hz",
+  "kozmos.black_holes.kerr:kerr_surface_gravity_m_s2",
+  "kozmos.black_holes.kerr:kerr_vertical_epicyclic_frequency_hz",
+  "kozmos.black_holes.kerr:merger_radiated_fraction_bound",
+  "kozmos.cosmology.dark_energy:age_gyr",
+  "kozmos.cosmology.dark_energy:big_rip_time_gyr",
+  "kozmos.cosmology.dark_energy:critical_density_kg_m3",
+  "kozmos.cosmology.dark_energy:de_mass_density_kg_m3",
+  "kozmos.cosmology.dark_energy:hubble_parameter_km_s_mpc",
+  "kozmos.cosmology.distances:angular_diameter_distance_mpc",
+  "kozmos.cosmology.distances:angular_diameter_distance_z1_z2_mpc",
+  "kozmos.cosmology.distances:comoving_distance_mpc",
+  "kozmos.cosmology.distances:comoving_volume_element_mpc3_sr",
+  "kozmos.cosmology.distances:comoving_volume_mpc3",
+  "kozmos.cosmology.distances:doppler_redshift",
+  "kozmos.cosmology.distances:doppler_velocity_km_s",
+  "kozmos.cosmology.distances:hubble_distance_mpc",
+  "kozmos.cosmology.distances:hubble_time_gyr",
+  "kozmos.cosmology.distances:lookback_time_gyr",
+  "kozmos.cosmology.distances:luminosity_distance_mpc",
+  "kozmos.cosmology.distances:peculiar_velocity_km_s",
+  "kozmos.cosmology.distances:transverse_comoving_distance_mpc",
+  "kozmos.cosmology.early_universe:cmb_prior_chi2",
+  "kozmos.cosmology.early_universe:neutrino_density_h2",
+  "kozmos.cosmology.early_universe:photon_density_h2",
+  "kozmos.cosmology.noether_dark_energy:thawing_age_gyr",
+  "kozmos.ephemeris.kepler:orbital_period_s",
+  "kozmos.ephemeris.kepler:orbital_speed_m_s",
+  "kozmos.galaxies.abundance:lagrangian_radius_mpc",
+  "kozmos.galaxies.angular_momentum:halo_spin_parameter",
+  "kozmos.galaxies.angular_momentum:spin_parameter",
+  "kozmos.galaxies.halo:isothermal_disc_scale_length_kpc",
+  "kozmos.galaxies.halo:virial_mass_msun",
+  "kozmos.galaxies.halo:virial_radius_kpc",
+  "kozmos.mechanics.energy:accelerations_m_s2",
+  "kozmos.mechanics.energy:barycenter_m",
+  "kozmos.mechanics.energy:barycenter_velocity_m_s",
+  "kozmos.mechanics.energy:eccentricity_from_vis_viva_constant",
+  "kozmos.mechanics.energy:escape_speed_m_s",
+  "kozmos.mechanics.energy:kinetic_energy_j",
+  "kozmos.mechanics.energy:potential_energy_j",
+  "kozmos.mechanics.energy:semi_major_axis_from_vis_viva_constant_m",
+  "kozmos.mechanics.energy:specific_angular_momentum_m2_s",
+  "kozmos.mechanics.energy:total_energy_j",
+  "kozmos.mechanics.energy:uniform_sphere_binding_energy_j",
+  "kozmos.mechanics.energy:virial_ratio",
+  "kozmos.mechanics.energy:vis_viva_constant_m2_s2",
+  "kozmos.nucleosynthesis.plasma:neutrino_temperature_ratio",
+  "kozmos.nucleosynthesis.plasma:pair_plasma",
+  "kozmos.nucleosynthesis.weak_rates:neutron_proton_rates",
+  "kozmos.observing.detector:star_field",
+  "kozmos.radiation.infrared:peak_temperature_k",
+  "kozmos.radiation.infrared:peak_wavelength_um",
+  "kozmos.radiation.magnitudes:absolute_bolometric_magnitude",
+  "kozmos.radiation.magnitudes:luminosity_from_bolometric_magnitude_w",
+  "kozmos.radiation.magnitudes:planck_frequency",
+  "kozmos.radiation.magnitudes:planck_wavelength",
+  "kozmos.relativity.kerr_alternatives:johannsen_metric",
+  "kozmos.relativity.kerr_alternatives:johannsen_psaltis_metric",
+  "kozmos.relativity.kerr_alternatives:kerr_sen_metric",
+  "kozmos.relativity.kerr_alternatives:rotating_bounce_metric",
+  "kozmos.relativity.metrics:kerr_eddington_finkelstein_metric",
+  "kozmos.relativity.metrics:kerr_metric",
+  "kozmos.relativity.metrics:kottler_metric",
+  "kozmos.relativity.metrics:reissner_nordstrom_metric",
+  "kozmos.relativity.metrics:schwarzschild_eddington_finkelstein_metric",
+  "kozmos.relativity.metrics:schwarzschild_metric",
+  "kozmos.relativity.special:aberrated_angle_rad",
+  "kozmos.relativity.special:add_velocities_collinear_m_s",
+  "kozmos.relativity.special:add_velocities_m_s",
+  "kozmos.relativity.special:boost_four_vector",
+  "kozmos.relativity.special:boost_matrix",
+  "kozmos.relativity.special:contracted_length_m",
+  "kozmos.relativity.special:dilated_time_s",
+  "kozmos.relativity.special:doppler_factor",
+  "kozmos.relativity.special:doppler_factor_source_frame",
+  "kozmos.relativity.special:energy_from_momentum_j",
+  "kozmos.relativity.special:four_momentum",
+  "kozmos.relativity.special:invariant_mass_kg",
+  "kozmos.relativity.special:kinetic_energy_j",
+  "kozmos.relativity.special:lorentz_factor",
+  "kozmos.relativity.special:proper_time_s",
+  "kozmos.relativity.special:rapidity",
+  "kozmos.relativity.special:relativistic_momentum",
+  "kozmos.relativity.special:spacetime_interval_squared_m2",
+  "kozmos.relativity.special:total_energy_j",
+  "kozmos.relativity.special:velocity_from_rapidity_m_s",
+  "kozmos.relativity.weak_field:geodetic_precession_circular_rad_s",
+  "kozmos.relativity.weak_field:geodetic_precession_vector_rad_s",
+  "kozmos.relativity.weak_field:light_deflection_angle_rad",
+  "kozmos.relativity.weak_field:perihelion_advance_per_orbit_rad",
+  "kozmos.relativity.weak_field:perihelion_advance_rate_rad_s",
+  "kozmos.relativity.weak_field:schwarzschild_clock_ratio",
+  "kozmos.relativity.weak_field:shapiro_round_trip_delay_s",
+  "kozmos.relativity.weak_field:static_clock_ratio",
+  "kozmos.spectroscopy.lines:equivalent_width",
+  "kozmos.spectroscopy.lines:equivalent_width_sigma_vollmann_eversberg",
+  "kozmos.spectroscopy.velocity:radial_velocity_cross_correlation",
+  "kozmos.spectroscopy.velocity:rebin_log_wavelength",
+  "kozmos.spectroscopy.wavelengths:air_refractive_index",
+  "kozmos.spectroscopy.wavelengths:doppler_shifted_wavelength",
+  "kozmos.spectroscopy.wavelengths:resolving_power_from_velocity",
+  "kozmos.spectroscopy.wavelengths:velocity_resolution_km_s",
+  "kozmos.star_formation.clouds:bonnor_ebert_critical_mass_kg",
+  "kozmos.star_formation.clouds:bonnor_ebert_radius_m",
+  "kozmos.star_formation.clouds:cloud_star_formation_rate_kg_s",
+  "kozmos.star_formation.clouds:column_density_m2",
+  "kozmos.star_formation.clouds:crossing_time_s",
+  "kozmos.star_formation.clouds:free_fall_efficiency",
+  "kozmos.star_formation.clouds:free_fall_time_s",
+  "kozmos.star_formation.clouds:isothermal_collapse_accretion_rate_kg_s",
+  "kozmos.star_formation.clouds:jeans_length_m",
+  "kozmos.star_formation.clouds:jeans_mass_kg",
+  "kozmos.star_formation.clouds:mach_number",
+  "kozmos.star_formation.clouds:mass_density_kg_m3",
+  "kozmos.star_formation.clouds:number_density_m3",
+  "kozmos.star_formation.clouds:sound_speed_m_s",
+  "kozmos.star_formation.clouds:surface_density_kg_m2",
+  "kozmos.star_formation.clouds:virial_parameter",
+  "kozmos.star_formation.clouds:virial_parameter_from_surface_density",
+  "kozmos.star_formation.laws:depletion_time_yr",
+  "kozmos.star_formation.laws:free_fall_sfr_surface_density",
+  "kozmos.star_formation.laws:kennicutt_orbital_sfr_surface_density",
+  "kozmos.star_formation.laws:life_cycle_sfr_surface_density",
+  "kozmos.star_formation.laws:toomre_q_gas",
+  "kozmos.star_formation.laws:two_dimensional_jeans_mass_msun",
+  "kozmos.stars.scaling:chandrasekhar_mass_kg",
+  "kozmos.stars.scaling:critical_angular_velocity_rad_s",
+  "kozmos.stars.scaling:eddington_beta",
+  "kozmos.stars.scaling:eddington_luminosity_w",
+  "kozmos.stars.scaling:eddington_scale_mass_kg",
+  "kozmos.stars.scaling:effective_temperature_k",
+  "kozmos.stars.scaling:free_fall_time_s",
+  "kozmos.stars.scaling:kelvin_helmholtz_timescale_s",
+  "kozmos.stars.scaling:luminosity_w",
+  "kozmos.stars.scaling:mean_density_kg_m3",
+  "kozmos.stars.scaling:nuclear_timescale_yr",
+  "kozmos.stars.scaling:standard_model_luminosity_w",
+  "kozmos.stars.scaling:surface_gravity_m_s2",
+  "kozmos.stars.structure:polytrope_central_density_kg_m3",
+  "kozmos.stars.structure:polytrope_central_pressure_pa",
+  "kozmos.stars.structure:polytrope_central_temperature_k",
+  "kozmos.stars.structure:polytrope_gravitational_energy_j",
+  "kozmos.stars.structure:polytrope_k_coefficient_si",
+  "kozmos.stars.structure:virial_mean_temperature_k"
+ ],
+ "as a logarithm": {
+  "kozmos.cosmology.distances:distance_modulus": {
+   "L": "distance_modulus: 5 log10 of the factor of L"
+  },
+  "kozmos.radiation.infrared:vega_magnitude_from_flux": {
+   "T": "vega_magnitude_from_flux: 5 log10 of the factor of T",
+   "M": "vega_magnitude_from_flux: -2.5 log10 of the factor of M"
+  },
+  "kozmos.radiation.magnitudes:distance_modulus_from_pc": {
+   "L": "distance_modulus_from_pc: 5 log10 of the factor of L"
+  },
+  "kozmos.stars.scaling:log_surface_gravity_cgs": {
+   "L": "log_surface_gravity_cgs: 1 log10 of the factor of L",
+   "T": "log_surface_gravity_cgs: -2 log10 of the factor of T"
+  }
+ },
+ "as documented": {
+  "kozmos.core.constants:all_constants": {
+   "L": "value ~ L^1, named 0.0",
+   "T": "value ~ T^-1, named 0.0",
+   "M": "value ~ M^1, named 0.0",
+   "Theta": "value ~ Theta^-1, named 0.0"
+  },
+  "kozmos.cosmology.distance_likelihood:acoustic_scale_h_mpc": {
+   "T": "acoustic_scale_h_mpc ~ T^-1, named 0.0"
+  },
+  "kozmos.galaxies.halo_finder:halo_angular_momentum": {
+   "L": "specific_angular_momentum ~ L^0, named 2.0",
+   "T": "specific_angular_momentum ~ T^0, named -1.0"
+  },
+  "kozmos.mechanics.energy:total_angular_momentum": {
+   "L": "total_angular_momentum ~ L^2, named 0.0",
+   "T": "total_angular_momentum ~ T^-1, named 0.0",
+   "M": "total_angular_momentum ~ M^1, named 0.0"
+  },
+  "kozmos.mechanics.energy:total_momentum": {
+   "L": "total_momentum ~ L^1, named 0.0",
+   "T": "total_momentum ~ T^-1, named 0.0",
+   "M": "total_momentum ~ M^1, named 0.0"
+  },
+  "kozmos.observing.planning:time_above_horizon_hr": {
+   "T": "time_above_horizon_hr ~ T^0, named 1.0"
+  },
+  "kozmos.radiation.infrared:band": {
+   "L": "wavelength_um ~ L^0, named 1.0",
+   "T": "zero_flux_jy ~ T^0, named -2.0",
+   "M": "zero_flux_jy ~ M^0, named 1.0"
+  },
+  "kozmos.radiation.infrared:flux_jy_from_vega_magnitude": {
+   "T": "flux_jy_from_vega_magnitude ~ T^0, named -2.0",
+   "M": "flux_jy_from_vega_magnitude ~ M^0, named 1.0"
+  },
+  "kozmos.radiation.magnitudes:blackbody_flux": {
+   "T": "blackbody_flux ~ T^-3, named 0.0",
+   "M": "blackbody_flux ~ M^1, named 0.0"
+  },
+  "kozmos.radiation.magnitudes:pc_from_distance_modulus": {
+   "L": "pc_from_distance_modulus ~ L^0, named 1.0"
+  },
+  "kozmos.reduction.calibration:reduce_frame": {
+   "T": "variance ~ T^-2, named 0.0"
+  },
+  "kozmos.star_formation.clouds:magnetic_critical_mass_kg": {
+   "L": "magnetic_critical_mass_kg ~ L^0.5, named 0.0",
+   "T": "magnetic_critical_mass_kg ~ T^-1, named 0.0",
+   "M": "magnetic_critical_mass_kg ~ M^1.5, named 1.0"
+  },
+  "kozmos.star_formation.clouds:normalized_mass_to_flux_ratio": {
+   "L": "normalized_mass_to_flux_ratio ~ L^-0.5, named 0.0",
+   "T": "normalized_mass_to_flux_ratio ~ T^1, named 0.0",
+   "M": "normalized_mass_to_flux_ratio ~ M^-0.5, named 0.0"
+  },
+  "kozmos.star_formation.laws:sfr_calibration_msun_yr": {
+   "L": "sfr_calibration_msun_yr ~ L^2, named 0.0",
+   "T": "sfr_calibration_msun_yr ~ T^-3, named -1.0",
+   "M": "sfr_calibration_msun_yr ~ M^1, named 0.0"
+  },
+  "kozmos.star_formation.laws:sfr_radio_1p4ghz_msun_yr": {
+   "L": "sfr_radio_1p4ghz_msun_yr ~ L^2, named 0.0",
+   "T": "sfr_radio_1p4ghz_msun_yr ~ T^-2, named -1.0",
+   "M": "sfr_radio_1p4ghz_msun_yr ~ M^1, named 0.0"
+  },
+  "kozmos.time.scales:tai_minus_utc_s": {
+   "T": "tai_minus_utc_s ~ T^0, named 1.0"
+  },
+  "kozmos.time.scales:tt_minus_utc_s": {
+   "T": "tt_minus_utc_s ~ T^0, named 1.0"
+  }
+ },
+ "does not scale": {
+  "kozmos.cmb.recombination:helium_recombination_coefficient": {
+   "Theta": "helium_recombination_coefficient: powers of Theta from -0.8369 to -0.8369, named 0.0"
+  },
+  "kozmos.cmb.recombination:hydrogen_recombination_coefficient": {
+   "Theta": "hydrogen_recombination_coefficient: powers of Theta from -0.7981 to -0.7981, named 0.0"
+  },
+  "kozmos.cosmology.early_universe:decoupling_redshift": {
+   "T": "decoupling_redshift: powers of T from 0.0717 to 0.0717, named 0.0"
+  },
+  "kozmos.cosmology.early_universe:drag_redshift": {
+   "T": "drag_redshift: powers of T from -0.1065 to -0.1065, named 0.0"
+  },
+  "kozmos.cosmology.early_universe:sound_horizon_mpc": {
+   "T": "sound_horizon_mpc: powers of T from -0.6156 to -0.6156, named 0.0"
+  },
+  "kozmos.cosmology.hubble_diagram:best_absolute_magnitude": {
+   "L": "best_absolute_magnitude: powers of L from 0.0998 to 0.0998, named 0.0"
+  },
+  "kozmos.cosmology.hubble_diagram:log_likelihood": {
+   "L": "log_likelihood: powers of L from 5.6366 to 5.6366, named 0.0"
+  },
+  "kozmos.cosmology.hubble_diagram:residual_vector": {
+   "L": "residual_vector: powers of L from 0.0000 to 0.1109, named 0.0"
+  },
+  "kozmos.cosmology.power_spectrum:no_wiggle_transfer": {
+   "T": "no_wiggle_transfer: powers of T from -3.1575 to -0.1577, named 0.0",
+   "Theta": "no_wiggle_transfer: powers of Theta from -3.3324 to -0.1577, named 0.0"
+  },
+  "kozmos.nucleosynthesis.light_elements:light_elements": {
+   "L": "helium_fraction: powers of L from -16.6539 to -16.6539, named 0.0",
+   "M": "helium_fraction: powers of M from -1.5613 to -1.5613, named 0.0",
+   "Theta": "helium_fraction: powers of Theta from 0.1139 to 0.1139, named 0.0"
+  },
+  "kozmos.observing.refraction:refraction_constants": {
+   "L": "refraction_constants: powers of L from -1.0220 to -1.0220, named 0.0",
+   "T": "refraction_constants: powers of T from -2.0039 to -2.0039, named 0.0",
+   "M": "refraction_constants: powers of M from 1.0006 to 1.0006, named 0.0"
+  },
+  "kozmos.spectroscopy.wavelengths:air_to_vacuum": {
+   "L": "air_to_vacuum: powers of L from 0.9999 to 0.9999, named 0.0"
+  },
+  "kozmos.spectroscopy.wavelengths:vacuum_to_air": {
+   "L": "vacuum_to_air: powers of L from 1.0001 to 1.0001, named 0.0"
+  },
+  "kozmos.star_formation.clouds:linewidth_size_km_s": {
+   "L": "linewidth_size_km_s: powers of L from 1.5600 to 1.5600, named 1.0"
+  },
+  "kozmos.star_formation.laws:kennicutt_schmidt_sfr_surface_density": {
+   "L": "kennicutt_schmidt_sfr_surface_density: powers of L from -2.8000 to -2.8000, named 0.0"
+  }
+ },
+ "not examined": {
+  "kozmos.archives.cache:download": {
+   "L": "argument of type PosixPath",
+   "T": "argument of type PosixPath",
+   "M": "argument of type PosixPath",
+   "Theta": "argument of type PosixPath"
+  },
+  "kozmos.archives.distance_data:read_bao_table": {
+   "L": "argument of type PosixPath",
+   "T": "argument of type PosixPath",
+   "M": "argument of type PosixPath",
+   "Theta": "argument of type PosixPath"
+  },
+  "kozmos.archives.distance_data:read_des_dovekie": {
+   "L": "argument of type PosixPath",
+   "T": "argument of type PosixPath",
+   "M": "argument of type PosixPath",
+   "Theta": "argument of type PosixPath"
+  },
+  "kozmos.archives.distance_data:read_des_y5": {
+   "L": "argument of type PosixPath",
+   "T": "argument of type PosixPath",
+   "M": "argument of type PosixPath",
+   "Theta": "argument of type PosixPath"
+  },
+  "kozmos.archives.distance_data:read_union3": {
+   "L": "argument of type PosixPath",
+   "T": "argument of type PosixPath",
+   "M": "argument of type PosixPath",
+   "Theta": "argument of type PosixPath"
+  },
+  "kozmos.archives.distance_data:read_union3_1": {
+   "L": "argument of type PosixPath",
+   "T": "argument of type PosixPath",
+   "M": "argument of type PosixPath",
+   "Theta": "argument of type PosixPath"
+  },
+  "kozmos.archives.growth_data:read_growth_table": {
+   "L": "argument of type PosixPath",
+   "T": "argument of type PosixPath",
+   "M": "argument of type PosixPath",
+   "Theta": "argument of type PosixPath"
+  },
+  "kozmos.archives.heasarc:read_pipe_text": {
+   "L": "argument of type PosixPath",
+   "T": "argument of type PosixPath",
+   "M": "argument of type PosixPath",
+   "Theta": "argument of type PosixPath"
+  },
+  "kozmos.archives.pantheon:download": {
+   "L": "argument of type PosixPath",
+   "T": "argument of type PosixPath",
+   "M": "argument of type PosixPath",
+   "Theta": "argument of type PosixPath"
+  },
+  "kozmos.archives.pantheon:read_covariance": {
+   "L": "argument of type PosixPath",
+   "T": "argument of type PosixPath",
+   "M": "argument of type PosixPath",
+   "Theta": "argument of type PosixPath"
+  },
+  "kozmos.archives.pantheon:read_table": {
+   "L": "argument of type PosixPath",
+   "T": "argument of type PosixPath",
+   "M": "argument of type PosixPath",
+   "Theta": "argument of type PosixPath"
+  },
+  "kozmos.archives.skyview:download_cutout": {
+   "L": "argument of type PosixPath",
+   "T": "argument of type PosixPath",
+   "M": "argument of type PosixPath",
+   "Theta": "argument of type PosixPath"
+  },
+  "kozmos.archives.tap:read_csv": {
+   "L": "argument of type PosixPath",
+   "T": "argument of type PosixPath",
+   "M": "argument of type PosixPath",
+   "Theta": "argument of type PosixPath"
+  },
+  "kozmos.core._differentiation:gradient": {
+   "L": "ModuleNotFoundError: No module named 'test_differentiation'",
+   "T": "ModuleNotFoundError: No module named 'test_differentiation'",
+   "M": "ModuleNotFoundError: No module named 'test_differentiation'",
+   "Theta": "ModuleNotFoundError: No module named 'test_differentiation'"
+  },
+  "kozmos.core._differentiation:hessian_with_error": {
+   "L": "ModuleNotFoundError: No module named 'test_differentiation'",
+   "T": "ModuleNotFoundError: No module named 'test_differentiation'",
+   "M": "ModuleNotFoundError: No module named 'test_differentiation'",
+   "Theta": "ModuleNotFoundError: No module named 'test_differentiation'"
+  },
+  "kozmos.core._differentiation:jacobian": {
+   "L": "ModuleNotFoundError: No module named 'test_foundations_cross_check'",
+   "T": "ModuleNotFoundError: No module named 'test_foundations_cross_check'",
+   "M": "ModuleNotFoundError: No module named 'test_foundations_cross_check'",
+   "Theta": "ModuleNotFoundError: No module named 'test_foundations_cross_check'"
+  },
+  "kozmos.core._differentiation:jacobian_with_error": {
+   "L": "ModuleNotFoundError: No module named 'test_foundations_cross_check'",
+   "T": "ModuleNotFoundError: No module named 'test_foundations_cross_check'",
+   "M": "ModuleNotFoundError: No module named 'test_foundations_cross_check'",
+   "Theta": "ModuleNotFoundError: No module named 'test_foundations_cross_check'"
+  },
+  "kozmos.core.finite_field:rational_from_residue": {
+   "L": "result of type Fraction",
+   "T": "result of type Fraction",
+   "M": "result of type Fraction",
+   "Theta": "result of type Fraction"
+  },
+  "kozmos.core.finite_field:residue": {
+   "L": "argument of type Fraction",
+   "T": "argument of type Fraction",
+   "M": "argument of type Fraction",
+   "Theta": "argument of type Fraction"
+  },
+  "kozmos.core.taylor:partial_derivatives": {
+   "L": "argument of type partial",
+   "T": "argument of type partial",
+   "M": "argument of type partial",
+   "Theta": "argument of type partial"
+  },
+  "kozmos.core.taylor:taylor_coefficients": {
+   "L": "argument of type partial",
+   "T": "argument of type partial",
+   "M": "argument of type partial",
+   "Theta": "argument of type partial"
+  },
+  "kozmos.cosmology.distance_likelihood:bao_distance_hubble_units": {
+   "L": "ModuleNotFoundError: No module named 'test_distance_likelihood'",
+   "T": "ModuleNotFoundError: No module named 'test_distance_likelihood'",
+   "M": "ModuleNotFoundError: No module named 'test_distance_likelihood'",
+   "Theta": "ModuleNotFoundError: No module named 'test_distance_likelihood'"
+  },
+  "kozmos.cosmology.distance_likelihood:bao_fit": {
+   "L": "ModuleNotFoundError: No module named 'test_distance_likelihood'",
+   "T": "ModuleNotFoundError: No module named 'test_distance_likelihood'",
+   "M": "ModuleNotFoundError: No module named 'test_distance_likelihood'",
+   "Theta": "ModuleNotFoundError: No module named 'test_distance_likelihood'"
+  },
+  "kozmos.cosmology.distance_likelihood:supernova_fit": {
+   "L": "ModuleNotFoundError: No module named 'test_distance_likelihood'",
+   "T": "ModuleNotFoundError: No module named 'test_distance_likelihood'",
+   "M": "ModuleNotFoundError: No module named 'test_distance_likelihood'",
+   "Theta": "ModuleNotFoundError: No module named 'test_distance_likelihood'"
+  },
+  "kozmos.cosmology.history:comoving_distance_hubble_units": {
+   "L": "argument of type function",
+   "T": "argument of type function",
+   "M": "argument of type function",
+   "Theta": "argument of type function"
+  },
+  "kozmos.cosmology.history:distance_modulus_shape": {
+   "L": "ModuleNotFoundError: No module named 'test_distance_likelihood'",
+   "T": "ModuleNotFoundError: No module named 'test_distance_likelihood'",
+   "M": "ModuleNotFoundError: No module named 'test_distance_likelihood'",
+   "Theta": "ModuleNotFoundError: No module named 'test_distance_likelihood'"
+  },
+  "kozmos.cosmology.history:linear_growth": {
+   "L": "ModuleNotFoundError: No module named 'test_history'",
+   "T": "ModuleNotFoundError: No module named 'test_history'",
+   "M": "ModuleNotFoundError: No module named 'test_history'",
+   "Theta": "ModuleNotFoundError: No module named 'test_history'"
+  },
+  "kozmos.cosmology.particle_mesh:evolve": {
+   "L": "ModuleNotFoundError: No module named 'test_particle_mesh'",
+   "T": "ModuleNotFoundError: No module named 'test_particle_mesh'",
+   "M": "ModuleNotFoundError: No module named 'test_particle_mesh'",
+   "Theta": "ModuleNotFoundError: No module named 'test_particle_mesh'"
+  },
+  "kozmos.cosmology.particle_mesh:lagrangian_growth": {
+   "L": "ModuleNotFoundError: No module named 'test_gaps_second_lot'",
+   "T": "ModuleNotFoundError: No module named 'test_gaps_second_lot'",
+   "M": "ModuleNotFoundError: No module named 'test_gaps_second_lot'",
+   "Theta": "ModuleNotFoundError: No module named 'test_gaps_second_lot'"
+  },
+  "kozmos.cosmology.particle_mesh:lagrangian_start": {
+   "L": "ModuleNotFoundError: No module named 'test_gaps_second_lot'",
+   "T": "ModuleNotFoundError: No module named 'test_gaps_second_lot'",
+   "M": "ModuleNotFoundError: No module named 'test_gaps_second_lot'",
+   "Theta": "ModuleNotFoundError: No module named 'test_gaps_second_lot'"
+  },
+  "kozmos.cosmology.power_spectrum:top_hat_sigma": {
+   "L": "ModuleNotFoundError: No module named 'test_nonlinear_power'",
+   "T": "ModuleNotFoundError: No module named 'test_nonlinear_power'",
+   "M": "ModuleNotFoundError: No module named 'test_nonlinear_power'",
+   "Theta": "ModuleNotFoundError: No module named 'test_nonlinear_power'"
+  },
+  "kozmos.galaxies.potentials:milky_way_potential_km2_s2": {
+   "L": "argument of type TaylorSeries",
+   "T": "argument of type TaylorSeries",
+   "M": "argument of type TaylorSeries",
+   "Theta": "argument of type TaylorSeries"
+  },
+  "kozmos.io.fits:list_hdus": {
+   "L": "argument of type PosixPath",
+   "T": "argument of type PosixPath",
+   "M": "argument of type PosixPath",
+   "Theta": "argument of type PosixPath"
+  },
+  "kozmos.io.fits:read_fits": {
+   "L": "argument of type PosixPath",
+   "T": "argument of type PosixPath",
+   "M": "argument of type PosixPath",
+   "Theta": "argument of type PosixPath"
+  },
+  "kozmos.io.fits:read_table": {
+   "L": "argument of type PosixPath",
+   "T": "argument of type PosixPath",
+   "M": "argument of type PosixPath",
+   "Theta": "argument of type PosixPath"
+  },
+  "kozmos.io.fits:write_fits": {
+   "L": "argument of type PosixPath",
+   "T": "argument of type PosixPath",
+   "M": "argument of type PosixPath",
+   "Theta": "argument of type PosixPath"
+  },
+  "kozmos.limits.convex_minimum:point_inside": {
+   "L": "ModuleNotFoundError: No module named 'test_convex_minimum'",
+   "T": "ModuleNotFoundError: No module named 'test_convex_minimum'",
+   "M": "ModuleNotFoundError: No module named 'test_convex_minimum'",
+   "Theta": "ModuleNotFoundError: No module named 'test_convex_minimum'"
+  },
+  "kozmos.limits.expansion_set:ramp_history": {
+   "L": "ModuleNotFoundError: No module named 'test_expansion_set'",
+   "T": "ModuleNotFoundError: No module named 'test_expansion_set'",
+   "M": "ModuleNotFoundError: No module named 'test_expansion_set'",
+   "Theta": "ModuleNotFoundError: No module named 'test_expansion_set'"
+  },
+  "kozmos.mechanics.axisymmetric:axisymmetric_integrals": {
+   "L": "argument of type partial",
+   "T": "argument of type partial",
+   "M": "argument of type partial",
+   "Theta": "argument of type partial"
+  },
+  "kozmos.mechanics.hamiltonian:canonical_symmetry_variation": {
+   "L": "ModuleNotFoundError: No module named 'test_hamiltonian'",
+   "T": "ModuleNotFoundError: No module named 'test_hamiltonian'",
+   "M": "ModuleNotFoundError: No module named 'test_hamiltonian'",
+   "Theta": "ModuleNotFoundError: No module named 'test_hamiltonian'"
+  },
+  "kozmos.mechanics.hamiltonian:hamilton_equations": {
+   "L": "ModuleNotFoundError: No module named 'test_hamiltonian'",
+   "T": "ModuleNotFoundError: No module named 'test_hamiltonian'",
+   "M": "ModuleNotFoundError: No module named 'test_hamiltonian'",
+   "Theta": "ModuleNotFoundError: No module named 'test_hamiltonian'"
+  },
+  "kozmos.mechanics.hamiltonian:hamiltonian_from_lagrangian": {
+   "L": "ModuleNotFoundError: No module named 'test_hamiltonian'",
+   "T": "ModuleNotFoundError: No module named 'test_hamiltonian'",
+   "M": "ModuleNotFoundError: No module named 'test_hamiltonian'",
+   "Theta": "ModuleNotFoundError: No module named 'test_hamiltonian'"
+  },
+  "kozmos.mechanics.hamiltonian:integrate_hamiltonian": {
+   "L": "ModuleNotFoundError: No module named 'test_hamiltonian'",
+   "T": "ModuleNotFoundError: No module named 'test_hamiltonian'",
+   "M": "ModuleNotFoundError: No module named 'test_hamiltonian'",
+   "Theta": "ModuleNotFoundError: No module named 'test_hamiltonian'"
+  },
+  "kozmos.mechanics.hamiltonian:poisson_bracket": {
+   "L": "ModuleNotFoundError: No module named 'test_hamiltonian'",
+   "T": "ModuleNotFoundError: No module named 'test_hamiltonian'",
+   "M": "ModuleNotFoundError: No module named 'test_hamiltonian'",
+   "Theta": "ModuleNotFoundError: No module named 'test_hamiltonian'"
+  },
+  "kozmos.mechanics.integrability:axisymmetric_integral_bound": {
+   "L": "argument of type partial",
+   "T": "argument of type partial",
+   "M": "argument of type partial",
+   "Theta": "argument of type partial"
+  },
+  "kozmos.mechanics.integrators:forest_ruth_step": {
+   "L": "ModuleNotFoundError: No module named 'test_integrators'",
+   "T": "ModuleNotFoundError: No module named 'test_integrators'",
+   "M": "ModuleNotFoundError: No module named 'test_integrators'",
+   "Theta": "ModuleNotFoundError: No module named 'test_integrators'"
+  },
+  "kozmos.mechanics.integrators:integrate": {
+   "L": "ModuleNotFoundError: No module named 'test_integrators'",
+   "T": "ModuleNotFoundError: No module named 'test_integrators'",
+   "M": "ModuleNotFoundError: No module named 'test_integrators'",
+   "Theta": "ModuleNotFoundError: No module named 'test_integrators'"
+  },
+  "kozmos.mechanics.integrators:leapfrog_dkd_step": {
+   "L": "ModuleNotFoundError: No module named 'test_integrators'",
+   "T": "ModuleNotFoundError: No module named 'test_integrators'",
+   "M": "ModuleNotFoundError: No module named 'test_integrators'",
+   "Theta": "ModuleNotFoundError: No module named 'test_integrators'"
+  },
+  "kozmos.mechanics.integrators:leapfrog_kdk_step": {
+   "L": "ModuleNotFoundError: No module named 'test_integrators'",
+   "T": "ModuleNotFoundError: No module named 'test_integrators'",
+   "M": "ModuleNotFoundError: No module named 'test_integrators'",
+   "Theta": "ModuleNotFoundError: No module named 'test_integrators'"
+  },
+  "kozmos.mechanics.lagrangian:action": {
+   "L": "ModuleNotFoundError: No module named 'test_lagrangian'",
+   "T": "ModuleNotFoundError: No module named 'test_lagrangian'",
+   "M": "ModuleNotFoundError: No module named 'test_lagrangian'",
+   "Theta": "ModuleNotFoundError: No module named 'test_lagrangian'"
+  },
+  "kozmos.mechanics.lagrangian:euler_lagrange_accelerations": {
+   "L": "ModuleNotFoundError: No module named 'test_foundations_cross_check'",
+   "T": "ModuleNotFoundError: No module named 'test_foundations_cross_check'",
+   "M": "ModuleNotFoundError: No module named 'test_foundations_cross_check'",
+   "Theta": "ModuleNotFoundError: No module named 'test_foundations_cross_check'"
+  },
+  "kozmos.mechanics.lagrangian:euler_lagrange_residual": {
+   "L": "ModuleNotFoundError: No module named 'test_lagrangian'",
+   "T": "ModuleNotFoundError: No module named 'test_lagrangian'",
+   "M": "ModuleNotFoundError: No module named 'test_lagrangian'",
+   "Theta": "ModuleNotFoundError: No module named 'test_lagrangian'"
+  },
+  "kozmos.mechanics.lagrangian:generalized_forces": {
+   "L": "ModuleNotFoundError: No module named 'test_lagrangian'",
+   "T": "ModuleNotFoundError: No module named 'test_lagrangian'",
+   "M": "ModuleNotFoundError: No module named 'test_lagrangian'",
+   "Theta": "ModuleNotFoundError: No module named 'test_lagrangian'"
+  },
+  "kozmos.mechanics.lagrangian:generalized_momenta": {
+   "L": "ModuleNotFoundError: No module named 'test_lagrangian'",
+   "T": "ModuleNotFoundError: No module named 'test_lagrangian'",
+   "M": "ModuleNotFoundError: No module named 'test_lagrangian'",
+   "Theta": "ModuleNotFoundError: No module named 'test_lagrangian'"
+  },
+  "kozmos.mechanics.lagrangian:inertia_matrix": {
+   "L": "ModuleNotFoundError: No module named 'test_lagrangian'",
+   "T": "ModuleNotFoundError: No module named 'test_lagrangian'",
+   "M": "ModuleNotFoundError: No module named 'test_lagrangian'",
+   "Theta": "ModuleNotFoundError: No module named 'test_lagrangian'"
+  },
+  "kozmos.mechanics.lagrangian:integrate_lagrangian": {
+   "L": "ModuleNotFoundError: No module named 'test_lagrangian'",
+   "T": "ModuleNotFoundError: No module named 'test_lagrangian'",
+   "M": "ModuleNotFoundError: No module named 'test_lagrangian'",
+   "Theta": "ModuleNotFoundError: No module named 'test_lagrangian'"
+  },
+  "kozmos.mechanics.lagrangian:jacobi_function": {
+   "L": "ModuleNotFoundError: No module named 'test_foundations_cross_check'",
+   "T": "ModuleNotFoundError: No module named 'test_foundations_cross_check'",
+   "M": "ModuleNotFoundError: No module named 'test_foundations_cross_check'",
+   "Theta": "ModuleNotFoundError: No module named 'test_foundations_cross_check'"
+  },
+  "kozmos.mechanics.noether:symmetry_variation": {
+   "L": "ModuleNotFoundError: No module named 'test_noether'",
+   "T": "ModuleNotFoundError: No module named 'test_noether'",
+   "M": "ModuleNotFoundError: No module named 'test_noether'",
+   "Theta": "ModuleNotFoundError: No module named 'test_noether'"
+  },
+  "kozmos.mechanics.symmetry:point_symmetries": {
+   "L": "ModuleNotFoundError: No module named 'test_symmetry'",
+   "T": "ModuleNotFoundError: No module named 'test_symmetry'",
+   "M": "ModuleNotFoundError: No module named 'test_symmetry'",
+   "Theta": "ModuleNotFoundError: No module named 'test_symmetry'"
+  },
+  "kozmos.mechanics.symmetry:symmetry_algebra": {
+   "L": "ModuleNotFoundError: No module named 'test_symmetry'",
+   "T": "ModuleNotFoundError: No module named 'test_symmetry'",
+   "M": "ModuleNotFoundError: No module named 'test_symmetry'",
+   "Theta": "ModuleNotFoundError: No module named 'test_symmetry'"
+  },
+  "kozmos.mechanics.symmetry:symmetry_charge": {
+   "L": "ModuleNotFoundError: No module named 'test_symmetry'",
+   "T": "ModuleNotFoundError: No module named 'test_symmetry'",
+   "M": "ModuleNotFoundError: No module named 'test_symmetry'",
+   "Theta": "ModuleNotFoundError: No module named 'test_symmetry'"
+  },
+  "kozmos.mechanics.variational:variational_path": {
+   "L": "ModuleNotFoundError: No module named 'test_variational'",
+   "T": "ModuleNotFoundError: No module named 'test_variational'",
+   "M": "ModuleNotFoundError: No module named 'test_variational'",
+   "Theta": "ModuleNotFoundError: No module named 'test_variational'"
+  },
+  "kozmos.observing.detector:simulate_raw_frame": {
+   "L": "argument of type Generator",
+   "T": "argument of type Generator",
+   "M": "argument of type Generator",
+   "Theta": "argument of type Generator"
+  },
+  "kozmos.relativity.charges:komar_mass": {
+   "L": "ModuleNotFoundError: No module named 'test_symmetry_claims'",
+   "T": "ModuleNotFoundError: No module named 'test_symmetry_claims'",
+   "M": "ModuleNotFoundError: No module named 'test_symmetry_claims'",
+   "Theta": "ModuleNotFoundError: No module named 'test_symmetry_claims'"
+  },
+  "kozmos.relativity.curvature:einstein_tensor": {
+   "L": "ModuleNotFoundError: No module named 'test_curvature'",
+   "T": "ModuleNotFoundError: No module named 'test_curvature'",
+   "M": "ModuleNotFoundError: No module named 'test_curvature'",
+   "Theta": "ModuleNotFoundError: No module named 'test_curvature'"
+  },
+  "kozmos.relativity.curvature:kretschmann_scalar": {
+   "L": "argument of type partial",
+   "T": "argument of type partial",
+   "M": "argument of type partial",
+   "Theta": "argument of type partial"
+  },
+  "kozmos.relativity.curvature:ricci_scalar": {
+   "L": "argument of type function",
+   "T": "argument of type function",
+   "M": "argument of type function",
+   "Theta": "argument of type function"
+  },
+  "kozmos.relativity.curvature:ricci_tensor": {
+   "L": "ModuleNotFoundError: No module named 'test_killing_yano'",
+   "T": "ModuleNotFoundError: No module named 'test_killing_yano'",
+   "M": "ModuleNotFoundError: No module named 'test_killing_yano'",
+   "Theta": "ModuleNotFoundError: No module named 'test_killing_yano'"
+  },
+  "kozmos.relativity.curvature:riemann_tensor": {
+   "L": "argument of type partial",
+   "T": "argument of type partial",
+   "M": "argument of type partial",
+   "Theta": "argument of type partial"
+  },
+  "kozmos.relativity.geodesics:christoffel_symbols": {
+   "L": "argument of type partial",
+   "T": "argument of type partial",
+   "M": "argument of type partial",
+   "Theta": "argument of type partial"
+  },
+  "kozmos.relativity.geodesics:geodesic_acceleration": {
+   "L": "ModuleNotFoundError: No module named 'test_foundations_cross_check'",
+   "T": "ModuleNotFoundError: No module named 'test_foundations_cross_check'",
+   "M": "ModuleNotFoundError: No module named 'test_foundations_cross_check'",
+   "Theta": "ModuleNotFoundError: No module named 'test_foundations_cross_check'"
+  },
+  "kozmos.relativity.geodesics:integrate_geodesic": {
+   "L": "argument of type partial",
+   "T": "argument of type partial",
+   "M": "argument of type partial",
+   "Theta": "argument of type partial"
+  },
+  "kozmos.relativity.geodesics:killing_conserved_quantity": {
+   "L": "argument of type partial",
+   "T": "argument of type partial",
+   "M": "argument of type partial",
+   "Theta": "argument of type partial"
+  },
+  "kozmos.relativity.geodesics:killing_equation_defect": {
+   "L": "argument of type partial",
+   "T": "argument of type partial",
+   "M": "argument of type partial",
+   "Theta": "argument of type partial"
+  },
+  "kozmos.relativity.geodesics:normalize_tangent": {
+   "L": "argument of type partial",
+   "T": "argument of type partial",
+   "M": "argument of type partial",
+   "Theta": "argument of type partial"
+  },
+  "kozmos.relativity.geodesics:stationary_axisymmetric_constants": {
+   "L": "ModuleNotFoundError: No module named 'test_foundations_cross_check'",
+   "T": "ModuleNotFoundError: No module named 'test_foundations_cross_check'",
+   "M": "ModuleNotFoundError: No module named 'test_foundations_cross_check'",
+   "Theta": "ModuleNotFoundError: No module named 'test_foundations_cross_check'"
+  },
+  "kozmos.relativity.geodesics:tangent_norm_squared": {
+   "L": "ModuleNotFoundError: No module named 'test_foundations_cross_check'",
+   "T": "ModuleNotFoundError: No module named 'test_foundations_cross_check'",
+   "M": "ModuleNotFoundError: No module named 'test_foundations_cross_check'",
+   "Theta": "ModuleNotFoundError: No module named 'test_foundations_cross_check'"
+  },
+  "kozmos.relativity.killing:killing_tensors": {
+   "L": "argument of type partial",
+   "T": "argument of type partial",
+   "M": "argument of type partial",
+   "Theta": "argument of type partial"
+  },
+  "kozmos.relativity.killing:killing_vectors": {
+   "L": "argument of type partial",
+   "T": "argument of type partial",
+   "M": "argument of type partial",
+   "Theta": "argument of type partial"
+  },
+  "kozmos.relativity.killing_exact:conformal_killing_tensor_bound": {
+   "L": "ModuleNotFoundError: No module named 'test_killing_exact'",
+   "T": "ModuleNotFoundError: No module named 'test_killing_exact'",
+   "M": "ModuleNotFoundError: No module named 'test_killing_exact'",
+   "Theta": "ModuleNotFoundError: No module named 'test_killing_exact'"
+  },
+  "kozmos.relativity.killing_exact:killing_tensor_bound": {
+   "L": "argument of type function",
+   "T": "argument of type function",
+   "M": "argument of type function",
+   "Theta": "argument of type function"
+  },
+  "kozmos.relativity.killing_yano:killing_yano_forms": {
+   "L": "argument of type partial",
+   "T": "argument of type partial",
+   "M": "argument of type partial",
+   "Theta": "argument of type partial"
+  },
+  "kozmos.relativity.light_rings:find_light_rings": {
+   "L": "argument of type partial",
+   "T": "argument of type partial",
+   "M": "argument of type partial",
+   "Theta": "argument of type partial"
+  },
+  "kozmos.relativity.light_rings:light_ring_charge": {
+   "L": "argument of type partial",
+   "T": "argument of type partial",
+   "M": "argument of type partial",
+   "Theta": "argument of type partial"
+  },
+  "kozmos.relativity.light_rings:light_ring_field": {
+   "L": "argument of type partial",
+   "T": "argument of type partial",
+   "M": "argument of type partial",
+   "Theta": "argument of type partial"
+  },
+  "kozmos.relativity.light_rings:light_ring_potential": {
+   "L": "argument of type partial",
+   "T": "argument of type partial",
+   "M": "argument of type partial",
+   "Theta": "argument of type partial"
+  },
+  "kozmos.star_formation.cosmic_history:ionized_volume_fraction": {
+   "L": "ModuleNotFoundError: No module named 'test_cosmic_history'",
+   "T": "ModuleNotFoundError: No module named 'test_cosmic_history'",
+   "M": "ModuleNotFoundError: No module named 'test_cosmic_history'",
+   "Theta": "ModuleNotFoundError: No module named 'test_cosmic_history'"
+  },
+  "kozmos.star_formation.cosmic_history:stellar_mass_density": {
+   "L": "ModuleNotFoundError: No module named 'test_cosmic_history'",
+   "T": "ModuleNotFoundError: No module named 'test_cosmic_history'",
+   "M": "ModuleNotFoundError: No module named 'test_cosmic_history'",
+   "Theta": "ModuleNotFoundError: No module named 'test_cosmic_history'"
+  },
+  "kozmos.stars.imf:chabrier_sample": {
+   "L": "argument of type Generator",
+   "T": "argument of type Generator",
+   "M": "argument of type Generator",
+   "Theta": "argument of type Generator"
+  },
+  "kozmos.stars.imf:kroupa_sample": {
+   "L": "argument of type Generator",
+   "T": "argument of type Generator",
+   "M": "argument of type Generator",
+   "Theta": "argument of type Generator"
+  },
+  "kozmos.stars.imf:salpeter_sample": {
+   "L": "argument of type Generator",
+   "T": "argument of type Generator",
+   "M": "argument of type Generator",
+   "Theta": "argument of type Generator"
+  },
+  "kozmos.stars.structure:polytrope_radius_m": {
+   "L": "k_si has a shifted zero point",
+   "T": "k_si has a shifted zero point",
+   "M": "k_si has a shifted zero point",
+   "Theta": "k_si has a shifted zero point"
+  },
+  "kozmos.statistics.mcmc:stretch_factor": {
+   "L": "argument of type Generator",
+   "T": "argument of type Generator",
+   "M": "argument of type Generator",
+   "Theta": "argument of type Generator"
+  },
+  "kozmos.topology.berry:berry_curvature": {
+   "L": "ModuleNotFoundError: No module named 'test_berry'",
+   "T": "ModuleNotFoundError: No module named 'test_berry'",
+   "M": "ModuleNotFoundError: No module named 'test_berry'",
+   "Theta": "ModuleNotFoundError: No module named 'test_berry'"
+  },
+  "kozmos.topology.berry:chern_numbers": {
+   "L": "ModuleNotFoundError: No module named 'test_berry'",
+   "T": "ModuleNotFoundError: No module named 'test_berry'",
+   "M": "ModuleNotFoundError: No module named 'test_berry'",
+   "Theta": "ModuleNotFoundError: No module named 'test_berry'"
+  },
+  "kozmos.topology.berry:monopole_charges": {
+   "L": "ModuleNotFoundError: No module named 'test_berry'",
+   "T": "ModuleNotFoundError: No module named 'test_berry'",
+   "M": "ModuleNotFoundError: No module named 'test_berry'",
+   "Theta": "ModuleNotFoundError: No module named 'test_berry'"
+  },
+  "kozmos.topology.berry:quantum_geometric_tensor": {
+   "L": "ModuleNotFoundError: No module named 'test_berry'",
+   "T": "ModuleNotFoundError: No module named 'test_berry'",
+   "M": "ModuleNotFoundError: No module named 'test_berry'",
+   "Theta": "ModuleNotFoundError: No module named 'test_berry'"
+  },
+  "kozmos.waves.shallow_water:waves_at_frequency": {
+   "L": "ModuleNotFoundError: No module named 'test_shallow_water'",
+   "T": "ModuleNotFoundError: No module named 'test_shallow_water'",
+   "M": "ModuleNotFoundError: No module named 'test_shallow_water'",
+   "Theta": "ModuleNotFoundError: No module named 'test_shallow_water'"
+  }
+ }
+}
