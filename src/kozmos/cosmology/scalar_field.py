@@ -546,9 +546,13 @@ def integrate_exponential_quintessence(
     table; agreement with the generic integrator.
     """
     _check_background(w_background)
-    if y0 < 0.0 or x0**2 + y0**2 > 1.0 + 1e-12:
+    if not (y0 >= 0.0 and x0**2 + y0**2 <= 1.0 + 1e-12):
         raise ValueError("the initial point must satisfy y >= 0 and x^2 + y^2 <= 1")
+    if not (np.isfinite(lam) and np.all(np.isfinite(n_span)) and rtol > 0.0):
+        raise ValueError("the slope and the range of n must be finite and the tolerance positive")
     n_eval_array = np.linspace(n_span[0], n_span[1], 400) if n_eval is None else np.asarray(n_eval, dtype=float)
+    if not np.all(np.isfinite(n_eval_array)):
+        raise ValueError("n_eval must be finite")
     result = solve_ivp(
         lambda n, s: exponential_quintessence_rhs(n, s, lam, w_background),
         n_span,
@@ -697,6 +701,8 @@ def integrate_quintessence(
         return [y[1], -(3.0 + hprime) * y[1] - 3.0 * derivative(y[0]) / e2]
 
     n_eval_array = np.linspace(n_span[0], n_span[1], 400) if n_eval is None else np.asarray(n_eval, dtype=float)
+    if not np.all(np.isfinite(n_eval_array)):
+        raise ValueError("n_eval must be finite")
     result = solve_ivp(
         rhs, n_span, [phi_start, dphi_dn_start], method="DOP853", rtol=rtol, atol=1e-13, t_eval=n_eval_array
     )

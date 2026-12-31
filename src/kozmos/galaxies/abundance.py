@@ -306,6 +306,8 @@ def schechter_luminosity_density(density: float, characteristic: float, slope: f
     """
     if not density >= 0.0 or not characteristic > 0.0 or not lowest >= 0.0:
         raise ValueError("density and lower limit must not be negative and L* must be positive")
+    if not np.isfinite(slope):
+        raise ValueError("the slope must be finite")
     if lowest == 0.0:
         if slope <= -2.0:
             raise ValueError("the light diverges at the faint end for a slope of -2 or steeper; give a lower limit")

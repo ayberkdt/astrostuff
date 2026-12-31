@@ -243,8 +243,8 @@ def supernova_neutrino_background(
     tests/unit/test_cosmic_history.py: the total number from a closed form; 1 to 2 per cm^2 and s above 17.3 MeV for a
     temperature of 5 to 6 MeV, as in the source.
     """
-    if not temperature_mev > 0.0 or not energy_erg > 0.0:
-        raise ValueError("temperature and energy must be positive")
+    if not temperature_mev > 0.0 or not energy_erg > 0.0 or not 0.0 < first_redshift < np.inf:
+        raise ValueError("temperature, energy and first redshift must be positive")
     e = np.asarray(energy_mev, dtype=float)
     if np.any(e <= 0.0):
         raise ValueError("energies must be positive")
@@ -325,6 +325,8 @@ def ionized_volume_fraction(
     """
     if not 0.0 <= escape_fraction <= 1.0 or not clumping >= 0.0 or not hydrogen_density_m3 > 0.0:
         raise ValueError("need 0 <= escape_fraction <= 1, a clumping factor >= 0 and a positive density")
+    if not 0.0 < first_redshift < np.inf:
+        raise ValueError("the first redshift must be positive")
     arr = np.asarray(z, dtype=float)
     second = JULIAN_YEAR_SECONDS.value * _years_per_megaparsec_kms()  # 1 / (km/s/Mpc) in seconds
     photons = escape_fraction * 10.0**log10_photons / MEGAPARSEC.value**3 / hydrogen_density_m3
@@ -400,6 +402,8 @@ def reionization_optical_depth(
     ------------
     tests/unit/test_cosmic_history.py: against ``kozmos.cmb.Universe`` with the same ionization.
     """
+    if not hydrogen_density_m3 > 0.0 or not 0.0 < first_redshift < np.inf:
+        raise ValueError("density and first redshift must be positive")
     unit = SPEED_OF_LIGHT.value / 1e3 * MEGAPARSEC.value * THOMSON_CROSS_SECTION.value * hydrogen_density_m3
 
     def integrand(z: Array) -> Array:

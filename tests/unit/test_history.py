@@ -35,7 +35,7 @@ def test_shape_order_and_heliocentric_redshift():
     assert d.shape == z.shape and d[0, 1] == d[1, 0]
     assert isinstance(float(comoving_distance_hubble_units(0.3, _matter_only)), float)
     with_hel = distance_modulus_shape(0.5, _matter_only, 0.51) - distance_modulus_shape(0.5, _matter_only)
-    assert with_hel == pytest.approx(5.0 * np.log10(1.51 / 1.5), rel=1e-12)
+    assert with_hel == pytest.approx(5.0 * np.log10(1.51 / 1.5), rel=1e-12, abs=0.0)
     assert distance_modulus_shape(0.0, _matter_only) == -np.inf
 
 

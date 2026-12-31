@@ -305,6 +305,8 @@ def ionization_history(
     """
     if not omega_b > 0.0 or not 0.0 < helium_fraction < 1.0 or not temperature_k > 0.0:
         raise ValueError("omega_b and the temperature must be positive and the helium fraction between 0 and 1")
+    if not rtol > 0.0:
+        raise ValueError("rtol must be positive")
     critical = 3.0 * (1e5 / MEGAPARSEC.value) ** 2 / (8.0 * np.pi * GRAVITATIONAL_CONSTANT.value)
     n_today = (1.0 - helium_fraction) * omega_b * critical / HYDROGEN_ATOM_KG
     f_he = helium_fraction / (HELIUM_TO_HYDROGEN_MASS * (1.0 - helium_fraction))

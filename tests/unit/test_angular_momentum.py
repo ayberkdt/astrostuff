@@ -92,9 +92,9 @@ def test_spin_parameters_of_an_isothermal_sphere_agree():
     v, r = 200.0, 260.0
     mass = v**2 * r / G_KPC_KM2_S2_MSUN
     spin = 1800.0
-    assert spin_parameter(spin, -0.5 * v**2, mass) == pytest.approx(halo_spin_parameter(spin, v, r), rel=1e-12)
+    assert spin_parameter(spin, -0.5 * v**2, mass) == pytest.approx(halo_spin_parameter(spin, v, r), rel=1e-12, abs=0.0)
     # a cold disc of flat rotation curve and M = V^2 R / G with l = V R / 2
-    assert halo_spin_parameter(0.5 * v * r, v, r) == pytest.approx(0.5 / np.sqrt(2.0), rel=1e-12)
+    assert halo_spin_parameter(0.5 * v * r, v, r) == pytest.approx(0.5 / np.sqrt(2.0), rel=1e-12, abs=0.0)
     assert G_KPC_KM2_S2_MSUN == pytest.approx(4.30091e-6, rel=1e-5)
 
 
@@ -113,6 +113,6 @@ def test_spin_at_turnaround_from_the_definition_in_physical_units():
     energy = 0.6 * g * mass / (radius * a / (0.75 * np.pi) ** (2 / 3))
     kpc = mpc / 1e3
     expected = spin_parameter(spin / kpc / km_s, energy / km_s**2, g * mass / kpc / km_s**2 / G_KPC_KM2_S2_MSUN)
-    assert turnaround_spin_parameter(moments, psi, delta, radius) == pytest.approx(expected, rel=1e-12)
+    assert turnaround_spin_parameter(moments, psi, delta, radius) == pytest.approx(expected, rel=1e-12, abs=0.0)
     with pytest.raises(ValueError, match="positive"):
         turnaround_spin_parameter(moments, psi, -1.0, radius)

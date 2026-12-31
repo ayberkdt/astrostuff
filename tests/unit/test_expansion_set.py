@@ -216,7 +216,7 @@ def test_om_diagnostic():
     k = tuple(matter * (1.0 + np.array(z)) ** 3)
     largest = later_hubble_distances((k[0] + 0.7) ** -0.5, z, k)[1]
     om = (largest**-2 - (k[0] + 0.7)) / ((1.0 + z[1]) ** 3 - (1.0 + z[0]) ** 3)
-    assert om == pytest.approx(matter, rel=1e-12)
+    assert om == pytest.approx(matter, rel=1e-12, abs=0.0)
 
 
 def test_input_is_checked():

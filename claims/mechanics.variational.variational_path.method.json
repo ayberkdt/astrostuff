@@ -46,6 +46,22 @@
       "requirement": {
         "kind": "code_test"
       }
+    },
+    {
+      "claim_id": "mechanics.variational.variational_path#rest",
+      "proposition": "a pendulum that is released from rest at 2 rad follows the exact solution with elliptic functions over two and a half periods, turning points included",
+      "scope": {
+        "stages": {
+          "points": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
     }
   ]
 }

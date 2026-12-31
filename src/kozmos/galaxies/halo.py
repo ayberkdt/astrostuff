@@ -50,7 +50,8 @@ def _mu(y: Array) -> Array:
     """ln(1 + y) - y / (1 + y), without cancellation for small y."""
     small = y < 1e-3
     safe = np.where(small, 1.0, y)
-    return np.where(small, y**2 * (0.5 - y * (2.0 / 3.0 - 0.75 * y)), np.log1p(safe) - safe / (1.0 + safe))
+    series = y**2 * (0.5 - y * (2.0 / 3.0 - y * (0.75 - y * (0.8 - y * 5.0 / 6.0))))
+    return np.where(small, series, np.log1p(safe) - safe / (1.0 + safe))
 
 
 def _concentration(c: float) -> float:
@@ -238,9 +239,9 @@ def exponential_disc_velocity(radius_over_scale_length: ArrayLike) -> Array:
     y = 0.5 * np.asarray(radius_over_scale_length, dtype=float)
     if np.any(y < 0.0):
         raise ValueError("the radius must not be negative")
-    safe = np.where(y > 0.0, y, 1.0)
+    safe = np.where(y == 0.0, 1.0, y)
     square = 2.0 * safe**2 * (i0e(safe) * k0e(safe) - i1e(safe) * k1e(safe))
-    return np.where(y > 0.0, np.sqrt(square), 0.0)[()]
+    return np.where(y == 0.0, 0.0, np.sqrt(square))[()]
 
 
 @source(

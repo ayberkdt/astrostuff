@@ -141,7 +141,8 @@ class _Imf:
 
     def density(self, m: ArrayLike) -> Array:
         x = np.asarray(m, dtype=float)
-        out = np.zeros_like(x)
+        # outside the range there are no stars, but a missing mass stays missing
+        out = np.where(np.isnan(x), np.nan, 0.0)
         for i, (p, lo, hi) in enumerate(self.segments):
             is_last = i == len(self.segments) - 1
             mask = (x >= lo) & ((x <= hi) if is_last else (x < hi))
@@ -176,7 +177,7 @@ class _Imf:
 
 
 def _salpeter(alpha: float, m_low: float, m_high: float) -> _Imf:
-    if alpha <= 0:
+    if not 0.0 < alpha < math.inf:
         raise ValueError("α must be positive")
     return _Imf((_PowerLawSegment(0.0, math.inf, 1.0, alpha),), m_low, m_high)
 

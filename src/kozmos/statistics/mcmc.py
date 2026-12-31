@@ -175,6 +175,8 @@ def autocorrelation_time(chain: ArrayLike, c: float = 5.0) -> Array:
     tests/unit/test_mcmc.py: closed-form solution (1+ρ)/(1−ρ) for an AR(1) process.
     """
     x = np.asarray(chain, dtype=float)
+    if not np.all(np.isfinite(x)):
+        raise ValueError("the chain must be finite")
     n_steps, k, n = x.shape
     tau = np.empty(n)
     fft_length = 1 << int(np.ceil(np.log2(2 * n_steps)))

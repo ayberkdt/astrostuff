@@ -36,7 +36,7 @@ def test_limits():
     for event in EVENTS:
         x = event[1]
         k = kretschmann_scalar(partial(zipoy_voorhees_metric, delta=1), np.array(event), method="taylor")
-        assert k == pytest.approx(48.0 / (x + 1.0) ** 6, rel=1e-10)  # Schwarzschild, r = M (x + 1)
+        assert k == pytest.approx(48.0 / (x + 1.0) ** 6, rel=1e-10, abs=0.0)  # Schwarzschild, r = M (x + 1)
         flat = riemann_tensor(partial(zipoy_voorhees_metric, delta=0), np.array(event), method="taylor")
         assert np.max(np.abs(flat)) < 1e-12
         still = tomimatsu_sato_metric(event, 1.0, 0.0, 1.0)

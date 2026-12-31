@@ -48,17 +48,17 @@ def test_the_multipole_moments_of_two_centres_and_of_vintis_field():
     even = range(2, 41, 2)
     radius, height = 1.2, 0.7
     prolate = zonal_potential(radius, height, 1.0, 1.0, {n: -(a**n) for n in even})
-    assert two_centre_potential(radius, height, 0.5, 0.5, a) == pytest.approx(prolate, rel=1e-14)
+    assert two_centre_potential(radius, height, 0.5, 0.5, a) == pytest.approx(prolate, rel=1e-14, abs=0.0)
     oblate = zonal_potential(radius, height, 1.0, 1.0, {n: -((-1.0) ** (n // 2)) * a**n for n in even})
-    assert vinti_potential(radius, height, 1.0, a) == pytest.approx(oblate, rel=1e-14)
+    assert vinti_potential(radius, height, 1.0, a) == pytest.approx(oblate, rel=1e-14, abs=0.0)
     # unequal masses also have odd moments
     odd = {n: -(a**n) * (0.4 if n % 2 else 1.0) for n in range(1, 41)}
     assert two_centre_potential(radius, height, 0.7, 0.3, a) == pytest.approx(
-        zonal_potential(radius, height, 1.0, 1.0, odd), rel=1e-14
+        zonal_potential(radius, height, 1.0, 1.0, odd), rel=1e-14, abs=0.0
     )
     with pytest.raises(ValueError, match="at least 1"):
         zonal_potential(1.0, 0.5, 1.0, 1.0, {0: 0.1})
-    assert zonal_potential(3.0, 4.0, 2.0, 1.0, {}) == pytest.approx(-0.4, rel=1e-15)
+    assert zonal_potential(3.0, 4.0, 2.0, 1.0, {}) == pytest.approx(-0.4, rel=1e-15, abs=0.0)
 
 
 def _new(potential, degrees):

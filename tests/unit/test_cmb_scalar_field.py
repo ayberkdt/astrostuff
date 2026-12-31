@@ -10,6 +10,7 @@ from scipy.interpolate import CubicSpline
 
 from kozmos.cmb import FieldMotion, Universe, mode_functions, with_scalar_field
 from kozmos.cmb._tools import HUBBLE_100
+from kozmos.cmb.scalar_field import _derivatives
 from kozmos.cosmology.scalar_field import thawing_history
 
 SCALE = 0.153  # M_P
@@ -32,10 +33,10 @@ def test_a_flat_potential_is_a_cosmological_constant(height):
     field = with_scalar_field(plain, lambda phi: height + 0.0 * phi, 1.0)
     motion = field.dark_energy
     assert isinstance(motion, FieldMotion)
-    assert motion.constant == pytest.approx(plain._dark - height, rel=1e-12)
+    assert motion.constant == pytest.approx(plain._dark - height, rel=1e-12, abs=0.0)
     assert np.all(motion.value == 1.0)
     assert np.all(motion.equation_of_state == -1.0)
-    assert field.expansion == pytest.approx(plain.expansion, rel=1e-13)
+    assert field.expansion == pytest.approx(plain.expansion, rel=1e-13, abs=0.0)
     assert field.optical_depth == pytest.approx(plain.optical_depth, rel=1e-8)
     k, times = np.array([0.001, 0.02]), np.array([200.0, 285.0, 5000.0])
     a, b = mode_functions(plain, k, times), mode_functions(field, k, times)
@@ -57,7 +58,7 @@ def test_the_field_keeps_its_energy_until_it_moves(swinging):
     # d rho = -3 (rho + p) d ln a, and what the universe sees is what was integrated
     slope = CubicSpline(motion.log_a, np.log(motion.energy))(motion.log_a, 1)
     assert np.max(np.abs(slope + 3.0 * (1.0 + motion.equation_of_state))) < 2e-6
-    assert motion.expansion == pytest.approx(swinging.expansion, rel=1e-12)
+    assert motion.expansion == pytest.approx(swinging.expansion, rel=1e-12, abs=0.0)
     assert motion.energy[-1] == pytest.approx(swinging._dark, rel=1e-9)
     assert float(motion(3000.0)) * swinging._dark == pytest.approx(
         np.interp(-np.log1p(3000.0), motion.log_a, motion.energy), rel=1e-4
@@ -119,6 +120,31 @@ def test_the_field_obeys_the_equations_that_are_not_used(swinging):
     slope = (m.phi[2::3] - m.phi[0::3]) / (2.0 * step)
     size = np.max(np.abs(m.phi_rate), axis=0)
     assert np.max(np.abs(slope - m.phi_rate[1::3]) / size) < 2e-3
+
+
+@pytest.mark.parametrize("scale", [1.0, 0.03, 1e-3, 1e-4])
+def test_the_derivatives_find_the_scale_of_the_potential(scale):
+    """V'' decides whether the field swings or runs away, also close to the minimum, where it is much smaller than elsewhere."""
+    x = np.concatenate([np.geomspace(1e-6, 0.1, 40), np.linspace(0.1, 3.0, 60)])
+    _, slope, bend = _derivatives(lambda phi: (1.0 - np.cos(phi / scale)) ** 3, x * scale)
+    fall, sine = 2.0 * np.sin(0.5 * x) ** 2, np.sin(x)
+    assert slope * scale == pytest.approx(3.0 * fall**2 * sine, abs=1e-14)
+    exact = 6.0 * fall * sine**2 + 3.0 * fall**2 * np.cos(x)
+    assert bend * scale**2 == pytest.approx(exact, abs=1e-9)
+    assert np.max(np.abs(bend[x < 0.01])) * scale**2 < 1e-6  # not a force away from the minimum
+
+
+def test_a_field_with_hardly_any_energy_changes_nothing():
+    """The potential of the axion-like field with a millionth of its energy and the same mass: every mode as without it."""
+    plain = Universe(h=0.72, omega_b=0.0226, omega_c=0.130)
+    scale = 1e-3 * SCALE
+    field = with_scalar_field(plain, lambda phi: 4.56e2 * (1.0 - np.cos(phi / scale)) ** 3, 2.8 * scale)
+    k, times = np.array([5e-6, 1e-3, 0.004]), np.array([280.0, 3000.0, 13000.0])
+    with_it, without = (
+        mode_functions(u, k, times, tolerance=1e-5) for u in (field, replace(plain, reionization_redshift=None))
+    )
+    assert np.max(np.abs(with_it.phi / without.phi - 1.0)) < 1e-4
+    assert np.max(np.abs(with_it.temperature_monopole - without.temperature_monopole)) < 1e-3
 
 
 def test_what_is_refused(swinging):

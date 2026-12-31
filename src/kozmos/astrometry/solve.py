@@ -103,6 +103,8 @@ def fit_wcs(
     ra, dec = np.asarray(ra_deg, dtype=float), np.asarray(dec_deg, dtype=float)
     if x.size < 3:
         raise ValueError("at least three matched stars are required to fit a WCS")
+    if clip_sigma is not None and not clip_sigma > 0.0:
+        raise ValueError("clip_sigma must be positive")
     if crval is None:
         v = np.array(
             [
@@ -206,13 +208,13 @@ def find_shift(
     catalog_index = np.fromiter((j for n in neighbors for j in n), dtype=np.int64, count=int(counts.sum()))
     dx = x[detected_index] - catalog_xy[catalog_index, 0]
     dy = y[detected_index] - catalog_xy[catalog_index, 1]
-    nearby = np.ones(dx.size, dtype=bool)
     edges = np.arange(-max_shift_pix, max_shift_pix + bin_pix, bin_pix)
     votes, _, _ = np.histogram2d(dx, dy, bins=(edges, edges))
     # The peak may fall on the boundary of two bins: search in the map summed with neighboring bins.
-    pooled = sum(np.roll(np.roll(votes, i, 0), j, 1) for i in (-1, 0, 1) for j in (-1, 0, 1))
+    m, padded = edges.size - 1, np.pad(votes, 1)
+    pooled = sum(padded[i : i + m, j : j + m] for i in (0, 1, 2) for j in (0, 1, 2))
     i, j = np.unravel_index(np.argmax(pooled), pooled.shape)
-    selected = nearby & (np.abs(dx - (edges[i] + bin_pix / 2)) <= 1.5 * bin_pix)
+    selected = np.abs(dx - (edges[i] + bin_pix / 2)) <= 1.5 * bin_pix
     selected &= np.abs(dy - (edges[j] + bin_pix / 2)) <= 1.5 * bin_pix
     shift = np.array([np.median(dx[selected]), np.median(dy[selected])])
     return replace(wcs, crpix=wcs.crpix + shift), int(pooled[i, j])

@@ -115,6 +115,6 @@ def test_distances_and_ages(planck):
     direct = np.asarray(comoving_distance_hubble_units(z, expansion)) * 299792.458 / 67.36
     assert planck.comoving_distance(z) == pytest.approx(direct, rel=2e-5)
     assert planck.luminosity_distance(z) / planck.angular_diameter_distance(z) == pytest.approx(
-        (1.0 + z) ** 2, rel=1e-14
+        (1.0 + z) ** 2, rel=1e-14, abs=0.0
     )
     assert planck.comoving_distance(0.0) == pytest.approx(0.0, abs=1e-6)

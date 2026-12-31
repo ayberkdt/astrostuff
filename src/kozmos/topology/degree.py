@@ -26,6 +26,7 @@ marked ``certified``.
 
 from __future__ import annotations
 
+import contextlib
 from collections.abc import Callable
 from dataclasses import dataclass
 
@@ -450,15 +451,23 @@ def find_zeros(
         if all(float(np.max(np.abs(zero - other) / size)) > 1e-7 for other in zeros):
             zeros.append(zero)
 
+    def around(i: int) -> int:
+        """The index from a circle that stays away from the other zeros and from the boundary."""
+        zero = zeros[i]
+        others = [float(np.hypot(*(zero - o))) for k, o in enumerate(zeros) if k != i]
+        walls = [zero[0] - x0, x1 - zero[0], zero[1] - y0, y1 - zero[1]]
+        return zero_index(field, zero, 0.25 * min([*others, *walls]))
+
     def indices() -> tuple[int, ...]:
         found = []
         for i, zero in enumerate(zeros):
             try:
                 found.append(jacobian_index(field, zero, method))
             except ValueError:
-                others = [float(np.hypot(*(zero - o))) for k, o in enumerate(zeros) if k != i]
-                walls = [zero[0] - x0, x1 - zero[0], zero[1] - y0, y1 - zero[1]]
-                found.append(zero_index(field, zero, 0.25 * min([*others, *walls])))
+                found.append(around(i))
+        if sum(found) != boundary.number:  # a zero of higher order that was met a little beside itself looks simple
+            with contextlib.suppress(ContourError):  # one that is still missing may disturb the circles
+                found = [around(i) for i in range(len(zeros))]
         return tuple(found)
 
     for level in range(refinements + 1):

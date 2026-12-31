@@ -52,7 +52,7 @@ def test_potential_and_field_of_schwarzschild():
     root = np.sqrt(1.0 - 2.0 / r)
     for sense in (1, -1):
         value = light_ring_potential(SCHWARZSCHILD, r, theta, sense)
-        assert value == pytest.approx(sense * root / (r * np.sin(theta)), rel=1e-14)
+        assert value == pytest.approx(sense * root / (r * np.sin(theta)), rel=1e-14, abs=0.0)
         by_r = sense * (1.0 / (r**2 * root) - root / r) / (r * np.sin(theta))
         by_theta = -sense * root * np.cos(theta) / (r * np.sin(theta) ** 2)
         assert np.allclose(
@@ -85,7 +85,7 @@ def test_dark_energy_does_not_move_the_light_ring_of_a_black_hole(cosmological_c
     assert census.balanced and census.total.number == -1  # also between two horizons, outside the theorem of the source
     (ring,) = census.rings
     assert ring.r == pytest.approx(3.0, rel=1e-11)
-    assert ring.impact_parameter**-2 == pytest.approx(1.0 / 27.0 - cosmological_constant / 3.0, rel=1e-11)
+    assert ring.impact_parameter**-2 == pytest.approx(1.0 / 27.0 - cosmological_constant / 3.0, rel=1e-11, abs=0.0)
 
 
 def test_reissner_nordstrom_from_black_hole_to_naked_singularity():

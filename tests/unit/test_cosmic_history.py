@@ -44,7 +44,7 @@ def test_stellar_mass_density_of_the_source():
     assert rho[1] / rho[0] == pytest.approx(0.5, abs=0.03)  # "half of the stellar mass formed before z = 1.3"
     assert np.all(np.diff(rho) < 0.0)
     more = stellar_mass_density(0.0, madau_dickinson_rate, hubble, 0.41)
-    assert more / rho[0] == pytest.approx(0.59 / 0.73, rel=1e-12)
+    assert more / rho[0] == pytest.approx(0.59 / 0.73, rel=1e-12, abs=0.0)
     with pytest.raises(ValueError, match="return fraction"):
         stellar_mass_density(0.0, madau_dickinson_rate, hubble, 1.0)
 

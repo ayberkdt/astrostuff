@@ -27,20 +27,22 @@ def standard():
 
 
 def test_coefficients():
-    assert hydrogen_recombination_coefficient(1e4) == pytest.approx(4.309e-19 / 1.6703, rel=1e-12)  # 2.6e-19 m^3/s
+    assert hydrogen_recombination_coefficient(1e4) == pytest.approx(
+        4.309e-19 / 1.6703, rel=1e-12, abs=0.0
+    )  # 2.6e-19 m^3/s
     cold, hot = hydrogen_recombination_coefficient(np.array([3000.0, 6000.0]))
     assert cold > hot
     t = 5000.0
     s0, s1 = np.sqrt(t / 3.0), np.sqrt(t / 10**5.114)
     assert helium_recombination_coefficient(t) == pytest.approx(
-        10**-16.744 / (s0 * (1 + s0) ** 0.289 * (1 + s1) ** 1.711), rel=1e-12
+        10**-16.744 / (s0 * (1 + s0) ** 0.289 * (1 + s1) ** 1.711), rel=1e-12, abs=0.0
     )
     assert helium_recombination_coefficient(t, triplet=True) > helium_recombination_coefficient(t)
 
 
 def test_ionization_stages(standard):
     f = standard.helium_per_hydrogen
-    assert f == pytest.approx(0.2454 / (3.9715 * 0.7546), rel=1e-12)
+    assert f == pytest.approx(0.2454 / (3.9715 * 0.7546), rel=1e-12, abs=0.0)
     x = standard.electrons(np.array([9000.0, 4000.0, 1700.0]))
     assert x[0] == pytest.approx(1 + 2 * f, abs=1e-6)
     assert x[1] == pytest.approx(1 + f, abs=1e-3)

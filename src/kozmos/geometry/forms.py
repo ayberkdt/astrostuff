@@ -718,6 +718,8 @@ def integrate_form(
     p = a.degree
     if p < 1 or len(limits) != p:
         raise ValueError("a form of degree p >= 1 and one range for each of its p parameters are needed")
+    if not (rtol >= 0.0 and atol >= 0.0):
+        raise ValueError("the tolerances must not be negative")
     low = np.array([x[0] for x in limits], dtype=float)
     width = np.array([x[1] for x in limits], dtype=float) - low
 

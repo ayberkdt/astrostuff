@@ -1,0 +1,1002 @@
+{
+ "kozmos.black_holes.accretion:accretion_luminosity_w": {
+  "accretion_rate_kg_s": 1.3986736503861588e+18,
+  "efficiency": 0.1
+ },
+ "kozmos.black_holes.accretion:bondi_accretion_rate_kg_s": {
+  "mass_kg": 1.988409870698051e+33,
+  "density_kg_m3": 2.040598749659e-17,
+  "sound_speed_m_s": 2601.1346429581085
+ },
+ "kozmos.black_holes.accretion:bondi_radius_m": {
+  "mass_kg": 1.988409870698051e+33,
+  "sound_speed_m_s": 2601.1346429581085
+ },
+ "kozmos.black_holes.accretion:eddington_accretion_rate_kg_s": {
+  "mass_kg": 1.988409870698051e+33
+ },
+ "kozmos.black_holes.accretion:eddington_luminosity_w": {
+  "mass_kg": 1.988409870698051e+30
+ },
+ "kozmos.black_holes.accretion:hills_mass_kg": {
+  "stellar_mass_kg": 1.988409870698051e+30,
+  "stellar_radius_m": 695700000.0
+ },
+ "kozmos.black_holes.accretion:salpeter_time_s": {},
+ "kozmos.black_holes.accretion:thin_disk_effective_temperature_k": {
+  "radius_m": 731586.434431267,
+  "mass_kg": 1.988409870698051e+31,
+  "accretion_rate_kg_s": 630089065929617.9,
+  "inner_radius_m": 88597.50228300749
+ },
+ "kozmos.black_holes.accretion:thin_disk_peak_temperature_k": {
+  "mass_kg": 1.988409870698051e+31,
+  "accretion_rate_kg_s": 630089065929617.9,
+  "inner_radius_m": 88597.50228300749
+ },
+ "kozmos.black_holes.accretion:thin_disk_peak_temperature_radius_m": {
+  "inner_radius_m": 88597.50228300749
+ },
+ "kozmos.black_holes.accretion:tidal_disruption_radius_m": {
+  "black_hole_mass_kg": 1.9884098706980508e+36,
+  "stellar_mass_kg": 1.988409870698051e+30,
+  "stellar_radius_m": 695700000.0
+ },
+ "kozmos.black_holes.basics:bekenstein_hawking_entropy": {
+  "mass_kg": 1.988409870698051e+30
+ },
+ "kozmos.black_holes.basics:chirp_mass_kg": {
+  "mass1_kg": 7.158275534512984e+31,
+  "mass2_kg": 5.766388625024348e+31
+ },
+ "kozmos.black_holes.basics:critical_impact_parameter_m": {
+  "mass_kg": 1.2328141198327916e+40
+ },
+ "kozmos.black_holes.basics:gravitational_radius_m": {
+  "mass_kg": 1.2328141198327916e+40
+ },
+ "kozmos.black_holes.basics:gravitational_redshift": {
+  "radius_m": 4429.875114150374,
+  "mass_kg": 1.988409870698051e+30
+ },
+ "kozmos.black_holes.basics:gw_frequency_at_isco_hz": {
+  "total_mass_kg": 1.988409870698051e+30
+ },
+ "kozmos.black_holes.basics:gw_frequency_derivative_hz_s": {
+  "chirp_mass_kg": 2.4234158661996567e+30,
+  "frequency_hz": 10.0
+ },
+ "kozmos.black_holes.basics:gw_frequency_from_time_to_merger_hz": {
+  "chirp_mass_kg": 5.193033998999264e+31,
+  "remaining_time_s": 0.013063385522629143
+ },
+ "kozmos.black_holes.basics:hawking_evaporation_time_blackbody_s": {
+  "mass_kg": 1000000000000.0
+ },
+ "kozmos.black_holes.basics:hawking_evaporation_time_s": {
+  "mass_kg": 1000000000000.0
+ },
+ "kozmos.black_holes.basics:hawking_mass_loss_rate_kg_s": {
+  "mass_kg": 1000000000000.0,
+  "spin_two": 0.0
+ },
+ "kozmos.black_holes.basics:hawking_temperature_k": {
+  "mass_kg": 31622776601.683765
+ },
+ "kozmos.black_holes.basics:horizon_angular_velocity_rad_s": {
+  "mass_kg": 1.988409870698051e+31,
+  "spin": 1.0
+ },
+ "kozmos.black_holes.basics:isco_orbital_frequency_hz": {
+  "mass_kg": 1.988409870698051e+30
+ },
+ "kozmos.black_holes.basics:isco_radiative_efficiency": {
+  "spin": 0.0
+ },
+ "kozmos.black_holes.basics:kerr_ergosphere_radius_rg": {
+  "spin": 0.7
+ },
+ "kozmos.black_holes.basics:kerr_horizon_radius_rg": {
+  "spin": -0.75
+ },
+ "kozmos.black_holes.basics:kerr_isco_radius_rg": {
+  "spin": -0.8
+ },
+ "kozmos.black_holes.basics:kerr_isco_specific_energy": {
+  "spin": 0.0
+ },
+ "kozmos.black_holes.basics:kerr_photon_orbit_radius_rg": {
+  "spin": 0.30000000000000004
+ },
+ "kozmos.black_holes.basics:photon_sphere_radius_m": {
+  "mass_kg": 1.988409870698051e+30
+ },
+ "kozmos.black_holes.basics:schwarzschild_isco_radius_m": {
+  "mass_kg": 1.988409870698051e+30
+ },
+ "kozmos.black_holes.basics:schwarzschild_radius_m": {
+  "mass_kg": 1.988409870698051e+30
+ },
+ "kozmos.black_holes.basics:shadow_angular_diameter_uas": {
+  "mass_kg": 1.2328141198327916e+40,
+  "distance_m": 5.183938336905497e+23
+ },
+ "kozmos.black_holes.basics:time_to_merger_s": {
+  "chirp_mass_kg": 5.193033998999264e+31,
+  "frequency_hz": 100.0
+ },
+ "kozmos.black_holes.kerr:frame_dragging_angular_velocity_rad_s": {
+  "mass_kg": 2e+31,
+  "radius_rg": 3.5,
+  "spin": 0.8,
+  "polar_angle_rad": 1.1
+ },
+ "kozmos.black_holes.kerr:kerr_area_theorem_margin_m2": {
+  "mass1_kg": 6e+31,
+  "spin1": 0.5,
+  "mass2_kg": 4e+31,
+  "spin2": 0.2,
+  "final_mass_kg": 7.030421356151142e+31,
+  "final_spin": 0.0
+ },
+ "kozmos.black_holes.kerr:kerr_bekenstein_hawking_entropy": {
+  "mass_kg": 2e+31,
+  "spin": 0.8999999999999999
+ },
+ "kozmos.black_holes.kerr:kerr_circular_orbit_angular_velocity_rad_s": {
+  "mass_kg": 2e+31,
+  "radius_rg": 5.9999999982,
+  "spin": 0.0
+ },
+ "kozmos.black_holes.kerr:kerr_circular_orbit_frequency_hz": {
+  "mass_kg": 2e+31,
+  "radius_rg": 5.9999999982,
+  "spin": 0.0
+ },
+ "kozmos.black_holes.kerr:kerr_circular_orbit_specific_angular_momentum_rg": {
+  "radius_rg": 3.582088886237956,
+  "spin": -0.5
+ },
+ "kozmos.black_holes.kerr:kerr_circular_orbit_specific_energy": {
+  "radius_rg": 5.656809750418044,
+  "spin": -0.9
+ },
+ "kozmos.black_holes.kerr:kerr_hawking_temperature_k": {
+  "mass_kg": 2e+31,
+  "spin": 0.8999999999999999
+ },
+ "kozmos.black_holes.kerr:kerr_horizon_area_m2": {
+  "mass_kg": 2e+31,
+  "spin": 0.9
+ },
+ "kozmos.black_holes.kerr:kerr_irreducible_mass_kg": {
+  "mass_kg": 3e+31,
+  "spin": 0.0
+ },
+ "kozmos.black_holes.kerr:kerr_marginally_bound_radius_rg": {
+  "spin": -0.9
+ },
+ "kozmos.black_holes.kerr:kerr_newman_horizon_radius_rg": {
+  "spin": -0.8,
+  "charge_parameter": 0.0
+ },
+ "kozmos.black_holes.kerr:kerr_nodal_precession_frequency_hz": {
+  "mass_kg": 2e+31,
+  "radius_rg": 10.0,
+  "spin": 0.0
+ },
+ "kozmos.black_holes.kerr:kerr_penrose_extractable_fraction": {
+  "spin": 0.0
+ },
+ "kozmos.black_holes.kerr:kerr_periastron_precession_frequency_hz": {
+  "mass_kg": 2e+31,
+  "radius_rg": 2.3208830417592083,
+  "spin": 0.9
+ },
+ "kozmos.black_holes.kerr:kerr_radial_epicyclic_frequency_hz": {
+  "mass_kg": 2e+31,
+  "radius_rg": 2.3208830417592083,
+  "spin": 0.9
+ },
+ "kozmos.black_holes.kerr:kerr_surface_gravity_m_s2": {
+  "mass_kg": 2e+31,
+  "spin": 0.9
+ },
+ "kozmos.black_holes.kerr:kerr_vertical_epicyclic_frequency_hz": {
+  "mass_kg": 2e+31,
+  "radius_rg": 6.313810109354763,
+  "spin": -0.9
+ },
+ "kozmos.black_holes.kerr:merger_radiated_fraction_bound": {
+  "mass1_kg": 3e+31,
+  "spin1": 0.0,
+  "mass2_kg": 3e+31,
+  "spin2": 0.0
+ },
+ "kozmos.black_holes.thermodynamic_topology:kerr_newman_ads_mass": {
+  "entropy": 15.60029780245044,
+  "angular_momentum": 1.9009273926518706,
+  "charge": 0.28831922543926747,
+  "curvature": 0.28459483414117315
+ },
+ "kozmos.black_holes.thermodynamic_topology:kerr_newman_ads_temperature": {
+  "entropy": 15.598737928657574,
+  "angular_momentum": 1.9009273926518706,
+  "charge": 0.28831922543926747,
+  "curvature": 0.28459483414117315
+ },
+ "kozmos.cmb.recombination:helium_recombination_coefficient": {
+  "temperature_k": 7938.0166195602815
+ },
+ "kozmos.cmb.recombination:hydrogen_recombination_coefficient": {
+  "temperature_k": 4378.250995887372
+ },
+ "kozmos.cmb.recombination:reionization_fraction": {
+  "z": 6.807284401379057,
+  "redshift": 7.0,
+  "helium_per_hydrogen": 0.08188478077251919
+ },
+ "kozmos.cmb.spectra:primordial_power": {
+  "wavenumber": 0.10000000000000006
+ },
+ "kozmos.coordinates.precession:fukushima_williams_angles": {
+  "jd1": 2461371.0
+ },
+ "kozmos.coordinates.precession:icrs_to_mean_of_date": {
+  "ra_rad": 1.4908602470535564,
+  "dec_rad": -0.03316125578789226,
+  "jd1": 2461371.0
+ },
+ "kozmos.coordinates.transforms:airmass_plane_parallel": {
+  "altitude_rad": 0.8952057670890853
+ },
+ "kozmos.coordinates.transforms:galactic_to_icrs": {
+  "longitude_rad": 1.995767446384874,
+  "latitude_rad": 0.2200399411368871
+ },
+ "kozmos.coordinates.transforms:horizontal_to_hour_angle": {
+  "azimuth_rad": 5.112421631733577,
+  "altitude_rad": 0.729014439622142,
+  "latitude_rad": 0.35086302013887677
+ },
+ "kozmos.coordinates.transforms:hour_angle_to_horizontal": {
+  "hour_angle_rad": -2.966852054798542,
+  "dec_rad": -0.03296033838123187,
+  "latitude_rad": 0.6426302305843121
+ },
+ "kozmos.coordinates.transforms:icrs_to_galactic": {
+  "ra_rad": 1.0,
+  "dec_rad": 0.4
+ },
+ "kozmos.core.angles:angular_separation": {
+  "longitude1_rad": 0.0,
+  "latitude1_rad": 0.0,
+  "longitude2_rad": 0.0,
+  "latitude2_rad": 0.0
+ },
+ "kozmos.core.angles:arcsec_to_rad": {
+  "angle_arcsec": 648000.0
+ },
+ "kozmos.core.angles:deg_to_rad": {
+  "angle_deg": 180.0
+ },
+ "kozmos.core.angles:rad_to_deg": {
+  "angle_rad": 1.5707963267948966
+ },
+ "kozmos.core.angles:wrap_0_2pi": {
+  "angle_rad": 387.96699969349555
+ },
+ "kozmos.core.angles:wrap_pm_pi": {
+  "angle_rad": 31.725406039783778
+ },
+ "kozmos.cosmology.distance_likelihood:acoustic_scale_h_mpc": {
+  "amplitude": 29.99124229691876
+ },
+ "kozmos.cosmology.distances:doppler_redshift": {
+  "velocity_km_s": 0.0
+ },
+ "kozmos.cosmology.distances:doppler_velocity_km_s": {
+  "z": 0.0010011934795353117
+ },
+ "kozmos.cosmology.distances:peculiar_velocity_km_s": {
+  "z_observed": 0.05105072689987433,
+  "z_cosmological": 0.05
+ },
+ "kozmos.cosmology.early_universe:decoupling_redshift": {
+  "omega_b_h2": 0.025970057014808336,
+  "omega_m_h2": 0.1803240816771434
+ },
+ "kozmos.cosmology.early_universe:drag_redshift": {
+  "omega_b_h2": 0.025970057014808336,
+  "omega_m_h2": 0.1803240816771434
+ },
+ "kozmos.cosmology.early_universe:neutrino_mass_factor": {
+  "y": 356.61167557733404
+ },
+ "kozmos.cosmology.early_universe:photon_density_h2": {},
+ "kozmos.cosmology.noether_dark_energy:minisuperspace_coordinates": {
+  "a": 0.4027790005723492,
+  "phi": -0.5263789868078006
+ },
+ "kozmos.cosmology.noether_dark_energy:symmetric_potential": {
+  "phi": 0.0,
+  "omega_lambda": 0.73,
+  "omega_exponential": 0.0
+ },
+ "kozmos.cosmology.noether_dark_energy:thawing_age_gyr": {
+  "z": 0.0,
+  "h0": 70.0,
+  "omega_m": 0.3,
+  "exponential_fraction": 0.3
+ },
+ "kozmos.cosmology.noether_dark_energy:thawing_e_function": {
+  "z": 1.0,
+  "omega_m": 0.31
+ },
+ "kozmos.cosmology.noether_dark_energy:thawing_eos": {
+  "z": 1.0,
+  "omega_m": 0.31
+ },
+ "kozmos.cosmology.power_spectrum:no_wiggle_transfer": {
+  "k": 0.10000000000000006,
+  "omega_m_h2": 0.14699999999999996,
+  "omega_b_h2": 0.0196
+ },
+ "kozmos.cosmology.power_spectrum:top_hat_window": {
+  "x": 1.1428571428571437
+ },
+ "kozmos.cosmology.scalar_field:scalar_eos": {
+  "phi_dot": 0.0,
+  "potential": 1.7
+ },
+ "kozmos.cosmology.scalar_field:scalar_omega_phi": {
+  "x": 0.0,
+  "y": 0.0
+ },
+ "kozmos.cosmology.scalar_field:scalar_p": {
+  "phi_dot": 2.0,
+  "potential": 3.0
+ },
+ "kozmos.cosmology.scalar_field:scalar_rho": {
+  "phi_dot": 2.0,
+  "potential": 3.0
+ },
+ "kozmos.cosmology.scalar_field:scalar_w_eff": {
+  "x": 0.0,
+  "y": 0.0,
+  "w_background": 0.3333333333333333
+ },
+ "kozmos.cosmology.scalar_field:scalar_w_phi": {
+  "x": 0.40608453560835606,
+  "y": 0.9126248560409688
+ },
+ "kozmos.cosmology.scalar_field:slow_roll_eos": {
+  "omega_phi": 0.69,
+  "lam": 0.7
+ },
+ "kozmos.ephemeris.kepler:eccentric_anomaly": {
+  "mean_anomaly_rad": 0.0,
+  "eccentricity": 0.5
+ },
+ "kozmos.ephemeris.kepler:orbital_period_s": {
+  "semi_major_axis_m": 149597870700.0,
+  "gm_m3_s2": 1.3271244e+20
+ },
+ "kozmos.ephemeris.kepler:orbital_speed_m_s": {
+  "distance_m": 7000000.0,
+  "semi_major_axis_m": 7000000.0,
+  "gm_m3_s2": 398600400000000.0
+ },
+ "kozmos.ephemeris.kepler:true_anomaly": {
+  "eccentric_anomaly_rad": 0.0,
+  "eccentricity": 0.0
+ },
+ "kozmos.galaxies.abundance:halo_bias": {
+  "sigma": 1.68647,
+  "kind": "press_schechter"
+ },
+ "kozmos.galaxies.abundance:halo_multiplicity_function": {
+  "sigma": 1.5446891031617431
+ },
+ "kozmos.galaxies.abundance:lagrangian_radius_mpc": {
+  "mass_msun": 10174634027476.084,
+  "omega_m_h2": 0.14334400000000003
+ },
+ "kozmos.galaxies.abundance:stellar_mass_of_halo": {
+  "halo_mass_msun": 3162277660168.3794
+ },
+ "kozmos.galaxies.angular_momentum:halo_spin_parameter": {
+  "specific_angular_momentum": 1800.0,
+  "velocity_km_s": 200.0,
+  "radius_kpc": 260.0
+ },
+ "kozmos.galaxies.angular_momentum:spin_parameter": {
+  "specific_angular_momentum": 1800.0,
+  "specific_energy": -20000.0,
+  "mass_msun": 2418088827807.7183
+ },
+ "kozmos.galaxies.halo:exponential_disc_velocity": {
+  "radius_over_scale_length": 19.66272670419012
+ },
+ "kozmos.galaxies.halo:isothermal_disc_scale_length_kpc": {
+  "spin": 0.05,
+  "virial_radius_kpc": 250.0
+ },
+ "kozmos.galaxies.halo:nfw_mass_fraction": {
+  "radius_ratio": 0.5,
+  "concentration": 10.0
+ },
+ "kozmos.galaxies.halo:virial_mass_msun": {
+  "velocity_km_s": 220.0,
+  "hubble_km_s_mpc": 70.0
+ },
+ "kozmos.galaxies.halo:virial_radius_kpc": {
+  "velocity_km_s": 220.0,
+  "hubble_km_s_mpc": 70.0
+ },
+ "kozmos.galaxies.halo_finder:corrected_halo_size": {
+  "particles": 32
+ },
+ "kozmos.galaxies.halo_finder:halo_multiplicity": {
+  "sigma": 2.384599510570546
+ },
+ "kozmos.galaxies.potentials:hernquist_potential": {
+  "radius": 60000.0,
+  "height": 80000.0,
+  "gm": 2.0,
+  "c": 0.5
+ },
+ "kozmos.galaxies.potentials:kuzmin_kutuzov_potential": {
+  "radius": 60000.0,
+  "height": 80000.0,
+  "gm": 2.0,
+  "a": 1.0,
+  "c": 0.3
+ },
+ "kozmos.galaxies.potentials:logarithmic_potential": {
+  "radius": 0.7,
+  "height": 0.4,
+  "v": 2.0,
+  "d": 0.1,
+  "q": 0.8
+ },
+ "kozmos.galaxies.potentials:miyamoto_nagai_potential": {
+  "radius": 60000.0,
+  "height": 80000.0,
+  "gm": 2.0,
+  "a": 1.0,
+  "b": 0.3
+ },
+ "kozmos.galaxies.potentials:spheroidal_coordinates": {
+  "radius": 0.7587854764864982,
+  "height": -0.0030924826398950915,
+  "a": 1.0,
+  "c": 0.1
+ },
+ "kozmos.limits.information_limits:largest_power": {
+  "distance": 0.5
+ },
+ "kozmos.mechanics.axisymmetric:two_centre_potential": {
+  "radius": 1.2,
+  "height": 0.7,
+  "gm_1": 0.5,
+  "gm_2": 0.5,
+  "half_distance": 0.3
+ },
+ "kozmos.mechanics.axisymmetric:vinti_potential": {
+  "radius": 1.2,
+  "height": 0.7,
+  "gm": 1.0,
+  "focal_radius": 0.3
+ },
+ "kozmos.mechanics.energy:eccentricity_from_vis_viva_constant": {
+  "vis_viva_constant_m2_s2": -446144386.5574875,
+  "specific_angular_momentum_m2_s": 1947875110631631.5,
+  "gm_m3_s2": 1.3348640045799999e+20
+ },
+ "kozmos.mechanics.energy:escape_speed_m_s": {
+  "gm_m3_s2": 1.3348599999999998e+20,
+  "distance_m": 149600000000.0
+ },
+ "kozmos.mechanics.energy:semi_major_axis_from_vis_viva_constant_m": {
+  "vis_viva_constant_m2_s2": -446144386.5574875,
+  "gm_m3_s2": 1.3348640045799999e+20
+ },
+ "kozmos.mechanics.energy:uniform_sphere_binding_energy_j": {
+  "mass_kg": 2e+30,
+  "radius_m": 695700000.0
+ },
+ "kozmos.mechanics.hamiltonian:conformal_particle_charges": {
+  "q": 0.7043175800430606,
+  "p": 0.9759690959647727,
+  "t": 1.2095459493231417,
+  "m": 1.3,
+  "alpha": 0.7
+ },
+ "kozmos.mechanics.noether:weyl_generator": {
+  "q": 0.7043175800430606,
+  "v": 0.7507454584344405,
+  "t": 1.2095459493231417
+ },
+ "kozmos.nucleosynthesis.plasma:neutrino_temperature_ratio": {
+  "temperature_k": 2473325364.5021834
+ },
+ "kozmos.nucleosynthesis.plasma:pair_plasma": {
+  "temperature_k": 2473325364.5021834
+ },
+ "kozmos.nucleosynthesis.weak_rates:neutron_proton_rates": {
+  "temperature_k": 2473325364.5021834,
+  "lifetime_s": 879.5
+ },
+ "kozmos.observing.detector:signal_to_noise": {
+  "source_e": 1e-09,
+  "sky_e_pix": 200.0,
+  "dark_e_pix": 0.0,
+  "read_noise_e": 5.0,
+  "n_pixels": 50,
+  "n_background_pixels": 100
+ },
+ "kozmos.observing.planning:time_above_horizon_hr": {
+  "dec_rad": 0.0,
+  "latitude_rad": 0.0
+ },
+ "kozmos.observing.refraction:observed_altitude": {
+  "altitude_rad": 0.8724280244483288,
+  "a_rad": 0.0002821931614380449,
+  "b_rad": -3.158916769301904e-07
+ },
+ "kozmos.photometry.psf:gaussian_prf": {
+  "x_pix": 20.0,
+  "y_pix": 20.0,
+  "x0_pix": 20.0,
+  "y0_pix": 20.0,
+  "fwhm_pix": 3.0
+ },
+ "kozmos.photometry.psf:moffat_prf": {
+  "x_pix": 0.0,
+  "y_pix": 0.0,
+  "x0_pix": 0.3,
+  "y0_pix": 0.2,
+  "fwhm_pix": 1.5,
+  "n_nodes": 64
+ },
+ "kozmos.radiation.infrared:flux_jy_from_vega_magnitude": {
+  "magnitude": 10.0,
+  "band_name": "J"
+ },
+ "kozmos.radiation.infrared:peak_temperature_k": {
+  "wavelength_um": 10.0
+ },
+ "kozmos.radiation.infrared:peak_wavelength_um": {
+  "temperature_k": 300.0
+ },
+ "kozmos.radiation.infrared:vega_magnitude_from_flux": {
+  "flux_jy": 0.5,
+  "band_name": "J"
+ },
+ "kozmos.radiation.magnitudes:absolute_bolometric_magnitude": {
+  "luminosity_w": 3.828e+26
+ },
+ "kozmos.radiation.magnitudes:blackbody_flux": {
+  "temperature_k": 5772.0
+ },
+ "kozmos.radiation.magnitudes:distance_modulus_from_pc": {
+  "distance_pc": 10.0
+ },
+ "kozmos.radiation.magnitudes:luminosity_from_bolometric_magnitude_w": {
+  "absolute_bolometric_magnitude_mag": 0.0
+ },
+ "kozmos.radiation.magnitudes:pc_from_distance_modulus": {
+  "distance_modulus_mag": 0.0
+ },
+ "kozmos.radiation.magnitudes:planck_frequency": {
+  "frequency_hz": 10473708979594.486,
+  "temperature_k": 5772.0
+ },
+ "kozmos.radiation.magnitudes:planck_wavelength": {
+  "wavelength_m": 8.257354213751996e-07,
+  "temperature_k": 5772.0
+ },
+ "kozmos.relativity.special:aberrated_angle_rad": {
+  "velocity_m_s": 38540522.67602538,
+  "angle_source_rad": 2.6500977056229815
+ },
+ "kozmos.relativity.special:add_velocities_collinear_m_s": {
+  "velocity_m_s": 201549799.29396176,
+  "frame_velocity_m_s": -225997818.6140786
+ },
+ "kozmos.relativity.special:contracted_length_m": {
+  "proper_length_m": 12.5,
+  "velocity_m_s": 239833966.4
+ },
+ "kozmos.relativity.special:dilated_time_s": {
+  "proper_time_s": 3e-06,
+  "velocity_m_s": 184804482.60796887
+ },
+ "kozmos.relativity.special:doppler_factor": {
+  "velocity_m_s": 179875474.79999998,
+  "angle_rad": 0.0
+ },
+ "kozmos.relativity.special:doppler_factor_source_frame": {
+  "velocity_m_s": 179875474.79999998,
+  "angle_source_rad": 1.5707963267948966
+ },
+ "kozmos.relativity.special:energy_from_momentum_j": {
+  "mass_kg": 1.67e-27,
+  "momentum": 8.588657149217396e-19
+ },
+ "kozmos.relativity.special:kinetic_energy_j": {
+  "mass_kg": 2.0,
+  "velocity_m_s": 299792.458
+ },
+ "kozmos.relativity.special:lorentz_factor": {
+  "velocity_m_s": 184804482.60796887
+ },
+ "kozmos.relativity.special:proper_time_s": {
+  "coordinate_time_s": 3.810003810005715e-06,
+  "velocity_m_s": 184804482.60796887
+ },
+ "kozmos.relativity.special:rapidity": {
+  "velocity_m_s": 1e-12
+ },
+ "kozmos.relativity.special:total_energy_j": {
+  "mass_kg": 2.0,
+  "velocity_m_s": 296794533.42
+ },
+ "kozmos.relativity.special:velocity_from_rapidity_m_s": {
+  "rapidity": 0.0
+ },
+ "kozmos.relativity.weak_field:geodetic_precession_circular_rad_s": {
+  "mass_kg": 1.988409870698051e+30,
+  "radius_m": 149597870700.0
+ },
+ "kozmos.relativity.weak_field:light_deflection_angle_rad": {
+  "mass_kg": 1.346590921500109e+27,
+  "closest_approach_m": 1000.0
+ },
+ "kozmos.relativity.weak_field:perihelion_advance_per_orbit_rad": {
+  "total_mass_kg": 1.988409870698051e+30,
+  "semi_major_axis_m": 57909226541.52439,
+  "eccentricity": 0.20563593
+ },
+ "kozmos.relativity.weak_field:perihelion_advance_rate_rad_s": {
+  "total_mass_kg": 1.988409870698051e+30,
+  "semi_major_axis_m": 57909226541.52439,
+  "eccentricity": 0.20563593
+ },
+ "kozmos.relativity.weak_field:schwarzschild_clock_ratio": {
+  "radius_m": 695700000.0,
+  "mass_kg": 1.988409870698051e+30
+ },
+ "kozmos.relativity.weak_field:static_clock_ratio": {
+  "potential_m2_s2": -190761017680.0345
+ },
+ "kozmos.spectroscopy.lines:equivalent_width_sigma_vollmann_eversberg": {
+  "window_width_angstrom": 40,
+  "equivalent_width_angstrom": 12.0,
+  "snr_over_window": 189.73665961010278,
+  "mean_line_flux": 0.7
+ },
+ "kozmos.spectroscopy.lines:voigt_profile": {
+  "x": -36002449668.69294,
+  "sigma": 1.0,
+  "gamma": 0.1
+ },
+ "kozmos.spectroscopy.velocity:shift_error_bins": {
+  "n_bins": 2048,
+  "r": 775.8488465652592,
+  "highest_wavenumber": 87.0
+ },
+ "kozmos.spectroscopy.wavelengths:air_refractive_index": {
+  "wavelength_vacuum_angstrom": 5891.5833
+ },
+ "kozmos.spectroscopy.wavelengths:air_to_vacuum": {
+  "wavelength_air_angstrom": 2852.878
+ },
+ "kozmos.spectroscopy.wavelengths:doppler_shifted_wavelength": {
+  "wavelength_rest": 1.0,
+  "velocity_km_s": 0.0
+ },
+ "kozmos.spectroscopy.wavelengths:radial_velocity_from_wavelengths": {
+  "wavelength_observed": 5000.0,
+  "wavelength_rest": 5000.0,
+  "relativistic": false
+ },
+ "kozmos.spectroscopy.wavelengths:resolving_power": {
+  "wavelength": 5000.0,
+  "delta_wavelength": 2.0
+ },
+ "kozmos.spectroscopy.wavelengths:resolving_power_from_velocity": {
+  "velocity_resolution_km_s_value": 119.91698319999999
+ },
+ "kozmos.spectroscopy.wavelengths:vacuum_to_air": {
+  "wavelength_vacuum_angstrom": 2853.716
+ },
+ "kozmos.spectroscopy.wavelengths:velocity_resolution_km_s": {
+  "resolving_power_value": 100.0
+ },
+ "kozmos.star_formation.clouds:bonnor_ebert_critical_mass_kg": {
+  "sound_speed_m_s": 50.0,
+  "surface_pressure_pa": 1e-14
+ },
+ "kozmos.star_formation.clouds:bonnor_ebert_radius_m": {
+  "sound_speed_m_s": 200.0,
+  "surface_value_density_kg_m3": 1e-18
+ },
+ "kozmos.star_formation.clouds:cloud_star_formation_rate_kg_s": {
+  "cloud_mass_kg": 1.988409870698051e+35,
+  "mean_density_kg_m3": 1e-19
+ },
+ "kozmos.star_formation.clouds:column_density_m2": {
+  "surface_density_kg_m2": 3.8972090874635e-24
+ },
+ "kozmos.star_formation.clouds:crossing_time_s": {
+  "radius_m": 1.7409071496642624e+18,
+  "velocity_dispersion_m_s": 3904.658084314641
+ },
+ "kozmos.star_formation.clouds:free_fall_efficiency": {
+  "free_fall_time_s": 210066941696483.2,
+  "depletion_time_s": 2.1006694169648316e+16
+ },
+ "kozmos.star_formation.clouds:free_fall_time_s": {
+  "density_kg_m3": 1e-24
+ },
+ "kozmos.star_formation.clouds:isothermal_collapse_accretion_rate_kg_s": {
+  "sound_speed_m_s": 188.21957483241445
+ },
+ "kozmos.star_formation.clouds:jeans_length_m": {
+  "sound_speed_m_s": 50.0,
+  "density_kg_m3": 1e-24
+ },
+ "kozmos.star_formation.clouds:jeans_mass_kg": {
+  "sound_speed_m_s": 52.5,
+  "density_kg_m3": 1e-24
+ },
+ "kozmos.star_formation.clouds:linewidth_size_km_s": {
+  "size_pc": 0.10500000000000001,
+  "coefficient_km_s": 0.1
+ },
+ "kozmos.star_formation.clouds:mach_number": {
+  "velocity_m_s": 188.21957483241445,
+  "sound_speed_m_s": 188.21957483241445
+ },
+ "kozmos.star_formation.clouds:magnetic_critical_mass_kg": {
+  "magnetic_flux_wb": 105000000.0
+ },
+ "kozmos.star_formation.clouds:mass_density_kg_m3": {
+  "number_density_m3": 1000.0
+ },
+ "kozmos.star_formation.clouds:normalized_mass_to_flux_ratio": {
+  "surface_density_kg_m2": 1e-12,
+  "magnetic_field_t": 1e-12
+ },
+ "kozmos.star_formation.clouds:number_density_m3": {
+  "mass_density_kg_m3": 3.8972090874635e-24
+ },
+ "kozmos.star_formation.clouds:sound_speed_m_s": {
+  "temperature_k": 5.25
+ },
+ "kozmos.star_formation.clouds:surface_density_kg_m2": {
+  "column_density_m2": 1000.0
+ },
+ "kozmos.star_formation.clouds:virial_parameter": {
+  "velocity_dispersion_m_s": 50.0,
+  "radius_m": 1000000000000.0,
+  "mass_kg": 1e+30
+ },
+ "kozmos.star_formation.clouds:virial_parameter_from_surface_density": {
+  "velocity_dispersion_m_s": 50.0,
+  "radius_m": 1000000000000.0,
+  "surface_density_kg_m2": 318309.88618379075
+ },
+ "kozmos.star_formation.cosmic_history:madau_dickinson_rate": {
+  "z": 30.0
+ },
+ "kozmos.star_formation.laws:depletion_time_yr": {
+  "gas_surface_density_msun_pc2": 0.10500000000000001,
+  "sfr_surface_density_msun_yr_kpc2": 1.0656265377235567e-05
+ },
+ "kozmos.star_formation.laws:free_fall_sfr_surface_density": {
+  "gas_surface_density_msun_pc2": 12.0,
+  "free_fall_time_yr": 20000000.0,
+  "cloud_gas_fraction": 0.3333333333333333
+ },
+ "kozmos.star_formation.laws:kennicutt_orbital_sfr_surface_density": {
+  "gas_surface_density_msun_pc2": 10.0,
+  "omega_km_s_kpc": 25.0
+ },
+ "kozmos.star_formation.laws:kennicutt_schmidt_sfr_surface_density": {
+  "gas_surface_density_msun_pc2": 0.10500000000000001
+ },
+ "kozmos.star_formation.laws:life_cycle_sfr_surface_density": {
+  "gas_surface_density_msun_pc2": 12.0,
+  "cloud_lifetime_efficiency": 0.05,
+  "life_cycle_time_yr": 300000000.0
+ },
+ "kozmos.star_formation.laws:sfr_calibration_msun_yr": {
+  "luminosity_w": 1e+23,
+  "band": "FUV"
+ },
+ "kozmos.star_formation.laws:sfr_radio_1p4ghz_msun_yr": {
+  "spectral_power_w_hz": 1.5848931924611107e+21
+ },
+ "kozmos.star_formation.laws:toomre_q_gas": {
+  "kappa_km_s_kpc": 1.0,
+  "sound_speed_km_s": 1.0,
+  "surface_density_msun_pc2": 0.1
+ },
+ "kozmos.star_formation.laws:two_dimensional_jeans_mass_msun": {
+  "sound_speed_km_s": 1.0,
+  "surface_density_msun_pc2": 0.1
+ },
+ "kozmos.stars.imf:chabrier_dn_dm": {
+  "mass_msun": 0.505
+ },
+ "kozmos.stars.imf:chabrier_mass_fraction_above": {
+  "m_threshold": 1.0
+ },
+ "kozmos.stars.imf:kroupa_dn_dm": {
+  "mass_msun": 0.045
+ },
+ "kozmos.stars.imf:kroupa_mass_fraction_above": {
+  "m_threshold": 0.01
+ },
+ "kozmos.stars.imf:salpeter_dn_dm": {
+  "mass_msun": 10.1,
+  "m_low": 0.2,
+  "m_high": 20.0,
+  "alpha": 2.0
+ },
+ "kozmos.stars.imf:salpeter_mass_fraction_above": {
+  "m_threshold": 1.0
+ },
+ "kozmos.stars.scaling:critical_angular_velocity_rad_s": {
+  "mass_kg": 1.988409870698051e+30,
+  "radius_m": 695700000.0,
+  "luminosity_w": 0.0,
+  "opacity_m2_kg": 0.034
+ },
+ "kozmos.stars.scaling:eddington_beta": {
+  "mass_kg": 3.976819741396102e+30,
+  "mean_molecular_weight": 0.6
+ },
+ "kozmos.stars.scaling:eddington_luminosity_w": {
+  "mass_kg": 1.988409870698051e+30,
+  "opacity_m2_kg": 0.034
+ },
+ "kozmos.stars.scaling:effective_temperature_k": {
+  "luminosity_w": 3.828e+26,
+  "radius_m": 695700000.0
+ },
+ "kozmos.stars.scaling:free_fall_time_s": {
+  "density_kg_m3": 2.342946010049946e-18
+ },
+ "kozmos.stars.scaling:kelvin_helmholtz_timescale_s": {
+  "mass_kg": 1.988409870698051e+30,
+  "radius_m": 695700000.0,
+  "luminosity_w": 3.828e+26
+ },
+ "kozmos.stars.scaling:log_surface_gravity_cgs": {
+  "mass_kg": 1.988409870698051e+30,
+  "radius_m": 695700000.0
+ },
+ "kozmos.stars.scaling:luminosity_w": {
+  "radius_m": 695700000.0,
+  "effective_temperature_k": 5772.0
+ },
+ "kozmos.stars.scaling:mean_density_kg_m3": {
+  "mass_kg": 1.988409870698051e+30,
+  "radius_m": 695700000.0
+ },
+ "kozmos.stars.scaling:nuclear_timescale_yr": {
+  "mass_kg": 1.988409870698051e+30,
+  "luminosity_w": 3.828e+26,
+  "yield_fraction": 0.007,
+  "fuel_fraction": 0.1
+ },
+ "kozmos.stars.scaling:standard_model_luminosity_w": {
+  "mass_kg": 5.965229612094153e+29,
+  "mean_molecular_weight": 0.6,
+  "opacity_m2_kg": 0.034
+ },
+ "kozmos.stars.scaling:surface_gravity_m_s2": {
+  "mass_kg": 1.988409870698051e+30,
+  "radius_m": 695700000.0
+ },
+ "kozmos.stars.structure:lane_emden_analytic": {
+  "xi": 1.2267895205925778,
+  "n": 0
+ },
+ "kozmos.stars.structure:polytrope_central_density_kg_m3": {
+  "mass_kg": 1.5907278965584408e+30,
+  "radius_m": 2087100000.0,
+  "n": 4.0
+ },
+ "kozmos.stars.structure:polytrope_central_pressure_pa": {
+  "mass_kg": 1.988409870698051e+30,
+  "radius_m": 695700000.0,
+  "n": 3.0
+ },
+ "kozmos.stars.structure:polytrope_central_temperature_k": {
+  "mass_kg": 1.988409870698051e+30,
+  "radius_m": 695700000.0,
+  "n": 3.0,
+  "mean_molecular_weight": 0.62
+ },
+ "kozmos.stars.structure:polytrope_gravitational_energy_j": {
+  "mass_kg": 1.988409870698051e+30,
+  "radius_m": 695700000.0,
+  "n": 3.0
+ },
+ "kozmos.stars.structure:polytrope_k_coefficient_si": {
+  "mass_kg": 1.5907278965584408e+30,
+  "radius_m": 2087100000.0,
+  "n": 4.0
+ },
+ "kozmos.stars.structure:polytrope_radius_m": {
+  "mass_kg": 1.7498006862142852e+30,
+  "k_si": 6674415353.0589285,
+  "n": 4.0
+ },
+ "kozmos.stars.structure:virial_mean_temperature_k": {
+  "mass_kg": 1.988409870698051e+30,
+  "radius_m": 695700000.0,
+  "mean_molecular_weight": 0.62
+ },
+ "kozmos.time.julian:calendar_to_jd": {
+  "year": 2000,
+  "month": 1,
+  "day": 1,
+  "day_fraction": 0.5
+ },
+ "kozmos.time.julian:calendar_to_mjd": {
+  "year": 1371.0,
+  "month": 12.0,
+  "day": 27.0
+ },
+ "kozmos.time.julian:earth_rotation_angle": {
+  "ut1_jd1": 2400000.5,
+  "ut1_jd2": 73452.48785837203
+ },
+ "kozmos.time.julian:greenwich_mean_sidereal_time": {
+  "ut1_jd1": 2400000.5,
+  "ut1_jd2": 73452.48785837203,
+  "tt_jd1": 2400000.5,
+  "tt_jd2": 73452.48865698314
+ },
+ "kozmos.time.julian:jd_to_calendar": {
+  "jd1": 2400000.5,
+  "jd2": -249087.5451816718
+ },
+ "kozmos.time.julian:local_mean_sidereal_time": {
+  "ut1_jd1": 2400000.5,
+  "ut1_jd2": 73452.48785837203,
+  "tt_jd1": 2400000.5,
+  "tt_jd2": 73452.48865698314,
+  "east_longitude_rad": 0.5
+ },
+ "kozmos.time.julian:mean_obliquity": {
+  "tt_jd1": 2400000.5,
+  "tt_jd2": 73452.48865698314
+ },
+ "kozmos.time.julian:tai_to_tt": {
+  "jd1": 2451545.0,
+  "jd2": 0.25
+ },
+ "kozmos.time.julian:tt_to_tai": {
+  "jd1": 2451545.0,
+  "jd2": 0.2503725
+ },
+ "kozmos.timeseries.periodogram:false_alarm_probability": {
+  "power": 0.1,
+  "n_data": 180,
+  "n_independent_frequencies": 1.0
+ },
+ "kozmos.waves.stellar:acoustic_buoyant_frequency": {
+  "c": 0.3698734622335309,
+  "c_slope": -0.09348505927829892,
+  "g": 0.18671926972880498,
+  "n_squared": 0.07550890250342746,
+  "radius": 6.742832622993859
+ }
+}

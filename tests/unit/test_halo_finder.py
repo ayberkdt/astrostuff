@@ -76,7 +76,7 @@ def test_a_rotating_sphere_across_the_border():
 
 def test_the_multiplicity_function():
     """[Jenkins2001] Eq. (9): largest value 0.315 at ln(1 / sigma) = -0.61, Fig. 7: ln f = -8 near 0.98."""
-    assert halo_multiplicity(np.exp(0.61)) == pytest.approx(0.315, rel=1e-15)
+    assert halo_multiplicity(np.exp(0.61)) == pytest.approx(0.315, rel=1e-15, abs=0.0)
     x = np.linspace(-1.2, 1.05, 200)
     f = halo_multiplicity(np.exp(-x))
     assert np.max(f) <= 0.315 and np.all(np.diff(f[x > -0.6]) < 0.0)
@@ -94,7 +94,7 @@ def test_two_multiplicity_functions():
     assert np.max(ratio) == pytest.approx(0.11, abs=0.01)
     assert mass[np.argmax(ratio)] == pytest.approx(3e11, rel=0.2)
     assert np.all(ratio[(mass > 1e11) & (mass < 3e12)] > 0.0) and np.all(ratio[mass > 6e12] < 0.0)
-    assert halo_multiplicity(1.0, fit="warren") == pytest.approx(0.7234 * 1.2538 * np.exp(-1.1982), rel=1e-15)
+    assert halo_multiplicity(1.0, fit="warren") == pytest.approx(0.7234 * 1.2538 * np.exp(-1.1982), rel=1e-15, abs=0.0)
     with pytest.raises(ValueError, match="jenkins"):
         halo_multiplicity(1.0, fit="press")
 

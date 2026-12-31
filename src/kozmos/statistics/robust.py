@@ -67,6 +67,8 @@ def biweight_location(x: ArrayLike, c: float = 6.0) -> float:
     ------------
     tests/oracle/test_robust_oracle.py: relative difference from astropy.stats.biweight_location < 1e-12.
     """
+    if not c > 0.0:
+        raise ValueError("c must be positive")
     a = np.asarray(x, dtype=float).ravel()
     m = float(np.median(a))
     mad = float(np.median(np.abs(a - m)))
@@ -98,6 +100,8 @@ def biweight_scale(x: ArrayLike, c: float = 9.0) -> float:
     ------------
     tests/oracle/test_robust_oracle.py: relative difference from astropy.stats.biweight_scale < 1e-12.
     """
+    if not c > 0.0:
+        raise ValueError("c must be positive")
     a = np.asarray(x, dtype=float).ravel()
     m = float(np.median(a))
     mad = float(np.median(np.abs(a - m)))

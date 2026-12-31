@@ -49,6 +49,27 @@
       "requirement": {
         "kind": "code_test"
       }
+    },
+    {
+      "claim_id": "relativity.killing_exact.conformal_killing_tensor_bound#coordinates",
+      "proposition": "for light in flat space the bound is the number of Killing tensors of the space of one dimension less, 6 + 1 and 20 + 6, also in oblique coordinates, in which the square of the last momentum has to be removed at every order",
+      "scope": {
+        "valence": {
+          "points": [
+            1,
+            2
+          ]
+        },
+        "coordinates": {
+          "set": [
+            "straight",
+            "oblique"
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
     }
   ]
 }

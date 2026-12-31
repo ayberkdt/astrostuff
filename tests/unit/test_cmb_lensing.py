@@ -25,8 +25,8 @@ def test_gauss_legendre():
     x, w = gauss_legendre(40)
     a, b = np.polynomial.legendre.leggauss(40)
     assert np.sort(x) == pytest.approx(a, abs=1e-14)
-    assert np.sum(w * x**20) == pytest.approx(2 / 21, rel=1e-13)
-    assert np.sort(w) == pytest.approx(np.sort(b), rel=1e-11)
+    assert np.sum(w * x**20) == pytest.approx(2 / 21, rel=1e-13, abs=0.0)
+    assert np.sort(w) == pytest.approx(np.sort(b), rel=1e-11, abs=0.0)
     with pytest.raises(ValueError, match="even"):
         gauss_legendre(5)
 
@@ -101,7 +101,7 @@ def test_first_order_in_the_potential(toy):
     small = lens_spectra(tt, te, ee, 1e-3 * potential, 600)
     smaller = lens_spectra(tt, te, ee, 5e-4 * potential, 600)
     change, half = small[3][50:600], smaller[3][50:600]
-    assert change == pytest.approx(2.0 * half, rel=1e-3)
+    assert change == pytest.approx(2.0 * half, rel=1e-3, abs=0.0)
 
 
 def test_several_spectra_behind_the_same_lenses(toy):

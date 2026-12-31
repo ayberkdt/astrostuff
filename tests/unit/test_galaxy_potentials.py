@@ -51,13 +51,19 @@ def test_limits_of_the_potentials():
         partial(kuzmin_kutuzov_potential, gm=2.0, a=1.0, c=0.3),
     ):
         assert potential(0.6 * far, 0.8 * far) * far == pytest.approx(-2.0, rel=2e-5)
-    assert miyamoto_nagai_potential(r, z, 1.0, 0.0, 0.3) == pytest.approx(-1.0 / np.sqrt(r**2 + z**2 + 0.09), rel=1e-15)
-    assert miyamoto_nagai_potential(r, z, 1.0, 1.0, 0.0) == pytest.approx(-1.0 / np.hypot(r, 1.0 + z), rel=1e-15)
+    assert miyamoto_nagai_potential(r, z, 1.0, 0.0, 0.3) == pytest.approx(
+        -1.0 / np.sqrt(r**2 + z**2 + 0.09), rel=1e-15, abs=0.0
+    )
+    assert miyamoto_nagai_potential(r, z, 1.0, 1.0, 0.0) == pytest.approx(
+        -1.0 / np.hypot(r, 1.0 + z), rel=1e-15, abs=0.0
+    )
     # a = c: isochrone, -GM / (a + sqrt(a^2 + r^2))
     assert kuzmin_kutuzov_potential(r, z, 1.0, 0.6, 0.6) == pytest.approx(
-        -1.0 / (0.6 + np.sqrt(0.36 + r**2 + z**2)), rel=1e-15
+        -1.0 / (0.6 + np.sqrt(0.36 + r**2 + z**2)), rel=1e-15, abs=0.0
     )
-    assert logarithmic_potential(r, z, 2.0, 0.1, 0.8) == pytest.approx(4.0 * np.log(0.49 + 0.25 + 0.01), rel=1e-15)
+    assert logarithmic_potential(r, z, 2.0, 0.1, 0.8) == pytest.approx(
+        4.0 * np.log(0.49 + 0.25 + 0.01), rel=1e-15, abs=0.0
+    )
     # the density of the disc is positive: Poisson's equation with exact derivatives
     second = partial_derivatives(
         lambda q: miyamoto_nagai_potential(np.sqrt(q[0] ** 2 + q[1] ** 2), q[2], 1.0, 1.0, 0.3), [0.5, 0.4, 0.1], 2

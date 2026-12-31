@@ -562,7 +562,7 @@ def test_the_number_and_column_density_exception_is_used_only_where_listed():
     hits = sorted(
         n for n in NAMES if "_".join(_suffix_tokens(n)[0]).endswith(IMPLICIT_INVERSE_STEMS) and _suffix_tokens(n)[1]
     )
-    assert hits == ["column_density_m2", "number_density_m3"], hits
+    assert hits == ["column_density_m2", "hydrogen_density_m3", "number_density_m3"], hits
 
 
 # --------------------------------------------------------------------------------------

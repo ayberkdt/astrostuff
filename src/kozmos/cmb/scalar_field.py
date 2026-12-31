@@ -35,7 +35,8 @@ if TYPE_CHECKING:
 Array = NDArray[np.float64]
 Potential = Callable[[NDArray], ArrayLike]
 
-_COMPLEX, _REAL = 1e-30, 1e-4  # steps for the first and the second derivative of a potential [M_P]
+_COMPLEX = 1e-30  # step for the first derivative of a potential [M_P]
+_REAL = 1e-3 * 0.25 ** np.arange(8)  # steps for the second one, from which the best is taken [M_P]
 _FERMI_INTEGRAL = 7.0 * np.pi**4 / 120.0
 _PATIENCE = 60_000  # evaluations of the equation of motion, ten times what an early dark energy takes
 _WATCHED_FROM = float(np.log(1e-3))  # ln a from which on a field that swings with little energy is put to rest
@@ -94,15 +95,25 @@ class FieldMotion:
 
 
 def _derivatives(potential: Potential, value: Array) -> tuple[Array, Array, Array]:
-    """V, V' and V'' of an analytic function: a complex step, and differences of complex steps."""
+    """V, V' and V'' of an analytic function: a complex step, and differences of complex steps.
+
+    Nobody says over which distance a potential changes. So the differences are taken over several steps, and everywhere the one
+    counts that changes least when the step is made four times shorter.
+    """
 
     def slope(x: Array) -> Array:
         return np.imag(np.asarray(potential(x + 1j * _COMPLEX))) / _COMPLEX
 
+    def bend(step: float) -> Array:
+        near = slope(value + step) - slope(value - step)
+        far = slope(value + 2.0 * step) - slope(value - 2.0 * step)
+        return (8.0 * near - far) / (12.0 * step) * np.ones_like(value)
+
     height = np.real(np.asarray(potential(value + 0.0j))) * np.ones_like(value)
-    near = slope(value + _REAL) - slope(value - _REAL)
-    far = slope(value + 2.0 * _REAL) - slope(value - 2.0 * _REAL)
-    return height, slope(value) * np.ones_like(value), (8.0 * near - far) / (12.0 * _REAL) * np.ones_like(value)
+    found = np.stack([bend(float(step)) for step in _REAL])
+    changed = np.abs(np.diff(found, axis=0))
+    best = np.argmin(np.where(np.isfinite(changed), changed, np.inf), axis=0)
+    return height, slope(value) * np.ones_like(value), np.take_along_axis(found, best[None] + 1, axis=0)[0]
 
 
 @source(
@@ -178,11 +189,16 @@ def with_scalar_field(
         raise ValueError("fill must be 'constant' or 'factor'")
     first = np.array([float(start)])
     _, slope, _ = _derivatives(potential, first)
-    step = 1e-4
-    values = [np.real(np.asarray(potential(first + s * step + 0.0j))) for s in (-2.0, -1.0, 1.0, 2.0)]
-    plain = (8.0 * (values[2] - values[1]) - (values[3] - values[0])) / (12.0 * step)
-    size = max(float(np.max(np.abs(values))), 1e-300)
-    if not np.all(np.isfinite(slope)) or np.any(np.abs(plain - slope) > 1e-6 * np.abs(slope) + 1e-9 * size / step):
+
+    def confirmed(step: float) -> bool:
+        """Whether ordinary differences over this step agree with the derivative from complex numbers."""
+        values = [np.real(np.asarray(potential(first + s * step + 0.0j))) for s in (-2.0, -1.0, 1.0, 2.0)]
+        plain = (8.0 * (values[2] - values[1]) - (values[3] - values[0])) / (12.0 * step)
+        size = max(float(np.max(np.abs(values))), 1e-300)
+        return bool(np.all(np.abs(plain - slope) <= 1e-6 * np.abs(slope) + 1e-9 * size / step))
+
+    # a potential may change over much less than 1e-4 Planck masses, so a shorter step has a say as well
+    if not np.all(np.isfinite(slope)) or not (confirmed(1e-4) or confirmed(1e-6)):
         raise ValueError("the potential must be an analytic function of NumPy operations that accepts complex numbers")
 
     log_a = universe._log_a

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.3",
+  "method_id": "relativity.weak_field.geodetic_precession_circular_rad_s",
+  "summary": "Geodetic precession of a gyroscope on a circular orbit",
+  "implementations": [
+    {
+      "symbol": "kozmos.relativity.weak_field.geodetic_precession_circular_rad_s"
+    }
+  ],
+  "citations": [],
+  "required_claims": [
+    {
+      "claim_id": "relativity.weak_field.geodetic_precession_circular_rad_s#gravity_probe_b",
+      "proposition": "for the orbit of Gravity Probe B the drift agrees with the measured 6601.8 +- 18.3 mas per year (Everitt et al. 2011)",
+      "scope": {
+        "experiment": {
+          "set": [
+            "gravity_probe_b"
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    }
+  ]
+}

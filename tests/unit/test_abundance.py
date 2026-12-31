@@ -53,9 +53,11 @@ def test_forms_agree_where_they_overlap():
 
 def test_parameters_of_the_simulations():
     # Table 2 of the source for Delta = 200 and 800; fewer haloes of a given peak height at high redshift
-    assert halo_multiplicity_function(1.0) == pytest.approx(0.186 * (2.57**1.47 + 1) * np.exp(-1.19), rel=1e-12)
+    assert halo_multiplicity_function(1.0) == pytest.approx(
+        0.186 * (2.57**1.47 + 1) * np.exp(-1.19), rel=1e-12, abs=0.0
+    )
     assert halo_multiplicity_function(1.0, overdensity=800) == pytest.approx(
-        0.248 * (1.59**1.87 + 1) * np.exp(-1.58), rel=1e-12
+        0.248 * (1.59**1.87 + 1) * np.exp(-1.58), rel=1e-12, abs=0.0
     )
     assert halo_multiplicity_function(1.0, redshift=1.25) / halo_multiplicity_function(1.0) == pytest.approx(
         0.85, abs=0.04

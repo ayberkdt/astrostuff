@@ -130,9 +130,11 @@ def _time_grid(universe: Universe, accuracy: float) -> tuple[Array, Array, int, 
     weights.append(w * np.exp(x))
     recombination = sum(n.size for n in nodes)
     number = 2 * int((universe.age_conformal - 1500.0) / 60.0 * accuracy) + 1
-    x = np.linspace(1500.0, universe.age_conformal, number)
-    w = np.full(number, x[1] - x[0])
-    w[0] = w[-1] = 0.5 * w[1]
+    sudden = universe._sudden
+    x = np.union1d(np.linspace(1500.0, universe.age_conformal, number), sudden[sudden > 1500.0])
+    w = np.zeros(x.size)
+    w[1:] += 0.5 * np.diff(x)
+    w[:-1] += 0.5 * np.diff(x)
     return np.concatenate([*nodes, x]), np.concatenate([*weights, w]), recombination, peak
 
 

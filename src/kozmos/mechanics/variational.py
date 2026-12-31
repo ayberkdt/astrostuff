@@ -38,6 +38,7 @@ from kozmos.mechanics.noether import Generator
 
 Array = NDArray[np.float64]
 Quadrature = Literal["gauss", "lobatto"]
+_EPS = float(np.finfo(float).eps)
 
 
 @dataclass(frozen=True)
@@ -187,7 +188,7 @@ def variational_path(
     Verification
     ------------
     tests/unit/test_variational.py: orders 2, 4, 6 for both rules on a Kepler orbit; the leapfrog step by step; angular
-    momentum to rounding for coarse steps; symplecticity of the map.
+    momentum to rounding for coarse steps; symplecticity of the map; motions that start from rest, against exact ones.
     """
     q, p = np.asarray(q0, dtype=float), np.asarray(p0, dtype=float)
     if q.ndim != 1 or q.shape != p.shape:
@@ -209,7 +210,7 @@ def variational_path(
         else:  # continue the last polynomial
             points = q + points - points[0]
         points[0] = q
-        scale = float(np.max(np.abs(p))) + 1e-300
+        scale = float(np.max(np.abs(p)))
         last = np.inf
         for _ in range(50):
             action, gradient, hessian = _action_step(lagrangian, points, t, step, rule)
@@ -223,7 +224,11 @@ def variational_path(
                 raise ValueError("the discrete Lagrangian is degenerate at this step") from error
             points[1:] += change
             count += 1
-            if size <= 1e-15 * scale or (size < 1e-11 * scale and size >= 0.25 * last):
+            # The iteration has done what it can when the rest no longer falls. The result counts if the rest is small against
+            # the momentum or, for a body that starts from rest, if the points no longer move.
+            slack = 1e-6 * np.ptp(points, axis=0) + 100.0 * _EPS * np.max(np.abs(points), axis=0)
+            settled = size < 1e-11 * scale or bool(np.all(np.abs(change) <= slack))
+            if size <= 1e-15 * scale or (settled and size >= 0.25 * last):
                 break
             last = size
         else:
@@ -249,7 +254,9 @@ def _velocity(lagrangian: Lagrangian, q: Array, p: Array, t: float) -> Array:
         except np.linalg.LinAlgError as error:
             raise ValueError("the Lagrangian is degenerate: the momentum does not determine the velocity") from error
         v = v + change
-        if np.max(np.abs(change)) <= 1e-12 * (np.max(np.abs(v)) + 1e-300):
+        # what the rounding of p and dL/dv makes of the velocity; in a magnetic field it does not vanish with v
+        rounding = np.abs(np.linalg.inv(second[n:, n:])) @ (np.abs(p) + np.abs(gradient[n:]))
+        if np.all(np.abs(change) <= 1e-12 * np.max(np.abs(v)) + 100.0 * _EPS * rounding):
             return v
     raise ValueError("the momentum could not be converted to a velocity")
 

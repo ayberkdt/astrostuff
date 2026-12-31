@@ -75,7 +75,7 @@ def combine(frames: ArrayLike, *, method: str = "mean", sigma: float | None = 3.
         raise ValueError("frames must have shape (K, Y, X)")
     if method not in ("mean", "median"):
         raise ValueError("method must be 'mean' or 'median'")
-    mask = sigma_clip(k, sigma=sigma, axis=0) if sigma is not None else np.zeros(k.shape, dtype=bool)
+    mask = sigma_clip(k, sigma=sigma, axis=0) if sigma is not None else ~np.isfinite(k)
     unmasked = np.where(mask, np.nan, k)
     combined = np.nanmean(unmasked, axis=0) if method == "mean" else np.nanmedian(unmasked, axis=0)
     return combined, (~mask).sum(axis=0).astype(float)

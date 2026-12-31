@@ -19,8 +19,8 @@ def planck():
 
 
 def test_primordial_power():
-    assert primordial_power(0.05) == pytest.approx(np.exp(3.044) * 1e-10, rel=1e-14)
-    assert primordial_power(0.5, tilt=0.96) / primordial_power(0.05) == pytest.approx(10**-0.04, rel=1e-12)
+    assert primordial_power(0.05) == pytest.approx(np.exp(3.044) * 1e-10, rel=1e-14, abs=0.0)
+    assert primordial_power(0.5, tilt=0.96) / primordial_power(0.05) == pytest.approx(10**-0.04, rel=1e-12, abs=0.0)
 
 
 def test_first_peak_and_plateau(planck):
@@ -45,7 +45,7 @@ def test_amplitude_tilt_and_custom_power(planck):
     red = cmb_spectra(planck.transfer, tilt=0.9, lensed=False, l_max=700)
     assert red.tt[3] > planck.tt[3] and red.tt[600] == pytest.approx(planck.tt[600], rel=0.02)
     mine = cmb_spectra(planck.transfer, power=lambda k: primordial_power(k), lensed=False, l_max=700)
-    assert mine.te == pytest.approx(planck.te, rel=1e-12)
+    assert mine.te == pytest.approx(planck.te, rel=1e-12, abs=0.0)
     # power in a narrow band of k appears at l = k times the distance
     band = cmb_spectra(planck.transfer, power=lambda k: np.exp(-(((k - 0.02) / 2e-4) ** 2)), lensed=False, l_max=700)
     assert band.ee.argmax() == pytest.approx(0.02 * planck.transfer.distance, rel=0.03)

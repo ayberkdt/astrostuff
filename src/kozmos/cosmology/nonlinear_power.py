@@ -67,7 +67,7 @@ def nonlinear_power(
     long waves stay linear; power laws have the slope and curvature that Eq. (A5) defines.
     """
     k, linear = np.asarray(wavenumber, dtype=float), np.asarray(linear_power, dtype=float)
-    if k.ndim != 1 or k.size < 16 or np.any(k <= 0.0) or np.any(np.diff(k) <= 0.0) or linear.shape[-1:] != k.shape:
+    if k.ndim != 1 or k.size < 16 or not (np.all(k > 0.0) and np.all(np.diff(k) > 0.0)) or linear.shape[-1:] != k.shape:
         raise ValueError(
             "the wavenumbers must be positive and increasing, and the last axis of the spectrum must match them"
         )

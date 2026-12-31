@@ -47,7 +47,7 @@ followed by an integer power written without a caret (``m2``, ``kpc2``, ``s2``).
   ``surface_density_msun_pc2`` -> Msun pc^-2, ``sfr_surface_density_msun_yr_kpc2`` -> Msun yr^-1 kpc^-2,
   ``opacity_m2_kg`` -> m^2 kg^-1, ``omega_km_s_kpc`` -> km s^-1 kpc^-1, ``gain_e_adu`` -> e adu^-1;
 * exception, this project's choice: when the suffix is a single token and the stem ends in
-  ``number_density`` or ``column_density`` the power is negated (``number_density_m3`` -> m^-3,
+  ``number_density``, ``column_density`` or ``hydrogen_density`` the power is negated (``number_density_m3`` -> m^-3,
   ``column_density_m2`` -> m^-2); without the exception the grammar would read them as m^3 and m^2, the
   reading of ``comoving_volume_mpc3``;
 * ``X_from_Y``: the unit of the result is read from ``X`` when ``X`` carries one (``flux_jy_from_...``,
@@ -831,8 +831,11 @@ UNSUPPORTED_SUFFIXES: dict[str, tuple[str, str]] = {
     "si": ("context", "a coefficient in SI units whose dimension depends on another argument"),
 }
 
+#: Names whose last part is the letter of a quantity and not a unit: density of matter and of curvature, limits of w, J2.
+PURE_NUMBERS = frozenset({"omega_m", "omega_k", "lowest_w", "highest_w", "quadrupole_j2"})
+
 #: Stems after which a single positive power in a suffix means a reciprocal (this project's choice).
-IMPLICIT_INVERSE_STEMS = ("number_density", "column_density")
+IMPLICIT_INVERSE_STEMS = ("number_density", "column_density", "hydrogen_density")
 
 _POWER_TOKEN = re.compile(r"([a-z]+)([0-9]+)?")
 _SUFFIX_CACHE: dict[str, Unit] = {}
@@ -919,7 +922,8 @@ def unit_from_suffix(name: str) -> Unit | None:
 
     Validity
     --------
-    Lexical only: the grammar cannot know that a token is a unit in this position and not a word. It was
+    Lexical only: the grammar cannot know that a token is a unit in this position and not a word. The names of this kind,
+    such as ``omega_m``, are listed in ``PURE_NUMBERS``. It was
     checked against every parameter and function name of the package (tests/unit/test_unit_conventions.py);
     names it cannot explain are listed there. ``yr`` is the Julian year of 365.25 d (not a calendar year)
     and is also used for epochs (``epoch_yr``), which are instants.
@@ -933,7 +937,7 @@ def unit_from_suffix(name: str) -> Unit | None:
     if cached is not None:
         return cached
     stem, tokens = _suffix_tokens(name)
-    if not tokens:
+    if not tokens or name in PURE_NUMBERS:
         return None
     for token in tokens:
         if token in UNSUPPORTED_SUFFIXES:

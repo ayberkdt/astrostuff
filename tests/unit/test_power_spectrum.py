@@ -36,5 +36,5 @@ def test_variance_of_a_power_law():
 
 def test_normalization():
     power = linear_power(0.31, 0.68, 0.0224, 0.966, 0.81)
-    assert top_hat_sigma(8.0 / 0.68, power) == pytest.approx(0.81, rel=1e-12)
+    assert top_hat_sigma(8.0 / 0.68, power) == pytest.approx(0.81, rel=1e-12, abs=0.0)
     assert power(np.array([1e-5]))[0] / power(np.array([2e-5]))[0] == pytest.approx(2**-0.966, rel=1e-3)

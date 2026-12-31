@@ -12,7 +12,7 @@ from kozmos.cosmology import early_universe as eu
 
 def test_photon_density():
     assert eu.photon_density_h2(2.725) == pytest.approx(2.469e-5, rel=2e-3)  # [Komatsu2011], text after Eq. (27)
-    assert eu.photon_density_h2(5.0) / eu.photon_density_h2(2.5) == pytest.approx(16.0, rel=1e-14)
+    assert eu.photon_density_h2(5.0) / eu.photon_density_h2(2.5) == pytest.approx(16.0, rel=1e-14, abs=0.0)
 
 
 def test_neutrino_mass_factor():

@@ -6,7 +6,8 @@ models in use for the Milky Way (a Miyamoto-Nagai disc, a bulge, a logarithmic h
 approximately ([VieiraRamosCaro2014]). ``kozmos.mechanics.axisymmetric.axisymmetric_integrals`` counts the exact ones that are
 polynomials in the velocities; ``projects/galaxies/third_integral.py`` does it for all models below.
 
-Except for ``milky_way_potential_km2_s2`` the functions work in any consistent set of units.
+Except for ``milky_way_potential_km2_s2`` the functions work in any consistent set of units. They are written with arithmetic
+alone, so that radius and height may be numbers, arrays, series (``kozmos.core.taylor``) or exact numbers, but not lists.
 """
 
 from __future__ import annotations
