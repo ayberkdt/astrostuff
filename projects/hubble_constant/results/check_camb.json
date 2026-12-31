@@ -1,0 +1,43 @@
+{
+ "made with": {
+  "kozmos": "0.2.0",
+  "python": "3.13.18",
+  "numpy": "2.5.5"
+ },
+ "a field that does not turn, all data | LCDM | without ladder": {
+  "chi2 here": 486.01004598827365,
+  "chi2 CAMB": 486.1785962815754,
+  "difference of the residuals": 0.18258199643527398,
+  "sound horizon here": 145.34059015361765,
+  "sound horizon CAMB": 145.34028382764865,
+  "100 theta here": 1.0408642340485974,
+  "100 theta CAMB": 1.0408737531654204
+ },
+ "a field that does not turn, all data | LCDM | with ladder": {
+  "chi2 here": 492.1799079279321,
+  "chi2 CAMB": 492.54682969733767,
+  "difference of the residuals": 0.3185102457407555,
+  "sound horizon here": 142.05156657776794,
+  "sound horizon CAMB": 142.05138622344003,
+  "100 theta here": 1.0404548715596613,
+  "100 theta CAMB": 1.0404655139612953
+ },
+ "an axion-like field, all data | LCDM | without ladder": {
+  "chi2 here": 485.0669847179785,
+  "chi2 CAMB": 485.49164872184053,
+  "difference of the residuals": 0.18410306467633242,
+  "sound horizon here": 142.57159230352445,
+  "sound horizon CAMB": 142.57118981799127,
+  "100 theta here": 1.0405165309107216,
+  "100 theta CAMB": 1.0405255606024666
+ },
+ "an axion-like field, all data | LCDM | with ladder": {
+  "chi2 here": 488.8614699925604,
+  "chi2 CAMB": 489.4282025709761,
+  "difference of the residuals": 0.17534295619267293,
+  "sound horizon here": 139.82214834169932,
+  "sound horizon CAMB": 139.8217534068871,
+  "100 theta here": 1.0402503083259864,
+  "100 theta CAMB": 1.0402593485020808
+ }
+}

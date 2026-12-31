@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.3",
+  "method_id": "nucleosynthesis.light_elements.light_elements",
+  "summary": "Abundances of the light elements after the first hours",
+  "implementations": [
+    {
+      "symbol": "kozmos.nucleosynthesis.light_elements.light_elements"
+    }
+  ],
+  "citations": [],
+  "required_claims": [
+    {
+      "claim_id": "nucleosynthesis.light_elements.light_elements#abundances",
+      "proposition": "helium, deuterium and helium-3 agree within 0.1 per cent and lithium-7 within 2 per cent with table 2 of Pitrou et al. (2021), whose network has hundreds of reactions",
+      "scope": {
+        "element": {
+          "set": [
+            "helium-4",
+            "deuterium",
+            "helium-3",
+            "lithium-7"
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    },
+    {
+      "claim_id": "nucleosynthesis.light_elements.light_elements#sensitivities",
+      "proposition": "the changes of the abundances with the density of the baryons, the number of neutrinos and the lifetime of the neutron are those of table VI of Pitrou et al. (2018)",
+      "scope": {
+        "parameter": {
+          "set": [
+            "baryons",
+            "neutrinos",
+            "lifetime"
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
+    }
+  ]
+}

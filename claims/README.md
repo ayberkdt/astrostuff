@@ -38,6 +38,8 @@ Without YKN the tests are ordinary tests: `python -m pytest tests/claims`.
 | `mechanics.integrability.polynomial_integral_bound` | nothing_else | the original Henon-Heiles potential has no further integral that is a polynomial of this degree | 5 |
 | `mechanics.variational.variational_path` | order | the error of a Kepler orbit falls with the power 2 s of the step, within 0.12 | 6 |
 | `mechanics.variational.variational_path` | noether | the angular momentum stays constant within 1e-12 on an orbit with e = 0.6, for steps from accurate to coarse | 3 |
+| `nucleosynthesis.light_elements.light_elements` | abundances | helium, deuterium and helium-3 agree within 0.1 per cent and lithium-7 within 2 per cent with table 2 of Pitrou et al. (2021), whose network has hundreds of reactions | 4 |
+| `nucleosynthesis.light_elements.light_elements` | sensitivities | the changes of the abundances with the density of the baryons, the number of neutrinos and the lifetime of the neutron are those of table VI of Pitrou et al. (2018) | 3 |
 | `relativity.charges.komar_mass` | kerr | M within 1e-8 for a rotating black hole on spheres of any size and on a dented surface | 3 |
 | `relativity.charges.komar_mass` | charged | M - Q^2 / r for a charged black hole on a sphere of radius r, within 1e-8 | 3 |
 | `relativity.killing.killing_tensors` | table_1 | the numbers of Houri et al. (2017), table 1: 50 in flat space, 11 for Schwarzschild and Reissner-Nordstrom, 5 for Kerr | 4 |

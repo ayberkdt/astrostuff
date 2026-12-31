@@ -18,10 +18,12 @@ from numpy.typing import ArrayLike, NDArray
 from scipy.interpolate import CubicSpline
 
 from kozmos._sources import source
-from kozmos.cmb._tools import spherical_bessel_table
+from kozmos.cmb._tools import HUBBLE_100, spherical_bessel_table
 from kozmos.cmb.lensing import lens_spectra
 from kozmos.cmb.perturbations import ModeFunctions, mode_functions
 from kozmos.cmb.universe import Universe
+from kozmos.cosmology.nonlinear_power import nonlinear_power
+from kozmos.cosmology.power_spectrum import no_wiggle_transfer
 
 Array = NDArray[np.float64]
 
@@ -265,6 +267,12 @@ def transfer_functions(
 
 
 @source(
+    "Takahashi2012",
+    where="appendix, Eq. (A1)-(A14): the correction for nonlinear structure (arXiv:1208.2701 page 10)",
+    status="read",
+    note="the potential is raised like the density, by the square root of the ratio of the spectra",
+)
+@source(
     "ChallinorLewis2005",
     where="Eq. (5): C_l^psi = 16 pi integral dk/k P_R [integral dchi T_Psi j_l(k chi) (chi_* - chi)/(chi_* chi)]^2 "
     "(arXiv:astro-ph/0502425 section II)",
@@ -272,7 +280,11 @@ def transfer_functions(
     note="the integral over chi in the approximation of Limber, j_l(k chi) -> delta(chi - (l + 1/2)/k)",
 )
 def lensing_potential(
-    transfer: TransferFunctions, power: Callable[[Array], ArrayLike] = primordial_power, l_max: int = _LENS_MULTIPOLES
+    transfer: TransferFunctions,
+    power: Callable[[Array], ArrayLike] = primordial_power,
+    l_max: int = _LENS_MULTIPOLES,
+    *,
+    nonlinear: bool = False,
 ) -> Array:
     """Compute the power spectrum of the lensing potential of the microwave background.
 
@@ -284,6 +296,9 @@ def lensing_potential(
         P_R(k), the primordial spectrum.
     l_max : int
         Highest multipole.
+    nonlinear : bool
+        Raise the potential by the square root of the ratio of the nonlinear to the linear spectrum of matter
+        (``cosmology.nonlinear_power``). That adds 3 % at l = 300, 7 % at l = 500, 20 % at l = 1000 and 50 % at l = 2000.
 
     Returns
     -------
@@ -292,16 +307,19 @@ def lensing_potential(
 
     References
     ----------
-    [ChallinorLewis2005] Eq. (4), (5).
+    [ChallinorLewis2005] Eq. (4), (5); [Takahashi2012] Eq. (A1)-(A14).
 
     Validity
     --------
-    Linear theory: above l = 500 the real potential is stronger. The approximation of Limber is 1 % too low at l = 8 and
-    10 % at l = 2. Wavenumbers beyond those of the transfer functions are extrapolated as ln(k) / k^2.
+    Linear theory, unless ``nonlinear`` is chosen: above l = 200 the real potential is stronger. By how much is known to
+    1 % at l = 700 and 3 % at l = 2000 (two fitting formulas compared). The approximation of Limber is 1 % too low at
+    l = 8 and 10 % at l = 2. Wavenumbers beyond those of the transfer functions are extrapolated as
+    ln(k) / k^2.
 
     Verification
     ------------
     tests/oracle/test_cmb_oracle.py: against CAMB without nonlinear corrections, 0.5 % for 20 < l < 3000.
+    tests/oracle/test_nonlinear_power_oracle.py: with them, 1 % for 20 < l < 2000.
     """
     if l_max < 20:
         raise ValueError("l_max must be at least 20")
@@ -321,12 +339,25 @@ def lensing_potential(
     total = np.zeros(grid.size)
     log_k = np.log(k)
     tail = (weyl[:, -1] * k[-1] ** 2 - weyl[:, -6] * k[-6] ** 2) / (log_k[-1] - log_k[-6])
+    beyond = np.concatenate([k, np.geomspace(k[-1], 60.0, 60)[1:]])
+    raised = None
+    if nonlinear:
+        contrast = modes.matter[keep][order]
+        densities = universe.omega_matter * universe.h**2, universe.omega_b
+        shape = beyond**2 * np.asarray(no_wiggle_transfer(beyond, *densities, universe.temperature_k))
+        contrast = np.concatenate([contrast, contrast[:, -1:] * shape[k.size :] / shape[k.size - 1]], axis=1)
+        spectrum = 2.0 * np.pi**2 / beyond**3 * np.asarray(power(beyond), dtype=float) * contrast**2
+        a = np.interp(universe.age_conformal - chi, universe.conformal_time, universe.scale_factor)
+        share = universe.omega_matter * universe.h**2 * HUBBLE_100**2 / (a * universe.hubble_conformal(a) ** 2)
+        raised = 0.5 * np.log(nonlinear_power(beyond, spectrum, share) / spectrum)
     for i in range(chi.size):
         here = nu / chi[i]
         inside = here <= k[-1]
         t = (weyl[i, -1] * k[-1] ** 2 + tail[i] * np.log(here / k[-1])) / here**2
         if inside.any():
             t[inside] = CubicSpline(log_k, weyl[i])(np.log(here[inside]))
+        if raised is not None:
+            t *= np.exp(np.interp(np.log(here), np.log(beyond), raised[i]))
         lever = (transfer.distance - chi[i]) / (transfer.distance * chi[i])
         total += dchi[i] * chi[i] * np.asarray(power(here), dtype=float) * (t * lever) ** 2
     total *= 8.0 * np.pi**2 / nu**3

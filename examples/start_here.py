@@ -1,4 +1,4 @@
-"""Five questions about the universe, each answered in a few lines. Runs in about a minute with NumPy and SciPy alone.
+"""Six questions about the universe, each answered in a few lines. Runs in about a minute with NumPy and SciPy alone.
 
     python examples/start_here.py             # needs no data
     python examples/start_here.py --ladder    # also downloads the distance ladder of the SH0ES team (49 MB)
@@ -16,6 +16,7 @@ import numpy as np
 from kozmos.cmb import Universe, cmb_spectra, matter_power
 from kozmos.galaxies import halo_mass_function, stellar_mass_of_halo
 from kozmos.inversion import linear_data, strict_range
+from kozmos.nucleosynthesis import light_elements
 from kozmos.star_formation import (
     core_collapse_efficiency,
     ionized_volume_fraction,
@@ -23,6 +24,17 @@ from kozmos.star_formation import (
     stellar_mass_density,
     supernova_neutrino_background,
 )
+
+
+def the_first_minutes() -> None:
+    """One number, the density of the atoms, decides what the first nuclei were."""
+    made = light_elements(0.02237)
+    print(f"  {100 * made.helium_fraction:.1f} per cent of the matter became helium; {1e6 * made.deuterium:.1f} deuterium nuclei are left "
+          "for a million of hydrogen")  # fmt: skip
+    dense, thin = light_elements(0.03), light_elements(0.015)
+    print(
+        f"  with twice the density there would be {thin.deuterium / dense.deuterium:.1f} times less: old gas clouds weigh the universe"
+    )
 
 
 def the_microwave_background() -> Universe:
@@ -105,6 +117,8 @@ def the_hubble_constant() -> None:
 
 def main() -> None:
     begin = time.time()
+    print("What did the first minutes leave behind?")
+    the_first_minutes()
     print("What does the microwave background look like?")
     universe = the_microwave_background()
     print("How much structure has grown from it?")

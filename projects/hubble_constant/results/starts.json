@@ -1,0 +1,136 @@
+{
+ "a field that does not turn, all data | LCDM | with ladder": {
+  "an oscillating field": 565.597
+ },
+ "any ionization, all data | LCDM | without ladder": {
+  "standard": 540.179,
+  "the fit with ladder": 540.173
+ },
+ "any ionization, all data | LCDM | with ladder": {
+  "the fit without ladder": 551.363,
+  "the fit for any ionization, own lensing": 551.355
+ },
+ "any ionization, all data | w0wa | without ladder": {
+  "the fit with a cosmological constant": 534.34,
+  "the fit with ladder": 534.336
+ },
+ "any ionization, all data | w0wa | with ladder": {
+  "the fit with a cosmological constant": 548.996,
+  "the fit for any ionization, own lensing": 548.966
+ },
+ "any ionization, all data | every |w| <= 1 | without ladder": {
+  "the fit with a cosmological constant": 531.02,
+  "the fit with ladder": 531.017
+ },
+ "any ionization, all data | every |w| <= 1 | with ladder": {
+  "the fit with a cosmological constant": 544.025,
+  "the fit for any ionization, own lensing": 544.067
+ },
+ "any ionization, all data | every -3 < w < 1 | without ladder": {
+  "the fit with a cosmological constant": 519.027,
+  "the fit with ladder": 519.029
+ },
+ "any ionization, all data | every -3 < w < 1 | with ladder": {
+  "the fit with a cosmological constant": 532.473,
+  "the fit for any ionization, own lensing": 532.419
+ },
+ "standard, own lensing | every |w| <= 1 | without ladder": {
+  "the fit with a cosmological constant": 648.702
+ },
+ "standard, own lensing | every |w| <= 1 | with ladder": {
+  "the fit with a cosmological constant": 682.815,
+  "the fit for standard": 682.816
+ },
+ "standard, own lensing | every -3 < w < 1 | without ladder": {
+  "the fit with a cosmological constant": 626.714
+ },
+ "standard, own lensing | every -3 < w < 1 | with ladder": {
+  "the fit with a cosmological constant": 652.284,
+  "the fit for standard": 652.285
+ },
+ "any ionization, own lensing | every |w| <= 1 | without ladder": {
+  "the fit with a cosmological constant": 634.4,
+  "the fit with ladder": 634.481
+ },
+ "any ionization, own lensing | every |w| <= 1 | with ladder": {
+  "the fit with a cosmological constant": 642.664,
+  "the fit for any ionization": 640.755
+ },
+ "any ionization, own lensing | every -3 < w < 1 | without ladder": {
+  "the fit with a cosmological constant": 622.577,
+  "the fit with ladder": 627.704
+ },
+ "any ionization, own lensing | every -3 < w < 1 | with ladder": {
+  "the fit with a cosmological constant": 632.363,
+  "the fit for any ionization": 629.42
+ },
+ "any ionization, with deuterium | every |w| <= 1 | without ladder": {
+  "standard": 629.393,
+  "the fit with ladder": 633.866
+ },
+ "any ionization, with deuterium | every |w| <= 1 | with ladder": {
+  "the fit without ladder": 640.205,
+  "the fit for any ionization": 640.389
+ },
+ "any ionization, with deuterium | every -3 < w < 1 | without ladder": {
+  "standard": 618.516,
+  "the fit with ladder": 618.53
+ },
+ "any ionization, with deuterium | every -3 < w < 1 | with ladder": {
+  "the fit without ladder": 630.069,
+  "the fit for any ionization": 630.021
+ },
+ "any ionization, with deuterium | LCDM | without ladder": {
+  "standard": 639.412,
+  "the fit with ladder": 639.222
+ },
+ "any ionization, with deuterium | LCDM | with ladder": {
+  "the fit without ladder": 653.558,
+  "the fit for any ionization": 653.225
+ },
+ "any ionization, with deuterium | w0wa | without ladder": {
+  "standard": 634.017,
+  "the fit with ladder": 634.067
+ },
+ "any ionization, with deuterium | w0wa | with ladder": {
+  "the fit without ladder": 650.743,
+  "the fit for any ionization": 650.747
+ },
+ "an axion-like field, all data | LCDM | without ladder": {
+  "standard": 551.898,
+  "the fit with ladder": 551.898
+ },
+ "an axion-like field, all data | LCDM | with ladder": {
+  "the fit without ladder": 556.915,
+  "a strong field": 556.915
+ },
+ "an axion-like field, all data | w0wa | without ladder": {
+  "the fit with a cosmological constant": 541.586,
+  "the fit with ladder": 541.583
+ },
+ "an axion-like field, all data | w0wa | with ladder": {
+  "the fit with a cosmological constant": 548.677
+ },
+ "an axion-like field, all data | every |w| <= 1 | without ladder": {
+  "the fit with a cosmological constant": 546.172,
+  "the fit with ladder": 546.173
+ },
+ "an axion-like field, all data | every |w| <= 1 | with ladder": {
+  "the fit with a cosmological constant": 552.893
+ },
+ "an axion-like field, all data | every -3 < w < 1 | without ladder": {
+  "the fit with a cosmological constant": 523.935,
+  "the fit with ladder": 523.94
+ },
+ "an axion-like field, all data | every -3 < w < 1 | with ladder": {
+  "the fit with a cosmological constant": 532.372
+ },
+ "a field in any potential, all data | LCDM | without ladder": {
+  "the fit for an axion-like field, all data": 549.741,
+  "the fit with ladder": 551.51
+ },
+ "a field in any potential, all data | LCDM | with ladder": {
+  "the fit for an axion-like field, all data": 553.59,
+  "the fit without ladder": 556.691
+ }
+}

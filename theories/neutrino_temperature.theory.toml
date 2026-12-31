@@ -1,0 +1,37 @@
+schema = "ykn-theory/1"
+title = "Why the neutrinos of the first minutes are cooler than the light"
+about = "Electrons and positrons annihilate after the neutrinos have stopped colliding, so their entropy goes to the photons alone. The number of neutrinos that nucleosynthesis and the microwave background measure is defined with this temperature. Source: [Pitrou2018] Eq. (24)-(33); the function kozmos.nucleosynthesis.neutrino_temperature_ratio follows the change in between."
+
+[quantities]
+a1 = { means = "scale factor before the annihilation", unit = "1", sign = "positive" }
+a2 = { means = "scale factor after it", unit = "1", sign = "positive" }
+T1 = { means = "temperature of everything before", unit = "K", sign = "positive" }
+T2 = { means = "temperature of the photons after", unit = "K", sign = "positive" }
+Tn = { means = "temperature of the neutrinos after", unit = "K", sign = "positive" }
+g  = { means = "entropy of the pairs before, over that of the photons", unit = "1", sign = "positive" }
+e  = { means = "share of the entropy of the pairs that leaks into the neutrinos", unit = "1", sign = "positive" }
+
+[assumptions.pairs]
+says = "g = 7/4"
+basis = "law"
+means = "two kinds of particles with two spins and seven eighths of the entropy of a photon each"
+
+[assumptions.entropy]
+says = "(1 + g)*T1**3*a1**3 = T2**3*a2**3"
+basis = "idealization"
+means = "the pairs give all their entropy to the photons"
+
+[assumptions.leak]
+says = "(1 + (1 - e)*g)*T1**3*a1**3 = T2**3*a2**3"
+basis = "condition"
+instead_of = "entropy"
+means = "the neutrinos still collide a little and take a share of it"
+
+[assumptions.free]
+says = "Tn*a2 = T1*a1"
+basis = "law"
+means = "neutrinos that no longer collide are stretched with the universe"
+
+[results.ratio]
+says = "Tn**3 = 4*T2**3/11"
+means = "1.95 K today, with 2.73 K for the light"

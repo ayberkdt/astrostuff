@@ -117,6 +117,17 @@ def test_several_spectra_behind_the_same_lenses(toy):
     assert together[3][1] == pytest.approx(alone[3], rel=1e-10, abs=1e-18)
 
 
+def test_distant_pairs_hardly_matter(toy):
+    _, tt, te, ee, potential = toy
+    near = lens_spectra(tt, te, ee, potential, 700)
+    everything = lens_spectra(tt, te, ee, potential, 700, largest_angle_rad=np.pi)
+    size = np.sqrt(everything[0][2:] * everything[2][2:])
+    for i in (0, 2):
+        assert near[i][30:] == pytest.approx(everything[i][30:], rel=1e-4)
+    assert np.max(np.abs(near[1][2:] - everything[1][2:])[28:] / size[28:]) < 1e-4
+    assert near[3][30:] == pytest.approx(everything[3][30:], rel=2e-3)
+
+
 def test_guards(toy):
     _, tt, te, ee, potential = toy
     with pytest.raises(ValueError, match="one lensing potential"):
@@ -127,3 +138,5 @@ def test_guards(toy):
         lens_spectra(tt, te, ee, potential, 5000)
     with pytest.raises(ValueError, match="finite"):
         lens_spectra(tt, te, ee, np.nan * potential, 100)
+    with pytest.raises(ValueError, match="angle"):
+        lens_spectra(tt, te, ee, potential, 100, largest_angle_rad=0.0)

@@ -6,14 +6,24 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from scipy.stats import chi2
 
 from kozmos.archives.cache import download
-from kozmos.archives.ground_cmb import ACT_DR6_URL, SPT3G_D1_URL, load_act_dr6, load_spt3g_d1
+from kozmos.archives.ground_cmb import (
+    ACT_DR6_URL,
+    SPT3G_D1_URL,
+    load_act_dr6,
+    load_act_dr6_lensing,
+    load_spt3g_d1,
+)
 from kozmos.archives.planck_lite import PLANCK_LITE_URL, load_planck_lite, read_planck_lite
+from kozmos.cmb import Universe, lensing_potential, primordial_power, transfer_functions
 from kozmos.cosmology.cmb_likelihood import (
     bandpower_residuals,
     bandpowers,
     bin_spectrum,
+    lensing_bandpowers,
+    lensing_residuals,
     windowed_bandpowers,
     windowed_residuals,
 )
@@ -260,3 +270,62 @@ def test_reference_values_of_act_and_spt():
     # the second number is the logarithm of the likelihood with the priors on the calibration and the optical depth
     priors = (0.001 / 0.0036) ** 2 + (0.003 / 0.006) ** 2
     assert -0.5 * (found[1] + priors) == pytest.approx(-83.20924274, abs=1e-7)
+
+
+# ---- bandpowers of the lenses -------------------------------------------------------------------------------------------------
+
+
+def _lenses():
+    ell = np.arange(400.0)
+    potential = 1e-7 / (1.0 + (ell / 60.0) ** 2) / np.maximum(ell * (ell + 1.0), 1.0) ** 1.5
+    window = np.stack([(ell >= low) & (ell < low + 50) for low in (20, 70, 120)]) / 50.0
+    value = window @ (0.25 * (ell * (ell + 1.0)) ** 2 * potential)
+    return window, value, np.diag((0.03 * value) ** 2), potential
+
+
+def test_lensing_residuals():
+    window, value, covariance, potential = _lenses()
+    data = lensing_bandpowers(window, value, covariance)
+    assert data.multipole == pytest.approx([44.5, 94.5, 144.5]) and len(data) == 3
+    assert lensing_residuals(data, potential) == pytest.approx(0.0, abs=1e-10)
+    assert lensing_residuals(data, 1.03 * potential) == pytest.approx(-1.0, rel=1e-10)
+    # the multipoles beyond the last window do not matter, and a finite number of simulations widens the errors
+    assert lensing_residuals(data, potential[:170]) == pytest.approx(0.0, abs=1e-10)
+    few = lensing_bandpowers(window, value, covariance, simulations=23)
+    assert lensing_residuals(few, 1.03 * potential) == pytest.approx(-np.sqrt(18.0 / 22.0), rel=1e-10)
+
+
+def test_wrong_lensing_input():
+    window, value, covariance, potential = _lenses()
+    data = lensing_bandpowers(window, value, covariance)
+    with pytest.raises(ValueError, match="multipole 169"):
+        lensing_residuals(data, potential[:100])
+    with pytest.raises(ValueError, match="simulations"):
+        lensing_bandpowers(window, value, covariance, simulations=4)
+    with pytest.raises(ValueError, match="lengths"):
+        lensing_bandpowers(window, value[:2], covariance)
+    with pytest.raises(ValueError, match="window"):
+        lensing_bandpowers(0.0 * window, value, covariance)
+    crooked = covariance.copy()
+    crooked[0, 1] = covariance[0, 0]
+    with pytest.raises(ValueError, match="symmetric"):
+        lensing_bandpowers(window, value, crooked)
+
+
+@pytest.mark.network
+def test_the_lensing_amplitude_of_act():
+    # [Qu2024] table 4, Eq. (46) and the text after it: 1.013 +- 0.023 times the Planck cosmology, probabilities 0.13 and 0.17
+    data = load_act_dr6_lensing(Path(__file__).resolve().parents[2] / "data" / "raw" / "act_dr6_lensing")
+    table = [2.354, 1.822, 1.368, 1.000, 0.758, 0.617, 0.439, 0.409, 0.249, 0.156]
+    assert 1e7 * data.value == pytest.approx(table, abs=6e-4)
+    planck = Universe(h=0.6732, omega_b=0.022383, omega_c=0.12011, optical_depth=0.0543)
+    potential = lensing_potential(
+        transfer_functions(planck, 2510), lambda k: primordial_power(k, 3.0448, 0.96605), nonlinear=True
+    )
+    nothing, one = lensing_residuals(data, 0.0 * potential), lensing_residuals(data, potential)
+    slope = nothing - one
+    amplitude = float(slope @ nothing / (slope @ slope))
+    assert amplitude == pytest.approx(1.013, abs=0.005)
+    assert float((slope @ slope) ** -0.5) == pytest.approx(0.0257, abs=3e-4)  # wider: it includes the calibration
+    assert chi2.sf(np.sum((nothing - amplitude * slope) ** 2), 9) == pytest.approx(0.13, abs=0.01)
+    assert chi2.sf(one @ one, 10) == pytest.approx(0.17, abs=0.01)

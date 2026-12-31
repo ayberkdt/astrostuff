@@ -17,7 +17,9 @@ with c. So c . y, enlarged by its own error, is an upper limit on q. Two choices
 
 Monotone functions are positive mixtures of steps, so they are covered by the same theorem with integrated kernels.
 
-The optimal c is found by the least-distance algorithm of Lawson and Hanson, which ends after finitely many steps.
+The optimal c is found by the least-distance algorithm of Lawson and Hanson, which ends after finitely many steps. SciPy has
+it; every solution is checked against the conditions of an optimum, and found again with orthogonal factorizations if it
+fails them.
 """
 
 from __future__ import annotations
@@ -37,6 +39,7 @@ from kozmos._sources import source
 Array = NDArray[np.float64]
 Shape = Literal["positive", "decreasing", "increasing", "unimodal"]
 SHAPES = ("positive", "decreasing", "increasing", "unimodal")
+_EPS = float(np.finfo(float).eps)
 
 
 @dataclass(frozen=True)
@@ -150,6 +153,61 @@ def _generators(size: int, shape: Shape, mode: int | None = None) -> Array:
     return np.column_stack([left, right[:, 1:]]) if mode < size - 1 else left
 
 
+def _active_set(matrix: Array, target: Array) -> Array:
+    """x >= 0 with the smallest |matrix @ x - target|, for columns and a target of length about one.
+
+    The method of Lawson and Hanson: columns enter one by one while they shorten the rest, and leave when their share would
+    become negative. The least squares in between are solved by singular values, not by normal equations, so columns that
+    depend on each other do no harm.
+    """
+    n = matrix.shape[1]
+    x, used, useless = np.zeros(n), np.zeros(n, dtype=bool), np.zeros(n, dtype=bool)
+    tolerance = 10.0 * max(matrix.shape) * _EPS
+    for _ in range(50 * n):
+        gain = np.where(used | useless, -np.inf, matrix.T @ (target - matrix @ x))
+        new = int(np.argmax(gain))
+        if gain[new] <= tolerance:
+            return x
+        used[new] = True
+        while True:
+            trial = np.zeros(n)
+            trial[used] = np.linalg.lstsq(matrix[:, used], target, rcond=None)[0]
+            if x[new] == 0.0 and trial[new] <= 0.0:  # its gain was rounding
+                used[new], useless[new] = False, True
+                break
+            falling = used & (trial <= 0.0)
+            if not falling.any():
+                x = trial
+                useless[:] = False
+                break
+            steps = np.where(falling, x / np.where(falling, x - trial, 1.0), np.inf)
+            x = x + steps.min() * (trial - x)
+            used &= ~(falling & (steps <= steps.min() * (1.0 + 1e-12))) & (x > 0.0)
+            x[~used] = 0.0
+    raise RuntimeError("the active set does not settle")
+
+
+def _positive_least_squares(matrix: Array, target: Array) -> tuple[Array, float]:
+    """x >= 0 with the smallest |matrix @ x - target|, for columns of length about one, and that distance.
+
+    Some releases of SciPy solve normal equations here and compare with an absolute tolerance. They stop with an error, or too
+    early, if the columns depend on each other; whether they do can hang on the last bits, and so on the processor.
+    """
+    length = float(np.linalg.norm(target))
+    if length == 0.0:
+        return np.zeros(matrix.shape[1]), 0.0
+    goal = target / length
+    try:
+        x = nnls(matrix, goal, maxiter=50 * matrix.shape[1])[0]
+        gain = matrix.T @ (goal - matrix @ x)
+        settled = bool(np.max(np.where(x > 0.0, np.abs(gain), gain)) < 1e-11)
+    except (RuntimeError, np.linalg.LinAlgError):
+        settled = False
+    if not settled:
+        x = _active_set(matrix, goal)
+    return x * length, float(np.linalg.norm(matrix @ x - goal)) * length
+
+
 def _least_distance(matrix: Array, limit: Array) -> tuple[Array, Array] | None:
     """The shortest u with matrix @ u >= limit, and multipliers; None if there is no such u."""
     size = np.maximum(np.linalg.norm(matrix, axis=1), 1e-300)
@@ -158,7 +216,7 @@ def _least_distance(matrix: Array, limit: Array) -> tuple[Array, Array] | None:
     e = np.vstack([a.T, b / scale])
     f = np.zeros(e.shape[0])
     f[-1] = 1.0
-    x, rest = nnls(e, f, maxiter=50 * e.shape[1])
+    x, rest = _positive_least_squares(e, f)
     if rest < 1e-10:
         return None
     r = e @ x - f
@@ -169,8 +227,8 @@ def _least_distance(matrix: Array, limit: Array) -> tuple[Array, Array] | None:
 def _nearest(columns: Array, target: Array) -> tuple[Array, float]:
     """The positive combination of the columns that is closest to the target, and the distance."""
     size = np.maximum(np.linalg.norm(columns, axis=0), 1e-300)
-    x, rest = nnls(columns / size, target, maxiter=50 * columns.shape[1])
-    return x / size, float(rest)
+    x, rest = _positive_least_squares(columns / size, target)
+    return x / size, rest
 
 
 class _NoLimitError(ValueError):

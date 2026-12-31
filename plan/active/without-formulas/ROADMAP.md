@@ -32,10 +32,17 @@ Written: `kozmos.star_formation.cosmic_history`, `kozmos.galaxies.abundance`, `p
 
 Acceptance: four statements of the abstract of [MadauDickinson2014] from its fit; the mass in haloes adds up to all matter and their mean bias to one; the ratio of stars seen to stars formed for every history, proved with uncertis for functions of a continuous redshift.
 
-## Phase 6: Next
+## Phase 6: The third way out, and every measurement at once (done)
 
-1. The spectra of ACT and SPT-3G with lenses that the history makes itself; then the light elements, the lensing maps of the three telescopes and the newer Planck maps.
-2. A class for the expansion before recombination: any positive extra energy with the pressure of a scalar field. The equations for its perturbations have to be tested against an independent code first.
-3. A certificate for the joint fits. The part of the primordial spectrum is convex; that of the ionization is not.
-4. Star formation rates from the James Webb Space Telescope, and errors with their correlations from the authors of the surveys.
-5. Curvature and gravitational waves in `kozmos.cmb`.
+Written: `kozmos.nucleosynthesis`, `kozmos.cmb.with_scalar_field`, `kozmos.cosmology.nonlinear_power`, the lensing map of ACT DR6 in `kozmos.archives.ground_cmb` and `kozmos.cosmology.cmb_likelihood`; in `projects/hubble_constant` early scalar fields, deuterium, lenses that see the distances between the nodes of a history, `who_pays.py` and `check_camb.py`.
+
+Acceptance: helium and deuterium within 0.1 % of [Pitrou2021]; spectra with an oscillating scalar field within 0.25 % of CAMB, which solves for the field itself; the nonlinear lensing within 0.7 % of CAMB up to multipole 2000; the amplitude of the lensing map within an eighth of its error of [Qu2024]; for the axion-like field the tension that [Khalife2025] find with nearly the same data, within 0.3 standard deviations; the table with every measurement at once.
+
+## Phase 7: Next
+
+1. A certificate for the joint fits. The part of the primordial spectrum is convex; those of the ionization and of the scalar field are not.
+2. Two changes at once before recombination, a scalar field and another ionization, and more relativistic particles. The price can only fall; the question is by how much more than the new numbers explain.
+3. Simulated data for a universe with a free early part, as `simulate.py` has them for the late one. That needs a thousand fits of the full spectra, or an emulator.
+4. The newer Planck maps, and the lensing of SPT-3G when its likelihood is repaired.
+5. Star formation rates from the James Webb Space Telescope, and errors with their correlations from the authors of the surveys.
+6. Curvature and gravitational waves in `kozmos.cmb`.

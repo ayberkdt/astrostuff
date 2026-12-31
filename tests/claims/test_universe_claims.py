@@ -18,6 +18,7 @@ from kozmos.cosmology.history import comoving_distance_hubble_units
 from kozmos.galaxies.abundance import halo_bias, halo_multiplicity_function
 from kozmos.inversion import confidence_limit, linear_data, strict_range
 from kozmos.limits import calibrated_supernova_nodes
+from kozmos.nucleosynthesis import light_elements
 from kozmos.star_formation import core_collapse_efficiency, madau_dickinson_rate, stellar_mass_density
 
 # [Planck2020] Table 2: omega_b, omega_c, H0, tau; then z_*, r_*, 100 theta_*, z_drag, r_drag with their errors
@@ -229,3 +230,44 @@ def test_all_haloes_together_are_the_matter(kind):
     share = halo_multiplicity_function(np.exp(-x), kind)
     assert np.trapezoid(share, x) == pytest.approx(1.0, abs=3e-5)
     assert np.trapezoid(share * halo_bias(np.exp(-x), kind), x) == pytest.approx(1.0, abs=3e-5)
+
+
+# [Pitrou2021] table 2 at omega_b = 0.02242 and 879.4 s; [Pitrou2018] table VI, first coefficients
+PUBLISHED = {
+    "helium-4": (0.24721, 1e-3),
+    "deuterium": (2.439e-5, 1e-3),
+    "helium-3": (1.039e-5, 1e-3),
+    "lithium-7": (5.464e-10, 0.02),
+}
+COEFFICIENTS = {
+    "baryons": (0.039039, -1.64550, -0.56699, 2.07605),
+    "neutrinos": (0.163552, 0.40901, 0.13587, -0.27675),
+    "lifetime": (0.731614, 0.42220, 0.14052, 0.43829),
+}
+
+
+@pytest.mark.ykn_claim("nucleosynthesis.light_elements.light_elements#abundances")
+@pytest.mark.parametrize("element", list(PUBLISHED))
+def test_published_abundances(element):
+    observe_scenario(element=element)
+    made = light_elements(0.02242, lifetime_s=879.4)
+    found = dict(zip(PUBLISHED, (made.helium_fraction, made.deuterium, made.helium3, made.lithium7), strict=True))
+    value, tolerance = PUBLISHED[element]
+    assert found[element] == pytest.approx(value, rel=tolerance)
+
+
+@pytest.mark.ykn_claim("nucleosynthesis.light_elements.light_elements#sensitivities")
+@pytest.mark.parametrize("parameter", list(COEFFICIENTS))
+def test_published_sensitivities(parameter):
+    observe_scenario(parameter=parameter)
+
+    def logs(factor):
+        made = light_elements(
+            0.02225 * (factor if parameter == "baryons" else 1.0),
+            n_eff=3.044 + (3.0 * (factor - 1.0) if parameter == "neutrinos" else 0.0),
+            lifetime_s=879.5 * (factor if parameter == "lifetime" else 1.0),
+        )
+        return np.log([made.helium_fraction, made.deuterium, made.helium3, made.lithium7])
+
+    slope = (logs(1.02) - logs(0.98)) / 0.04
+    assert slope == pytest.approx(COEFFICIENTS[parameter], abs=0.013)

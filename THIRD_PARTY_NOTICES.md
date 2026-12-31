@@ -1,6 +1,6 @@
 # Third-party notices
 
-This repository hosts no third-party source code or raw data; it contains a few figures derived from third-party data. The notices below cover the source code that some functions follow and the data on which the figures rest.
+This repository hosts no third-party source code and, with one small exception, no third-party data: a table of twelve nuclear reaction rates (see "Nuclear reaction rates" below). It contains a few figures derived from third-party data. The notices below cover the source code that some functions follow, that table, and the data on which the figures rest.
 
 ## ERFA (Essential Routines for Fundamental Astronomy)
 
@@ -49,11 +49,32 @@ POSSIBILITY OF SUCH DAMAGE.
 
 The presence of this notice here is not a legal assessment; the licence obligations of the parts derived from ERFA must be assessed separately by the owner of the repository.
 
+## Nuclear reaction rates
+
+`src/kozmos/nucleosynthesis/reaction_rates.txt` holds the rates of twelve reactions and their uncertainties. The numbers were copied from the twelve text files in the folder `linx/data/nuclear_rates/key_PRIMAT_2023` of the program LINX (https://github.com/cgiovanetti/LINX, commit 0e41596). Their headers say that LINX has them from PRIMAT v0.2.2 and name the publication of each rate; the module `kozmos.nucleosynthesis.light_elements` lists these publications. The program code of PRIMAT is under the GPL-3; none of it was copied. The licence of LINX:
+
+```
+Copyright 2024 Cara Giovanetti, Mariangela Lisanti, Hongwan Liu, Siddharth Mishra-Sharma, and Joushua T. Ruderman
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
 ## Data
 
 The datasets used by the analyses are not put in the repository; they are downloaded from their source at run time. The repository of the Pantheon+SH0ES data release has no licence file; the data is used with reference to the papers of Scolnic et al. (2022), Brout et al. (2022) and Riess et al. (2022).
 
-The acoustic-scale measurements of DESI DR2 (DESI Collaboration 2025, arXiv:2503.14738 and arXiv:2503.14739) and the supernova samples Union3 (Rubin et al. 2023), DES-SN5YR (DES Collaboration 2024) and DES-Dovekie (Popovic et al. 2025) are downloaded from the repositories CobayaSampler/bao_data and CobayaSampler/sn_data at fixed commits, as are the growth measurements of the Sloan Digital Sky Survey (eBOSS Collaboration 2021, arXiv:2007.08991); these repositories have no licence file. The spectra of the microwave background from Planck, the Atacama Cosmology Telescope (Louis et al. 2025, arXiv:2503.14452) and the South Pole Telescope (SPT-3G Collaboration 2025, arXiv:2506.20707) are downloaded from the repositories heatherprince/planck-lite-py, Lbalkenhol/candl_data (MIT licence) and SouthPoleTelescope/spt_candl_data at fixed commits. The sample Union3.1 (Hoyt et al. 2026, arXiv:2601.19424) is downloaded from the authors' repository rubind/union3_release at a fixed commit, which has the MIT licence. The bandpowers of the Planck 2018 spectra and their covariance come from the repository heatherprince/planck-lite-py (Prince and Dunkley 2019, arXiv:1909.05869) at a fixed commit, also without a licence file; they are products of the Planck collaboration, based on observations obtained with Planck, an ESA science mission. The equations of the SH0ES distance ladder (Riess et al. 2022, arXiv:2112.04510) come from the same repository as Pantheon+SH0ES, at a fixed commit. The star formation rates and stellar mass densities in `projects/star_formation_history/tables.py` are numbers copied by hand from tables 1 and 2 of Madau and Dickinson (2014, arXiv:1403.0007); every line names the survey that measured them. The table of what was read about each licence is in `plan/active/expansion/research/LICENSE_LEDGER.md`.
+The acoustic-scale measurements of DESI DR2 (DESI Collaboration 2025, arXiv:2503.14738 and arXiv:2503.14739) and the supernova samples Union3 (Rubin et al. 2023), DES-SN5YR (DES Collaboration 2024) and DES-Dovekie (Popovic et al. 2025) are downloaded from the repositories CobayaSampler/bao_data and CobayaSampler/sn_data at fixed commits, as are the growth measurements of the Sloan Digital Sky Survey (eBOSS Collaboration 2021, arXiv:2007.08991); these repositories have no licence file. The spectra of the microwave background from Planck, the Atacama Cosmology Telescope (Louis et al. 2025, arXiv:2503.14452) and the South Pole Telescope (SPT-3G Collaboration 2025, arXiv:2506.20707) are downloaded from the repositories heatherprince/planck-lite-py, Lbalkenhol/candl_data (MIT licence) and SouthPoleTelescope/spt_candl_data at fixed commits, and the spectrum of the lenses in the map of the Atacama Cosmology Telescope (Qu et al. 2024, arXiv:2304.05202) from Lbalkenhol/candl_data at the same commit. The sample Union3.1 (Hoyt et al. 2026, arXiv:2601.19424) is downloaded from the authors' repository rubind/union3_release at a fixed commit, which has the MIT licence. The bandpowers of the Planck 2018 spectra and their covariance come from the repository heatherprince/planck-lite-py (Prince and Dunkley 2019, arXiv:1909.05869) at a fixed commit, also without a licence file; they are products of the Planck collaboration, based on observations obtained with Planck, an ESA science mission. The equations of the SH0ES distance ladder (Riess et al. 2022, arXiv:2112.04510) come from the same repository as Pantheon+SH0ES, at a fixed commit. The star formation rates and stellar mass densities in `projects/star_formation_history/tables.py` are numbers copied by hand from tables 1 and 2 of Madau and Dickinson (2014, arXiv:1403.0007); every line names the survey that measured them. The table of what was read about each licence is in `plan/active/expansion/research/LICENSE_LEDGER.md`.
 
 ## Survey data used in the figures
 
@@ -72,7 +93,7 @@ Some of the figures in the `figures/` folder are derived from third-party observ
 | `dark_energy_preference.png` | The same distances and supernovae, Planck 2018 spectra and lensing, six growth measurements of the Sloan Digital Sky Survey (results of fits). Based on observations obtained with Planck (http://www.esa.int/Planck), an ESA science mission with instruments and contributions directly funded by ESA Member States, NASA, and Canada | As above and below |
 | `dark_energy_growth.png` | The same distances and supernovae, Planck 2018 spectra (fits only); six growth measurements of the Sloan Digital Sky Survey, shown with their errors | No licence file in the repositories the data was downloaded from; the six values are also printed in arXiv:2007.08991, Table III |
 | `microwave_background.png` | Planck 2018 bandpowers (plik-lite), four bins averaged for each point. Based on observations obtained with Planck (http://www.esa.int/Planck), an ESA science mission with instruments and contributions directly funded by ESA Member States, NASA, and Canada | No licence file in the repository the data was downloaded from |
-| `hubble_constant.png` | Results of fits to Planck 2018, ACT DR6 and SPT-3G D1 bandpowers, DESI DR2 distances and Pantheon+SH0ES supernovae and Cepheids. Based on observations obtained with Planck (http://www.esa.int/Planck), an ESA science mission with instruments and contributions directly funded by ESA Member States, NASA, and Canada | No licence file in most of the repositories the data was downloaded from; no data points are shown |
+| `hubble_constant.png`, `everything_together.png` | Results of fits to Planck 2018, ACT DR6 and SPT-3G D1 bandpowers, the lensing bandpowers of ACT DR6, the abundance of deuterium of Cooke et al. (2018, arXiv:1710.11129), DESI DR2 distances and Pantheon+SH0ES supernovae and Cepheids. Based on observations obtained with Planck (http://www.esa.int/Planck), an ESA science mission with instruments and contributions directly funded by ESA Member States, NASA, and Canada | No licence file in most of the repositories the data was downloaded from; no data points are shown |
 | `changed_recombination.png` | The best universe of one of these fits, compared with the published goals of the Simons Observatory (arXiv:1808.07445) | As above |
 | `star_formation_history.png` | Star formation rates and stellar mass densities of the surveys named in `projects/star_formation_history/tables.py` | Published numbers, tables 1 and 2 of arXiv:1403.0007 |
 | `cosmic_rays_real_data.png` | Hubble STIS, program 8310 (MAST); program 7245 is also used in the measurements | MAST data use page: CC0 under NASA policy; an acknowledgement text is expected |

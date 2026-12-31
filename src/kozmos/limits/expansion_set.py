@@ -45,6 +45,7 @@ Density = Callable[[Array], Array]
 _X, _W = np.polynomial.legendre.leggauss(8)
 _X, _W = 0.5 * (_X + 1.0), 0.5 * _W
 _TO_POWERS = np.linalg.inv(np.vander(2.0 * _X - 1.0, increasing=True))  # values at the abscissae -> coefficients
+_BESIDE_A_NODE = 1e-12  # distance of a step from the nodes, in ln(1 + z)
 
 
 @source(
@@ -569,7 +570,7 @@ class RampHistory:
     Attributes
     ----------
     redshift : ndarray (m,)
-        Corners of the chain, in rising order; two equal ones stand for a step.
+        Corners of the chain, in rising order; two equal ones stand for a step. At a step the density is the one behind it.
     density : ndarray (m,)
         X at the corners.
     exponent : float
@@ -632,7 +633,8 @@ def ramp_history(expansion_set: ExpansionSet, x: ArrayLike) -> RampHistory:
 
     X(z) ~ (1 + z)^(3 (1 + w_low)) except for one ramp X(z) ~ (1 + z)^(3 (1 + w_high)) between any two nodes. If the
     distance to a last redshift belongs to the point, one more ramp begins at the last node and ends where that distance
-    is right.
+    is right. Without an upper limit on w a ramp is a step. It keeps a distance of 1e-12 in ln(1 + z) from the nodes, so
+    that the density at a node is that of the point, whichever way the redshift of the node is rounded.
 
     Parameters
     ----------
@@ -673,10 +675,12 @@ def ramp_history(expansion_set: ExpansionSet, x: ArrayLike) -> RampHistory:
     if rise.min() < -1e-7 or np.any(width > np.diff(logs) * (1.0 + 1e-6)):
         raise ValueError("the point is not in the set")
     corner, height = [logs[0]], [float(np.log(density[0]))]
+    beside = 0.0 if np.isfinite(high) else _BESIDE_A_NODE
 
     for i in range(expansion_set.n):
         a, b = float(logs[i]), float(logs[i + 1])
-        room = max(b - a - width[i], 0.0)
+        nearest = min(beside, 0.25 * (b - a))  # of the ramp to the lower node
+        room = max(b - a - width[i], 0.0) - nearest
 
         def chain(start: float, i: int = i, a: float = a, b: float = b) -> tuple[list[float], list[float]]:
             first = float(np.log(density[i])) + low * (start - a)
@@ -697,19 +701,22 @@ def ramp_history(expansion_set: ExpansionSet, x: ArrayLike) -> RampHistory:
                     total += (t1 - t0) * float(np.sum(_W * (np.asarray(expansion_set.known_density(t)) + dark) ** -0.5))
             return total - segment[i]
 
-        if excess(0.0) >= 0.0:
-            shift = 0.0
+        if excess(nearest) >= 0.0:
+            shift = nearest
         elif excess(room) <= 0.0:
             shift = room
         else:
-            shift = float(brentq(excess, 0.0, room, xtol=1e-14))
+            shift = float(brentq(excess, nearest, room, xtol=1e-14))
         points, levels = chain(a + shift, i)
         corner += points[1:]
         height += levels[1:]
     if expansion_set.last_redshift is not None:
         far = float(point[-1] - np.sum(segment))
         turn, level = _ramp_beyond(expansion_set, corner[-1], height[-1], far)
-        if turn > corner[-1] or level > height[-1]:
+        if beside and level > height[-1]:
+            corner += [turn + beside, turn + beside]
+            height += [height[-1] + low * beside, level + low * beside]
+        elif turn > corner[-1]:
             corner.append(turn)
             height.append(level)
     return RampHistory(np.expm1(np.array(corner)), np.exp(np.array(height)), low, expansion_set.known_density)

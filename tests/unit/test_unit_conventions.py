@@ -188,6 +188,7 @@ NO_UNIT_SUFFIX: dict[str, str] = {
         "supernova_rate",
     ),
     **_group("solar masses, documented in the docstring", "stellar_mass_of_halo"),
+    **_group("numbers of standard deviations, one for each reaction", "rate_shifts"),
     **_group(
         "geometric units, G = c = hbar = k = 1, as the module docstring says",
         "inverse_temperature",
@@ -211,7 +212,9 @@ NO_UNIT_SUFFIX: dict[str, str] = {
         "equivalent_width_sigma_vollmann_eversberg",
         "resolving_power_from_velocity",
         "half_amplitude_wavenumber",
+        "dark_energy_term",
         "neutrino_density_h2",
+        "neutrino_temperature_ratio",
         "neutrino_mass_factor",
         "photon_density_h2",
         "disc_mass_fraction",

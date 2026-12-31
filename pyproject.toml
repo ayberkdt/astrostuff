@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,7 +8,7 @@ version = "0.2.0"
 description = "Astronomy and astrophysics library in which every function cites its published source"
 readme = "README.md"
 requires-python = ">=3.12"
-license = { file = "LICENSE" }
+license-files = ["LICENSE"]
 authors = [{ name = "Ayberk" }]
 dependencies = ["numpy>=2.0", "scipy>=1.13"]
 
@@ -21,6 +21,9 @@ plotting = ["matplotlib>=3.9"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"kozmos.nucleosynthesis" = ["reaction_rates.txt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

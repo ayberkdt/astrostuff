@@ -118,6 +118,25 @@ def test_the_explicit_history_reaches_the_last_redshift(low, high):
             ramp_history(region, np.concatenate([d, s, [np.sum(s) + wrong]]))
 
 
+@pytest.mark.parametrize(("low", "high"), [(-1.0, 1.0), (-1.0, None), (-1.5, None)])
+def test_a_step_at_a_node_does_not_change_the_density_there(low, high):
+    """The longest and the shortest distances put the ramps at the ends of the intervals. Without an upper limit on w they are
+    steps, and a last bit in the redshift of a node must not decide on which side of the step it lies."""
+    rng = np.random.default_rng(9)
+    region = ExpansionSet(NODES, known, low, high, last_redshift=LAST)
+    for _ in range(20):
+        rise = 3.0 * (1.0 + rng.uniform(low, 1.0, region.n)) * np.diff(np.log1p(NODES))
+        d = (known(NODES) + 0.7 * np.exp(np.concatenate([[0.0], np.cumsum(rise)]))) ** -0.5
+        ends = region._integrals(d, False)
+        far = [region._beyond(float(d[-1]), side)[0] for side in (0, 1)]
+        for share, beyond in ((0.0, 0.0), (1.0, 0.5), (rng.integers(0, 2, region.n), rng.uniform(0.01, 0.9))):
+            s = ends[0].value + share * (ends[1].value - ends[0].value)
+            history = ramp_history(region, np.concatenate([d, s, [np.sum(s) + far[0] + beyond * (far[1] - far[0])]]))
+            for z in (NODES, np.nextafter(NODES, 0.0), np.nextafter(NODES, 9.0), NODES * (1.0 + 4e-16)):
+                assert np.allclose(history.hubble_distance(z), d, rtol=1e-11, atol=0)
+            assert np.allclose(history.comoving_distance(NODES)[1:], np.cumsum(s), rtol=0, atol=1e-10)
+
+
 def _average(rng, low, high, terms):
     """Average D and the scales k_j^(-1/2) of two allowed histories; return the range of w of the average."""
     x = np.linspace(0.0, np.log1p(NODES[-1]), 3001)

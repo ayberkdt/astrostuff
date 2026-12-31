@@ -9,9 +9,9 @@ A complete Einstein-Boltzmann solver: recombination of helium and hydrogen, phot
 neutrinos, baryons, dark matter and dark energy in linear theory, the line-of-sight integral, gravitational lensing. The
 spectra agree with CAMB to 0.1 %, which changes the chi-square of the Planck data by less than 1.
 
-Two things are easy here that are hard elsewhere. The density of the dark energy and the ionization history are plain
-functions, so that a question like "what if recombination had been different" is one line of Python. And there is no
-tight-coupling approximation that would have to be adapted to such a change.
+Two things are easy here that are hard elsewhere. The density of the dark energy, the ionization history and the potential of
+a scalar field (``with_scalar_field``) are plain functions, so that a question like "what if recombination had been different"
+is one line of Python. And there is no tight-coupling approximation that would have to be adapted to such a change.
 """
 
 from kozmos.cmb.lensing import lens_spectra, reduced_wigner_d
@@ -23,6 +23,7 @@ from kozmos.cmb.recombination import (
     ionization_history,
     reionization_fraction,
 )
+from kozmos.cmb.scalar_field import FieldMotion, with_scalar_field
 from kozmos.cmb.spectra import (
     Spectra,
     TransferFunctions,
@@ -35,6 +36,7 @@ from kozmos.cmb.spectra import (
 from kozmos.cmb.universe import Universe, fermi_dirac_nodes
 
 __all__ = [
+    "FieldMotion",
     "IonizationHistory",
     "ModeFunctions",
     "Spectra",
@@ -53,4 +55,5 @@ __all__ = [
     "reduced_wigner_d",
     "reionization_fraction",
     "transfer_functions",
+    "with_scalar_field",
 ]

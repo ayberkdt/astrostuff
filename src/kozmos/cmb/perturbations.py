@@ -15,7 +15,9 @@ implicit-explicit Runge-Kutta pair ARK4(3)6L[2]SA. The step is then set by the o
 free path. This also makes the solver indifferent to the shape of the ionization history.
 
 Dark energy that is not a cosmological constant is perturbed too. The parametrized post-Friedmann prescription is used,
-which exists for any history of its density, also where w crosses -1. All wavenumbers are integrated together as arrays.
+which exists for any history of its density, also where w crosses -1. It is made for late times. A dark energy that
+matters early and has -1 <= w <= 1 can be perturbed as a canonical scalar field instead, a fluid whose sound travels at
+the speed of light. All wavenumbers are integrated together as arrays.
 """
 
 from __future__ import annotations
@@ -28,7 +30,9 @@ from numpy.typing import ArrayLike, NDArray
 from scipy.interpolate import CubicSpline
 
 from kozmos._sources import source
-from kozmos.cmb.universe import HUBBLE_100, Universe
+from kozmos.cmb._tools import HUBBLE_100
+from kozmos.cmb.scalar_field import FieldMotion
+from kozmos.cmb.universe import Universe
 
 Array = NDArray[np.float64]
 
@@ -62,6 +66,7 @@ _ERROR = _B - np.array(
     [4586570599 / 29645900160, 0.0, 178811875 / 945068544, 814220225 / 1159782912, -3700637 / 11593932, 61727 / 225920]
 )
 _PPF_SCALE = 0.4  # c_Gamma of [Fang2008] Eq. (16) for a sound speed of 1
+_FROZEN = 1e-4  # 1 + w below which a scalar field counts as a cosmological constant
 
 _BLOCKS = (0.0, 0.0045, 0.012, 0.03, 0.08, 0.17, 0.5, 1.3, np.inf)  # wavenumbers [1/Mpc] that are integrated together
 
@@ -117,8 +122,11 @@ class _Block:
         self.u, self.today = u, float(u.conformal_time[-1])
         self.species, self.momenta = len(u._masses), u._nodes.size
         # rows: 0 eta, 1 cold dark matter, 2 baryons, 3 common velocity, 4 slip, 5 dark energy | F_0, F_3.. | Pi, A, B |
-        # G_1, G_3.. | N_0.. | massive neutrinos
-        self.f = 7
+        # G_1, G_3.. | N_0.. | massive neutrinos. A scalar field has its momentum in row 7, before F_3; if its potential is
+        # known, rows 5 and 7 hold the change of the field and its rate.
+        self.scalar = u.scalar_field and u.dark_energy is not None
+        self.rolling = self.scalar and isinstance(u.dark_energy, FieldMotion)
+        self.f = 8 if self.scalar else 7
         self.p = self.f + self.photons - 2
         self.g = self.p + 3
         self.n = self.g + self.polarization - 1
@@ -135,7 +143,7 @@ class _Block:
         self.cm = (m / (2 * m + 1), (m + 1) / (2 * m + 1))
         q = u._nodes
         self.slope = (-q / (1.0 + np.exp(-q)))[:, None]  # d ln f_0 / d ln q
-        self.dynamic = u.dark_energy is not None
+        self.dynamic = u.dark_energy is not None and not self.scalar
         self.table = _background_table(u)
         clear = u.opacity * u.conformal_time < 0.05
         after = u.conformal_time > u.conformal_time[np.argmax(np.where(u.conformal_time < 1500.0, u.visibility, 0.0))]
@@ -235,6 +243,10 @@ class _Block:
         if self.dynamic:
             extra, flow, drive = self.dark_energy(y, t, density, momentum)
             density, momentum = density + extra, momentum + flow
+        elif self.rolling:
+            density, momentum = density + 0.5 * (t[12] * y[7] + t[13] * y[5]), momentum + 0.5 * k2 * t[12] * y[5]
+        elif self.scalar:
+            density, momentum = density + t[11] * y[5], momentum + t[11] * k * y[7]
         dh, de = 2.0 * (k2 * y[0] + density) / rate, momentum / k2
         if observe:
             shear = shear + 2.0 / 3.0 * (gn * n[2] + gg * f2)
@@ -247,6 +259,14 @@ class _Block:
         out[3] = (-rate * y[3] + k * (buoyancy + ratio * pressure)) / (1.0 + ratio)
         out[4] = k * (pressure - buoyancy) + rate * baryon
         out[5] = 0.0 if drive is None else drive
+        if self.rolling:
+            out[5], out[7] = y[7], -2.0 * rate * y[7] - (k2 + t[14]) * y[5] - 0.5 * t[12] * dh  # [Smith2020] Eq. (9)
+        elif self.scalar:
+            # [Hu1998] Eq. (4), (5), (8) for c_eff = 1 and no viscosity; y[7] is (1 + w) times the velocity
+            w, moving, turning = t[12], t[13], t[14]
+            stiff = 3.0 * rate * (1.0 - w)
+            out[5] = -k * y[7] - 0.5 * moving * dh - stiff * y[5] - 3.0 * rate / k * (stiff + turning) * y[7]
+            out[7] = (2.0 * rate + turning) * y[7] + k * y[5]
         out[6] = -4.0 / 3.0 * k * photon - 2.0 / 3.0 * dh
         metric = 4.0 / 15.0 * (dh + 6.0 * de)
         for block, y_block, (c1, c2), top, below in (
@@ -281,7 +301,9 @@ class _Block:
             extra, flow, drive = self.dark_energy(y, t, density, momentum)
             density, momentum = density + extra, momentum + flow
         dh = 2.0 * (k2 * y[0] * (1.0 - 4.0 * light / k2) + density) / rate / (1.0 - 8.0 * light / k2)
-        de = (momentum - 2.0 / 3.0 * light * dh) / k2
+        # light, and a scalar field as well, stays behind when matter falls: theta = -h' / 2 in this gauge
+        behind = 2.0 / 3.0 * light + (0.5 * (t[11] if self.rolling else t[11] * t[13]) if self.scalar else 0.0)
+        de = (momentum - behind * dh) / k2
         if observe:
             alpha, phi, newton, dphi = self.observables(y[0], t, dh, de, shear)
             monopole = (rate * dh - k2 * y[0]) / k2 - rate * alpha
@@ -374,7 +396,9 @@ class _Block:
             )  # type: ignore[arg-type]
             t = self.background(switch)
             ratio = 4.0 * t[6] / (3.0 * t[4])
-            z = np.concatenate([y[:3], [y[3] - ratio / (1.0 + ratio) * y[4]], 0.0 * y[4:5], y[5:6], y[self.m :]])
+            # inside the horizon a scalar field is as smooth as light
+            dark = 0.0 * y[5:6] if self.scalar else y[5:6]
+            z = np.concatenate([y[:3], [y[3] - ratio / (1.0 + ratio) * y[4]], 0.0 * y[4:5], dark, y[self.m :]])
             states, step = self.advance(self.streaming, True, switch, late, z, step)  # type: ignore[arg-type]
             out += [
                 self.streaming(float(s), q, self.background(float(s)), True) for s, q in zip(late, states, strict=True)
@@ -383,12 +407,22 @@ class _Block:
 
 
 def _background_table(u: Universe) -> CubicSpline:
-    """Everything the equations need, as functions of ln eta: a, aH, kappa', c_s^2, 4 pi G a^2 rho_i, (aH)', inertias."""
+    """Everything the equations need, as functions of ln eta: a, aH, kappa', c_s^2, 4 pi G a^2 rho_i, (aH)', inertias.
+
+    For a scalar field also 4 pi G a^2 rho, w, 1 + w and the rate of ln(1 + w); if its potential is known, 4 pi G a^2 (rho + p),
+    the rate of the field, and a^2 times the first and the second derivative of the potential.
+    """
+    motion = u.dark_energy if u.scalar_field and isinstance(u.dark_energy, FieldMotion) else None
+    if motion is not None and np.max(np.abs(motion.expansion / u.expansion - 1.0)) > 1e-6:
+        raise ValueError("the motion of the scalar field was computed for another universe; use with_scalar_field")
     a, g = u.scale_factor, 1.5 * HUBBLE_100**2
     baryons, cold = g * u.omega_b / a, g * u.omega_c / a
     photons, neutrinos = g * u._photons / a**2, g * (u._radiation - u._photons) / a**2
     dark = u.dark_energy_density(a)
-    slope = np.gradient(np.log(np.maximum(dark, 1e-300)), u._log_a) if u.dark_energy is not None else 0.0 * a
+    if motion is not None:
+        slope = -6.0 * motion.kinetic / motion.energy
+    else:
+        slope = np.gradient(np.log(np.maximum(dark, 1e-300)), u._log_a) if u.dark_energy is not None else 0.0 * a
     pull = u.omega_b / a + u.omega_c / a + 2.0 * u._radiation / a**2 + u._dark * dark * a**2 * (-2.0 - slope)
     inertia = baryons + cold + 4.0 / 3.0 * (photons + neutrinos)
     for m in u._masses:
@@ -409,9 +443,27 @@ def _background_table(u: Universe) -> CubicSpline:
         inertia,
         inertia_dark,
     )
+    if motion is not None:
+        columns += (inertia_dark, motion.rate, motion.force, motion.stiffness)
+    elif u.scalar_field and u.dark_energy is not None:
+        w, change = u.dark_energy_equation_of_state(u._log_a)
+        moving = np.maximum(1.0 + w, 0.0)
+        columns += (g * u._dark * dark * a**2, w, moving, u.expansion * change / np.maximum(moving, _FROZEN))
     return CubicSpline(np.log(u.conformal_time), np.array(columns).T)
 
 
+@source(
+    "Hu1998",
+    where="Eq. (4), (5), (8)-(10): a fluid with a sound speed of 1 in its rest frame (arXiv:astro-ph/9801234 page 3)",
+    status="read",
+    note="for a dark energy with scalar_field=True",
+)
+@source(
+    "Smith2020",
+    where="Eq. (9): the change of a field in a known potential, in the synchronous gauge (arXiv:1908.06995v1 page 4)",
+    status="read",
+    note="its energy is the linear change of Eq. (2), its momentum that of the stress tensor, k^2 phi' delta phi / a^2",
+)
 @source(
     "Blas2011",
     where="Eq. (4.2)-(4.4): photons and massless neutrinos far inside the horizon follow the metric (arXiv:1104.2933 page 22)",
@@ -465,17 +517,23 @@ def mode_functions(
 
     References
     ----------
-    [MaBertschinger1995] Eq. (21), (49)-(66), (96); [SUNDIALS2026]; [Fang2008] Eq. (8)-(16); [Blas2011] Eq. (4.2)-(4.4).
+    [MaBertschinger1995] Eq. (21), (49)-(66), (96); [SUNDIALS2026]; [Fang2008] Eq. (8)-(16); [Blas2011] Eq. (4.2)-(4.4);
+    [Hu1998] Eq. (4), (5), (8)-(10); [Smith2020] Eq. (9).
 
     Validity
     --------
     Flat universe, adiabatic scalar perturbations, linear theory. Radiation is replaced by its streaming solution once
-    k eta > 120 and eta > 700 Mpc (for k > 0.17 / Mpc: once the universe is transparent).
+    k eta > 120 and eta > 700 Mpc (for k > 0.17 / Mpc: once the universe is transparent). A scalar field is taken as smooth
+    from then on. If it had a tenth of the energy at recombination, the spectra are good to 0.3 % above multipole 30 and to
+    3 % below. A field that stands still, w = -1, must not start with a corner in w: that takes an infinite force, and the
+    equations for the density and the velocity are singular there. A limit such as w > -0.98 avoids it, and a field in a given
+    potential (``with_scalar_field``) has its own equation, which may stop and turn.
 
     Verification
     ------------
     tests/unit/test_cmb_perturbations.py: the potential outside the horizon falls by 9/10 when matter takes over, the two
     unused Einstein equations hold, convergence with the tolerance. tests/oracle/test_cmb_oracle.py: spectra against CAMB.
+    tests/oracle/test_scalar_field_oracle.py: the same with a scalar field that has 8 or 10 % of the energy at z = 3500.
     """
     k, eta = np.asarray(wavenumbers, dtype=float), np.asarray(times, dtype=float)
     if k.ndim != 1 or eta.ndim != 1 or k.size == 0 or eta.size == 0:

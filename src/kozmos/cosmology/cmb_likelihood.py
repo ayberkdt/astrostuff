@@ -3,9 +3,10 @@
 Above multipole 30 the likelihood of the Planck spectra is Gaussian in the binned C_l, and the foregrounds and the
 instrument can be marginalized once and for all: what remains are 613 numbers with their covariance matrix ("plik-lite")
 and one calibration. The telescopes on the ground publish the same kind of table, with a window function for every
-bandpower and a second calibration for the polarization. This module holds the arithmetic; ``kozmos.archives.planck_lite``
-and ``kozmos.archives.ground_cmb`` read the data. The theoretical spectra are an input: ``kozmos.cmb.cmb_spectra``
-computes them, and any other solver will do.
+bandpower and a second calibration for the polarization. The map of the lenses gives a few more numbers, the bandpowers of
+the lensing convergence. This module holds the arithmetic; ``kozmos.archives.planck_lite`` and
+``kozmos.archives.ground_cmb`` read the data. The theoretical spectra are an input: ``kozmos.cmb.cmb_spectra`` computes
+them, and any other solver will do.
 
 Conventions. Spectra enter as D_l = l (l + 1) C_l / (2 pi) in microkelvin squared, as arrays whose index is the
 multipole (the first two entries, l = 0 and 1, are not used). The bandpowers of Planck are averages of C_l, those with
@@ -444,3 +445,145 @@ def windowed_residuals(
             d_l[2:] -= data.aberration * ell * factor * np.gradient(d_l[2:] / factor)
         theory[chosen] = window[:, :size] @ d_l[:size] / (calibration**2 * polarization**power)
     return data.whitening @ (data.value - theory)
+
+
+@dataclass(frozen=True, slots=True)
+class LensingBandpowers:
+    """Measured averages of the spectrum of the lensing convergence, C_L^kappa = [L (L + 1)]^2 C_L^phi / 4.
+
+    Attributes
+    ----------
+    window : ndarray (N, L + 1)
+        Weight of C_L^kappa in every bandpower; the column is the multipole.
+    value : ndarray (N,)
+        Bandpowers, dimensionless.
+    covariance : ndarray (N, N)
+        Their covariance matrix, as published.
+    whitening : ndarray (N, N)
+        W with W^T W = f C^-1; f corrects the inverse of a matrix that was estimated from a finite number of simulations.
+    """
+
+    window: Array
+    value: Array
+    covariance: Array
+    whitening: Array
+
+    def __len__(self) -> int:
+        return self.value.size
+
+    @property
+    def multipole(self) -> Array:
+        """Mean multipole of every window."""
+        return np.asarray(self.window @ np.arange(self.window.shape[1]) / self.window.sum(axis=1))
+
+
+@source(
+    "Qu2024",
+    where="Eq. (48): a Gaussian likelihood for the bandpowers of the lensing spectrum (arXiv:2304.05202 page 37)",
+    status="read",
+    note="the factor (n - N - 2) / (n - 1) of the inverse covariance is the one that the published code of the likelihood applies "
+    "(act_dr6_lenslike.py, commit 5d54308)",
+)
+def lensing_bandpowers(
+    window: ArrayLike, value: ArrayLike, covariance: ArrayLike, simulations: int | None = None
+) -> LensingBandpowers:
+    """Prepare measured bandpowers of the lensing convergence for a likelihood.
+
+    Parameters
+    ----------
+    window : ndarray (N, L + 1)
+        Weight of C_L^kappa in every bandpower; the column is the multipole, starting at 0.
+    value : array_like (N,)
+        Bandpowers of C_L^kappa.
+    covariance : ndarray (N, N)
+        Covariance matrix of ``value``.
+    simulations : int, optional
+        Number n of simulations that the matrix was estimated from. Its inverse is then multiplied with
+        (n - N - 2) / (n - 1), without which it would be too large on average.
+
+    Returns
+    -------
+    LensingBandpowers
+
+    Raises
+    ------
+    ValueError
+        If the lengths do not match, a window is empty, there are too few simulations, or the matrix is not symmetric with
+        positive variances.
+    numpy.linalg.LinAlgError
+        If the matrix is not positive definite.
+
+    References
+    ----------
+    [Qu2024] Eq. (48).
+
+    Validity
+    --------
+    Gaussian errors, which the source verified for its bandpowers.
+
+    Verification
+    ------------
+    tests/unit/test_cmb_likelihood.py
+    """
+    weights, values, matrix = (np.asarray(x, dtype=float) for x in (window, value, covariance))
+    n = values.size
+    if values.ndim != 1 or weights.ndim != 2 or weights.shape[0] != n or matrix.shape != (n, n):
+        raise ValueError("window, value and covariance do not have matching lengths")
+    if np.any(weights.sum(axis=1) <= 0.0) or np.any(weights[:, 0] != 0.0):
+        raise ValueError("every window needs a positive sum and no weight at the multipole 0")
+    if np.any(np.abs(matrix - matrix.T) > 1e-8 * np.sqrt(np.outer(np.diag(matrix), np.diag(matrix)))):
+        raise ValueError("the covariance matrix is not symmetric")
+    if simulations is not None and simulations < n + 3:
+        raise ValueError("a covariance matrix needs more simulations than bandpowers")
+    factor = 1.0 if simulations is None else (simulations - n - 2.0) / (simulations - 1.0)
+    matrix = 0.5 * (matrix + matrix.T)
+    return LensingBandpowers(weights, values, matrix, np.sqrt(factor) * _whitening(matrix))
+
+
+@source(
+    "Qu2024",
+    where="Eq. (48) for the likelihood and table 4 for C^kappa = [L (L + 1)]^2 C^phi / 4 (arXiv:2304.05202 pages 36, 37)",
+    status="read",
+)
+def lensing_residuals(data: LensingBandpowers, potential: ArrayLike) -> Array:
+    """Compute W (data - theory) for bandpowers of the lensing convergence; the squared length is the chi-square.
+
+    Parameters
+    ----------
+    data : LensingBandpowers
+        Measured bandpowers.
+    potential : ndarray
+        C_L of the lensing potential, for example from ``kozmos.cmb.lensing_potential``; the index is the multipole,
+        starting at 0.
+
+    Returns
+    -------
+    ndarray
+        Whitened residuals, dimensionless.
+
+    Raises
+    ------
+    ValueError
+        If the spectrum ends below a multipole that a window uses.
+
+    References
+    ----------
+    [Qu2024] Eq. (48), table 4.
+
+    Validity
+    --------
+    The bandpowers were calibrated with an assumed spectrum of the microwave background. For a universe whose spectrum differs
+    from the measured one by more than its errors they would have to be corrected.
+
+    Verification
+    ------------
+    tests/unit/test_cmb_likelihood.py: synthetic data; with the network, the lensing amplitude 1.013 +- 0.023 of [Qu2024]
+    Eq. (46) from the bandpowers of ACT DR6 and our own spectrum of the Planck cosmology.
+    """
+    spectrum = np.asarray(potential, dtype=float)
+    used = int(np.flatnonzero(np.any(data.window != 0.0, axis=0))[-1]) + 1
+    if spectrum.ndim != 1 or spectrum.size < used:
+        raise ValueError(f"the spectrum of the lensing potential must reach multipole {used - 1}")
+    multipole = np.arange(used, dtype=float)
+    convergence = 0.25 * (multipole * (multipole + 1.0)) ** 2 * spectrum[:used]
+    return data.whitening @ (data.value - data.window[:, :used] @ convergence)
