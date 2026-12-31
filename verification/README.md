@@ -168,6 +168,8 @@ Behind a share is Wilson's interval of 95 %. An error that changes nothing, such
 
 **Comparisons that cannot fail.** `pytest.approx(x, rel=1e-4)` also allows an absolute difference of 10⁻¹², which nobody writes and few know. For the density of a halo, 10⁻²⁴ kg/m³, such a test passes whatever the function returns. The first search found 36 of these places. A second one, after hundreds of tests had been written for this page, found 72 more: knowing about the trap does not help. Five of all of them were always true. They have an explicit `abs=0` now, and all still pass: the tests had been blind, the functions right. Since then [tests/conftest.py](../tests/conftest.py) refuses a comparison in which the tolerance that nobody wrote decides.
 
+**A whole analysis.** A mistake can also hide between parts that are right. The longest analysis in this repository, the [price of the distance ladder](../projects/hubble_constant/README.md), was therefore run on made-up measurements from three known universes. Where the truth belongs to the class that is fitted, χ² returns to 0.01 or less, for a free ionization history with its weak limits to 0.5, and the Hubble constant comes back within 0.1. With twice the accuracy of the spectra the χ² of the real fits changes by 0.19 at most. And a second search, with linear predictions for 2193 masses and angles of an early field, ends at the same field as the full fits.
+
 ## What this has found
 
 The checks were made for the library, not for this page, and they paid for themselves:

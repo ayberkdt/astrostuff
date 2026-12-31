@@ -18,6 +18,7 @@ from kozmos.core._differentiation import NotAnalyticError
 from kozmos.cosmology.power_spectrum import top_hat_window
 from kozmos.inversion import linear_data, strict_range
 from kozmos.mechanics import generalized_forces
+from kozmos.nucleosynthesis import plasma
 from kozmos.nucleosynthesis.light_elements import _Network, _weak_splines
 from kozmos.photometry import background_map, estimate_background
 from kozmos.relativity import light_ring_charge, light_ring_field, schwarzschild_metric
@@ -166,3 +167,10 @@ def test_shares_above_one_are_refused():
     for efficiency, fraction in ((1.01, 0.5), (0.01, 1.01), (-0.01, 0.5), (0.01, 0.0)):
         with pytest.raises(ValueError, match="must be in the range"):
             free_fall_sfr_surface_density(100.0, 1e7, efficiency, fraction)
+
+
+def test_the_quadrature_of_the_electron_plasma_is_exact_for_polynomials():
+    """Eighty nodes integrate every power up to 159; the first and the last of them, and some between."""
+    for power in (0, 1, 2, 10, 40, 80, 120, 158):
+        exact = 2.0 / (power + 1) if power % 2 == 0 else 0.0
+        assert plasma._WEIGHTS @ plasma._NODES**power == pytest.approx(exact, abs=1e-14)

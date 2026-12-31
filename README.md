@@ -15,8 +15,8 @@ At run time the library uses only NumPy and SciPy. Astropy and ERFA are used to 
 | | |
 |---|---|
 | **655** functions, **35** constants | every one with a source record; in all 743 records the equation was read from the text of the source |
-| **6392** tests | run on every push ([CI](.github/workflows/ci.yml): Linux, Windows and macOS, Python 3.12 and 3.13; once more with the oldest NumPy and SciPy allowed) |
-| **48** claims, **18** maps of assumptions | what the functions get right, against which published number, and which assumption each result needs; checked with [YKN](https://github.com/ayberkdt/YKN) |
+| **7931** tests | run on every push ([CI](.github/workflows/ci.yml): Linux, Windows and macOS, Python 3.12 and 3.13; once more with the oldest NumPy and SciPy allowed) |
+| **54** claims, **18** maps of assumptions | what the functions get right, against which published number, and which assumption each result needs; checked with [YKN](https://github.com/ayberkdt/YKN) |
 | **29** packages | from FITS files and photometry to Lagrangians, geodesics, topology, dark energy, the microwave background and the first nuclei |
 
 Current numbers, generated from the code: [plan/STATUS.md](plan/STATUS.md).
@@ -204,6 +204,8 @@ The distance ladder of Cepheids and supernovae says 73, the microwave background
 ![Left: the potential in which the best early scalar field rolls down, and its share in all energy, which reaches 13% near redshift 3500 and falls to a third of that until last scattering. Right: which measurement pays for the ladder in three early universes](figures/everything_together.png)
 
 What the table does not contain: more kinds of light particles, a supernova luminosity that changes with distance, and errors in the data.
+
+Would the table look like this if only the ladder were wrong, or if the field had really been there? The same programs, run on made-up measurements from known universes, find what was put in, and neither world gives the numbers above. With noise the data are 2.0 standard deviations away from a world in which only the ladder is wrong and 2.2 from one with the field and a ladder that is right; for a changed recombination it is 2.7 and 3.3.
 
 The ladder itself was asked too. It assumes that brightness and period of the Cepheids follow a straight line. For *any* falling relation it gives 72.4 ± 1.1, and the tension with Planck in the standard model shrinks from 5.1 to 4.3, as [Högås and Mörtsell](https://arxiv.org/abs/2412.07840) found with a bent line. Project: [projects/hubble_constant](projects/hubble_constant/README.md). Short paper: [papers/hubble_constant](papers/hubble_constant/README.md). Who did what before: [literature](plan/active/without-formulas/LITERATURE_AND_NOVELTY.md).
 
@@ -603,7 +605,7 @@ def comoving_distance_mpc(z, cosmology):
 
 For every public function, a test checks that the record exists, that the key is defined in the [bibliography](bibliography/), that the docstring cites the same source, and that the test file it points to exists. The entries in the bibliography are also tested: [bibliography/verify.py](bibliography/verify.py) queries every DOI at Crossref and every arXiv identifier at arXiv.
 
-A source says where an equation comes from, not that the function gets it right. That is the second layer: [claims/](claims/README.md) holds 48 statements of the kind "this function returns the published numbers, for these cases", each with one test, and [theories/](theories/README.md) holds 18 maps of assumptions. [YKN](https://github.com/ayberkdt/YKN) records the evidence for the claims and checks the maps in exact algebra: whether a result follows, which assumptions it needs, and whether the code computes it (47 functions). A [workflow](.github/workflows/claims.yml) runs it.
+A source says where an equation comes from, not that the function gets it right. That is the second layer: [claims/](claims/README.md) holds 54 statements of the kind "this function returns the published numbers, for these cases", each with one test, and [theories/](theories/README.md) holds 18 maps of assumptions. [YKN](https://github.com/ayberkdt/YKN) records the evidence for the claims and checks the maps in exact algebra: whether a result follows, which assumptions it needs, and whether the code computes it (47 functions). A [workflow](.github/workflows/claims.yml) runs it.
 
 Opening the text of a source changed results. Nine of the things found while reading:
 
@@ -618,6 +620,16 @@ Opening the text of a source changed results. Nine of the things found while rea
 - A paper on the halo of the Milky Way states a circular velocity of 229 km/s at the Sun; its formula and parameters give 224.
 
 The details are in [plan/active/library/04_physics/08_black_holes_stars_and_star_formation.md](plan/active/library/04_physics/08_black_holes_stars_and_star_formation.md) and [plan/active/symmetry-topology/README.md](plan/active/symmetry-topology/README.md).
+
+## Is it right?
+
+![Sixteen predictions of the library next to the measurements, as differences in standard deviations: fourteen lie within two; the lithium of old stars at 12.7 and the Hubble constant at 5 do not](figures/agreement.png)
+
+Tests are written by the people who wrote the code, and they can be wrong in the same way. So three questions are put to the library from outside, by programs, with the answers in numbers: [verification/](verification/README.md).
+
+- **Does it agree with nature?** Sixteen predictions, from the perihelion of Mercury to the speed of the Sun around the Milky Way, next to what was measured, with nothing adjusted. Fourteen agree within two standard deviations. The other two are open questions of physics: the lithium of old stars and the Hubble constant.
+- **Do the errors fall as fast as the methods promise?** For all sixteen solvers, from the leapfrog to the spectra of the microwave background.
+- **Would a mistake be noticed?** A program planted errors in the code by lot, one at a time: a sign lost, a digit changed, `sin` in place of `cos`. After two rounds of improvement the tests noticed 356 of 368 that were drawn afterwards, 97 %. What they missed got a test, and reading why it was missed led to real defects: a class of functions that was too small, a motion that could not start from rest, a dark energy that turned the microwave background into nonsense if it appeared suddenly. They are listed there.
 
 ## Installation and usage
 
@@ -646,7 +658,7 @@ python projects/dark_energy/symmetric_analysis.py    # about 6 minutes
 python projects/dark_energy/spectra_analysis.py      # about 20 minutes; needs CAMB: pip install -e ".[oracles]"
 python projects/dark_energy/posterior.py             # about 15 minutes; after symmetric_analysis.py
 python projects/hubble_constant/joint.py             # about half a day on two processors; the other scripts take minutes, simulate.py half an hour
-python projects/star_formation_history/limits.py     # about 3 minutes
+python projects/star_formation_history/limits.py     # about 20 minutes
 python projects/galaxies/web_and_spin.py             # about 5 minutes
 python projects/galaxies/percolation.py              # about 40 minutes
 python projects/galaxies/third_integral.py           # about 6 minutes
