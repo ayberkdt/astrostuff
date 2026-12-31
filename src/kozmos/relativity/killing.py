@@ -47,6 +47,7 @@ from numpy.typing import ArrayLike, NDArray
 from scipy import sparse
 
 from kozmos._sources import source
+from kozmos.core._linalg import svd
 from kozmos.core.taylor import TaylorSeries, _algebra, _exponents, taylor_variables
 
 Array = NDArray[np.float64]
@@ -232,7 +233,7 @@ def _leading(
     for start, count, low, high in zip(first_in, count_in, first_out, last_out, strict=True):
         ins, outs = order_in[start : start + count], order_out[low:high]
         block = matrix[outs][:, ins].toarray()
-        u, s, vt = np.linalg.svd(block, full_matrices=True)
+        u, s, vt = svd(block, full_matrices=True)
         rank = int(np.sum(s > 1e-9))
         pseudo = (vt[:rank].T / s[:rank]) @ u[:, :rank].T
         inverse[0].append(np.repeat(ins, outs.size))
@@ -469,7 +470,7 @@ def _prolong(
             noise = float(np.linalg.norm(errors) / math.sqrt(_PROBES))
             resolution = max(resolution, _DOUBT * noise / scale)
             basis, small = np.linalg.qr(rest[:, :free])
-            u, values, vt = np.linalg.svd(small, full_matrices=True)
+            u, values, vt = svd(small, full_matrices=True)
             conditions = _cut(values, noise, scale, f"order {j}, valence {d}")
             if conditions:
                 separation = min(separation, float(values[conditions - 1]) / noise)
@@ -553,9 +554,9 @@ def _reducible_part(rows: Array, space: Array, resolution: float) -> tuple[int, 
     combination = np.linalg.lstsq(space.T, rows.T, rcond=None)[0]
     defect = float(np.max(np.linalg.norm(rows.T - space.T @ combination, axis=0)))
     # singular values of the products themselves; the combination coefficients only provide the basis
-    values = np.linalg.svd(rows, compute_uv=False)
+    values = svd(rows, compute_uv=False)
     rank = _cut(values, max(defect, resolution / _DOUBT, _ROUNDING), values[0], "products of Killing tensors")
-    basis = np.linalg.svd(combination, full_matrices=True)[0]
+    basis = svd(combination, full_matrices=True)[0]
     return rank, defect, basis
 
 
