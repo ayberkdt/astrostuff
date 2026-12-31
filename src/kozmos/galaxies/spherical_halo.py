@@ -261,6 +261,10 @@ def halo_spin(
     ------------
     tests/unit/test_spherical_halo.py: a sphere with known rotation; the scatter over many realizations; fast particles added.
     """
+    if not (a > 0.0 and np.isfinite(hubble_ratio)):
+        raise ValueError("the scale factor must be positive and the expansion rate finite")
+    if not (box_size > 0.0 and softening_length >= 0.0 and mass_strength >= 0.0):
+        raise ValueError("the box must have a positive size, and mass and softening length must not be negative")
     x, p = np.asarray(positions), np.asarray(momenta)
     d = x[:, halo.members].astype(float) - halo.centre[:, None]
     d -= box_size * np.round(d / box_size)

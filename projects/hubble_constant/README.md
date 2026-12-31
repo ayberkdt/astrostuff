@@ -15,7 +15,7 @@ The distance ladder says 73, the microwave background says 67. If both are right
    * *Its lenses are too weak.* It has to reach the right distance to last scattering with energy that no distance has seen, in the shortest episode 32 % of everything at z = 3.9. Structure then grows slowly, and the spectra of Planck need lensing that is 1.32 times as strong as this history makes it. If the history has to supply the lensing, as it does for a smooth dark energy in general relativity, the price is 2.5 and 2.6 in the two classes.
    * *Its first minutes leave too little deuterium.* It has a baryon density of 0.0243, for which even the more generous set of nuclear reaction rates gives 7 standard deviations less deuterium than old gas clouds have. With deuterium in the fit the price is 3.3 and 3.4.
    * *The telescopes on the ground see something else.* In the spectra of ACT DR6 and SPT-3G D1, which were not used for it, this universe is worse than the standard one by 76 in χ², with only calibrations adjusted. If they are fitted too, with lensing as strong as anyone likes, the price is 3.2 and 3.4.
-7. **With every measurement at once, a field before recombination is the least expensive way out.** Three telescopes, the map of the lenses of ACT, deuterium, oscillations and supernovae, lenses made by the history itself: the standard early universe then pays 5.1 to 6.0, any ionization history 3.3 to 3.8. An early scalar field in the potential (1 − cos)³ pays 2.2 with a cosmological constant and 2.6 to 2.9 with the other late universes, whose freedom helps more without the ladder than with it. A field in *any* potential that falls to a minimum pays 2.0. It holds up to 13 % of all energy near z = 3450 and has lost most of it at last scattering; the ruler is 139.7 Mpc and the Hubble constant 72.5. That is the known early dark energy ([Poulin2019], [Smith2020]); [Khalife2025] find 2.4 for the axion-like field without supernovae. Without the ladder the field gains 7.9 in χ² for its three numbers, which happens by chance in one of twenty cases.
+7. **With every measurement at once, a field before recombination is the least expensive way out.** Three telescopes, the map of the lenses of ACT, deuterium, oscillations and supernovae, lenses made by the history itself: the standard early universe then pays 5.1 to 6.0, any ionization history 3.3 to 3.8. An early scalar field in the potential (1 − cos)³ pays 2.2 with a cosmological constant and 2.6 to 2.9 with the other late universes, whose freedom helps more without the ladder than with it. A field in *any* potential that falls to a minimum pays 2.0. It holds up to 13 % of all energy near z = 3450 and has lost most of it at last scattering; the ruler is 139.7 Mpc and the Hubble constant 72.5. That is the known early dark energy ([Poulin2019], [Smith2020]); [Khalife2025] find 2.4 for the axion-like field without supernovae. Without the ladder the field gains 7.9 in χ² for its three numbers, which noise alone does in one of twenty cases.
 8. **The field has to swing.** One that never turns round pays 3.3, no less than a changed recombination.
 9. **The ladder itself** does not need the straight period-luminosity relation of the Cepheids. For any decreasing relation H₀ = 72.4 ± 1.1 in place of 73.0 ± 1.0, and the tension with Planck in ΛCDM falls from 5.1 to 4.3 ([Hogas2025] found this first, with a broken line).
 
@@ -60,6 +60,38 @@ A free ionization history has eleven numbers, and directions that no datum sees 
 
 The two rows with a dash hold fits with a cosmological constant only: one of them takes hours.
 
+## If the truth were known
+
+What would the last group of the table show if only the ladder were wrong, or if the field had really been there? `worlds.py` replaces every measurement by what it would be in a known universe, with the errors of the real one and without noise, and runs the same programs. In the first of three such worlds the universe is standard and the Cepheids are wrong by 0.18 mag, as the price of 33 demands. In the second there was the axion-like field of point 7, in the third the recombination of the best free history, and in both the ladder is right.
+
+<!-- worlds from tables.py -->
+| | the real data | a wrong ladder | an early field | another recombination |
+|---|---|---|---|---|
+| *Price of the ladder* | | | | |
+| standard | 33.1 | 33.1 | 17.3 | 7.9 |
+| any ionization history | 11.2 | 24.8 | 6.9 | 0.0 |
+| early axion-like field | 5.0 | 14.8 | 0.0 | — |
+| *Gain over standard, without the ladder* | | | | |
+| any ionization history | 19.7 | 0.0 | 6.3 | 31.3 |
+| early axion-like field | 7.9 | 0.0 | 19.4 | — |
+<!-- end of the worlds -->
+
+*Rise of χ² by the ladder, and what a class gains over the standard early universe without it; a cosmological constant at late times, all data. A dash: not computed.*
+
+* **What was put in comes out.** Where the truth belongs to a class, χ² returns to 0.01 or less and the Hubble constant to that of the truth within 0.1. For the free ionization history χ² ends at 0.5, less than the 1.4 that the weak limits on its steps charge for the truth itself.
+* **If only the ladder were wrong**, the wider classes would bend towards it, but less than they do, and gain nothing without it.
+* **If the field had been there**, the standard universe would pay 17 for the ladder and not 33. Without any ladder the field would be worth 19, not 7.9, and a free recombination 6, not 20.
+* **If recombination had been another one**, the standard universe would pay 8, and the free history would be worth 31, not 20.
+
+The real data lie between. How much of that is noise? `calibration.py` and `by_chance.py` answer with 20 000 sets of made-up measurements for each world. They take the predictions as linear in the parameters of the standard universe, in the steps of the ionization and in the share of the field; the field's mass and angle are searched on a fine grid. Two simple explanations can then be weighed:
+
+| | against a changed recombination | against an early field |
+|---|---|---|
+| Only the ladder is wrong, and what the class gains without it is noise | 19.7 comes up in 0.7 % of the sets: 2.7 σ | 7.9 in 5.0 %: 2.0 σ |
+| The ladder is right and only the early universe differs, and the price that is left is noise | 11.2 in 0.09 %: 3.3 σ | 5.0 in 2.6 %: 2.2 σ |
+
+So a changed recombination without an error of the ladder is no explanation. For the field the data are two standard deviations away from each of the two simple worlds and exclude neither. In a world whose truth belongs to the class, the square root of a price is a number of standard deviations for both classes; if there is no field, the class with a field exaggerates a little, with 8 % beyond 2 σ in place of 4.6.
+
 ## The pieces
 
 | Script | Question | Time |
@@ -73,6 +105,9 @@ The two rows with a dash hold fits with a cosmological constant only: one of the
 | `where_to_look.py` | What do ACT and SPT-3G say about the universes that were fitted to Planck, and what will a better survey say? | 3 minutes |
 | `whole.py` | The best universes once more, with their real late history in the equations for the microwave background | 2 minutes each |
 | `simulate.py` | Is the square root of a rise of χ² a tension? | half an hour |
+| `worlds.py` | What would the table show if the truth were known? | about a day; continues where it stopped |
+| `calibration.py`, `by_chance.py` | How large are the gains and prices by noise alone, for a free ionization history and for an early field? | 10 and 40 minutes on two processors |
+| `resolution.py` | How much of the table is numerical error? | two hours; continues where it stopped |
 | `figures.py`, `tables.py` | The figures; the table above and the numbers of the paper | seconds |
 
 `late.py` and `early.py` hold the two halves of the universe, `lensing.py` the strength of the lensing for any late history. The library does the work: `kozmos.cmb` (spectra for any ionization history, any primordial spectrum and a scalar field in any potential), `kozmos.nucleosynthesis` (deuterium), `kozmos.limits` (the best of all expansion histories, with a proof), `kozmos.cosmology.distance_ladder`.
@@ -92,7 +127,8 @@ late([9.4738, 0.1618, 138.0])  # matter density and sound horizon [Mpc]
 * The new spectra: the χ² of the test spectra that are published with ACT DR6 and SPT-3G D1 is reproduced to ten digits. The standard model fitted to Planck, ACT and SPT-3G gives H₀ = 67.18 ± 0.46 (`examples/three_telescopes.py`); published is 67.19 ± 0.38 with maps of the lensing.
 * The late universe: against least-squares fits for the models with a formula, against the compressed microwave background in `tests/unit/test_early_numbers.py`, and by the lower bounds.
 * The link between the two halves: distance and strength of the lensing are all that the spectra learn from the late universe. With the real history in the equations χ² of the microwave background changes by at most 1.9 for all sixteen best universes with a free ionization history and a late class (`whole.py`), and by at most 0.9 where the history makes its own lenses.
-* The early field: the universes with an axion-like field and those with a field that does not turn round were computed again with CAMB, which solves for the field itself. χ² of the microwave background differs by 0.2 to 0.6 (`check_camb.py`). The price for the axion-like field agrees with that of [Khalife2025].
+* The early field: the universes with an axion-like field and those with a field that does not turn round were computed again with CAMB, which solves for the field itself. χ² of the microwave background differs by 0.2 to 0.6 (`check_camb.py`). The price for the axion-like field agrees with that of [Khalife2025]. A search over every mass that the class allows and over angles from 1 to 3.1, with predictions that are linear in the share of the field (`by_chance.py`), ends at the same field as the fits, which start from two points: it gains 7.9 without the ladder and 35.6 with it, the fits 7.9 and 36.0.
+* The numerical error: with twice the accuracy of the spectra χ² of the fits to all data with a cosmological constant changes by 0.19 at most, the price of the ladder by 0.15 (`resolution.py`).
 * Deuterium: `kozmos.nucleosynthesis` agrees with the published values of PRIMAT within 0.1 %; the other set of rates counts as equally possible.
 * The joint fits: a first version of the program with another treatment of the late universe gave the same χ² within 0.07 for the standard early universe. The derivatives come from coarser spectra (0.5 % accuracy); the reported χ² is always that of the full calculation.
 * Fits with a free ionization history and the ladder were started from two points, with an early field from up to five, and the better one counts. The fit without the ladder was then repeated from the solution with it, because a good universe that was missed there would make the price too low. For all data with a free ionization history or an axion-like field the starts agree within 0.1 in χ²; for a field in any potential they ended up to 3 apart, for Planck with deuterium or with lenses made by the history up to 5 (`results/starts.json`).
@@ -106,6 +142,6 @@ late([9.4738, 0.1618, 138.0])  # matter density and sound horizon [Mpc]
 * **The widest late class is very wide.** Its best histories jump between w = −3 and 1 to follow the scatter of the data. That does not matter for a lower limit of the price, but it is no proposal for a dark energy.
 * **One luminosity** for supernovae with and without Cepheids, and no light lost on the way, are assumed throughout.
 * **Not used**: multipoles below 30, the newer Planck maps, and the map of the lenses of SPT-3G, whose likelihood was withdrawn by its authors in September 2026 because of an error.
-* **The square root of a difference in χ²** is a tension in standard deviations for a linear model with Gaussian errors; a class with bounds is not linear. In 1000 simulated data sets from a universe with a cosmological constant (`simulate.py`) the root behaves as it should in the class −3 < w < 1: mean −0.05, standard deviation 1.02. In the class −1 ≤ w ≤ 1 the mean is +0.35, because a cosmological constant lies on the edge of the class. So the tensions of that column are too high by a third of a standard deviation. Free ionization histories were not simulated.
+* **The square root of a difference in χ²** is a tension in standard deviations for a linear model with Gaussian errors; a class with bounds is not linear. In 1000 simulated data sets from a universe with a cosmological constant (`simulate.py`) the root behaves as it should in the class −3 < w < 1: mean −0.05, standard deviation 1.02. In the class −1 ≤ w ≤ 1 the mean is +0.35, because a cosmological constant lies on the edge of the class. So the tensions of that column are too high by a third of a standard deviation. For free ionization histories and early fields see above.
 
 The same as a short paper: [papers/hubble_constant](../../papers/hubble_constant/README.md). Earlier work and what may be new: [literature](../../plan/active/without-formulas/LITERATURE_AND_NOVELTY.md).

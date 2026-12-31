@@ -210,7 +210,7 @@ def test_properties_of_a_known_history():
         value, gradient = quantity(setting, x)
         step = 1e-6 * x * np.random.default_rng(0).normal(size=x.size)
         assert quantity(setting, x + step)[0] - quantity(setting, x - step)[0] == pytest.approx(
-            2.0 * gradient @ step, rel=1e-6
+            2.0 * gradient @ step, rel=1e-6, abs=0.0
         )
 
 

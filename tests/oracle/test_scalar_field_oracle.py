@@ -62,7 +62,7 @@ def test_spectra_with_a_field_before_recombination(share, power):
     assert mine.ee[ell] == pytest.approx(lensed[ell, 1], rel=4e-3)
     assert np.max(np.abs(mine.te[ell] - lensed[ell, 3]) / np.sqrt(lensed[ell, 0] * lensed[ell, 1])) < 3e-3
     ell = np.arange(20, 2001)
-    assert mine.lensing[ell] == pytest.approx(potential[ell, 0], rel=5e-3)
+    assert mine.lensing[ell] == pytest.approx(potential[ell, 0], rel=5e-3, abs=0.0)
 
 
 def test_spectra_with_an_oscillating_field():

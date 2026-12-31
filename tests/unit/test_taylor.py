@@ -83,7 +83,7 @@ def test_every_function_at_every_order(name):
     f, a = FUNCTIONS[name]
     order, h = 7, 2e-3
     at = {s: taylor_coefficients(lambda q: f(q[0]), [a + s * h], order)[1] for s in (-3, -2, -1, 0, 1, 2, 3)}
-    assert at[0][0] == pytest.approx(float(f(a)), rel=1e-15)
+    assert at[0][0] == pytest.approx(float(f(a)), rel=1e-15, abs=0.0)
     slope = (45.0 * (at[1] - at[-1]) - 9.0 * (at[2] - at[-2]) + (at[3] - at[-3])) / (60.0 * h)
     assert np.allclose(at[0][1:], slope[:-1] / np.arange(1, order + 1), rtol=1e-8, atol=1e-8)
 
@@ -127,7 +127,7 @@ def test_an_array_of_functions_keeps_its_shape():
     assert c[0, 1, 0] == 4.0 and not np.any(c[0, 1, 1:]) and not np.any(c[1, :2])
     position = exponents.tolist().index([1, 1])
     assert c[0, 0, position] == 1.0
-    assert c[1, 2, exponents.tolist().index([0, 3])] == pytest.approx(np.exp(0.5) / 6.0, rel=1e-15)
+    assert c[1, 2, exponents.tolist().index([0, 3])] == pytest.approx(np.exp(0.5) / 6.0, rel=1e-15, abs=0.0)
     assert partial_derivatives(matrix, [2.0, 0.5], 2)[2].shape == (2, 3, 2, 2)
 
 

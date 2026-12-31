@@ -95,6 +95,8 @@ def build_triangles(x: ArrayLike, y: ArrayLike, ratio_limit: float = 10.0) -> Tr
     tests/unit/test_triangles.py: R and C for a known triangle; invariance of the invariants under scale, rotation, translation and mirroring.
     """
     p = np.column_stack([np.asarray(x, dtype=float), np.asarray(y, dtype=float)])
+    if not np.all(np.isfinite(p)):
+        raise ValueError("the positions must be finite")
     triples = np.array(list(combinations(range(len(p)), 3)), dtype=np.int64).reshape(-1, 3)
     if triples.size == 0:
         empty = np.empty(0)

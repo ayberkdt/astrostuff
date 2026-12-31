@@ -8,6 +8,7 @@ from functools import partial
 
 import numpy as np
 import pytest
+from scipy.special import ellipj, ellipk
 from ykn_case import observe_scenario
 
 from kozmos.black_holes import thermodynamic_number, thermodynamic_states
@@ -199,6 +200,45 @@ def test_discrete_noether_theorem(steps_per_period):
     path = variational_path(_kepler, [0.4, 0.0], [0.0, 2.0], 2 * np.pi / steps_per_period, 2 * steps_per_period)
     charge = discrete_noether_charge(path, planar_rotation_generator())
     assert np.max(np.abs(charge - 0.8)) < 1e-12  # 0.4 times 2
+
+
+@pytest.mark.ykn_claim("mechanics.variational.variational_path#rest")
+@pytest.mark.parametrize("stages", [1, 2, 3])
+def test_a_pendulum_released_from_rest(stages):
+    """sin(theta / 2) = k sn(K - t, k) with k = sin(1); the momentum vanishes at the start and at every turning point."""
+    observe_scenario(stages=stages)
+    modulus = np.sin(1.0)
+    quarter = float(ellipk(modulus**2))
+    path = variational_path(
+        lambda q, v, t: 0.5 * v[0] ** 2 + np.cos(q[0]), [2.0], [0.0], quarter / 20, 200, stages=stages
+    )
+    exact = 2.0 * np.arcsin(modulus * ellipj(quarter - path.t, modulus**2)[0])
+    assert np.max(np.abs(path.q[:, 0] - exact)) < {1: 2e-3, 2: 2e-6, 3: 1e-9}[stages]
+
+
+def _straight(x):
+    """Flat space with the coordinates x, z, t and sqrt(3) y."""
+    return np.diag([1, 1, -1, 3]).astype(object)
+
+
+def _oblique(x):
+    """The same with u = y - x^2 z in place of y, so that dy = du + 2 x z dx + x^2 dz."""
+    slope, flat = [2 * x[0] * x[1], x[0] * x[0], 0, 1], np.diag([1, 1, -1, 0])
+    return np.array([[flat[i, j] + 3 * slope[i] * slope[j] for j in range(4)] for i in range(4)], dtype=object)
+
+
+@pytest.mark.ykn_claim("relativity.killing_exact.conformal_killing_tensor_bound#coordinates")
+@pytest.mark.parametrize("coordinates", ["straight", "oblique"])
+@pytest.mark.parametrize("valence", [1, 2])
+def test_light_does_not_know_the_coordinates(valence, coordinates):
+    """For light p_y^2 follows from the other momenta, so what commutes with p_y is a Killing tensor of the flat space x, z, t of
+
+    this valence, or one of the valence below times p_y; there are 1, 6 and 20 of the valences 0, 1 and 2.
+    """
+    observe_scenario(valence=valence, coordinates=coordinates)
+    metric = {"straight": _straight, "oblique": _oblique}[coordinates]
+    found = conformal_killing_tensor_bound(metric, [F(1, 3), F(2, 5), F(1, 7), 0], valence, ignorable=(3,))
+    assert found.bound == {1: 6 + 1, 2: 20 + 6}[valence]
 
 
 def _dented(u):

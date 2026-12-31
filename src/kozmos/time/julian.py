@@ -25,6 +25,16 @@ Array = NDArray[np.float64]
 _MONTH_LENGTHS = np.array([31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31])
 
 
+def _whole(value: ArrayLike, name: str) -> NDArray[np.int64]:
+    """The value as integers. A day with a fraction would lose its hours without a word, so it is refused."""
+    given = np.asarray(value)
+    if given.dtype.kind == "f" and not np.all(np.isfinite(given) & (given == np.floor(given))):
+        raise ValueError(
+            f"{name} must be a whole number; the time of the day belongs into day_fraction of calendar_to_jd"
+        )
+    return given.astype(np.int64)
+
+
 @source(
     "ERFA2023",
     where="cal2jd.c",
@@ -37,7 +47,7 @@ def calendar_to_mjd(year: ArrayLike, month: ArrayLike, day: ArrayLike) -> NDArra
     Parameters
     ----------
     year, month, day : int or integer array
-        Date in the proleptic Gregorian calendar; year >= −4799.
+        Date in the proleptic Gregorian calendar; year >= −4799. Numbers with a fraction are refused.
 
     Returns
     -------
@@ -57,9 +67,7 @@ def calendar_to_mjd(year: ArrayLike, month: ArrayLike, day: ArrayLike) -> NDArra
     ------------
     tests/oracle/test_time_oracle.py: exact equality with erfa.cal2jd.
     """
-    iy = np.asarray(year, dtype=np.int64)
-    im = np.asarray(month, dtype=np.int64)
-    id_ = np.asarray(day, dtype=np.int64)
+    iy, im, id_ = _whole(year, "year"), _whole(month, "month"), _whole(day, "day")
     if np.any(iy < -4799):
         raise ValueError("year cannot be less than -4799")
     if np.any(im < 1) or np.any(im > 12):

@@ -1,0 +1,549 @@
+{
+ "made with": {
+  "kozmos": "0.2.0",
+  "python": "3.13.18",
+  "numpy": "2.5.5"
+ },
+ "seen": {
+  "price, standard": 33.08164087671673,
+  "price, field": 5.017519417618132,
+  "gain without ladder": 7.940003926580175,
+  "gain with ladder": 36.004125385678776
+ },
+ "error of the ladder that explains the price [mag]": -0.17574234517891746,
+ "pairs of mass and angle": 2193,
+ "checks": {
+  "cosine of the shapes for shares of 2 and 5 per cent": 0.9987257635192428,
+  "cosine of the shapes for shares of 5 and 10 per cent": 0.9965347470212181,
+  "cosine of an interpolated and a computed shape": [
+   0.9981509458311031,
+   0.9997664815961284
+  ]
+ },
+ "linear model": {
+  "the real data": {
+   "price, standard": 33.04983433746516,
+   "price, field": 5.275382796333712,
+   "gain without ladder": 7.8584090687486885,
+   "gain with ladder": 35.63286060988013,
+   "share without ladder": 0.08615237550209992,
+   "share with ladder": 0.1401535830159932,
+   "place without ladder": {
+    "ln mass": 12.1,
+    "angle": 2.75
+   },
+   "place with ladder": {
+    "ln mass": 12.2,
+    "angle": 2.75
+   }
+  },
+  "no field, a ladder that is right": {
+   "price, standard": 0.0,
+   "price, field": 0.0,
+   "gain without ladder": 0.0,
+   "gain with ladder": 0.0,
+   "share without ladder": 0.0,
+   "share with ladder": 0.0,
+   "place without ladder": {
+    "ln mass": 10.0,
+    "angle": 1.0
+   },
+   "place with ladder": {
+    "ln mass": 10.0,
+    "angle": 1.0
+   }
+  },
+  "no field, a wrong ladder": {
+   "price, standard": 33.08164087671671,
+   "price, field": 15.527134963741055,
+   "gain without ladder": 6.018165149520678e-29,
+   "gain with ladder": 17.554505912975657,
+   "share without ladder": 2.70590012410683e-16,
+   "share with ladder": 0.10581919066959372,
+   "place without ladder": {
+    "ln mass": 13.0,
+    "angle": 2.9000000000000004
+   },
+   "place with ladder": {
+    "ln mass": 12.7,
+    "angle": 2.85
+   }
+  },
+  "an early field, a ladder that is right": {
+   "price, standard": 17.462034277564978,
+   "price, field": 0.0160295822158254,
+   "gain without ladder": 18.465274652666437,
+   "gain with ladder": 35.91127934801559,
+   "share without ladder": 0.13792905755046,
+   "share with ladder": 0.14070006533077992,
+   "place without ladder": {
+    "ln mass": 12.2,
+    "angle": 2.75
+   },
+   "place with ladder": {
+    "ln mass": 12.2,
+    "angle": 2.75
+   }
+  }
+ },
+ "worlds": {
+  "no field, a ladder that is right": {
+   "price, standard": {
+    "mean": 1.0025050076100683,
+    "quantiles 0.16 0.5 0.84 0.95 0.99": [
+     0.039917185811310714,
+     0.4601032415267993,
+     1.9730561258925448,
+     3.8736134820689223,
+     6.540338758550904
+    ],
+    "as large as seen": {
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.0001920360591335556
+     ],
+     "count": 0,
+     "draws": 20000
+    },
+    "as small as seen": {
+     "share": 1.0,
+     "interval": [
+      0.9998079639408665,
+      1.0
+     ],
+     "count": 20000,
+     "draws": 20000
+    }
+   },
+   "price, field": {
+    "mean": 1.3145040807014379,
+    "quantiles 0.16 0.5 0.84 0.95 0.99": [
+     0.06446356913992732,
+     0.6416835151113753,
+     2.602691248472408,
+     4.8903603790017804,
+     8.291197110718423
+    ],
+    "as large as seen": {
+     "share": 0.04635,
+     "interval": [
+      0.043522343521483334,
+      0.049351890794968545
+     ],
+     "count": 927,
+     "draws": 20000
+    },
+    "as small as seen": {
+     "share": 0.95365,
+     "interval": [
+      0.9506481092050314,
+      0.9564776564785167
+     ],
+     "count": 19073,
+     "draws": 20000
+    },
+    "beyond": {
+     "1 sigma": {
+      "share": 0.3985,
+      "interval": [
+       0.3917348773586589,
+       0.4053041059613452
+      ],
+      "count": 7970,
+      "draws": 20000,
+      "of a normal distribution": 0.31731050786291415
+     },
+     "2 sigma": {
+      "share": 0.07945,
+      "interval": [
+       0.07578221471278238,
+       0.08327930681655488
+      ],
+      "count": 1589,
+      "draws": 20000,
+      "of a normal distribution": 0.04550026389635839
+     },
+     "3 sigma": {
+      "share": 0.0062,
+      "interval": [
+       0.005202932751079782,
+       0.007386722060920517
+      ],
+      "count": 124,
+      "draws": 20000,
+      "of a normal distribution": 0.0026997960632601866
+     }
+    }
+   },
+   "gain without ladder": {
+    "mean": 3.1341833215699095,
+    "quantiles 0.16 0.5 0.84 0.95 0.99": [
+     1.0150127804752327,
+     2.549118060642055,
+     5.263522469083193,
+     7.853211508593297,
+     11.31678862993721
+    ],
+    "as large as seen": {
+     "share": 0.04825,
+     "interval": [
+      0.04536586120031836,
+      0.05130764337910882
+     ],
+     "count": 965,
+     "draws": 20000
+    },
+    "as small as seen": {
+     "share": 0.95175,
+     "interval": [
+      0.9486923566208912,
+      0.9546341387996816
+     ],
+     "count": 19035,
+     "draws": 20000
+    }
+   },
+   "gain with ladder": {
+    "mean": 2.8221842484785395,
+    "quantiles 0.16 0.5 0.84 0.95 0.99": [
+     0.7326379948135804,
+     2.2041362709048666,
+     4.8891297250731975,
+     7.414420228502718,
+     10.975970528151137
+    ],
+    "as large as seen": {
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.0001920360591335556
+     ],
+     "count": 0,
+     "draws": 20000
+    },
+    "as small as seen": {
+     "share": 1.0,
+     "interval": [
+      0.9998079639408665,
+      1.0
+     ],
+     "count": 20000,
+     "draws": 20000
+    }
+   }
+  },
+  "no field, a wrong ladder": {
+   "price, standard": {
+    "mean": 34.07026200452576,
+    "quantiles 0.16 0.5 0.84 0.95 0.99": [
+     22.620999525652564,
+     33.04793803035315,
+     45.5565779329961,
+     55.06141056933677,
+     65.6393674826312
+    ],
+    "as large as seen": {
+     "share": 0.49885,
+     "interval": [
+      0.491921385379107,
+      0.505779056303829
+     ],
+     "count": 9977,
+     "draws": 20000
+    },
+    "as small as seen": {
+     "share": 0.50115,
+     "interval": [
+      0.494220943696171,
+      0.508078614620893
+     ],
+     "count": 10023,
+     "draws": 20000
+    }
+   },
+   "price, field": {
+    "mean": 15.05740844703342,
+    "quantiles 0.16 0.5 0.84 0.95 0.99": [
+     7.898538235722528,
+     14.242308860031887,
+     22.211556117599475,
+     28.0849993805302,
+     35.215426140627024
+    ],
+    "as large as seen": {
+     "share": 0.9445,
+     "interval": [
+      0.9412407199120421,
+      0.9475885600313882
+     ],
+     "count": 18890,
+     "draws": 20000
+    },
+    "as small as seen": {
+     "share": 0.0555,
+     "interval": [
+      0.05241143996861181,
+      0.05875928008795792
+     ],
+     "count": 1110,
+     "draws": 20000
+    },
+    "beyond": {
+     "1 sigma": {
+      "share": 0.99725,
+      "interval": [
+       0.9964225502232049,
+       0.9978864699159868
+      ],
+      "count": 19945,
+      "draws": 20000,
+      "of a normal distribution": 0.31731050786291415
+     },
+     "2 sigma": {
+      "share": 0.96705,
+      "interval": [
+       0.9644850038210533,
+       0.9694356152961101
+      ],
+      "count": 19341,
+      "draws": 20000,
+      "of a normal distribution": 0.04550026389635839
+     },
+     "3 sigma": {
+      "share": 0.79145,
+      "interval": [
+       0.7857637550185124,
+       0.7970243071626186
+      ],
+      "count": 15829,
+      "draws": 20000,
+      "of a normal distribution": 0.0026997960632601866
+     }
+    }
+   },
+   "gain without ladder": {
+    "mean": 3.16871499719202,
+    "quantiles 0.16 0.5 0.84 0.95 0.99": [
+     1.0394824637959437,
+     2.5477856314544978,
+     5.326707207987358,
+     7.980137774778887,
+     11.440266358662042
+    ],
+    "as large as seen": {
+     "share": 0.051,
+     "interval": [
+      0.04803634094081154,
+      0.05413610744029039
+     ],
+     "count": 1020,
+     "draws": 20000
+    },
+    "as small as seen": {
+     "share": 0.949,
+     "interval": [
+      0.9458638925597096,
+      0.9519636590591884
+     ],
+     "count": 18980,
+     "draws": 20000
+    }
+   },
+   "gain with ladder": {
+    "mean": 22.18156855468436,
+    "quantiles 0.16 0.5 0.84 0.95 0.99": [
+     13.807269489884707,
+     21.261759720784465,
+     30.57014770187615,
+     37.846355077499766,
+     46.318719602113234
+    ],
+    "as large as seen": {
+     "share": 0.0694,
+     "interval": [
+      0.06596001767007302,
+      0.0730053637840528
+     ],
+     "count": 1388,
+     "draws": 20000
+    },
+    "as small as seen": {
+     "share": 0.9306,
+     "interval": [
+      0.9269946362159472,
+      0.9340399823299269
+     ],
+     "count": 18612,
+     "draws": 20000
+    }
+   }
+  },
+  "an early field, a ladder that is right": {
+   "price, standard": {
+    "mean": 18.4578304933671,
+    "quantiles 0.16 0.5 0.84 0.95 0.99": [
+     10.153107737183976,
+     17.470402370466203,
+     26.72314078168129,
+     33.95765873844753,
+     42.85068997089602
+    ],
+    "as large as seen": {
+     "share": 0.0592,
+     "interval": [
+      0.05601315396783173,
+      0.06255614502190042
+     ],
+     "count": 1184,
+     "draws": 20000
+    },
+    "as small as seen": {
+     "share": 0.9408,
+     "interval": [
+      0.9374438549780996,
+      0.9439868460321682
+     ],
+     "count": 18816,
+     "draws": 20000
+    }
+   },
+   "price, field": {
+    "mean": 1.0242609531984999,
+    "quantiles 0.16 0.5 0.84 0.95 0.99": [
+     0.04208757144651202,
+     0.47354464163186627,
+     2.0137243082608878,
+     3.8979051559099482,
+     6.6340507993275954
+    ],
+    "as large as seen": {
+     "share": 0.02635,
+     "interval": [
+      0.024219451962844814,
+      0.028662463795972405
+     ],
+     "count": 527,
+     "draws": 20000
+    },
+    "as small as seen": {
+     "share": 0.97365,
+     "interval": [
+      0.9713375362040276,
+      0.9757805480371552
+     ],
+     "count": 19473,
+     "draws": 20000
+    },
+    "beyond": {
+     "1 sigma": {
+      "share": 0.327,
+      "interval": [
+       0.32053224759694027,
+       0.33353419687951996
+      ],
+      "count": 6540,
+      "draws": 20000,
+      "of a normal distribution": 0.31731050786291415
+     },
+     "2 sigma": {
+      "share": 0.047,
+      "interval": [
+       0.04415287325217295,
+       0.05002111141740206
+      ],
+      "count": 940,
+      "draws": 20000,
+      "of a normal distribution": 0.04550026389635839
+     },
+     "3 sigma": {
+      "share": 0.0033,
+      "interval": [
+       0.002594930758415114,
+       0.004195837862728161
+      ],
+      "count": 66,
+      "draws": 20000,
+      "of a normal distribution": 0.0026997960632601866
+     }
+    }
+   },
+   "gain without ladder": {
+    "mean": 21.878598117418232,
+    "quantiles 0.16 0.5 0.84 0.95 0.99": [
+     13.198166612633917,
+     20.983425733294197,
+     30.470974920917598,
+     37.712649829458634,
+     46.162144215930496
+    ],
+    "as large as seen": {
+     "share": 0.9699,
+     "interval": [
+      0.9674402809538274,
+      0.9721792435577989
+     ],
+     "count": 19398,
+     "draws": 20000
+    },
+    "as small as seen": {
+     "share": 0.0301,
+     "interval": [
+      0.02782075644220105,
+      0.032559719046172664
+     ],
+     "count": 602,
+     "draws": 20000
+    }
+   },
+   "gain with ladder": {
+    "mean": 39.31216765758684,
+    "quantiles 0.16 0.5 0.84 0.95 0.99": [
+     27.351337764032575,
+     38.29703994145135,
+     51.18772378092126,
+     61.07260919602509,
+     72.02466466849253
+    ],
+    "as large as seen": {
+     "share": 0.57585,
+     "interval": [
+      0.5689867553037494,
+      0.5826841128260799
+     ],
+     "count": 11517,
+     "draws": 20000
+    },
+    "as small as seen": {
+     "share": 0.42415,
+     "interval": [
+      0.4173158871739201,
+      0.43101324469625046
+     ],
+     "count": 8483,
+     "draws": 20000
+    }
+   }
+  }
+ },
+ "gain without ladder": {
+  "seen": 7.940003926580175,
+  "probability": 0.049625,
+  "standard deviations": 1.9631822592995296,
+  "draws": {
+   "share": 0.049625,
+   "interval": [
+    0.04753969428385772,
+    0.051796802261502406
+   ],
+   "count": 1985,
+   "draws": 40000
+  },
+  "probability for chi-square with 3 degrees": 0.04726805415106794
+ },
+ "price of a ladder that is right, if there is a field": {
+  "seen": 5.017519417618132,
+  "probability": 0.02635,
+  "standard deviations": 2.2210141945031707
+ }
+}

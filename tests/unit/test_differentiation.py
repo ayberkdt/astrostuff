@@ -458,3 +458,48 @@ def test_reused_steps_see_a_dependence_that_was_absent_at_the_first_point():
     later, _ = d._finite_jacobian(momentum, np.array([0.5, 1.5]), plan)
     assert later[0, 0] == pytest.approx(-np.sin(0.5) * 1.5, rel=1e-9, abs=0)
     assert later[0, 1] == pytest.approx(2.0 + np.cos(0.5), rel=1e-9, abs=0)
+
+
+# ---- the parts, one by one ------------------------------------------------------------------------------------------------
+
+
+def test_one_component_that_is_not_analytic_is_enough_to_refuse():
+    def f(x):
+        return np.array([x[0] ** 2, x[0] * np.abs(x[1]), x[1] ** 3])
+
+    x = np.array([0.7, -0.4])
+    with pytest.raises(d.NotAnalyticError):
+        d.jacobian(f, x)
+    assert d.jacobian(f, x, method="finite") == pytest.approx(np.array([[1.4, 0], [0.4, -0.7], [0, 0.48]]), abs=1e-9)
+
+
+def test_the_error_of_inner_differences_is_the_largest_over_the_largest():
+    trace = d._Trace()
+    d._note_inner(trace, np.array([1.0, -4.0]), np.array([0.1, 1e-3]))
+    assert (trace.inner_size, trace.inner_abs, trace.inner_error) == (4.0, 0.1, 0.025)
+    d._note_inner(trace, np.array([2.0, np.nan]), np.array([0.2, np.inf]))
+    assert (trace.inner_size, trace.inner_abs, trace.inner_error) == (4.0, 0.2, 0.05)
+    d._note_inner(trace, np.array([0.0]), np.array([100.0]))
+    assert trace.inner_error == 1.0
+    empty = d._Trace()
+    d._note_inner(empty, np.array([0.0]), np.array([1.0]))
+    assert empty.inner_error == 0.0 and empty.index == 0 and empty.recording
+
+
+def test_a_constant_element_needs_no_step():
+    ratio = d._ratio(np.array([5.0, 5.0]), np.array([1.0, 1.0]), np.array([5.0, 5.0]), np.array([True, False]), 0)
+    assert ratio[0] == 0.0 and ratio[1] == pytest.approx(1.0 / (d._ACCEPT_REL * 5.0))
+
+
+def test_residues_are_small_at_every_step_and_noisy_at_half_of_them():
+    # elements: small and noisy everywhere; small at one step only; small but smooth; without any usable step
+    tiny = {0: np.array([1, 1, 1, 1], dtype=bool), 1: np.array([1, 0, 1, 1], dtype=bool)}
+    noisy = {0: np.array([1, 1, 0, 1], dtype=bool), 1: np.array([0, 1, 0, 1], dtype=bool)}
+    six = np.array([1.0, 1.0, 1.0, np.nan])
+    error, quotient, no = np.full(4, 2.0), np.full(4, 3.0), np.zeros(4, dtype=bool)
+    results = {k: (six, error, quotient, no) for k in (0, 1)}
+    extras = {k: (tiny[k], noisy[k], np.full(4, 7.0), 9.0) for k in (0, 1)}
+    out = d._residues(results, extras, no)
+    for k in (0, 1):
+        assert out[k][1].tolist() == [7.0, 2.0, 2.0, 2.0]  # the bound in place of the error
+        assert out[k][2].tolist() == [9.0, 3.0, 3.0, 3.0]  # and the size of the tensor

@@ -497,6 +497,8 @@ def integrate_geodesic(
     diffs = np.diff(params)
     if not (np.all(diffs > 0.0) or np.all(diffs < 0.0)):
         raise ValueError("affine_parameters must be strictly monotonic")
+    if not (rtol > 0.0 and atol >= 0.0):
+        raise ValueError("the tolerances must be positive")
     start = np.concatenate([_point(x0, "x0"), _point(u0, "u0")])
     n = np.size(x0)
     if start.size != 2 * n:

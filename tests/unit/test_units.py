@@ -42,6 +42,7 @@ from kozmos.core.units import (
     with_units,
 )
 from kozmos.cosmology import distances
+from kozmos.cosmology.noether_dark_energy import thawing_eos
 from kozmos.ephemeris import kepler
 from kozmos.radiation import infrared, magnitudes
 from kozmos.star_formation import clouds, laws
@@ -472,6 +473,17 @@ def test_suffix_grammar_examples(name, expression):
     assert unit_from_suffix(name) == Unit.parse(expression)
 
 
+def test_letters_that_only_look_like_units():
+    # omega_m is the density of matter and not a length, J2 is no square of an energy: such a Quantity was refused before
+    names = ("omega_m", "omega_k", "lowest_w", "highest_w", "quadrupole_j2")
+    assert all(unit_from_suffix(name) is None for name in names)
+    assert unit_from_suffix("radius_m") == Unit.parse("m") and unit_from_suffix("luminosity_w") == Unit.parse("W")
+    checked = with_units(thawing_eos)
+    assert checked(0.5, Quantity(0.3, "1")) == thawing_eos(0.5, 0.3)
+    with pytest.raises(UnitError):
+        checked(0.5, Quantity(0.3, "m"))
+
+
 def test_first_token_is_numerator_following_tokens_are_denominators():
     assert unit_from_suffix("a_m3_s2").dimension == Dimension.of(L=3, T=-2)
     assert unit_from_suffix("a_s2_m3").dimension == Dimension.of(L=-3, T=2)
@@ -482,6 +494,7 @@ def test_number_and_column_density_exception():
     """this project's choice: a single positive power after these stems is a reciprocal."""
     assert unit_from_suffix("number_density_m3") == Unit.parse("m^-3")
     assert unit_from_suffix("column_density_m2") == Unit.parse("m^-2")
+    assert unit_from_suffix("hydrogen_density_m3") == Unit.parse("m^-3")
     assert unit_from_suffix("mass_density_kg_m3") == Unit.parse("kg m^-3")  # two tokens: ordinary rule
     assert unit_from_suffix("comoving_volume_mpc3") == Unit.parse("Mpc^3")
 

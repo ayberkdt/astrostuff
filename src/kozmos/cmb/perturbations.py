@@ -380,8 +380,11 @@ class _Block:
             states.append(y)
         return states, step
 
-    def solve(self, times: Array) -> list[tuple[Array, ...]]:
+    def solve(self, wanted: Array) -> list[tuple[Array, ...]]:
+        """The perturbations at the wanted times. The integration also stops wherever the dark energy changes suddenly."""
         start = min(0.02 / float(self.k[-1]), 0.3)
+        sudden = self.u._sudden
+        times = np.union1d(wanted, sudden[(sudden > max(start, 1.0)) & (sudden < wanted[-1])])
         # short waves neither see the decay of the potentials after recombination nor scatter again
         switch = max(120.0 / float(self.k[0]), 700.0 if self.k[0] < _BLOCKS[5] else self.transparent)
         early = times[times <= switch]
@@ -403,7 +406,8 @@ class _Block:
             out += [
                 self.streaming(float(s), q, self.background(float(s)), True) for s, q in zip(late, states, strict=True)
             ]
-        return out  # type: ignore[return-value]
+        kept = np.isin(times, wanted)
+        return [row for row, keep in zip(out, kept, strict=True) if keep]  # type: ignore[misc]
 
 
 def _background_table(u: Universe) -> CubicSpline:
@@ -419,17 +423,18 @@ def _background_table(u: Universe) -> CubicSpline:
     baryons, cold = g * u.omega_b / a, g * u.omega_c / a
     photons, neutrinos = g * u._photons / a**2, g * (u._radiation - u._photons) / a**2
     dark = u.dark_energy_density(a)
+    # d X / d ln a of the density X itself, not X times the slope of ln X: X may vanish, and may appear suddenly
     if motion is not None:
-        slope = -6.0 * motion.kinetic / motion.energy
+        change = -6.0 * motion.kinetic / motion.energy * dark
     else:
-        slope = np.gradient(np.log(np.maximum(dark, 1e-300)), u._log_a) if u.dark_energy is not None else 0.0 * a
-    pull = u.omega_b / a + u.omega_c / a + 2.0 * u._radiation / a**2 + u._dark * dark * a**2 * (-2.0 - slope)
+        change = np.gradient(dark, u._log_a, edge_order=2) if u.dark_energy is not None else 0.0 * a
+    pull = u.omega_b / a + u.omega_c / a + 2.0 * u._radiation / a**2 - u._dark * a**2 * (2.0 * dark + change)
     inertia = baryons + cold + 4.0 / 3.0 * (photons + neutrinos)
     for m in u._masses:
         rho, p = u._neutrino(m, a)
         pull = pull + u._one_neutrino * (rho + 3.0 * p) / a**2
         inertia = inertia + g * u._one_neutrino * (rho + p) / a**2
-    inertia_dark = g * u._dark * dark * a**2 * (-slope / 3.0)
+    inertia_dark = -g * u._dark * a**2 * change / 3.0
     columns = (
         a,
         u.expansion,
@@ -446,9 +451,9 @@ def _background_table(u: Universe) -> CubicSpline:
     if motion is not None:
         columns += (inertia_dark, motion.rate, motion.force, motion.stiffness)
     elif u.scalar_field and u.dark_energy is not None:
-        w, change = u.dark_energy_equation_of_state(u._log_a)
+        w, turning = u.dark_energy_equation_of_state(u._log_a)
         moving = np.maximum(1.0 + w, 0.0)
-        columns += (g * u._dark * dark * a**2, w, moving, u.expansion * change / np.maximum(moving, _FROZEN))
+        columns += (g * u._dark * dark * a**2, w, moving, u.expansion * turning / np.maximum(moving, _FROZEN))
     return CubicSpline(np.log(u.conformal_time), np.array(columns).T)
 
 
@@ -538,7 +543,7 @@ def mode_functions(
     k, eta = np.asarray(wavenumbers, dtype=float), np.asarray(times, dtype=float)
     if k.ndim != 1 or eta.ndim != 1 or k.size == 0 or eta.size == 0:
         raise ValueError("wavenumbers and times must be one-dimensional and not empty")
-    if np.any(k <= 0.0) or np.any(np.diff(k) <= 0.0) or np.any(np.diff(eta) <= 0.0):
+    if not np.all(k > 0.0) or not np.all(np.diff(k) > 0.0) or not np.all(np.diff(eta) > 0.0):
         raise ValueError("wavenumbers must be positive, and wavenumbers and times increasing")
     if eta[0] < 1.0 or eta[-1] > universe.age_conformal * (1.0 + 1e-12):
         raise ValueError("times must lie between 1 Mpc and today")

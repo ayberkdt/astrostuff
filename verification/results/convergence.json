@@ -1,0 +1,316 @@
+{
+ "leapfrog, kick first": {
+  "compared with": "Kepler's equation",
+  "promised": 2,
+  "observed": 2.0,
+  "holds": true,
+  "resolution": [
+   100.0,
+   200.0,
+   400.0,
+   800.0,
+   1600.0
+  ],
+  "relative error": [
+   0.0784,
+   0.0196,
+   0.00491,
+   0.00123,
+   0.000307
+  ]
+ },
+ "leapfrog, drift first": {
+  "compared with": "Kepler's equation",
+  "promised": 2,
+  "observed": 1.9999,
+  "holds": true,
+  "resolution": [
+   100.0,
+   200.0,
+   400.0,
+   800.0,
+   1600.0
+  ],
+  "relative error": [
+   0.0516,
+   0.013,
+   0.00325,
+   0.000814,
+   0.000203
+  ]
+ },
+ "Forest and Ruth": {
+  "compared with": "Kepler's equation",
+  "promised": 4,
+  "observed": 3.9994,
+  "holds": true,
+  "resolution": [
+   100.0,
+   200.0,
+   400.0,
+   800.0,
+   1600.0
+  ],
+  "relative error": [
+   0.00184,
+   0.000118,
+   7.43e-06,
+   4.65e-07,
+   2.91e-08
+  ]
+ },
+ "variational, one stage": {
+  "compared with": "Kepler's equation",
+  "promised": 2,
+  "observed": 2.0039,
+  "holds": true,
+  "resolution": [
+   50.0,
+   100.0,
+   200.0,
+   400.0
+  ],
+  "relative error": [
+   0.552,
+   0.132,
+   0.0328,
+   0.00817
+  ]
+ },
+ "variational, two stages": {
+  "compared with": "Kepler's equation",
+  "promised": 4,
+  "observed": 3.9991,
+  "holds": true,
+  "resolution": [
+   50.0,
+   100.0,
+   200.0,
+   400.0
+  ],
+  "relative error": [
+   0.00117,
+   7.37e-05,
+   4.62e-06,
+   2.89e-07
+  ]
+ },
+ "variational, three stages": {
+  "compared with": "Kepler's equation",
+  "promised": 6,
+  "observed": 5.9975,
+  "holds": true,
+  "resolution": [
+   25.0,
+   50.0,
+   100.0,
+   200.0
+  ],
+  "relative error": [
+   0.000175,
+   2.78e-06,
+   4.36e-08,
+   6.83e-10
+  ]
+ },
+ "geodesic around a black hole": {
+  "compared with": "integral over the orbit",
+  "promised": "tolerance",
+  "observed": 1.1689,
+  "holds": true,
+  "resolution": [
+   100000.0,
+   1000000.0,
+   10000000.0,
+   100000000.0,
+   1000000000.0,
+   10000000000.0
+  ],
+  "relative error": [
+   2.2e-06,
+   4.59e-07,
+   4.59e-09,
+   1.29e-09,
+   5.63e-11,
+   2.45e-10
+  ]
+ },
+ "gravity on a mesh": {
+  "compared with": "displacement in one dimension",
+  "promised": 2,
+  "observed": 1.988,
+  "holds": true,
+  "resolution": [
+   8.0,
+   16.0,
+   32.0,
+   64.0
+  ],
+  "relative error": [
+   0.172,
+   0.0478,
+   0.0123,
+   0.0031
+  ]
+ },
+ "growth of structure": {
+  "compared with": "hypergeometric function",
+  "promised": "tolerance",
+  "observed": 0.8759,
+  "holds": true,
+  "resolution": [
+   1000.0,
+   10000.0,
+   100000.0,
+   1000000.0,
+   10000000.0,
+   100000000.0
+  ],
+  "relative error": [
+   3.45e-05,
+   7.23e-07,
+   4.34e-07,
+   8.12e-08,
+   9.01e-09,
+   4.95e-10
+  ]
+ },
+ "perturbations of the early universe": {
+  "compared with": "tolerance 1e-8",
+  "promised": "tolerance",
+  "observed": 0.8878,
+  "holds": true,
+  "resolution": [
+   333.333,
+   1000.0,
+   3333.33,
+   10000.0,
+   33333.3,
+   100000.0
+  ],
+  "relative error": [
+   0.00767,
+   0.00288,
+   0.00107,
+   0.000386,
+   0.00013,
+   4.84e-05
+  ]
+ },
+ "spectrum of the microwave background": {
+  "compared with": "accuracy 4",
+  "promised": 2,
+  "observed": 3.5489,
+  "holds": true,
+  "resolution": [
+   0.5,
+   0.75,
+   1.0,
+   1.5,
+   2.0
+  ],
+  "relative error": [
+   0.00581,
+   0.000901,
+   0.000325,
+   7.76e-05,
+   5.33e-05
+  ]
+ },
+ "lensing of the spectra": {
+  "compared with": "4000 nodes",
+  "promised": "digits per node",
+  "observed": 0.0056,
+  "holds": true,
+  "resolution": [
+   600.0,
+   900.0,
+   1200.0,
+   1500.0,
+   1800.0
+  ],
+  "relative error": [
+   0.000125,
+   0.000987,
+   1.43e-05,
+   7.24e-07,
+   2.01e-11
+  ]
+ },
+ "recombination": {
+  "compared with": "tolerance 1e-11",
+  "promised": "tolerance",
+  "observed": 0.9226,
+  "holds": true,
+  "resolution": [
+   1000.0,
+   10000.0,
+   100000.0,
+   1000000.0,
+   10000000.0,
+   100000000.0
+  ],
+  "relative error": [
+   0.000887,
+   0.000217,
+   5.74e-06,
+   2.01e-06,
+   2.66e-07,
+   2.13e-08
+  ]
+ },
+ "waves on the equator": {
+  "compared with": "Matsuno's cubic equation",
+  "promised": 2,
+  "observed": 2.0011,
+  "holds": true,
+  "resolution": [
+   100.0,
+   200.0,
+   400.0
+  ],
+  "relative error": [
+   0.0297,
+   0.00741,
+   0.00185
+  ]
+ },
+ "pulsations of a star": {
+  "compared with": "extrapolation",
+  "promised": 2,
+  "observed": 1.9979,
+  "holds": true,
+  "resolution": [
+   100.0,
+   200.0,
+   400.0
+  ],
+  "relative error": [
+   3.52e-05,
+   8.84e-06,
+   2.21e-06
+  ]
+ },
+ "light of a star in a pixel": {
+  "compared with": "scipy.integrate.dblquad",
+  "promised": "digits per node",
+  "observed": 1.7953,
+  "holds": true,
+  "resolution": [
+   1.0,
+   2.0,
+   3.0,
+   4.0,
+   5.0,
+   6.0
+  ],
+  "relative error": [
+   0.0572,
+   0.000434,
+   7.13e-06,
+   2.35e-07,
+   1.91e-09,
+   5.02e-11
+  ]
+ }
+}

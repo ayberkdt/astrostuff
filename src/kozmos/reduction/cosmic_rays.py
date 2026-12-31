@@ -102,6 +102,8 @@ def detect_cosmic_rays(
     ------------
     tests/unit/test_cosmic_rays.py: completeness of cosmic rays added to a synthetic star field and preservation of the stars.
     """
+    if not (gain_e_adu > 0.0 and read_noise_e >= 0.0 and sigma_lim > 0.0):
+        raise ValueError("gain and limit must be positive and the read noise not negative")
     image = np.asarray(image_adu, dtype=float)
     cleaned = image.copy()
     mask = np.zeros(image.shape, dtype=bool)

@@ -151,7 +151,7 @@ def equivalent_width(
     f = np.asarray(flux, dtype=float)
     if lam.ndim != 1 or f.shape != lam.shape or lam.size < 3:
         raise ValueError("wavelength_angstrom and flux must be 1-D arrays of the same length (at least 3)")
-    if np.any(np.diff(lam) <= 0):
+    if not np.all(np.diff(lam) > 0):
         raise ValueError("wavelength_angstrom must be strictly increasing")
     lambda_1, lambda_2 = float(window_angstrom[0]), float(window_angstrom[1])
     if not lambda_2 > lambda_1:
@@ -475,7 +475,7 @@ def voigt_profile(x: ArrayLike, sigma: ArrayLike, gamma: ArrayLike) -> Array:
     xa, sa, ga = np.broadcast_arrays(*(np.asarray(v, dtype=float) for v in (x, sigma, gamma)))
     if np.any(sa < 0) or np.any(ga < 0):
         raise ValueError("sigma and gamma must be >= 0")
-    out = np.zeros(xa.shape)
+    out = np.where(np.isnan(sa) | np.isnan(ga), np.nan, 0.0)
     gauss_only = (sa > 0) & (ga == 0)
     lorentz_only = (sa == 0) & (ga > 0)
     both = (sa > 0) & (ga > 0)

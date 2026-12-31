@@ -64,6 +64,8 @@ def aperture_photometry(
     ------------
     tests/unit/test_photometry.py: area πr² on a flat image; enclosed flux fraction 1 − exp(−r²/2σ²) for a Gaussian star.
     """
+    if not radius > 0.0 or (annulus is not None and not 0.0 <= annulus[0] < annulus[1]):
+        raise ValueError("the radius must be positive and the annulus must have an inner and a larger outer radius")
     g = np.asarray(image, dtype=float)
     ny, nx = g.shape
     subpixel_offsets = (np.arange(subpixels) + 0.5) / subpixels - 0.5

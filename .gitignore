@@ -26,3 +26,4 @@ papers/**/*.fdb_latexmk
 papers/**/*.fls
 papers/**/*.log
 papers/**/*.out
+verification/cache/

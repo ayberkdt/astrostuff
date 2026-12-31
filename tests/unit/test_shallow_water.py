@@ -46,7 +46,7 @@ def test_matsunos_frequencies_solve_his_equation():
     assert np.max(np.abs(yanai**2 - k * yanai - 1.0)) < 1e-12
     assert np.array_equal(equatorial_wave_frequencies(k, -1)[0], k)
     rossby = equatorial_wave_frequencies(1e6, 3)[1]
-    assert rossby == pytest.approx(-1e6 / (1e12 + 7.0), rel=1e-12)  # no loss of digits
+    assert rossby == pytest.approx(-1e6 / (1e12 + 7.0), rel=1e-12, abs=0.0)  # no loss of digits
     with pytest.raises(ValueError):
         equatorial_wave_frequencies(1.0, -2)
 

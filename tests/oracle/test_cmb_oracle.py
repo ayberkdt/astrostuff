@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from kozmos.archives.planck_lite import load_planck_lite
-from kozmos.cmb import Universe, cmb_spectra, lens_spectra, matter_power
+from kozmos.cmb import Universe, cmb_spectra, lens_spectra, matter_power, recombination
 from kozmos.cosmology.cmb_likelihood import bandpower_residuals
 from kozmos.cosmology.power_spectrum import top_hat_sigma
 
@@ -153,3 +153,17 @@ def test_planck_likelihood(tmp_path):
     mine = bandpower_residuals(data, s.tt, s.te, s.ee)
     assert mine @ mine == pytest.approx(theirs @ theirs, abs=1.5)
     assert np.sum((mine - theirs) ** 2) < 1.0
+
+
+def test_the_numbers_that_stand_for_cosmorec_are_those_of_camb():
+    """The changes of the recombination equations that make them agree with the multilevel code: a double entry."""
+    theirs = camb.recombination.Recfast()
+    lines = (
+        (theirs.AGauss1, theirs.zGauss1, theirs.wGauss1),
+        (theirs.AGauss2, theirs.zGauss2, theirs.wGauss2),
+    )
+    assert (recombination.HYDROGEN_FUDGE, recombination._HELIUM_OPACITY) == (
+        theirs.RECFAST_fudge,
+        theirs.RECFAST_fudge_He,
+    )
+    assert np.array(recombination._LINE) == pytest.approx(np.array(lines), rel=1e-12, abs=0.0)

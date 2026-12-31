@@ -24,6 +24,22 @@
       "requirement": {
         "kind": "code_test"
       }
+    },
+    {
+      "claim_id": "inversion.strict_limits.strict_range#one_maximum",
+      "proposition": "for functions that rise to one maximum and fall after it both ends are those of a general program for convex problems, solved for every place of the maximum",
+      "scope": {
+        "seed": {
+          "points": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
     }
   ]
 }

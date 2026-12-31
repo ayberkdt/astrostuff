@@ -33,7 +33,9 @@ def test_the_geodesics_of_the_lifted_metric_have_the_hamiltonian_of_the_system()
         lifted = np.append(p, 1.0)
         hamiltonian = 0.5 * lifted @ np.linalg.solve(metric(np.append(q, 0.7)), lifted)
         pi = p - vector(q)
-        assert hamiltonian == pytest.approx(0.5 * pi @ np.linalg.solve(kinetic(q), pi) + potential(q) + 3.0, rel=1e-13)
+        assert hamiltonian == pytest.approx(
+            0.5 * pi @ np.linalg.solve(kinetic(q), pi) + potential(q) + 3.0, rel=1e-13, abs=0.0
+        )
 
 
 def _count(potential, q0, degrees, **options):

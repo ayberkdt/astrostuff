@@ -164,6 +164,8 @@ def subtract_dynamic_sky(
     t = np.asarray(times, dtype=float)
     if k.ndim != 3 or t.shape != (k.shape[0],):
         raise ValueError("frames must have shape (K, Y, X) and times shape (K,)")
+    if not np.all(np.isfinite(t)):
+        raise ValueError("the times must be finite")
     if n_neighbors < 3 or n_neighbors >= k.shape[0]:
         raise ValueError("number of neighbors must be at least 3 and smaller than the number of frames")
     m = None if masks is None else np.asarray(masks, dtype=bool)

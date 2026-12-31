@@ -608,8 +608,10 @@ def integrate_lagrangian(
     q0_arr, v0_arr = _state(q0, v0)
     n = q0_arr.size
     t_arr = np.asarray(times, dtype=float)
-    if t_arr.ndim != 1 or t_arr.size < 2 or np.any(np.diff(t_arr) <= 0.0):
+    if t_arr.ndim != 1 or t_arr.size < 2 or not np.all(np.diff(t_arr) > 0.0):
         raise ValueError("times must be a strictly increasing 1-D array with at least two values")
+    if not (rtol > 0.0 and atol >= 0.0):
+        raise ValueError("rtol must be positive and atol must not be negative")
 
     # the Lagrangian is checked for analyticity at the first state and at every output time; between them the
     # complex-step derivatives are used without that check (the error estimate of every acceleration is still enforced)
@@ -688,7 +690,7 @@ def action(lagrangian: Lagrangian, times: ArrayLike, q_path: ArrayLike, nodes: i
     """
     t_arr = np.asarray(times, dtype=float)
     q_arr = np.asarray(q_path, dtype=float)
-    if t_arr.ndim != 1 or t_arr.size < 4 or np.any(np.diff(t_arr) <= 0.0):
+    if t_arr.ndim != 1 or t_arr.size < 4 or not np.all(np.diff(t_arr) > 0.0):
         raise ValueError("times must be strictly increasing with at least four values")
     if q_arr.ndim == 1:
         q_arr = q_arr[:, None]

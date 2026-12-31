@@ -167,6 +167,12 @@ def bound_members(
     x, p = np.asarray(positions, dtype=float), np.asarray(momenta, dtype=float)
     if x.shape != p.shape or x.ndim != 2 or x.shape[0] != 3 or x.shape[1] == 0:
         raise ValueError("positions and momenta must have the same shape (3, n)")
+    if not (np.all(np.isfinite(x)) and np.all(np.isfinite(p))):
+        raise ValueError("positions and momenta must be finite")
+    if not (box_size > 0.0 and softening_length > 0.0 and a > 0.0):
+        raise ValueError("the size of the box, the softening length and the scale factor must be positive")
+    if not (np.isfinite(hubble_ratio) and np.isfinite(mass_strength)):
+        raise ValueError("hubble_ratio and mass_strength must be finite")
     n = x.shape[1]
     centre = halo_angular_momentum(x, p, box_size)[0]
     d = x - centre[:, None]

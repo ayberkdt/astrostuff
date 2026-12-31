@@ -88,6 +88,8 @@ def prepare_data(
     ------------
     tests/unit/test_hubble_diagram.py (synthetic data).
     """
+    if np.isnan(z_min):
+        raise ValueError("z_min must be a number")
     z = np.asarray(columns["zHD"], dtype=float)
     is_calibrator = np.asarray(columns["IS_CALIBRATOR"], dtype=float) == 1.0
     selected = (z > z_min) & ~is_calibrator

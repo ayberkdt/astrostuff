@@ -15,7 +15,8 @@ with c. So c . y, enlarged by its own error, is an upper limit on q. Two choices
 * ``confidence_limit``: a c chosen before looking at the data, best for an expected function. The limit then has its
   confidence for every f of the class, exactly, by the argument above and nothing else.
 
-Monotone functions are positive mixtures of steps, so they are covered by the same theorem with integrated kernels.
+Monotone functions are positive mixtures of steps, so they are covered by the same theorem with integrated kernels. Functions
+with one maximum are positive mixtures of blocks that contain the maximum, for each place of the maximum.
 
 The optimal c is found by the least-distance algorithm of Lawson and Hanson, which ends after finitely many steps. SciPy has
 it; every solution is checked against the conditions of an optimum, and found again with orthogonal factorizations if it
@@ -37,6 +38,7 @@ from scipy.stats import norm
 from kozmos._sources import source
 
 Array = NDArray[np.float64]
+Integers = NDArray[np.int64]
 Shape = Literal["positive", "decreasing", "increasing", "unimodal"]
 SHAPES = ("positive", "decreasing", "increasing", "unimodal")
 _EPS = float(np.finfo(float).eps)
@@ -116,7 +118,7 @@ def linear_data(
     tests/unit/test_inversion.py: whitening with correlated noise, rejection of wrong shapes.
     """
     t, y = np.asarray(grid, dtype=float), np.asarray(values, dtype=float)
-    if t.ndim != 1 or t.size < 2 or np.any(np.diff(t) <= 0.0):
+    if t.ndim != 1 or t.size < 2 or not np.all(np.diff(t) > 0.0):
         raise ValueError("the grid must be increasing and have at least two points")
     if callable(kernel):
         edges = np.concatenate([[t[0]], 0.5 * (t[1:] + t[:-1]), [t[-1]]])
@@ -138,19 +140,65 @@ def linear_data(
     return LinearData(t, k, y, factor)
 
 
-def _generators(size: int, shape: Shape, mode: int | None = None) -> Array:
-    """Columns whose positive combinations are the functions of the class, on the grid."""
-    lower = np.tril(np.ones((size, size)))  # column j: zero before j, one from j on
+def _blocks(size: int, pairs: Integers) -> Array:
+    """Columns that are one from the first to the last cell of every pair, and zero elsewhere."""
+    place = np.arange(size)[:, None]
+    return ((place >= pairs[:, 0]) & (place <= pairs[:, 1])).astype(float)
+
+
+def _first_pairs(size: int, shape: Shape, mode: int | None) -> Integers:
+    """Blocks whose positive mixtures are the functions of the class on the grid.
+
+    Single cells make every positive function, and blocks that reach one end of the grid every monotone one. For a
+    function with its maximum in a given cell these are only the blocks that begin or end there; see ``_over_blocks``.
+    """
+    place = np.arange(size)
     if shape == "positive":
-        return np.eye(size)
+        return np.column_stack([place, place])
     if shape == "increasing":
-        return lower
+        return np.column_stack([place, np.full(size, size - 1)])
     if shape == "decreasing":
-        return lower.T
-    assert mode is not None  # unimodal: every interval that contains the mode is a generator, but the steps suffice
-    left, right = lower[:, : mode + 1].copy(), lower.T[:, mode:].copy()
-    left[mode + 1 :], right[:mode] = 0.0, 0.0
-    return np.column_stack([left, right[:, 1:]]) if mode < size - 1 else left
+        return np.column_stack([np.zeros(size, dtype=np.int64), place])
+    assert mode is not None
+    return np.column_stack([np.minimum(place, mode), np.maximum(place, mode)])
+
+
+def _over_blocks[T](
+    cells: Array, pairs: Integers, mode: int | None, attempt: Callable[[Array], tuple[T, Array, float]]
+) -> tuple[T, Integers]:
+    """Solve a problem for all functions of a class; return its solution and the blocks that were needed.
+
+    ``attempt(basis)`` solves it for the positive mixtures of some blocks. It also returns one number for every cell, the sum of
+    which over a block says how much the solution is worse than it would be with this block, and how large such a sum may be by
+    rounding. A function with its maximum in the cell ``mode`` is a mixture of all blocks that contain this cell, up to
+    M^2 / 4 of them. Few take part in a solution, so those that the solution misses are added until it misses none.
+    """
+    size = cells.shape[1]
+    while True:
+        solution, missing, rounding = attempt(_blocks(size, pairs))
+        if mode is None:
+            return solution, pairs
+        left, right = _sums(missing, mode)
+        sums = left[:, None] + right  # over the block from a (rows) to b (columns)
+        before, after = _sums(cells, mode)
+        reach = np.sum(before**2, axis=0)[:, None] + np.sum(after**2, axis=0) + 2.0 * before.T @ after
+        depth = sums / np.sqrt(np.maximum(reach, 1e-300))
+        a, b = np.arange(mode + 1), np.arange(size - mode)
+        wanted = np.zeros(sums.shape, dtype=bool)
+        wanted[a, np.argmax(depth, axis=1)] = wanted[np.argmax(depth, axis=0), b] = True
+        wanted &= sums > rounding
+        wanted[pairs[:, 0], pairs[:, 1] - mode] = False
+        if not wanted.any():
+            return solution, pairs
+        new = np.argwhere(wanted)
+        pairs = np.vstack([pairs, np.column_stack([new[:, 0], new[:, 1] + mode])])
+
+
+def _sums(cells: Array, mode: int) -> tuple[Array, Array]:
+    """Sums from every cell a <= mode to the mode, and from behind the mode to every cell b >= mode (none for b = mode)."""
+    before = np.cumsum(cells[..., mode::-1], axis=-1)[..., ::-1]
+    after = np.cumsum(cells[..., mode + 1 :], axis=-1)
+    return before, np.concatenate([np.zeros((*cells.shape[:-1], 1)), after], axis=-1)
 
 
 def _active_set(matrix: Array, target: Array) -> Array:
@@ -229,6 +277,19 @@ def _nearest(columns: Array, target: Array) -> tuple[Array, float]:
     size = np.maximum(np.linalg.norm(columns, axis=0), 1e-300)
     x, rest = _positive_least_squares(columns / size, target)
     return x / size, rest
+
+
+def _nearest_function(cells: Array, target: Array, shape: Shape, mode: int | None) -> tuple[Array, float, Integers]:
+    """The function of a class whose whitened data are closest to the target, the distance, and the blocks it needs."""
+
+    def attempt(basis: Array) -> tuple[tuple[Array, float], Array, float]:
+        x, rest = _nearest(cells @ basis, target)
+        f = basis @ x
+        gain = cells.T @ (target - cells @ f)
+        return (f, rest), gain, 1e-11 * float(np.linalg.norm(target)) * float(np.max(np.linalg.norm(cells, axis=0)))
+
+    (f, rest), pairs = _over_blocks(cells, _first_pairs(cells.shape[1], shape, mode), mode, attempt)
+    return f, rest, pairs
 
 
 class _NoLimitError(ValueError):
@@ -314,30 +375,36 @@ def _check(data: LinearData, weight: ArrayLike, shape: str) -> Array:
 
 def _limit(data: LinearData, weight: Array, target: Array, radius: float, shape: Shape, sign: int) -> Limit:
     """The limit c . target + radius |c| for the best c; ``target`` and the noise are whitened."""
-    modes = range(data.grid.size) if shape == "unimodal" else (None,)
-    best: Limit | None = None
-    for mode in modes:
-        basis = _generators(data.grid.size, shape, mode)
-        rows = data.whitened(data.kernel @ basis).T
-        if mode is not None and _nearest(rows.T, target)[1] >= radius:
-            continue  # no function with its maximum here fits the data
-        w = sign * (weight @ basis)
-        size = max(float(np.max(np.abs(w))), 1e-300)
+    cells = data.whitened(data.kernel)
+
+    def attempt(basis: Array) -> tuple[Limit, Array, float]:
+        rows, w = (cells @ basis).T, sign * (weight @ basis)
         reach = np.linalg.norm(rows, axis=1)
         seen = reach > 1e-13 * float(np.max(reach))  # what no datum sees is free: it must not add to the property
-        if np.any(w[~seen] > 1e-12 * size):
+        largest = max(float(np.max(np.abs(w))), 1e-300)
+        if np.any(w[~seen] > 1e-12 * largest):
             raise _NoLimitError
         x = np.zeros(w.size)
-        u, x[seen] = _dominate(rows[seen], w[seen] + 1e-11 * size, target, radius)  # absorbs rounding errors
+        u, x[seen] = _dominate(rows[seen], w[seen] + 1e-11 * largest, target, radius)  # absorbs rounding errors
         length = float(np.linalg.norm(u))
         f = basis @ (x * (radius / length if length > 0.0 else 1.0))
         found = Limit(
             sign * (float(target @ u) + radius * length),
             float(weight @ f),
             sign * solve_triangular(data.factor, u, lower=True, trans=1),
-            float(np.min(rows[seen] @ u - w[seen])) / size,
+            float(np.min(rows[seen] @ u - w[seen])) / largest,
             f,
         )
+        return found, sign * weight - u @ cells, 1e-10 * largest
+
+    best: Limit | None = None
+    for mode in range(data.grid.size) if shape == "unimodal" else (None,):
+        pairs = _first_pairs(data.grid.size, shape, mode)
+        if mode is not None:
+            _, rest, pairs = _nearest_function(cells, target, shape, mode)
+            if rest >= radius:
+                continue  # no function with its maximum here fits the data
+        found, _ = _over_blocks(cells, pairs, mode, attempt)
         if best is None or sign * found.value > sign * best.value:
             best = found
     assert best is not None
@@ -390,6 +457,7 @@ def strict_range(
     Verification
     ------------
     tests/unit/test_inversion.py: closed forms with one and two data, a general convex solver, and random functions.
+    tests/unit/test_gaps_second_lot.py: functions with one maximum, against a general solver and random functions.
     """
     w = _check(data, weight, shape)
     if not chi2_limit > 0.0:
@@ -514,16 +582,16 @@ def smallest_chi_square(data: LinearData, shape: Shape = "positive") -> tuple[fl
     Verification
     ------------
     tests/unit/test_inversion.py: isotonic regression by averaging adjacent data, and optimality conditions.
+    tests/unit/test_gaps_second_lot.py: functions with one maximum, against all blocks at once in another solver.
     """
     if shape not in SHAPES:
         raise ValueError(f"shape must be one of {SHAPES}")
-    y = data.whitened(data.values)
+    cells, y = data.whitened(data.kernel), data.whitened(data.values)
     best: tuple[float, Array] | None = None
     for mode in range(data.grid.size) if shape == "unimodal" else (None,):
-        basis = _generators(data.grid.size, shape, mode)
-        x, rest = _nearest(data.whitened(data.kernel @ basis), y)
+        f, rest, _ = _nearest_function(cells, y, shape, mode)
         if best is None or rest**2 < best[0]:
-            best = (rest**2, basis @ x)
+            best = (rest**2, f)
     assert best is not None
     return best
 

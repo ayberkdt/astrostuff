@@ -8,8 +8,10 @@ from __future__ import annotations
 import json
 
 import numpy as np
+import resolution
 from common import HERE, RESULTS, ROOT, read
 from late import LATE, LateUniverse
+from scipy.stats import norm
 
 PAPER = ROOT / "papers" / "hubble_constant"
 EARLY = {
@@ -81,11 +83,49 @@ def into_readme(found: dict) -> None:
             cells = [found.get((early, w)) for w in LATE]
             text = ["—" if c is None else f"{c[2]:.1f} ({c[2] ** 0.5:.1f})" for c in cells]
             lines.append(f"| {words.get(early, early)} | " + " | ".join(text) + " |")
-    path = HERE / "README.md"
-    before, rest = path.read_text(encoding="utf-8").split("<!-- table from tables.py -->\n")
-    _, after = rest.split("<!-- end of the table -->\n")
-    marks = ("<!-- table from tables.py -->\n", "<!-- end of the table -->\n")
+    between("table from tables.py", "end of the table", lines)
+
+
+def between(begin: str, end: str, lines: list[str]) -> None:
+    """Replace what stands between two marks in README.md."""
+    path, marks = HERE / "README.md", (f"<!-- {begin} -->\n", f"<!-- {end} -->\n")
+    before, rest = path.read_text(encoding="utf-8").split(marks[0])
+    _, after = rest.split(marks[1])
     path.write_text(before + marks[0] + "\n".join(lines) + "\n" + marks[1] + after, encoding="utf-8")
+
+
+WORLDS = ("the real data", "a wrong ladder", "an early field", "another recombination")
+ROWS = (
+    ("price of the ladder", "standard, all data", "standard"),
+    ("price of the ladder", "any ionization, all data", "any ionization history"),
+    ("price of the ladder", "an axion-like field, all data", "early axion-like field"),
+    ("gain without the ladder", "any ionization, all data", "any ionization history"),
+    ("gain without the ladder", "an axion-like field, all data", "early axion-like field"),
+)
+
+
+def made_up(worlds: dict) -> tuple[list[str], list[str]]:
+    """The table of the made-up worlds, in Markdown and in LaTeX. A dash: not computed."""
+    markdown = ["| | " + " | ".join(WORLDS) + " |", "|---|" + "---|" * len(WORLDS)]
+    latex = ["\\begin{tabular}{lcccc}", "\\toprule",
+             " & " + " & ".join(name.replace("the real", "real") for name in WORLDS) + " \\\\", "\\midrule"]  # fmt: skip
+    titles = {
+        "price of the ladder": "Price of the ladder",
+        "gain without the ladder": "Gain over standard, without the ladder",
+    }
+    before = None
+    for what, early, words in ROWS:
+        if what != before:
+            markdown.append(f"| *{titles[what]}* |" + " |" * len(WORLDS))
+            latex.append(
+                ("\\addlinespace\n" if before else "") + f"\\multicolumn{{5}}{{l}}{{\\emph{{{titles[what]}}}}} \\\\"
+            )
+            before = what
+        found = [worlds.get(name, {}).get(early) for name in WORLDS]
+        cells = ["\u2014" if row is None else f"{abs(row[what]):.1f}" for row in found]
+        markdown.append(f"| {words} | " + " | ".join(cells) + " |")
+        latex.append(f"\\quad {words} & " + " & ".join(c.replace("\u2014", "---") for c in cells) + " \\\\")
+    return markdown, [*latex, "\\bottomrule", "\\end{tabular}"]
 
 
 def main() -> None:
@@ -205,6 +245,77 @@ def main() -> None:
         put(f"simmean{tag}", f"{simulated[late]['mean']:+.2f}")
         put(f"simwidth{tag}", f"{simulated[late]['standard deviation']:.2f}")
 
+    worlds, calibration = read("worlds"), read("calibration")
+    tag = {"standard, all data": "Std", "any ionization, all data": "Ion", "an axion-like field, all data": "Axion"}
+    for world, name in (("a wrong ladder", "wrong"), ("an early field", "early"), ("another recombination", "other")):
+        for early, row in worlds[world].items():
+            put(f"{name}{tag[early]}", f"{abs(row['price of the ladder']):.1f}")
+            put(f"{name}gain{tag[early]}", f"{abs(row['gain without the ladder']):.1f}")
+            put(f"{name}hubble{tag[early]}", f"{row['hubble constant'][1]:.1f}")
+        put(f"{name}hubbletrue", f"{worlds['truth'][world]['hubble_constant']:.1f}")
+    # the largest chi-square that is left where the truth belongs to the class and the data have no noise
+    left = {}
+    for world in worlds["truth"]:
+        stored = json.loads((RESULTS / "worlds" / world / "joint.json").read_text(encoding="utf-8"))
+        for early, row in worlds[world].items():
+            if row["holds the truth"]:
+                fit = stored[f"{early} | LCDM | {'without' if world == 'a wrong ladder' else 'with'} ladder"]
+                left[world, early] = fit["chi2"] - fit["weak limits"]
+    pulled = left.pop(("another recombination", "any ionization, all data"))
+    put("closureleft", f"{pulled:.2f}")
+    put("closurebest", f"{max(left.values()):.2f}")
+    put("ladderoffset", f"{abs(calibration['error of the ladder that explains the price [mag]']):.2f}")
+
+    def percent(share: float) -> str:
+        exact = 100.0 * share + 1e-9  # a half is rounded up
+        return f"{exact:.1f}" if share >= 0.0095 else f"{exact:.2f}"
+
+    drawn = calibration["worlds"]
+    put("draws", f"{drawn['standard']['draws']:,}".replace(",", "\\,"))
+    for sigma, name in (("1 sigma", "one"), ("2 sigma", "two"), ("3 sigma", "three")):
+        put(f"beyond{name}", percent(drawn["standard"]["price, any ionization"]["beyond"][sigma]["share"]))
+    gain = calibration["gain without ladder"]
+    put("chancegain", percent(gain["probability by chance"]))
+    put("chancegainsigma", f"{gain['standard deviations']:.1f}")
+    put("chancegainsimple", percent(gain["probability for chi-square with 11 degrees"]))
+    put("wrongprice", percent(drawn["a wrong ladder"]["price, any ionization"]["as small as seen"]["share"]))
+    put("wronggain", percent(drawn["a wrong ladder"]["gain with ladder"]["as large as seen"]["share"]))
+    put("seengain", f"{calibration['seen']['gain with ladder']:.1f}")
+    put("otherprice", percent(drawn["another recombination"]["price, standard"]["as large as seen"]["share"]))
+    rare = drawn["another recombination"]["price, any ionization"]["as large as seen"]["share"]
+    put("otherpriceion", percent(rare))
+    put("otherpriceionsigma", f"{norm.isf(rare / 2.0):.1f}")
+    field = read("by_chance")
+    none, wrong, there = (
+        field["worlds"][name]
+        for name in (
+            "no field, a ladder that is right",
+            "no field, a wrong ladder",
+            "an early field, a ladder that is right",
+        )
+    )
+    gain, price = field["gain without ladder"], field["price of a ladder that is right, if there is a field"]
+    put("fieldchance", percent(gain["probability"]))
+    put("fieldchancesigma", f"{gain['standard deviations']:.1f}")
+    put("fieldchancesimple", percent(gain["probability for chi-square with 3 degrees"]))
+    put("onlyfield", percent(price["probability"]))
+    put("onlyfieldsigma", f"{price['standard deviations']:.1f}")
+    put("pairs", f"{field['pairs of mass and angle']}")
+    for sigma, name in (("1 sigma", "one"), ("2 sigma", "two"), ("3 sigma", "three")):
+        put(f"fieldbeyond{name}", percent(there["price, field"]["beyond"][sigma]["share"]))
+        put(f"nofieldbeyond{name}", percent(none["price, field"]["beyond"][sigma]["share"]))
+    put("fieldwrongprice", percent(wrong["price, field"]["as small as seen"]["share"]))
+    put("fieldtruegain", percent(there["gain without ladder"]["as small as seen"]["share"]))
+    put("fieldtrueprice", percent(there["price, standard"]["as large as seen"]["share"]))
+    linear = field["linear model"]
+    put("lineargain", f"{linear['the real data']['gain without ladder']:.1f}")
+    put("linearprice", f"{linear['the real data']['price, field']:.1f}")
+    put("linearearly", f"{linear['an early field, a ladder that is right']['gain without ladder']:.1f}")
+    put("linearwrong", f"{linear['no field, a wrong ladder']['price, field']:.1f}")
+    moved, prices = resolution.changes(read("resolution"))
+    put("finer", f"{np.max(np.abs(moved)):.2f}")
+    put("finerprice", f"{np.max(np.abs(prices)):.2f}")
+
     (PAPER / "tables").mkdir(parents=True, exist_ok=True)
     (PAPER / "numbers.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
     rows = []
@@ -220,6 +331,9 @@ def main() -> None:
     table = ["\\begin{tabular}{lcccc}", "\\toprule", head, "\\midrule", *rows, "\\bottomrule", "\\end{tabular}"]
     (PAPER / "tables" / "price.tex").write_text("\n".join(table) + "\n", encoding="utf-8")
     into_readme(found)
+    markdown, latex = made_up(worlds)
+    between("worlds from tables.py", "end of the worlds", markdown)
+    (PAPER / "tables" / "worlds.tex").write_text("\n".join(latex) + "\n", encoding="utf-8")
     print("\n".join(rows))
 
 

@@ -1,0 +1,377 @@
+{
+ "with the tests of that time": {
+  "in the code": {
+   "errors": 368,
+   "found": 356,
+   "share": 0.9674,
+   "95 % interval": [
+    0.9439,
+    0.9812
+   ]
+  },
+  "in tables": {
+   "errors": 44,
+   "found": 42,
+   "share": 0.9545,
+   "95 % interval": [
+    0.8487,
+    0.9874
+   ]
+  }
+ },
+ "in the code": {
+  "errors": 368,
+  "found": 356,
+  "share": 0.9674,
+  "95 % interval": [
+   0.9439,
+   0.9812
+  ]
+ },
+ "in tables": {
+  "errors": 44,
+  "found": 42,
+  "share": 0.9545,
+  "95 % interval": [
+   0.8487,
+   0.9874
+  ]
+ },
+ "change nothing": 38,
+ "by kind": {
+  "comparison": {
+   "errors": 45,
+   "found": 44,
+   "share": 0.9778,
+   "95 % interval": [
+    0.8843,
+    0.9961
+   ]
+  },
+  "forgotten": {
+   "errors": 64,
+   "found": 63,
+   "share": 0.9844,
+   "95 % interval": [
+    0.9167,
+    0.9972
+   ]
+  },
+  "function": {
+   "errors": 37,
+   "found": 36,
+   "share": 0.973,
+   "95 % interval": [
+    0.8618,
+    0.9952
+   ]
+  },
+  "name": {
+   "errors": 44,
+   "found": 42,
+   "share": 0.9545,
+   "95 % interval": [
+    0.8487,
+    0.9874
+   ]
+  },
+  "number": {
+   "errors": 43,
+   "found": 40,
+   "share": 0.9302,
+   "95 % interval": [
+    0.8139,
+    0.976
+   ]
+  },
+  "operation": {
+   "errors": 76,
+   "found": 72,
+   "share": 0.9474,
+   "95 % interval": [
+    0.8723,
+    0.9793
+   ]
+  },
+  "order": {
+   "errors": 41,
+   "found": 41,
+   "share": 1.0,
+   "95 % interval": [
+    0.9143,
+    1.0
+   ]
+  },
+  "sign": {
+   "errors": 18,
+   "found": 18,
+   "share": 1.0,
+   "95 % interval": [
+    0.8241,
+    1.0
+   ]
+  }
+ },
+ "by package": {
+  "astrometry": {
+   "errors": 7,
+   "found": 6,
+   "share": 0.8571,
+   "95 % interval": [
+    0.4869,
+    0.9743
+   ]
+  },
+  "black_holes": {
+   "errors": 26,
+   "found": 25,
+   "share": 0.9615,
+   "95 % interval": [
+    0.8111,
+    0.9932
+   ]
+  },
+  "cmb": {
+   "errors": 25,
+   "found": 24,
+   "share": 0.96,
+   "95 % interval": [
+    0.8046,
+    0.9929
+   ]
+  },
+  "coordinates": {
+   "errors": 4,
+   "found": 4,
+   "share": 1.0,
+   "95 % interval": [
+    0.5101,
+    1.0
+   ]
+  },
+  "core": {
+   "errors": 48,
+   "found": 48,
+   "share": 1.0,
+   "95 % interval": [
+    0.9259,
+    1.0
+   ]
+  },
+  "cosmology": {
+   "errors": 38,
+   "found": 37,
+   "share": 0.9737,
+   "95 % interval": [
+    0.8651,
+    0.9953
+   ]
+  },
+  "ephemeris": {
+   "errors": 2,
+   "found": 2,
+   "share": 1.0,
+   "95 % interval": [
+    0.3424,
+    1.0
+   ]
+  },
+  "galaxies": {
+   "errors": 12,
+   "found": 12,
+   "share": 1.0,
+   "95 % interval": [
+    0.7575,
+    1.0
+   ]
+  },
+  "geometry": {
+   "errors": 16,
+   "found": 16,
+   "share": 1.0,
+   "95 % interval": [
+    0.8064,
+    1.0
+   ]
+  },
+  "inversion": {
+   "errors": 5,
+   "found": 4,
+   "share": 0.8,
+   "95 % interval": [
+    0.3755,
+    0.9638
+   ]
+  },
+  "io": {
+   "errors": 5,
+   "found": 5,
+   "share": 1.0,
+   "95 % interval": [
+    0.5655,
+    1.0
+   ]
+  },
+  "limits": {
+   "errors": 25,
+   "found": 25,
+   "share": 1.0,
+   "95 % interval": [
+    0.8668,
+    1.0
+   ]
+  },
+  "mechanics": {
+   "errors": 29,
+   "found": 28,
+   "share": 0.9655,
+   "95 % interval": [
+    0.8282,
+    0.9939
+   ]
+  },
+  "nucleosynthesis": {
+   "errors": 5,
+   "found": 4,
+   "share": 0.8,
+   "95 % interval": [
+    0.3755,
+    0.9638
+   ]
+  },
+  "observing": {
+   "errors": 1,
+   "found": 1,
+   "share": 1.0,
+   "95 % interval": [
+    0.2065,
+    1.0
+   ]
+  },
+  "photometry": {
+   "errors": 5,
+   "found": 4,
+   "share": 0.8,
+   "95 % interval": [
+    0.3755,
+    0.9638
+   ]
+  },
+  "radiation": {
+   "errors": 3,
+   "found": 3,
+   "share": 1.0,
+   "95 % interval": [
+    0.4385,
+    1.0
+   ]
+  },
+  "reduction": {
+   "errors": 3,
+   "found": 3,
+   "share": 1.0,
+   "95 % interval": [
+    0.4385,
+    1.0
+   ]
+  },
+  "relativity": {
+   "errors": 46,
+   "found": 44,
+   "share": 0.9565,
+   "95 % interval": [
+    0.8547,
+    0.988
+   ]
+  },
+  "spectroscopy": {
+   "errors": 8,
+   "found": 8,
+   "share": 1.0,
+   "95 % interval": [
+    0.6756,
+    1.0
+   ]
+  },
+  "star_formation": {
+   "errors": 9,
+   "found": 8,
+   "share": 0.8889,
+   "95 % interval": [
+    0.565,
+    0.9801
+   ]
+  },
+  "stars": {
+   "errors": 14,
+   "found": 14,
+   "share": 1.0,
+   "95 % interval": [
+    0.7847,
+    1.0
+   ]
+  },
+  "statistics": {
+   "errors": 4,
+   "found": 4,
+   "share": 1.0,
+   "95 % interval": [
+    0.5101,
+    1.0
+   ]
+  },
+  "time": {
+   "errors": 3,
+   "found": 3,
+   "share": 1.0,
+   "95 % interval": [
+    0.4385,
+    1.0
+   ]
+  },
+  "timeseries": {
+   "errors": 2,
+   "found": 2,
+   "share": 1.0,
+   "95 % interval": [
+    0.3424,
+    1.0
+   ]
+  },
+  "topology": {
+   "errors": 16,
+   "found": 15,
+   "share": 0.9375,
+   "95 % interval": [
+    0.7167,
+    0.9889
+   ]
+  },
+  "waves": {
+   "errors": 7,
+   "found": 7,
+   "share": 1.0,
+   "95 % interval": [
+    0.6457,
+    1.0
+   ]
+  }
+ },
+ "not found": [
+  "kozmos.astrometry.wcs:_angular_separation_arcsec | function | np.sin(d1) -> np.cos(d1)",
+  "kozmos.black_holes.basics:hawking_mass_loss_rate_kg_s | operation | 3.3638 * spin_one -> 3.3638 / spin_one",
+  "kozmos.cmb.lensing:_spectrum | number | 1 -> 0",
+  "kozmos.cosmology.power_spectrum:top_hat_window | operation | 1.0 - arr ** 2 / 10.0 + arr ** 4 / 280.0 - arr ** 6 / 15120.0 -> 1.0 - arr ** 2 / 10.0 + arr ** 4 / 280.0 + arr ** 6 / 15120.0",
+  "kozmos.inversion.strict_limits:_dominate | operation | 1e-09 * size -> 1e-09 / size",
+  "kozmos.mechanics.lagrangian:generalized_forces | name | t -> v_arr",
+  "kozmos.nucleosynthesis.light_elements:_Network.jacobian | operation | out[0, 1] += weak[1] -> out[0, 1] -= weak[1]",
+  "kozmos.photometry.background:background_map | number | 1 -> 2",
+  "kozmos.relativity.light_rings:light_ring_field | name | check -> metric",
+  "kozmos.relativity.light_rings:_region | forgotten | 0.5 * np.pi -> np.pi",
+  "kozmos.star_formation.laws:free_fall_sfr_surface_density | number | 1.0 -> 1.9",
+  "kozmos.topology.degree:_polygon | comparison | points.shape[0] > 1 -> points.shape[0] < 1",
+  "kozmos.cosmology.power_spectrum:_LOG_K | table | _LOG_K[367] -> 1 % more",
+  "kozmos.nucleosynthesis.plasma:_WEIGHTS | table | _WEIGHTS[43] -> 1 % more"
+ ],
+ "not reached": []
+}

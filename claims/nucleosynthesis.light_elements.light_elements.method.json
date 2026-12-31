@@ -41,6 +41,22 @@
       "requirement": {
         "kind": "code_test"
       }
+    },
+    {
+      "claim_id": "nucleosynthesis.light_elements.light_elements#observed",
+      "proposition": "for the density of baryons that Planck measured, helium (Fields et al. 2020) and deuterium (Cooke et al. 2018) agree with observation within two joint standard deviations, and lithium does not agree within five (the lithium problem)",
+      "scope": {
+        "element": {
+          "set": [
+            "helium-4",
+            "deuterium",
+            "lithium-7"
+          ]
+        }
+      },
+      "requirement": {
+        "kind": "code_test"
+      }
     }
   ]
 }

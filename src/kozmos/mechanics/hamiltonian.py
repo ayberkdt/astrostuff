@@ -474,8 +474,10 @@ def integrate_hamiltonian(
     q0_arr, p0_arr = _phase(q0, p0)
     n = q0_arr.size
     t_arr = np.asarray(times, dtype=float)
-    if t_arr.ndim != 1 or t_arr.size < 2 or np.any(np.diff(t_arr) <= 0.0):
+    if t_arr.ndim != 1 or t_arr.size < 2 or not np.all(np.diff(t_arr) > 0.0):
         raise ValueError("times must be a strictly increasing 1-D array with at least two values")
+    if not (rtol > 0.0 and atol >= 0.0):
+        raise ValueError("rtol must be positive and atol must not be negative")
 
     _phase_gradients(hamiltonian, q0_arr, p0_arr, float(t_arr[0]), method)
 

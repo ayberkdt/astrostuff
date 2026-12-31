@@ -1,0 +1,498 @@
+{
+ "made with": {
+  "kozmos": "0.2.0",
+  "python": "3.13.18",
+  "numpy": "2.5.5"
+ },
+ "seen": {
+  "price, standard": 33.08164087671673,
+  "price, any ionization": 11.182027062338875,
+  "gain without ladder": 19.664245468504532,
+  "gain with ladder": 41.56385928288239
+ },
+ "error of the ladder that explains the price [mag]": -0.17574234517891746,
+ "worlds": {
+  "standard": {
+   "without noise": {
+    "price, standard": 0.0,
+    "price, any ionization": 0.0,
+    "gain without ladder": 0.0,
+    "gain with ladder": 0.0
+   },
+   "draws": 20000,
+   "price, standard": {
+    "mean": 0.9993671286438551,
+    "quantiles 0.16 0.5 0.84 0.95 0.99": [
+     0.041804092577548045,
+     0.45525810655040644,
+     2.0024863202427534,
+     3.798361700588014,
+     6.456154294500122
+    ],
+    "as large as seen": {
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.0001920360591335556
+     ],
+     "count": 0,
+     "draws": 20000
+    },
+    "as small as seen": {
+     "share": 1.0,
+     "interval": [
+      0.9998079639408665,
+      1.0
+     ],
+     "count": 20000,
+     "draws": 20000
+    }
+   },
+   "price, any ionization": {
+    "mean": 0.9857022082588879,
+    "quantiles 0.16 0.5 0.84 0.95 0.99": [
+     0.03965984584739745,
+     0.45228354758531,
+     1.9543284358621364,
+     3.799797514645337,
+     6.38512387705089
+    ],
+    "as large as seen": {
+     "share": 0.0008,
+     "interval": [
+      0.0004925085682907055,
+      0.0012992202331482366
+     ],
+     "count": 16,
+     "draws": 20000
+    },
+    "as small as seen": {
+     "share": 0.9992,
+     "interval": [
+      0.9987007797668518,
+      0.9995074914317094
+     ],
+     "count": 19984,
+     "draws": 20000
+    },
+    "beyond": {
+     "1 sigma": {
+      "share": 0.31305,
+      "interval": [
+       0.3066595036031543,
+       0.3195122986793557
+      ],
+      "count": 6261,
+      "draws": 20000,
+      "of a normal distribution": 0.31731050786291415
+     },
+     "2 sigma": {
+      "share": 0.04345,
+      "interval": [
+       0.040711173018305846,
+       0.04636417510728902
+      ],
+      "count": 869,
+      "draws": 20000,
+      "of a normal distribution": 0.04550026389635839
+     },
+     "3 sigma": {
+      "share": 0.00235,
+      "interval": [
+       0.0017678077739950592,
+       0.003123325715660569
+      ],
+      "count": 47,
+      "draws": 20000,
+      "of a normal distribution": 0.0026997960632601866
+     }
+    }
+   },
+   "gain without ladder": {
+    "mean": 7.738397063896112,
+    "quantiles 0.16 0.5 0.84 0.95 0.99": [
+     4.27856856744107,
+     7.094505633269847,
+     11.21420649628212,
+     14.710616936715295,
+     18.985762664497553
+    ],
+    "as large as seen": {
+     "share": 0.00805,
+     "interval": [
+      0.006902549901626376,
+      0.00938639437695513
+     ],
+     "count": 161,
+     "draws": 20000
+    },
+    "as small as seen": {
+     "share": 0.99195,
+     "interval": [
+      0.9906136056230449,
+      0.9930974500983737
+     ],
+     "count": 19839,
+     "draws": 20000
+    }
+   },
+   "gain with ladder": {
+    "mean": 7.752061984281079,
+    "quantiles 0.16 0.5 0.84 0.95 0.99": [
+     4.284508786101003,
+     7.093684256315161,
+     11.240974248879208,
+     14.738454529534934,
+     19.222120451792712
+    ],
+    "as large as seen": {
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.0001920360591335556
+     ],
+     "count": 0,
+     "draws": 20000
+    },
+    "as small as seen": {
+     "share": 1.0,
+     "interval": [
+      0.9998079639408665,
+      1.0
+     ],
+     "count": 20000,
+     "draws": 20000
+    }
+   }
+  },
+  "another recombination": {
+   "without noise": {
+    "price, standard": 7.542463898287039,
+    "price, any ionization": 0.00018796128591413996,
+    "gain without ladder": 30.022415692571187,
+    "gain with ladder": 37.564691629572316
+   },
+   "draws": 20000,
+   "price, standard": {
+    "mean": 8.537450889144914,
+    "quantiles 0.16 0.5 0.84 0.95 0.99": [
+     3.0859721359986705,
+     7.549897010998265,
+     13.926328493541188,
+     19.322027312231086,
+     25.709502921339602
+    ],
+    "as large as seen": {
+     "share": 0.0011,
+     "interval": [
+      0.0007265667208468452,
+      0.0016650468589566169
+     ],
+     "count": 22,
+     "draws": 20000
+    },
+    "as small as seen": {
+     "share": 0.9989,
+     "interval": [
+      0.9983349531410434,
+      0.9992734332791532
+     ],
+     "count": 19978,
+     "draws": 20000
+    }
+   },
+   "price, any ionization": {
+    "mean": 0.9920124052038878,
+    "quantiles 0.16 0.5 0.84 0.95 0.99": [
+     0.03995799264669586,
+     0.43948564675841695,
+     1.9632943963521905,
+     3.8344804133094677,
+     6.667383078115265
+    ],
+    "as large as seen": {
+     "share": 0.00085,
+     "interval": [
+      0.0005307884829065017,
+      0.0013609211149265268
+     ],
+     "count": 17,
+     "draws": 20000
+    },
+    "as small as seen": {
+     "share": 0.99915,
+     "interval": [
+      0.9986390788850734,
+      0.9994692115170936
+     ],
+     "count": 19983,
+     "draws": 20000
+    },
+    "beyond": {
+     "1 sigma": {
+      "share": 0.3114,
+      "interval": [
+       0.3050190837817239,
+       0.31785335221978134
+      ],
+      "count": 6228,
+      "draws": 20000,
+      "of a normal distribution": 0.31731050786291415
+     },
+     "2 sigma": {
+      "share": 0.0453,
+      "interval": [
+       0.042504129108552204,
+       0.04827050848362386
+      ],
+      "count": 906,
+      "draws": 20000,
+      "of a normal distribution": 0.04550026389635839
+     },
+     "3 sigma": {
+      "share": 0.003,
+      "interval": [
+       0.0023315773959485366,
+       0.0038593064468302185
+      ],
+      "count": 60,
+      "draws": 20000,
+      "of a normal distribution": 0.0026997960632601866
+     }
+    }
+   },
+   "gain without ladder": {
+    "mean": 37.54823007398978,
+    "quantiles 0.16 0.5 0.84 0.95 0.99": [
+     26.282893346984448,
+     36.580868515426275,
+     48.691304292206766,
+     57.78783190237789,
+     67.89526281360878
+    ],
+    "as large as seen": {
+     "share": 0.9587,
+     "interval": [
+      0.9558530555850008,
+      0.96137077053435
+     ],
+     "count": 19174,
+     "draws": 20000
+    },
+    "as small as seen": {
+     "share": 0.0413,
+     "interval": [
+      0.038629229465649936,
+      0.044146944414999195
+     ],
+     "count": 826,
+     "draws": 20000
+    }
+   },
+   "gain with ladder": {
+    "mean": 45.093668557930805,
+    "quantiles 0.16 0.5 0.84 0.95 0.99": [
+     32.55081475725738,
+     44.242314533429635,
+     57.57212887770621,
+     67.43366435366627,
+     78.60232033859313
+    ],
+    "as large as seen": {
+     "share": 0.58375,
+     "interval": [
+      0.5769029345817461,
+      0.5905648993783489
+     ],
+     "count": 11675,
+     "draws": 20000
+    },
+    "as small as seen": {
+     "share": 0.41625,
+     "interval": [
+      0.40943510062165106,
+      0.4230970654182538
+     ],
+     "count": 8325,
+     "draws": 20000
+    }
+   }
+  },
+  "a wrong ladder": {
+   "without noise": {
+    "price, standard": 33.08164087671673,
+    "price, any ionization": 24.781622916889354,
+    "gain without ladder": -8.357111094470727e-30,
+    "gain with ladder": 8.300017959827379
+   },
+   "draws": 20000,
+   "price, standard": {
+    "mean": 34.140090036612506,
+    "quantiles 0.16 0.5 0.84 0.95 0.99": [
+     22.574018354665732,
+     33.10101769242003,
+     45.58755028300586,
+     55.01265225097882,
+     65.8457542495335
+    ],
+    "as large as seen": {
+     "share": 0.5008,
+     "interval": [
+      0.49387100145270396,
+      0.5077286912896014
+     ],
+     "count": 10016,
+     "draws": 20000
+    },
+    "as small as seen": {
+     "share": 0.4992,
+     "interval": [
+      0.49227130871039854,
+      0.506128998547296
+     ],
+     "count": 9984,
+     "draws": 20000
+    }
+   },
+   "price, any ionization": {
+    "mean": 25.845893037964956,
+    "quantiles 0.16 0.5 0.84 0.95 0.99": [
+     15.861088994990684,
+     24.875499746191984,
+     35.724719764480135,
+     44.042052260696046,
+     53.665689929671515
+    ],
+    "as large as seen": {
+     "share": 0.9488,
+     "interval": [
+      0.9456582842773488,
+      0.951769344155973
+     ],
+     "count": 18976,
+     "draws": 20000
+    },
+    "as small as seen": {
+     "share": 0.0512,
+     "interval": [
+      0.04823065584402701,
+      0.05434171572265127
+     ],
+     "count": 1024,
+     "draws": 20000
+    },
+    "beyond": {
+     "1 sigma": {
+      "share": 1.0,
+      "interval": [
+       0.9998079639408665,
+       1.0
+      ],
+      "count": 20000,
+      "draws": 20000,
+      "of a normal distribution": 0.31731050786291415
+     },
+     "2 sigma": {
+      "share": 0.9987,
+      "interval": [
+       0.9980958086447207,
+       0.9991126545898996
+      ],
+      "count": 19974,
+      "draws": 20000,
+      "of a normal distribution": 0.04550026389635839
+     },
+     "3 sigma": {
+      "share": 0.9775,
+      "interval": [
+       0.9753511198887276,
+       0.9794654856748001
+      ],
+      "count": 19550,
+      "draws": 20000,
+      "of a normal distribution": 0.0026997960632601866
+     }
+    }
+   },
+   "gain without ladder": {
+    "mean": 7.738866628794279,
+    "quantiles 0.16 0.5 0.84 0.95 0.99": [
+     4.281123825979015,
+     7.165019729693817,
+     11.188308382921699,
+     14.606283406155757,
+     18.701756315497306
+    ],
+    "as large as seen": {
+     "share": 0.00645,
+     "interval": [
+      0.00543139422762382,
+      0.007658164566346914
+     ],
+     "count": 129,
+     "draws": 20000
+    },
+    "as small as seen": {
+     "share": 0.99355,
+     "interval": [
+      0.9923418354336532,
+      0.9945686057723763
+     ],
+     "count": 19871,
+     "draws": 20000
+    }
+   },
+   "gain with ladder": {
+    "mean": 16.03306362744183,
+    "quantiles 0.16 0.5 0.84 0.95 0.99": [
+     9.509078206488535,
+     15.21011257381852,
+     22.516399151688532,
+     28.277809227176665,
+     34.94953631040576
+    ],
+    "as large as seen": {
+     "share": 0.0024,
+     "interval": [
+      0.0018107859536462467,
+      0.003180328332403468
+     ],
+     "count": 48,
+     "draws": 20000
+    },
+    "as small as seen": {
+     "share": 0.9976,
+     "interval": [
+      0.9968196716675967,
+      0.9981892140463539
+     ],
+     "count": 19952,
+     "draws": 20000
+    }
+   }
+  }
+ },
+ "gain without ladder": {
+  "seen": 19.664245468504532,
+  "probability by chance": 0.00725,
+  "standard deviations": 2.6851373757329386,
+  "probability for chi-square with 11 degrees": 0.0501634782209819
+ },
+ "full fits to noisy data": [
+  {
+   "world": "a wrong ladder, 1",
+   "linear": {
+    "standard, all data | LCDM | without ladder": 545.4000543604783,
+    "standard, all data | LCDM | with ladder": 565.8479843313662,
+    "any ionization, all data | LCDM | without ladder": 530.1530551498818,
+    "any ionization, all data | LCDM | with ladder": 555.8320330399443
+   },
+   "full": {
+    "standard, all data | LCDM | without ladder": 545.2897369495212,
+    "standard, all data | LCDM | with ladder": 565.730423910946,
+    "any ionization, all data | LCDM | without ladder": 532.0599828607876,
+    "any ionization, all data | LCDM | with ladder": 556.2115832564175
+   }
+  }
+ ]
+}

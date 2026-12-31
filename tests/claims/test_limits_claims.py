@@ -24,7 +24,7 @@ def test_constant_equation_of_state(matter, redshift):
     known = matter, matter * (1.0 + redshift) ** 3
     shortest, longest = later_hubble_distances(1.0, (0.0, redshift), known, -1.0, 1.0)
     # Om = (H^2 / H0^2 - 1) / ((1 + z)^3 - 1)
-    assert (longest**-2 - 1.0) / ((1.0 + redshift) ** 3 - 1.0) == pytest.approx(matter, rel=1e-12)
+    assert (longest**-2 - 1.0) / ((1.0 + redshift) ** 3 - 1.0) == pytest.approx(matter, rel=1e-12, abs=0.0)
     for w in np.linspace(-0.98, 0.98, 9):
         distance = (known[1] + (1.0 - matter) * (1.0 + redshift) ** (3.0 * (1.0 + w))) ** -0.5
         assert shortest < distance < longest

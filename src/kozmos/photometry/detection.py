@@ -181,7 +181,7 @@ def detect_sources(
 
     Validity
     --------
-    With deblending off, overlapping sources count as one. With it on, pairs with no saddle
+    Pixels without a number (NaN, infinity) count as empty sky. With deblending off, overlapping sources count as one. With it on, pairs with no saddle
     point between them (single-peaked) are still not separated, and neither are pairs with a
     shallow saddle: of synthetic pairs separated by 2 FWHM, with 32 levels and a contrast of 0.005,
     92-98% separate for flux ratios up to 2, 14% at ratio 3 and 1% at ratio 4; with 128 levels and a
@@ -194,6 +194,7 @@ def detect_sources(
     tests/unit/test_photometry.py: completeness, position and number of false detections in a synthetic star field; separation of close pairs.
     """
     g = np.asarray(image, dtype=float) - background
+    g = np.where(np.isfinite(g), g, 0.0)  # smoothing would spread one missing pixel over all its neighbours
     detection_image, threshold = g, threshold_sigma * np.asarray(rms, dtype=float)
     if smoothing_fwhm:
         s = smoothing_fwhm / 2.3548200450309493

@@ -958,8 +958,8 @@ def test_other_dimensions_a_great_circle_and_a_circular_orbit_in_five_dimensions
 
     # Gamma^theta_phi_phi = -sin cos, Gamma^phi_theta_phi = cot
     gamma = christoffel_symbols(sphere, [0.8, 0.3])
-    assert gamma[0, 1, 1] == pytest.approx(-np.sin(0.8) * np.cos(0.8), rel=1e-13)
-    assert gamma[1, 0, 1] == gamma[1, 1, 0] == pytest.approx(1.0 / np.tan(0.8), rel=1e-13)
+    assert gamma[0, 1, 1] == pytest.approx(-np.sin(0.8) * np.cos(0.8), rel=1e-13, abs=0.0)
+    assert gamma[1, 0, 1] == gamma[1, 1, 0] == pytest.approx(1.0 / np.tan(0.8), rel=1e-13, abs=0.0)
     # a great circle from the equator at 40 degrees: sin(latitude) = sin(40 deg) sin(arc), closed after 2 pi
     tilt, arc = np.radians(40.0), np.linspace(0.0, 2.0 * np.pi, 33)
     x, u = integrate_geodesic(sphere, [np.pi / 2.0, 0.0], [-np.sin(tilt), np.cos(tilt)], arc)
@@ -981,7 +981,7 @@ def test_other_dimensions_a_great_circle_and_a_circular_orbit_in_five_dimensions
     r = 3.0
     u0 = normalize_tangent(black_hole, [0.0, r, np.pi / 2.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0])
     ut = 1.0 / np.sqrt(1.0 - 1.0 / r**2 - r**2 / r**4)
-    assert u0[0] == pytest.approx(1.0 / np.sqrt(1.0 - 1.0 / r**2), rel=1e-14)
+    assert u0[0] == pytest.approx(1.0 / np.sqrt(1.0 - 1.0 / r**2), rel=1e-14, abs=0.0)
     x, _ = integrate_geodesic(
         black_hole, [0.0, r, np.pi / 2.0, 0.0, 0.0], [ut, 0.0, 0.0, ut / r**2, 0.0], np.linspace(0.0, 2.0, 5)
     )

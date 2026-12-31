@@ -175,7 +175,7 @@ def rebin_log_wavelength(
     f = np.asarray(flux, dtype=float)
     if lam.ndim != 1 or f.shape != lam.shape or lam.size < 4:
         raise ValueError("wavelength_angstrom and flux must be 1-D arrays of the same length (at least 4)")
-    if np.any(np.diff(lam) <= 0) or lam[0] <= 0:
+    if not np.all(np.diff(lam) > 0) or lam[0] <= 0:
         raise ValueError("wavelength_angstrom must be positive and strictly increasing")
     if n_bins < 8:
         raise ValueError("n_bins must be at least 8")

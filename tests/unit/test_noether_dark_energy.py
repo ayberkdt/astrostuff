@@ -34,7 +34,7 @@ def test_the_two_lagrangians_are_the_same_function():
         behind = np.array(nde.minisuperspace_coordinates(a - h * da, phi - h * dphi))
         v = (ahead - behind) / (2.0 * h)
         assert flat(q, v, 0.0) == pytest.approx(curved(np.array([a, phi]), np.array([da, dphi]), 0.0), rel=1e-7)
-        assert (3.0 * (q[0] ** 2 - q[1] ** 2) / 8.0) ** (1.0 / 3.0) == pytest.approx(a, rel=1e-13)  # Eq. (119)
+        assert (3.0 * (q[0] ** 2 - q[1] ** 2) / 8.0) ** (1.0 / 3.0) == pytest.approx(a, rel=1e-13, abs=0.0)  # Eq. (119)
 
 
 def test_the_friedmann_equation_is_the_value_of_the_energy_function():
@@ -88,7 +88,7 @@ def test_closed_form_of_the_source(omega_m):
     assert np.allclose(nde.thawing_e_function(z, omega_m), h_ts(x) / h_ts(tau0_squared), rtol=1e-12)
     assert np.allclose(nde.thawing_eos(z, omega_m), -(3 + 2 * x) / (3 + 4 * x), rtol=1e-12)
     w_today = (1 + 8 * omega_m - 3 * np.sqrt(1 + 8 * omega_m)) / (4 * (1 - omega_m))
-    assert nde.thawing_eos(0.0, omega_m) == pytest.approx(w_today, rel=1e-12)
+    assert nde.thawing_eos(0.0, omega_m) == pytest.approx(w_today, rel=1e-12, abs=0.0)
 
 
 def test_printed_numbers_of_the_source():
@@ -103,7 +103,7 @@ def test_a_slip_in_the_source():
     tau_squared = 0.7
     w = -(3 + 2 * tau_squared) / (3 + 4 * tau_squared)
     printed = -3 * tau_squared * (5 + tau_squared) / ((3 + tau_squared) * (1 + 2 * tau_squared))
-    assert -6 * tau_squared / (3 + 4 * tau_squared) == pytest.approx(-3 * (1 + w), rel=1e-14)
+    assert -6 * tau_squared / (3 + 4 * tau_squared) == pytest.approx(-3 * (1 + w), rel=1e-14, abs=0.0)
     assert abs(printed + 3 * (1 + w)) > 0.1
 
 

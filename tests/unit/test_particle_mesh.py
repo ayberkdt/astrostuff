@@ -31,7 +31,7 @@ def test_the_growth_functions():
         assert growth.second == pytest.approx(-3.0 / 7.0 * a**2, rel=1e-8)
         # a^2 dD/dt = a^3 E dD/da with E = a^(-3/2)
         assert growth.first_momentum == pytest.approx(a**1.5, rel=1e-8)
-        assert growth.second_momentum == pytest.approx(-6.0 / 7.0 * a**2.5, rel=1e-8)
+        assert growth.second_momentum == pytest.approx(-6.0 / 7.0 * a**2.5, rel=1e-8, abs=0.0)
     for a in (0.1, 0.5, 1.0):
         growth, linear = lagrangian_growth(a, concordance, 0.3), linear_growth(1.0 / a - 1.0, concordance, 0.3)
         assert growth.first == pytest.approx(linear.factor, rel=1e-7)

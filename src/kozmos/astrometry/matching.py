@@ -78,6 +78,8 @@ def cross_match(
     ------------
     tests/oracle/test_wcs_oracle.py: same indices and separations as astropy match_to_catalog_sky.
     """
+    if not radius_arcsec >= 0.0:
+        raise ValueError("the radius must not be negative")
     a = spherical_to_unit_vector(np.radians(ra1_deg), np.radians(dec1_deg))
     b = spherical_to_unit_vector(np.radians(ra2_deg), np.radians(dec2_deg))
     chord, index = cKDTree(np.atleast_2d(b)).query(np.atleast_2d(a), k=1)

@@ -214,8 +214,8 @@ def linear_growth(
     arr = _redshifts(z)
     if np.any(arr > z_start):
         raise ValueError(f"redshifts must not exceed z_start = {z_start:g}")
-    if not omega_m > 0.0:
-        raise ValueError("omega_m must be positive")
+    if not omega_m > 0.0 or not rtol > 0.0:
+        raise ValueError("omega_m and the tolerance must be positive")
 
     def e_at(n: float) -> float:
         return float(_evaluate(e_function, np.array([np.expm1(-min(n, 0.0))]))[0])

@@ -593,7 +593,7 @@ def test_exact_derivatives_give_the_kretschmann_scalar_far_from_and_close_to_the
     """Finite differences are refused at 2.0001 M and from 1e6 M on."""
     metric = partial(schwarzschild_metric, mass_geometric_m=1.0)
     value = kretschmann_scalar(metric, [0.0, r, 1.1, 0.3], method="taylor")
-    assert value == pytest.approx(48.0 / r**6, rel=allowed)
+    assert value == pytest.approx(48.0 / r**6, rel=allowed, abs=0.0)
 
 
 def test_exact_derivatives_agree_with_finite_differences_component_by_component():
@@ -616,9 +616,9 @@ def test_exact_derivatives_in_an_expanding_universe_and_with_a_cosmological_cons
     dust = partial(flrw_metric, scale_factor=lambda t: t ** (2.0 / 3.0), spatial_curvature=0.0)
     x = [1.3, 0.4, 1.1, 0.2]
     # R = 8 pi rho = 3 H^2 with H = 2 / (3 t)
-    assert ricci_scalar(dust, x, method="taylor") == pytest.approx(4.0 / 3.0 / 1.3**2, rel=1e-13)
+    assert ricci_scalar(dust, x, method="taylor") == pytest.approx(4.0 / 3.0 / 1.3**2, rel=1e-13, abs=0.0)
     einstein = einstein_tensor(dust, x, method="taylor")
-    assert einstein[0, 0] == pytest.approx(4.0 / 3.0 / 1.3**2, rel=1e-13)
+    assert einstein[0, 0] == pytest.approx(4.0 / 3.0 / 1.3**2, rel=1e-13, abs=0.0)
     assert np.max(np.abs(einstein[1:, 1:])) < 1e-13
     kottler = partial(kottler_metric, mass_geometric_m=1.0, cosmological_constant=0.01)
     y = np.array([0.0, 5.0, 1.1, 0.0])

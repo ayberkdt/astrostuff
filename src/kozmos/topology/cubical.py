@@ -409,6 +409,8 @@ def betti_curves(field: ArrayLike, thresholds: ArrayLike, *, periodic: bool = Fa
     values = np.asarray(field, dtype=float)
     if not np.all(np.isfinite(values)):
         raise ValueError("the field must be finite")
+    if np.any(np.isnan(thresholds)):
+        raise ValueError("the thresholds must be numbers")
     return np.array([betti_numbers(values >= t, periodic=periodic) for t in np.atleast_1d(thresholds)], dtype=np.int64)
 
 

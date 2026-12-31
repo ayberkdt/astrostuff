@@ -308,7 +308,7 @@ class ExpansionSet:
         mean_w: Sequence[tuple[int, int, float]] = (),
     ) -> None:
         z = np.asarray(redshift, dtype=float)
-        if z.ndim != 1 or z.size < 2 or z[0] != 0.0 or np.any(np.diff(z) <= 0.0):
+        if z.ndim != 1 or z.size < 2 or z[0] != 0.0 or not np.all(np.diff(z) > 0.0):
             raise ValueError("the nodes must start at 0 and rise")
         if last_redshift is not None and last_redshift <= z[-1]:
             raise ValueError("the last redshift must lie beyond the nodes")

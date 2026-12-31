@@ -16,7 +16,7 @@ def test_virial_relations():
     r, m = halo.virial_radius_kpc(v, h), halo.virial_mass_msun(v, h)
     kpc, msun = 3.0856775814913673e19, 1.98841e30
     critical = 3.0 * (h * 1e3 / (1e3 * kpc)) ** 2 / (8.0 * np.pi * GRAVITATIONAL_CONSTANT.value)
-    assert m * msun / (4.0 / 3.0 * np.pi * (r * kpc) ** 3) == pytest.approx(200.0 * critical, rel=1e-4)
+    assert m * msun / (4.0 / 3.0 * np.pi * (r * kpc) ** 3) == pytest.approx(200.0 * critical, rel=1e-4, abs=0)
 
 
 def test_nfw_mass_is_the_integral_of_the_density():
@@ -24,7 +24,7 @@ def test_nfw_mass_is_the_integral_of_the_density():
     norm, _ = quad(lambda x: x**2 / (c * x * (1 + c * x) ** 2), 0, 1)
     for x in (1e-5, 1e-3, 0.2, 1.0, 3.0):
         part, _ = quad(lambda y: y**2 / (c * y * (1 + c * y) ** 2), 0, x, epsabs=0)
-        assert halo.nfw_mass_fraction(x, c) == pytest.approx(part / norm, rel=1e-8)
+        assert halo.nfw_mass_fraction(x, c) == pytest.approx(part / norm, rel=1e-8, abs=0)
     assert halo.nfw_mass_fraction(np.array([0.0, 1.0]), c).tolist() == [0.0, 1.0]
     with pytest.raises(ValueError, match="concentration"):
         halo.nfw_mass_fraction(0.5, 0.0)

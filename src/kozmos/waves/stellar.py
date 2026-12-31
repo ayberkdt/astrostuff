@@ -74,7 +74,10 @@ def acoustic_buoyant_frequency(
     tests/unit/test_stellar_waves.py: closed form for polytropes; an isothermal atmosphere, where S^2 + N^2 is the square of the
     acoustic cutoff frequency.
     """
-    return c / (2.0 * g) * (n_squared - g**2 / c**2) - 0.5 * c_slope + c / radius
+    c, c_slope, g, n_squared, radius = (np.asarray(v, dtype=float) for v in (c, c_slope, g, n_squared, radius))
+    if not (np.all(c > 0.0) and np.all(g > 0.0) and np.all(radius > 0.0)):
+        raise ValueError("the speed of sound, the gravity and the radius must be positive")
+    return (c / (2.0 * g) * (n_squared - g**2 / c**2) - 0.5 * c_slope + c / radius)[()]
 
 
 @source(

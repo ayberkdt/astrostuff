@@ -4,8 +4,8 @@
 a perturbation. Two of its arguments are functions, so that no formula has to be believed:
 
 ``dark_energy(z)``
-    the density of the dark energy relative to today, any positive function (1 for a cosmological constant). With
-    ``scalar_field`` it may matter at any time, also before recombination;
+    the density of the dark energy relative to today, any function that is not negative (1 for a cosmological constant).
+    With ``scalar_field`` it may matter at any time, also before recombination;
 ``ionization(z, x_e)``
     a replacement for the ionized fraction of the standard recombination.
 
@@ -121,7 +121,8 @@ class Universe:
         Temperature of the microwave background [K].
     dark_energy : callable or None
         ``dark_energy(z)``, density of the dark energy in units of its density today. None is a cosmological constant.
-        ``with_scalar_field`` puts a field in a given potential here.
+        It may vanish and may jump; a jump is spread over 0.3 % in the scale factor. ``with_scalar_field`` puts a field
+        in a given potential here.
     scalar_field : bool
         How the dark energy is perturbed. False: by the prescription for any history, made for late times. True: as a
         canonical scalar field, which exists for histories with -1 <= w <= 1 and is right at all times.
@@ -176,6 +177,7 @@ class Universe:
     _weights: Array = field(init=False, repr=False)
     _log_a: Array = field(init=False, repr=False)
     _clock: CubicSpline = field(init=False, repr=False)
+    _sudden: Array = field(init=False, repr=False)
 
     def __post_init__(self) -> None:
         if min(self.h, self.omega_b, self.omega_c, self.temperature_k, self.n_eff) <= 0.0:
@@ -208,7 +210,8 @@ class Universe:
         log_a = np.linspace(np.log(_A_START), 0.0, _POINTS)
         a = np.exp(log_a)
         if self.scalar_field and not isinstance(self.dark_energy, FieldMotion):
-            w = self.dark_energy_equation_of_state(log_a)[0]
+            # from point to point, so that a jump between two of them is seen as well
+            w = -1.0 - np.diff(np.log(np.maximum(self.dark_energy_density(a), 1e-300))) / np.diff(log_a) / 3.0
             if w.min() < -1.0 - 1e-6 or w.max() > 1.0 + 1e-6:
                 raise ValueError("a scalar field needs a dark energy with -1 <= w <= 1 at all times")
         aH = self.hubble_conformal(a)
@@ -217,6 +220,7 @@ class Universe:
         time = CubicSpline(log_a, 1.0 / aH).antiderivative()(log_a)
         put("conformal_time", time - time[0] + 1.0 / aH[0])
         put("_log_a", log_a)
+        put("_sudden", self._sudden_times())
 
         def rate(z: float) -> float:
             return float(self.hubble_conformal(1.0 / (1.0 + z))) * (1.0 + z) * SPEED_OF_LIGHT.value / MEGAPARSEC.value
@@ -266,6 +270,22 @@ class Universe:
         sound = BOLTZMANN.value * t / (weight * SPEED_OF_LIGHT.value**2) * (1.0 - slope / 3.0)
         put("baryon_sound_speed_squared", sound)
         put("_clock", CubicSpline(np.log(self.conformal_time), log_a))
+
+    def _sudden_times(self) -> Array:
+        """Conformal times at which an integration has to stop because the expansion changes its pace quickly there.
+
+        The step of an integration is chosen by its error, and what happens between two stages is not seen. d ln(aH) / d ln a
+        may change by 0.05 between two of these times. A universe with a cosmological constant or a smooth dark energy
+        has none: only changes count that are faster than one unit in 0.6 of ln a.
+        """
+        if self.dark_energy is None:
+            return np.empty(0)
+        change = np.abs(np.diff(np.gradient(np.log(self.expansion), self._log_a)))
+        total = np.cumsum(np.where(change > 0.005, change, 0.0))
+        places = np.flatnonzero(np.diff(np.floor(20.0 * total), prepend=0.0) > 0.0)
+        jumps = places[change[places] > 0.05]
+        near = (jumps[:, None] + np.arange(-1, 3)).ravel()  # a cubic spline of the background feels a jump that far
+        return self.conformal_time[np.unique(np.clip(np.append(places, near), 0, _POINTS - 1))]
 
     # densities -------------------------------------------------------------------------------------------------------
     def _neutrino(self, mass: float, a: Array) -> tuple[Array, Array]:

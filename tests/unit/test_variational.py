@@ -2,6 +2,7 @@
 
 import numpy as np
 import pytest
+from scipy.special import ellipj, ellipk
 
 from kozmos.galaxies import miyamoto_nagai_potential
 from kozmos.mechanics import (
@@ -145,6 +146,61 @@ def test_the_step_is_symplectic(stages, quadrature):
         assert np.allclose((ends[0] - ends[1]) / (2.0 * small), product[:, i], atol=1e-8)
     with pytest.raises(ValueError, match="index"):
         variational_step_matrix(lagrangian, path, 3)
+
+
+@pytest.mark.parametrize(
+    ("stages", "quadrature", "error"), [(1, "gauss", 2e-3), (2, "lobatto", 2e-6), (3, "gauss", 1e-9)]
+)
+def test_a_pendulum_that_is_released_from_rest(stages, quadrature, error):
+    """Its momentum is zero at the start and at every turning point, so nothing there may be measured in units of it."""
+    modulus = np.sin(1.0)  # released at 2 rad: sin(theta / 2) = k sn(K - t, k)
+    quarter = float(ellipk(modulus**2))
+    path = variational_path(
+        lambda q, v, t: 0.5 * v[0] ** 2 + np.cos(q[0]),
+        [2.0],
+        [0.0],
+        quarter / 20,
+        200,
+        stages=stages,
+        quadrature=quadrature,
+    )
+    exact = 2.0 * np.arcsin(modulus * ellipj(quarter - path.t, modulus**2)[0])
+    assert np.max(np.abs(path.q[:, 0] - exact)) < error
+    assert np.max(np.abs(path.p[::40, 0])) < 3.0 * error  # the turning points
+
+
+def test_bodies_at_rest():
+    """Free fall over a short time far from the origin, and a charge at rest in a magnetic field, where p is not zero."""
+    drop = variational_path(lambda q, v, t: v @ v - 2.0 * 9.81 * q[1], [6.4e6, 100.0], [0.0, 0.0], 0.01, 100)
+    assert drop.q[-1] == pytest.approx([6.4e6, 100.0 - 0.5 * 9.81], abs=1e-9)
+
+    def charge(q, v, t):
+        return 0.5 * (v @ v) + 1.5 * (q[0] * v[1] - q[1] * v[0])
+
+    q0 = np.array([0.7, -0.3])
+    still = variational_path(charge, q0, 1.5 * np.array([-q0[1], q0[0]]), 0.1, 50, stages=2)
+    assert np.max(np.abs(still.q - q0)) < 1e-13
+
+
+def test_the_matrix_of_a_long_step():
+    """Three Newton iterations and more are needed; the derivative must be that of the step itself."""
+    options = {"stages": 3, "quadrature": "gauss"}
+
+    def lagrangian(q, v, t):
+        return 0.5 * v[0] ** 2 + np.cos(q[0])
+
+    path = variational_path(lagrangian, [1.0], [0.8], 1.5, 1, **options)
+    matrix, small = variational_step_matrix(lagrangian, path, 0, **options), 1e-5
+    for i in range(2):
+        ends = [
+            variational_path(lagrangian, [1.0 + s * (i == 0)], [0.8 + s * (i == 1)], 1.5, 1, **options)
+            for s in (small, -small)
+        ]
+        slope = [
+            (ends[0].q[-1, 0] - ends[1].q[-1, 0]) / (2.0 * small),
+            (ends[0].p[-1, 0] - ends[1].p[-1, 0]) / (2.0 * small),
+        ]
+        assert matrix[:, i] == pytest.approx(slope, abs=1e-8)
 
 
 def test_running_back_returns_to_the_start():

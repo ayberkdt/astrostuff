@@ -111,6 +111,8 @@ def lagrangian_growth(a: float, e_function: EFunction, omega_m: float) -> Lagran
     """
     if not 1e-3 < a <= 1.0:
         raise ValueError("the scale factor must be between 0.001 and 1")
+    if not 0.0 < omega_m < np.inf:
+        raise ValueError("omega_m must be positive")
 
     def rhs(n: float, y: Array) -> list[float]:
         s = np.exp(min(n, 0.0))
@@ -412,7 +414,7 @@ def evolve(
     momentum, reversal of time.
     """
     steps = np.atleast_1d(np.asarray(scale_factors, dtype=float))
-    if steps.size == 0 or not steps[0] > particles.a or np.any(np.diff(steps) <= 0.0):
+    if steps.size == 0 or not steps[0] > particles.a or not np.all(np.diff(steps) > 0.0):
         raise ValueError("the scale factors must increase, starting after that of the particles")
     x, p, a = particles.positions.copy(), particles.momenta.copy(), particles.a
     state = particles

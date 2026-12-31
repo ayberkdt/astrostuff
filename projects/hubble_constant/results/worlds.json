@@ -1,0 +1,228 @@
+{
+ "made with": {
+  "kozmos": "0.2.0",
+  "python": "3.13.18",
+  "numpy": "2.5.5"
+ },
+ "the real data": {
+  "standard, all data": {
+   "gain without the ladder": 0.0,
+   "price of the ladder": 33.08164087671673,
+   "hubble constant": [
+    68.00741009140958,
+    68.32715388657535
+   ],
+   "sound horizon": [
+    147.43982197270537,
+    147.55792784087325
+   ],
+   "holds the truth": false
+  },
+  "any ionization, all data": {
+   "gain without the ladder": 19.664245468504532,
+   "price of the ladder": 11.182027062338875,
+   "hubble constant": [
+    69.89975521557919,
+    71.01541397863055
+   ],
+   "sound horizon": [
+    144.96813935914957,
+    143.84706354342757
+   ],
+   "holds the truth": false
+  },
+  "an axion-like field, all data": {
+   "gain without the ladder": 7.940003926580175,
+   "price of the ladder": 5.017519417618132,
+   "hubble constant": [
+    70.59767968010809,
+    72.25674586020791
+   ],
+   "sound horizon": [
+    142.5715923050083,
+    139.82214834165535
+   ],
+   "holds the truth": false
+  }
+ },
+ "a wrong ladder": {
+  "standard, all data": {
+   "gain without the ladder": 0.0,
+   "price of the ladder": 33.051477078647395,
+   "hubble constant": [
+    68.00742095574044,
+    68.32475950012557
+   ],
+   "sound horizon": [
+    147.43982857518407,
+    147.55652324983296
+   ],
+   "holds the truth": true
+  },
+  "any ionization, all data": {
+   "gain without the ladder": -3.4707794808134015e-06,
+   "price of the ladder": 24.755743137997342,
+   "hubble constant": [
+    68.00738390889575,
+    69.70229331247651
+   ],
+   "sound horizon": [
+    147.43988934911053,
+    145.61855530255755
+   ],
+   "holds the truth": true
+  },
+  "an axion-like field, all data": {
+   "gain without the ladder": -0.008403591128509105,
+   "price of the ladder": 14.794964329548835,
+   "hubble constant": [
+    68.09020007524539,
+    71.3064256425123
+   ],
+   "sound horizon": [
+    147.27150736768294,
+    141.67517322604286
+   ],
+   "holds the truth": true
+  }
+ },
+ "an early field": {
+  "standard, all data": {
+   "gain without the ladder": 0.0,
+   "price of the ladder": 17.25176178766256,
+   "hubble constant": [
+    68.12567097907944,
+    68.34194654248132
+   ],
+   "sound horizon": [
+    147.44520016776812,
+    147.5362471144266
+   ],
+   "holds the truth": false
+  },
+  "any ionization, all data": {
+   "gain without the ladder": 6.2812810274890385,
+   "price of the ladder": 6.90515573628347,
+   "hubble constant": [
+    69.25872510632506,
+    70.09530569269764
+   ],
+   "sound horizon": [
+    145.95881818441393,
+    145.07216772402407
+   ],
+   "holds the truth": false
+  },
+  "an axion-like field, all data": {
+   "gain without the ladder": 19.434651271961148,
+   "price of the ladder": -4.5961677351771583e-10,
+   "hubble constant": [
+    72.25671469925753,
+    72.25673179962084
+   ],
+   "sound horizon": [
+    139.82222560792852,
+    139.82219832134763
+   ],
+   "holds the truth": true
+  }
+ },
+ "another recombination": {
+  "standard, all data": {
+   "gain without the ladder": 0.0,
+   "price of the ladder": 7.901648610602873,
+   "hubble constant": [
+    68.18639200634973,
+    68.33074583691334
+   ],
+   "sound horizon": [
+    147.4895493318471,
+    147.5537588991592
+   ],
+   "holds the truth": false
+  },
+  "any ionization, all data": {
+   "gain without the ladder": 31.258438077436715,
+   "price of the ladder": 0.00041788872441594904,
+   "hubble constant": [
+    70.99083468127884,
+    70.99800522752969
+   ],
+   "sound horizon": [
+    143.87420443790694,
+    143.866855629131
+   ],
+   "holds the truth": true
+  }
+ },
+ "truth": {
+  "a wrong ladder": {
+   "early": "standard, all data",
+   "parameters": [
+    1.041090397471919,
+    0.02247112324190047,
+    0.14077946305810202,
+    1.0,
+    1.0,
+    2.935074415918666,
+    0.9706914742925085,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "hubble_constant": 68.00741009140958,
+   "sound horizon": 147.43982197270537
+  },
+  "an early field": {
+   "early": "an axion-like field, all data",
+   "parameters": [
+    1.0402503083259864,
+    0.02268502462918142,
+    0.15564345628866,
+    1.0,
+    1.0,
+    2.9582392927723253,
+    0.9890117210217219,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    22.140031240824293,
+    12.300883851511376,
+    2.759088807939844
+   ],
+   "hubble_constant": 72.25674585958583,
+   "sound horizon": 139.82214834169932
+  },
+  "another recombination": {
+   "early": "any ionization, all data",
+   "parameters": [
+    1.0414557505772972,
+    0.022600561876817617,
+    0.1468466097944845,
+    1.0,
+    1.0,
+    2.931637023226533,
+    0.9484290457658777,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    -0.03196963837941724,
+    -0.11060679446974968,
+    0.11662513255751204,
+    0.05509667637664746,
+    -0.13396463849506476,
+    0.12387286262381104,
+    -0.2484934144879835,
+    0.18433049870233736,
+    -0.17767463281686224,
+    0.38741870211075197,
+    -0.11428280473788975
+   ],
+   "hubble_constant": 71.01541397863055,
+   "sound horizon": 143.84706354342757
+  }
+ }
+}

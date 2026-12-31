@@ -1,0 +1,52 @@
+{
+ "standard, all data | LCDM | without ladder": {
+  "stored": 559.8376699793178,
+  "again": 559.8377077490863,
+  "finer": 559.6499606427819
+ },
+ "standard, all data | LCDM | with ladder": {
+  "stored": 592.9193108560345,
+  "again": 592.9193490579586,
+  "finer": 592.7453848946166
+ },
+ "a field that does not turn, all data | LCDM | without ladder": {
+  "stored": 554.4979206198402,
+  "again": 554.49786956455,
+  "finer": 554.4737434218837
+ },
+ "any ionization, all data | LCDM | without ladder": {
+  "stored": 540.1734245108132,
+  "again": 540.1734572535778,
+  "finer": 540.0537991600125
+ },
+ "a field that does not turn, all data | LCDM | with ladder": {
+  "stored": 565.5967022789096,
+  "again": 565.5964798467535,
+  "finer": 565.7257853264672
+ },
+ "any ionization, all data | LCDM | with ladder": {
+  "stored": 551.3554515731521,
+  "again": 551.35548235429,
+  "finer": 551.2457813559618
+ },
+ "an axion-like field, all data | LCDM | without ladder": {
+  "stored": 551.8976660527376,
+  "again": 551.897665781389,
+  "finer": 551.8213021503121
+ },
+ "an axion-like field, all data | LCDM | with ladder": {
+  "stored": 556.9151854703557,
+  "again": 556.915185396678,
+  "finer": 556.8807545935371
+ },
+ "a field in any potential, all data | LCDM | without ladder": {
+  "stored": 549.7409896980316,
+  "again": 549.7409875081712,
+  "finer": 549.6587804684174
+ },
+ "a field in any potential, all data | LCDM | with ladder": {
+  "stored": 553.5903685799117,
+  "again": 553.5903727118903,
+  "finer": 553.5795530095963
+ }
+}

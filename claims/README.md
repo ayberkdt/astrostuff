@@ -14,6 +14,7 @@ Without YKN the tests are ordinary tests: `python -m pytest tests/claims`.
 <!-- claims: begin -->
 | Function | Claim | Statement | Cases |
 |---|---|---|---|
+| `black_holes.basics.gw_frequency_derivative_hz_s` | binaries | the orbital periods of three double stars fall as measured, within one joint standard deviation: J1738+0333 (Freire et al. 2012), J0348+0432 (Antoniadis et al. 2013) and J0651+2844 (Hermes et al. 2012) | 3 |
 | `black_holes.thermodynamic_topology.thermodynamic_number` | classes | -1 for Schwarzschild, 0 with charge or rotation, 1 with charge in anti-de Sitter space, at every temperature (Wei, Liu and Mann 2022, table I; Wu 2023, table I) | 15 |
 | `black_holes.thermodynamic_topology.thermodynamic_states` | reissner_nordstrom | for the inverse temperature 34.48 and the charge 1 two states, stable at the radius 1.46 and unstable at 2.15, with heat capacities of 18.01 and -64.81 (Wei, Liu and Mann 2022, page 3) | 2 |
 | `cmb.recombination.ionization_history` | planck | with the densities of five columns of Table 2 of Planck 2018 (VI) the redshifts of last scattering and of the end of the drag, the two sound horizons and the acoustic angle are those of the table within 0.4 of their errors | 5 |
@@ -28,6 +29,7 @@ Without YKN the tests are ordinary tests: `python -m pytest tests/claims`.
 | `geometry.cartan.euler_form` | closed_spaces | 2 for spheres of two and four dimensions, 0 for a torus, 3 for the complex projective plane, 2 for a Euclidean black hole (Gibbons and Kallosh 1995), within 1e-6 | 5 |
 | `inversion.strict_limits.confidence_limit` | coverage | in 20 000 simulated data sets from the least favourable function of the class the limit holds in 95 per cent, within 0.6 | 4 |
 | `inversion.strict_limits.strict_range` | attained | both ends belong to a function of the class with the allowed chi-square, and a general search over all positive functions finds nothing beyond them | 3 |
+| `inversion.strict_limits.strict_range` | one_maximum | for functions that rise to one maximum and fall after it both ends are those of a general program for convex problems, solved for every place of the maximum | 3 |
 | `limits.convex_minimum.minimize_convex` | enclosed | the square of the distance from a point to a ball, known exactly, lies between the lower bound and the value found, and the two are closer than the gap that was asked for, 1e-9 of the value | 3 |
 | `limits.distance_limits.calibrated_supernova_nodes` | distances | from supernovae without noise the distances of a universe with this Hubble constant come back within 0.1 per cent | 2 |
 | `limits.expansion_set.later_hubble_distances` | constant_w | for w >= -1 the largest 1 / H is the one for which the diagnostic Om of Sahni, Shafieloo and Starobinsky (2008), Eq. (2.5), is the matter density; a dark energy with a constant w between -1 and 1 lies between the two limits | 6 |
@@ -38,18 +40,22 @@ Without YKN the tests are ordinary tests: `python -m pytest tests/claims`.
 | `mechanics.integrability.polynomial_integral_bound` | nothing_else | the original Henon-Heiles potential has no further integral that is a polynomial of this degree | 5 |
 | `mechanics.variational.variational_path` | order | the error of a Kepler orbit falls with the power 2 s of the step, within 0.12 | 6 |
 | `mechanics.variational.variational_path` | noether | the angular momentum stays constant within 1e-12 on an orbit with e = 0.6, for steps from accurate to coarse | 3 |
+| `mechanics.variational.variational_path` | rest | a pendulum that is released from rest at 2 rad follows the exact solution with elliptic functions over two and a half periods, turning points included | 3 |
 | `nucleosynthesis.light_elements.light_elements` | abundances | helium, deuterium and helium-3 agree within 0.1 per cent and lithium-7 within 2 per cent with table 2 of Pitrou et al. (2021), whose network has hundreds of reactions | 4 |
 | `nucleosynthesis.light_elements.light_elements` | sensitivities | the changes of the abundances with the density of the baryons, the number of neutrinos and the lifetime of the neutron are those of table VI of Pitrou et al. (2018) | 3 |
+| `nucleosynthesis.light_elements.light_elements` | observed | for the density of baryons that Planck measured, helium (Fields et al. 2020) and deuterium (Cooke et al. 2018) agree with observation within two joint standard deviations, and lithium does not agree within five (the lithium problem) | 3 |
 | `relativity.charges.komar_mass` | kerr | M within 1e-8 for a rotating black hole on spheres of any size and on a dented surface | 3 |
 | `relativity.charges.komar_mass` | charged | M - Q^2 / r for a charged black hole on a sphere of radius r, within 1e-8 | 3 |
 | `relativity.killing.killing_tensors` | table_1 | the numbers of Houri et al. (2017), table 1: 50 in flat space, 11 for Schwarzschild and Reissner-Nordstrom, 5 for Kerr | 4 |
 | `relativity.killing_exact.conformal_killing_tensor_bound` | accelerated | light around an accelerated rotating black hole keeps Carter's constant (Kubiznak and Krtous 2007) and nothing else of this degree | 5 |
 | `relativity.killing_exact.conformal_killing_tensor_bound` | deformed | light around these deformed black holes conserves nothing of this degree besides products of its energy and angular momentum | 9 |
+| `relativity.killing_exact.conformal_killing_tensor_bound` | coordinates | for light in flat space the bound is the number of Killing tensors of the space of one dimension less, 6 + 1 and 20 + 6, also in oblique coordinates, in which the square of the last momentum has to be removed at every order | 4 |
 | `relativity.killing_exact.killing_tensor_bound` | zipoy_voorhees | a deformed black hole (Zipoy-Voorhees, delta = 2) has no Killing tensor of this valence besides the products of the metric and its two Killing vectors, as proved up to valence 11 by Vollmer (2016) | 11 |
 | `relativity.killing_exact.killing_tensor_bound` | tomimatsu_sato | a deformed rotating black hole (Tomimatsu-Sato, delta = 2, p = 3/5) has none either; proved up to valence 7 by Vollmer (2016), here one valence further | 8 |
 | `relativity.killing_exact.killing_tensor_bound` | kerr | a rotating black hole has 2, 5, 8 and 14 Killing tensors of valence 1 to 4 that commute with the energy and the angular momentum, the numbers of Vollmer (2016) | 4 |
 | `relativity.killing_yano.killing_yano_forms` | kerr | a rotating black hole has exactly one Killing-Yano form of degree 2, whatever its spin | 2 |
 | `relativity.light_rings.light_ring_charge` | black_holes | -1 for each sense of rotation outside a black hole (Cunha and Herdeiro 2020), whatever its spin | 6 |
+| `relativity.weak_field.geodetic_precession_circular_rad_s` | gravity_probe_b | for the orbit of Gravity Probe B the drift agrees with the measured 6601.8 +- 18.3 mas per year (Everitt et al. 2011) | 1 |
 | `star_formation.cosmic_history.core_collapse_efficiency` | salpeter | 0.0068 for stars of 8 to 40 solar masses (Madau and Dickinson 2014) and 0.0070 for 8 to 50 (Horiuchi, Beacom and Dwek 2009), for the initial mass function of Salpeter | 2 |
 | `star_formation.cosmic_history.stellar_mass_density` | review | for the published fit half of the stars formed before z = 1.3, a quarter before the maximum, a quarter after z = 0.7 and about one per cent before z = 6 (abstract of Madau and Dickinson 2014) | 4 |
 | `statistics.scatter.intrinsic_scatter` | recovered | a scatter of 0.5 is found within 0.01, on average over 200 samples, when the values have errors of up to this size | 3 |

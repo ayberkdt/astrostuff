@@ -119,7 +119,13 @@ def smallest_expected_length(distance: ArrayLike, width: ArrayLike, coverage: fl
     the usual interval.
     """
     delta, w = np.asarray(distance, dtype=float), np.asarray(width, dtype=float)
-    if delta.ndim != 1 or delta.shape != w.shape or delta.size < 3 or delta[0] <= 0.0 or np.any(np.diff(delta) <= 0.0):
+    if (
+        delta.ndim != 1
+        or delta.shape != w.shape
+        or delta.size < 3
+        or delta[0] <= 0.0
+        or not np.all(np.diff(delta) > 0.0)
+    ):
         raise ValueError("distance and width must be rising arrays of the same length")
     if np.any(np.diff(w) < -1e-6 * np.max(np.abs(w))):
         raise ValueError("the width cannot fall with the distance")

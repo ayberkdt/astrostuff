@@ -43,7 +43,7 @@ def test_a_bin_is_the_weighted_mean_of_the_multipoles_in_it():
     for low, high, value in zip(first, last, binned, strict=True):
         ell = np.arange(low, high + 1.0)
         c_l = 2.0 * np.pi * d_l[low : high + 1] / (ell * (ell + 1.0))
-        assert value == pytest.approx(np.average(c_l, weights=ell * (ell + 1.0)), rel=1e-12)
+        assert value == pytest.approx(np.average(c_l, weights=ell * (ell + 1.0)), rel=1e-12, abs=0.0)
     # a spectrum with constant C_l is its own average
     ell = np.arange(301.0)
     assert np.allclose(bin_spectrum(3.0 * ell * (ell + 1.0) / (2.0 * np.pi), first, last), 3.0, rtol=1e-12)
