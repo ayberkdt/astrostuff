@@ -20,6 +20,8 @@ python verification/report.py           # writes the tables below
 python verification/figures.py
 ```
 
+`planted.py`, `units.py` and `careless.py` need Linux or macOS; the tables and their test do not.
+
 ## What was measured
 
 ![Sixteen predictions and measurements](../figures/agreement.png)
